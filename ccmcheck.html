@@ -1,8 +1,0 @@
-<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>확인</title><body><pre id="o">…</pre><script>
-const K="AIzaSyA4-vikhY-GH4Yyknnoe_v-3aDNj0YaOPk",Y="https://www.googleapis.com/youtube/v3/",o=document.getElementById("o");
-const g=async(p,q)=>{const r=await fetch(Y+p+"?"+new URLSearchParams({...q,key:K}),{referrerPolicy:"strict-origin-when-cross-origin"});if(!r.ok)throw Error(r.status+(await r.text()).slice(0,200));return r.json()};
-(async()=>{let t="";const h=decodeURIComponent(location.hash.slice(1));try{
-if(h[0]==="p"){let pg="";const id=h.slice(2);do{const d=await g("playlistItems",{part:"snippet,contentDetails",playlistId:id,maxResults:50,...(pg?{pageToken:pg}:{})});if(!t)t+=d.pageInfo.totalResults+"\n";t+=d.items.map(i=>i.snippet.resourceId.videoId+"|"+(i.contentDetails.videoPublishedAt||"").slice(2,10)+"|"+(i.snippet.videoOwnerChannelTitle||"").slice(0,12)+"|"+i.snippet.title.slice(0,70)).join("\n")+"\n";pg=d.nextPageToken}while(pg&&t.length<30000)}
-else for(const ty of h[0]==="v"?["video"]:["playlist","video"]){const d=await g("search",{part:"snippet",type:ty,q:h.slice(2),maxResults:ty==="video"?50:15,regionCode:"KR",relevanceLanguage:"ko"});t+="== "+ty+" "+d.pageInfo.totalResults+"\n"+d.items.map(x=>(x.id.videoId||x.id.playlistId)+"|"+x.snippet.channelTitle.slice(0,16)+"|"+x.snippet.publishedAt.slice(2,10)+"|"+x.snippet.title.slice(0,60)).join("\n")+"\n"}
-}catch(e){t+="ERR "+e.message}o.textContent=t+"DONE"})();
-</script></body></html>

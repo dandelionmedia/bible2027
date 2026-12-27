@@ -462,7 +462,7 @@ body:not(.reader) #fLine{display:none}
 /* 참여자는 메뉴마다 그 내용만 */
 .reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn,.reader:not(.adm)[data-tab=ccm] main>section:not(#ccm),.reader:not([data-tab=ccm]) #ccm{display:none}
 .reader main{min-height:60vh}
-#ccPick{margin:22px 0 28px;max-width:620px}#ccPick h3{font:400 24px/1.4 var(--serif);margin:0 0 12px}#ccPick[hidden]{display:none}.nw{margin:26px 0 34px}.nw h3{font:400 24px/1.4 var(--serif);margin:0}.nw .fine{margin:4px 0 0}#hyNew{margin-top:44px}#tvNew{padding-bottom:30px;border-bottom:1px solid var(--line)}.hyS{font:400 22px/1.4 var(--serif);margin:22px 0 0}#hySit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#hySit button{min-height:44px;padding:0 15px;font-size:17px}#hySit button[hidden]{display:none}#hySit button[aria-pressed=true],#ccTools button[aria-pressed=true],#ccBy button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hySit .mo{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
+#ccPick{margin:22px 0 28px;max-width:620px}#ccPick h3{font:400 24px/1.4 var(--serif);margin:0 0 12px}#ccPick[hidden]{display:none}#tvTh{margin-top:14px}#tvTh[hidden]{display:none}#tvThB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tvThB button{min-height:48px;padding:0 18px;font-weight:700}#tvThB button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#tvThF{width:100%;min-height:50px;margin-top:12px;font-size:18px}.nw{margin:26px 0 34px}.nw h3{font:400 24px/1.4 var(--serif);margin:0}.nw .fine{margin:4px 0 0}#hyNew{margin-top:44px}#tvNew{padding-bottom:30px;border-bottom:1px solid var(--line)}.hyS{font:400 22px/1.4 var(--serif);margin:22px 0 0}#hySit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#hySit button{min-height:44px;padding:0 15px;font-size:17px}#hySit button[hidden]{display:none}#hySit button[aria-pressed=true],#ccTools button[aria-pressed=true],#ccBy button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hySit .mo{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
 #ccFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#ccTools,#ccBy{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}#ccBy{margin-top:18px}#ccMsg{margin:14px 0 0}#ccL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}#ccL:empty{display:none}#ccL li{border-bottom:1px solid var(--line)}#ccL li:last-child{border-bottom:0}#ccL button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;border:0;background:none;padding:13px 18px;border-radius:0}#ccL button:hover{background:var(--pick)}#ccL b{font:400 21px/1.4 var(--serif)}#ccL span{grid-column:1;font-size:15px;color:var(--soft);line-height:1.5}#ccL em{grid-column:2;grid-row:1/3;font-style:normal;font-size:15px;color:var(--soft);white-space:nowrap}
 @media(min-width:800px){#ccL{display:grid;grid-template-columns:1fr 1fr}}#ccOne{margin-top:16px}#ccOne h3{font:400 34px/1.3 var(--serif);margin:20px 0 0}#ccOne .sub{margin-top:6px}#ccV,#tvNewL,#hyNewL{display:grid;gap:30px 24px;margin-top:18px}#ccV article,#tvNewL article,#hyNewL article{min-width:0}@media(min-width:620px){#ccV,#tvNewL,#hyNewL{grid-template-columns:1fr 1fr}}@media(min-width:960px){#ccV,#tvNewL,#hyNewL{grid-template-columns:repeat(3,1fr)}}#ccm>.sy{margin-top:26px;font-size:14px}#ccm>.sy a,#ccOne .sub a{color:inherit}
 #fFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#fKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}#fKeys button{padding:0;font-weight:700;font-size:18px}#fKeys button[aria-pressed=true],#fTools button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
@@ -547,7 +547,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
       <li><b>말씀</b><span>그날 읽을 본문을 보고, 소리로 듣고, 읽음을 체크합니다.</span><em>로그인 후</em></li>
       <li><b>현황, 책장, 달력</b><span>얼마나 읽었는지 진도와 책장, 날짜별 달력으로 봅니다.</span><button type="button" data-go="status">바로 보기</button></li>
       <li><b>함께</b><span>참여자끼리 읽은 날을 보며 격려하고, 가족이나 구역 모임을 만들어 링크로 초대합니다.</span><button type="button" data-go="people">바로 보기</button></li>
-      <li><b>TV</b><span>성경별, 날짜별로 설교를 찾아봅니다. 새 설교도 매일 확인합니다.</span><em>로그인 후</em></li>
+      <li><b>TV</b><span>성경별, 날짜별로 설교를 찾고, 테마별에서 옥한흠 목사 명설교를 모아 봅니다.</span><em>로그인 후</em></li>
       <li><b>성경인물</b><span>2,990명을 이름으로 찾고, 가족과 나오는 구절을 봅니다. 12제자는 더 자세히 볼 수 있습니다.</span><button type="button" data-go="fig">바로 보기</button></li>
       <li><b>찬송</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다. 심방, 결혼, 장례 같은 상황별로도 찾습니다.</span><button type="button" data-go="hymn">바로 보기</button></li>
       <li><b>CCM</b><span>우리나라와 외국의 찬양팀, 가수별로 유튜브 영상을 봅니다.</span><button type="button" data-go="ccm">바로 보기</button></li>
@@ -784,7 +784,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <div id="tvBox">
       <div class="nw" id="tvNew" hidden><h3>새로 올라온 설교</h3><p class="fine" id="tvNewT"></p><div id="tvNewL"></div></div>
       <div class="seg tvs" id="tvWho" role="group" aria-label="설교자"><button type="button" data-p="">전체</button><button type="button" data-p="o">옥한흠 목사</button><button type="button" data-p="j">오정호 목사</button></div>
-      <div class="seg tvs" id="tvBy" role="group" aria-label="찾는 방법"><button type="button" data-b="">성경별</button><button type="button" data-b="d">날짜별</button></div>
+      <div class="seg tvs" id="tvBy" role="group" aria-label="찾는 방법"><button type="button" data-b="">성경별</button><button type="button" data-b="d">날짜별</button><button type="button" data-b="t">테마별</button></div>
+      <div id="tvTh" hidden><div id="tvThB" role="group" aria-label="테마 고르기"></div><input id="tvThF" type="search" autocomplete="off" placeholder="설교 제목 찾기" aria-label="설교 제목 찾기"></div>
       <div id="tvY" class="tvN" role="group" aria-label="연도 고르기" hidden></div><div id="tvMo" class="tvN" role="group" aria-label="월 고르기" hidden></div>
       <div class="seg tvs" id="tvPart" role="group" aria-label="구약과 신약"><button type="button" data-g="구약">구약</button><button type="button" data-g="신약">신약</button></div>
       <div id="tvBooks" role="group" aria-label="성경 고르기"></div>
@@ -1187,7 +1188,7 @@ function refs(text) {
 }
 const refText = ([a, v, b, w]) => { const k = bookOf[a], u = k.name === "시편" ? "편" : "장", A = a - k.at + 1, B = b - k.at + 1; return a !== b ? `${k.name} ${v ? `${A}:${v}~${B}:${w || ""}`.replace(/:$/, "") : `${A}~${B}${u}`}` : `${k.name} ${A}${u}${v ? ` ${v}${w ? "~" + w : ""}절` : ""}`; };
 const packS = (id, p, rs, d) => id + p + rs.map(x => x.map(n => n || "").join(".")).join("|") + (d ? "@" + d : "");
-const openS = t => { const [r, d] = t.slice(12).split("@"); return {id: t.slice(0, 11), p: t[11], r: r.split("|").map(x => x.split(".").map(Number)), d: /^\d{6}$/.test(d || "") ? d : ""}; };
+const openS = t => { const [r, d] = t.slice(12).split("@"); return {id: t.slice(0, 11), p: t[11], r: r ? r.split("|").map(x => x.split(".").map(Number)) : [], d: /^\d{6}$/.test(d || "") ? d : ""}; };
 const upDay = t => { const n = Date.parse(t); return n ? new Date(n + 9 * 36e5).toISOString().slice(2, 10).replace(/-/g, "") : ""; }, dayText = d => `20${d.slice(0, 2)}년 ${+d.slice(2, 4)}월 ${+d.slice(4)}일`;
 const okS = x => /^[\w-]{11}$/.test(x.id) && "ojx".includes(x.p) && x.r.length && x.r.every(y => y.length === 4 && y.every(n => Number.isInteger(n) && n >= 0) && y[0] < total && y[2] < total && y[2] >= y[0]);
 /* 하루에 한 번 채널의 새 영상 50편을 확인. 결과는 이 기기에 그날 하루 보관 */
@@ -1275,7 +1276,8 @@ function drawTV() {
   if (!tvK) { const k = sel && byDate[sel].chs.length ? bookOf[byDate[sel].chs[0]] : books[0]; tvK = cnt.get(k) ? k : books.find(x => cnt.get(x)); tvG = tvK.g.slice(0, 2); }
   if (tvK.g.slice(0, 2) !== tvG || !cnt.get(tvK)) { const k = books.find(x => x.g.startsWith(tvG) && cnt.get(x)); if (k) { tvK = k; tvC = ""; } }
   document.querySelectorAll("#tvWho button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === tvP)); document.querySelectorAll("#tvPart button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === tvG));
-  document.querySelectorAll("#tvBy button").forEach(b => b.setAttribute("aria-pressed", !!b.dataset.b === tvD)); $("tvPart").hidden = $("tvBooks").hidden = $("tvCh").hidden = tvD; $("tvY").hidden = $("tvMo").hidden = !tvD;
+  document.querySelectorAll("#tvBy button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === (tvTm ? "t" : tvD ? "d" : ""))); $("tvTh").hidden = !tvTm; $("tvWho").hidden = tvTm; $("tvPart").hidden = $("tvBooks").hidden = $("tvCh").hidden = tvD || tvTm; $("tvY").hidden = $("tvMo").hidden = !tvD;
+  if (tvTm) return drawTopic();
   if (tvD) return drawTvDay(pool);
   $("tvBooks").replaceChildren(...books.filter(k => k.g.startsWith(tvG) && cnt.get(k)).map(k => { const b = el("button", "", k.name); b.type = "button"; b.append(el("i", "", cnt.get(k))); b.setAttribute("aria-pressed", k === tvK); b.setAttribute("aria-label", `${k.name} 설교 ${cnt.get(k)}편`); b.onclick = () => { tvK = k; tvC = ""; drawTV(); $("tvH").scrollIntoView({behavior: "smooth", block: "center"}); }; return b; }));
   const all = pool.filter(x => tvIn(x, tvK)), chs = new Map(); all.forEach(x => new Set(x.r.flatMap(([a, , b]) => Array.from({length: b - a + 1}, (_, i) => a + i))).forEach(c => { if (bookOf[c] === tvK) chs.set(c, (chs.get(c) || 0) + 1); }));
@@ -1287,6 +1289,24 @@ function drawTV() {
   const no = ++tvSeq; $("tvL").replaceChildren(); $("tvM").hidden = true; tvMore(list, 0, no, {c: -1});
 }
 /* 날짜별: 유튜브에 올라온 연도와 월 */
+/* 테마별: 유튜브 재생목록(lists)과 따로 올라온 영상(more)을 하루 한 번 다시 받음 */
+const TOPICS = [{k: "ok1", n: "옥한흠 목사 명설교", p: "o", d: "CBSJOY의 '다시 보는 명설교 더울림'과 CTS의 '다시 보는 명설교' 재생목록입니다.", lists: ["PL9V52W4vaXL6P7mh-PLDJCe7H3hmtfiT0", "PLrtCUiWk3yBF3acHkLBfOlfjFcgKO7Eps"],
+  more: [["EyTcR89UeR4", "산상수훈 설교", "210814"], ["XfRZu4vKoVM", "팍팍한 이 세상을 기쁘게 사는 방법", "210724"], ["N1GPZSg7AM4", "성도들의 사랑을 받은 그 설교 편", "210717"], ["uw5PPW-A8xI", "하나님 나라 편", "210710"], ["D8QqEa0utWE", "헛된 세상에서 행복을 가꾸는 지혜 편", "210703"], ["QVE_MX04Odc", "신앙의 본질 편", "210626"], ["I5QZYzN9ul4", "경고 편", "210619"], ["Af3JK3A94cI", "분노 편", "210612"], ["inuPIVFJ4xk", "위로 편 염려를 믿음으로 묶으라", "210605"], ["WWiDlFbvBFE", "복을 받는 방법편", "210529"], ["L9D6Iq7EtLw", "기도편", "210515"]]}];
+let tvTm = false, thI = 0;
+const topicOf = t => dayGet("eb-th-" + t.k, async () => {
+  const out = new Map(); for (const id of t.lists) { let page = ""; do { const d = await yt("playlistItems", {part: "snippet,contentDetails", playlistId: id, maxResults: 50, fields: "nextPageToken,items(snippet(title,resourceId/videoId),contentDetails/videoPublishedAt)", ...(page ? {pageToken: page} : {})}); d.items.forEach(({snippet: s, contentDetails: k}) => { if (k && k.videoPublishedAt) out.set(s.resourceId.videoId, [s.resourceId.videoId, s.title, upDay(k.videoPublishedAt)]); }); page = d.nextPageToken || ""; } while (page); }
+  t.more.forEach(x => { if (!out.has(x[0])) out.set(x[0], x); }); return [...out.values()].sort((a, b) => b[2].localeCompare(a[2]));
+});
+async function drawTopic() {
+  const t = TOPICS[thI], q = bare2($("tvThF").value.trim()), base = ["t", t.k, q, admin].join(), no = ++tvSeq;
+  $("tvThB").replaceChildren(...TOPICS.map((x, i) => { const b = btnOf(x.n, () => { thI = i; drawTV(); }); b.setAttribute("aria-pressed", i === thI); return b; }));
+  if (!tvKey.startsWith("t,")) { tvKey = ""; $("tvL").replaceChildren(); $("tvM").hidden = true; $("tvH").textContent = t.n; $("tvMsg").textContent = "명설교를 불러오는 중입니다."; }
+  let all; try { all = await topicOf(t); } catch { if (no === tvSeq) { tvKey = ""; $("tvMsg").textContent = "유튜브에서 목록을 불러오지 못했습니다. 잠시 뒤 '테마별'을 다시 눌러 주세요."; } return; }
+  if (no !== tvSeq || !tvTm) return; const list = all.filter(x => !q || bare2(x[1]).includes(q)).map(([id, , d]) => ({id, p: t.p, r: [], d})), key = base + list.length;
+  $("tvH").textContent = `${t.n} ${list.length}편`; $("tvThF").title = t.d; if (key === tvKey) return; tvKey = key; $("tvL").replaceChildren(); $("tvM").hidden = true;
+  if (!list.length) { $("tvMsg").textContent = "찾는 제목이 없습니다. 제목의 일부만 적어 보세요."; return; } tvMore(list, 0, no, {c: -1});
+}
+$("tvThF").oninput = () => drawTV();
 let tvD = false, tvYr = "", tvMn = "";
 function drawTvDay(pool) {
   const got = pool.filter(x => x.d), ys = [...new Set(got.map(x => x.d.slice(0, 2)))].sort().reverse(); if (!ys.length) { $("tvY").replaceChildren(); $("tvMo").replaceChildren(); $("tvL").replaceChildren(); $("tvM").hidden = true; tvKey = ""; tvSeq++; $("tvH").textContent = "날짜별 설교"; $("tvMsg").textContent = "영상 날짜를 준비하고 있습니다. 잠시 뒤 다시 열어 주세요."; return; }
@@ -1297,11 +1317,11 @@ function drawTvDay(pool) {
   const list = inY.filter(x => x.d.slice(2, 4) === tvMn).sort((a, b) => b.d.localeCompare(a.d)); $("tvH").textContent = `20${tvYr}년 ${+tvMn}월에 올라온 설교 ${list.length}편`;
   const key = ["d", tvP, tvYr, tvMn, admin].join() + list.length; if (key === tvKey) return; tvKey = key; const no = ++tvSeq; $("tvL").replaceChildren(); $("tvM").hidden = true; tvMore(list, 0, no, {c: -1});
 }
-document.querySelectorAll("#tvBy button").forEach(b => b.onclick = () => { tvD = !!b.dataset.b; drawTV(); });
+document.querySelectorAll("#tvBy button").forEach(b => b.onclick = () => { stopVids(); tvD = b.dataset.b === "d"; tvTm = b.dataset.b === "t"; if (!tvTm && tvKey.startsWith("t,")) tvKey = ""; drawTV(); });
 async function tvMore(list, i, no, last) {
   $("tvM").disabled = true; $("tvMsg").textContent = "설교를 불러오는 중입니다.";
   const lot = list.slice(i, i + 12); await sermNeed(lot); if (no !== tvSeq) return; $("tvMsg").textContent = "";
-  lot.forEach(x => { const v = sermInfo[x.id]; if (v === undefined) delete sermInfo[x.id]; if (v === null || (v && v.status.privacyStatus === "private")) return; const c = !tvD && tvC === "" ? tvAt(x, tvK)[0] : -1; if (c !== last.c) { last.c = c; $("tvL").append(el("h4", "", `${tvK.name} ${c - tvK.at + 1}${tvK.name === "시편" ? "편" : "장"}`)); } $("tvL").append(sermCard(x, v)); });
+  lot.forEach(x => { const v = sermInfo[x.id]; if (v === undefined) delete sermInfo[x.id]; if (v === null || (v && v.status.privacyStatus === "private")) return; const c = !tvD && !tvTm && tvC === "" ? tvAt(x, tvK)[0] : -1; if (c !== last.c) { last.c = c; $("tvL").append(el("h4", "", `${tvK.name} ${c - tvK.at + 1}${tvK.name === "시편" ? "편" : "장"}`)); } $("tvL").append(sermCard(x, v)); });
   const left = list.length - i - lot.length, b = $("tvM"); b.hidden = left < 1; b.disabled = false; b.textContent = `설교 더 보기 (${left}편)`; b.onclick = () => tvMore(list, i + 12, no, last);
   if (left > 0 && !lot.some(x => sermInfo[x.id])) return; if (!$("tvL").childElementCount && left < 1) $("tvMsg").textContent = "지금 볼 수 있는 설교가 없습니다.";
 }
@@ -1320,14 +1340,14 @@ async function moreSerm(list, from, count, no) {
 }
 const lenOf = t => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?/.exec(t || ""), n = m ? (+m[1] || 0) * 60 + (+m[2] || 0) : 0; return n ? `${n}분` : ""; };
 function sermCard(x, v) {
-  const box = el("article"), url = "https://www.youtube.com/watch?v=" + x.id, ref = x.r.map(refText).join(", "), who = {o: "옥한흠 목사", j: "오정호 목사"}[x.p] || (v ? v.snippet.channelTitle : "설교"), title = v ? v.snippet.title : `${who} 설교, ${ref}`;
+  const box = el("article"), url = "https://www.youtube.com/watch?v=" + x.id, ref = x.r.map(refText).join(", "), who = {o: "옥한흠 목사", j: "오정호 목사"}[x.p] || (v ? v.snippet.channelTitle : "설교"), title = v ? v.snippet.title : ref ? `${who} 설교, ${ref}` : `${who} 설교`;
   const can = !v || v.status.embeddable, w = el("div", "video"), b = el(can ? "button" : "a", "play"), th = v && (v.snippet.thumbnails.standard || v.snippet.thumbnails.medium);
   if (th) { const im = el("img"); im.src = th.url; im.alt = ""; im.loading = "lazy"; b.append(im); }
   b.setAttribute("aria-label", title + (can ? " 보기" : " 유튜브에서 보기"));
   if (can) { b.type = "button"; b.onclick = () => { hush(true); stopVids(); playIn(w, url, title); w.firstChild.back = () => w.replaceChildren(b); }; } else { b.href = url; b.target = "_blank"; b.rel = "noopener"; }
   w.append(b); const row = el("div", "row"), a = el("a", "", "유튜브에서 보기"); a.href = url; a.target = "_blank"; a.rel = "noopener"; row.append(a);
   if (isReader()) { const f = el("button", "fv"); f.type = "button"; f.dataset.fav = x.id; f.onclick = async () => { f.disabled = true; const bad = await saveFav(x, !(favs || {})[x.id]); f.disabled = false; if (bad) alert(bad); }; favFace(f, title); row.prepend(f); }
-  if (admin) { const h = el("button", "", "이 설교 빼기"); h.type = "button"; h.onclick = async () => { if (!confirm("이 설교를 모든 날짜에서 뺄까요?")) return; h.disabled = true; try { await saveSerm(x.id, ""); } catch (e) { h.disabled = false; alert(why(e)); } }; row.append(h); }
+  if (admin && x.r.length) { const h = el("button", "", "이 설교 빼기"); h.type = "button"; h.onclick = async () => { if (!confirm("이 설교를 모든 날짜에서 뺄까요?")) return; h.disabled = true; try { await saveSerm(x.id, ""); } catch (e) { h.disabled = false; alert(why(e)); } }; row.append(h); }
   box.append(w, el("p", "st", title), el("p", "sm", [who, ref, v && lenOf(v.contentDetails.duration), x.d && `${dayText(x.d)} 올림`].filter(Boolean).join(" · ")), row); return box;
 }
 /* 즐겨찾기: 회원마다 자기 것만. mine 문서의 verses.fav 에 보관 */
@@ -2913,7 +2933,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280415"; let verAt = 0;
+const BUILD = "202612280427"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
