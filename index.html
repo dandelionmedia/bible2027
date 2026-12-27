@@ -156,7 +156,7 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
 .grid button.on[aria-pressed=true]{outline-color:#fff}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--soft);font-size:15px}
 .key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
-footer{padding:44px 0 50px;color:var(--soft);font-size:15px}
+footer{color:var(--soft);font-size:15px}
 .dayhead .sub{font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex}
@@ -309,7 +309,7 @@ header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
 .end h2{font:400 clamp(25px,6.6vw,42px)/1.6 var(--serif);letter-spacing:-.02em;margin-top:clamp(28px,5vh,56px)}
 .end p{color:#b9bcb1;margin-top:12px}.end .go{justify-content:center}
 .lead,.how h3,.hint,.how article p,.end h2{text-wrap:balance}
-.intro footer{padding:26px 0;background:#10130f;color:#9da196;text-align:center;border-top:1px solid #2b2f27}
+.intro .fNote{color:#9da196}
 @media(max-width:799px){.intro{padding-bottom:0!important}}
 /* 로그인 뒤 화면도 같은 재질로 */
 header{background:#10130f;color:#f3f1ea;border-bottom:1px solid #d9b87355}
@@ -397,7 +397,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 [data-theme=light] .plan{background:#fff;color:#171a15}[data-theme=light] .plan .dt{color:#77561a}
 [data-theme=light] .plan .hint,[data-theme=light] .rule em{color:#5e655b}[data-theme=light] .rule svg{filter:brightness(.62)}
 [data-theme=light] #intro .iord button{border-color:#a7b0a6;color:#3d443b}[data-theme=light] #intro .iord button[aria-pressed=true]{border-color:#12281f;background:#12281f;color:#e9d3a0}
-[data-theme=light] .intro footer{background:#f4f5f1;color:#5e655b;border-top-color:#d5d9ce}
+[data-theme=light] .intro footer{background:#f4f5f1}[data-theme=light] .intro .fNote{color:#5e655b}
 @media(max-width:799px){
  [data-theme=light] .hero,[data-theme=light] .end{background:#f4f5f1;color:#171a15}
  [data-theme=light] .hero .shot::after,[data-theme=light] .end .shot::after{display:none}
@@ -411,6 +411,17 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 #tDark .i-sun,[data-theme=dark] #tDark .i-moon{display:none}[data-theme=dark] #tDark .i-sun{display:block}
 @media(max-width:560px){#top .wrap{gap:6px}#top button{padding:0 11px}#top .mark{line-height:1.25;white-space:normal;letter-spacing:.07em;font-size:15px}}
 .themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.themes button{flex:1 1 90px}.themes button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
+/* 맨 아래 운영자 정보 */
+.fNote{padding-top:36px;padding-bottom:32px;text-align:center}
+.fDark{background:#0a0f20;color:#a9b0c0;padding:18px 0 40px}
+.fDark .wrap{max-width:1140px}
+.fBr{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}.fBr p{color:#d9c274;font-weight:700;font-size:13px;letter-spacing:.16em}
+.fBr div{display:flex;flex-wrap:wrap;gap:12px}.fBr a{display:grid;place-items:center;height:58px;padding:0 18px;background:#fff;border-radius:12px}.fBr img{display:block;width:auto;height:34px}.fBr a:nth-child(2) img{height:26px}
+.fLine{border-top:1px solid #20273a;margin:22px 0}
+.fIn{display:grid;gap:26px}.fIn img{display:block;width:266px;max-width:100%;height:auto;margin-bottom:12px}
+.fIn p{font-size:14.5px;line-height:1.7;padding:3px 0}.fIn b{color:#fff}.fIn span{white-space:nowrap}.fIn a{color:inherit;text-decoration:none;display:inline-block;padding:3px 0}.fIn a:hover{color:#fff;text-decoration:underline}
+@media(min-width:900px){.fIn{grid-template-columns:1fr auto;gap:32px}}
+@media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
 /* 목소리 고르기 */
 #ttsV{min-width:0;flex:0 1 auto;max-width:170px;min-height:44px;padding:0 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ttsBox{flex-basis:100%;max-height:min(46vh,380px);overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
@@ -682,7 +693,32 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
     <ul class="people" id="aList"></ul>
   </section>
 </main>
-<footer><div class="wrap">개역한글 성경 · <span id="fPeriod"></span></div></footer>
+<footer>
+  <div class="wrap fNote">개역한글 성경 · <span id="fPeriod"></span></div>
+  <div class="fDark">
+    <div class="wrap fBr"><p>FAMILY BRANDS</p><div>
+      <a href="https://yuseongkim.com/#brands" target="_blank" rel="noopener"><img src="f-dandelion.webp" alt="민들레미디어" width="420" height="110" loading="lazy" decoding="async"></a>
+      <a href="https://www.yussamclass.com/" target="_blank" rel="noopener"><img src="f-yussam.webp" alt="유쌤클래스" width="480" height="82" loading="lazy" decoding="async"></a>
+      <a href="https://yuseongkim.com/#brands" target="_blank" rel="noopener"><img src="f-writers.webp" alt="작가의 창" width="360" height="113" loading="lazy" decoding="async"></a>
+    </div></div>
+    <div class="fLine"></div>
+    <div class="wrap fIn">
+      <div>
+        <img src="f-logo.webp" alt="YUSSAM CLASS AI콘텐츠마케팅연구소 유쌤클래스" width="600" height="99" loading="lazy" decoding="async">
+        <p><b>AI콘텐츠마케팅연구소 유쌤클래스</b> · <span>소장 김유성</span></p>
+        <p><span>이메일 <a href="mailto:kyseong3@naver.com">kyseong3@naver.com</a></span> · <span>전화 <a href="tel:01027819669">010-2781-9669</a></span> · <span>대표 <a href="tel:050713119669">0507-1311-9669</a></span></p>
+        <p><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">yussamclass.com</a></p>
+      </div>
+      <div>
+        <p><b>민들레미디어</b> · <span>대표 김유성</span> · <span>사업자등록번호 691-02-00760</span></p>
+        <p>통신판매업신고 제 2018-수원영통-0484호</p>
+        <p>경기도 용인시 수지구 광교중앙로 338, 광교우미뉴브 A동 511호</p>
+        <p>마지막 업데이트 2026.12.27</p>
+        <p>© 2026 AI콘텐츠마케팅연구소 유쌤클래스 · 민들레미디어. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <script>
 (() => {
