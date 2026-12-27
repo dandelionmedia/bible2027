@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>채널 확인</title><body><pre id="o">…</pre><script>
+const K="AIzaSyA4-vikhY-GH4Yyknnoe_v-3aDNj0YaOPk",Y="https://www.googleapis.com/youtube/v3/",o=document.getElementById("o");
+const g=async(p,q)=>{const r=await fetch(Y+p+"?"+new URLSearchParams({...q,key:K}),{referrerPolicy:"strict-origin-when-cross-origin"});if(!r.ok)throw Error(r.status);return r.json()};
+(async()=>{const L=decodeURIComponent(location.hash.slice(1)).split(",");let t="";await Promise.all(L.map(async n=>{let l=n+" ";try{const d=await g("channels",{part:"snippet,statistics",forHandle:"@"+n});const c=d.items&&d.items[0];if(!c)l+="없음";else{l+=[c.id,c.snippet.title,c.statistics.subscriberCount].join("|");for(const p of["UULP","UULF"]){try{const v=await g("playlistItems",{part:"snippet",playlistId:p+c.id.slice(2),maxResults:4});l+=" "+p+": "+v.items.map(i=>i.snippet.title.slice(0,40)).join(" / ")}catch(e){l+=" "+p+" "+e.message}}}}catch(e){l+="ERR "+e.message}t+=l+"\n"}));o.textContent=t+"DONE"})();
+</script></body></html>
