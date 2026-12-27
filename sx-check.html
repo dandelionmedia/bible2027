@@ -416,7 +416,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .reader #read{padding-top:22px}.reader #read>.dayhead{background:none}
 body:not(.reader) #fLine{display:none}
 #quick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}#qState{font-weight:700}#qState.ok{color:var(--gt)}#qState.bad{color:var(--red)}
-#serm{max-width:560px;margin:44px auto 0}#serm h3{font:400 22px/1.5 var(--serif);text-align:center}#serm>.fine{text-align:center;margin:4px 0 0}#sermL{display:grid;gap:30px;margin-top:20px}#sermL .video{margin:0;width:100%;border-radius:4px}#sermL .play{background:#10130f}#sermL .play img{width:100%;height:100%;object-fit:cover;display:block}#sermL .st{font-weight:700;line-height:1.55;margin:12px 0 2px}#sermL .sm{font-size:15px;color:var(--soft);margin:0}#sermL .row{margin-top:6px;gap:18px}#sermL .row a,#sermL .row button{min-height:44px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}#sermM{display:block;margin:24px auto 0}.reader.freed #serm{display:none}
+#serm{max-width:560px;margin:44px auto 0}#serm h3{font:400 22px/1.5 var(--serif);text-align:center}#serm>.fine{text-align:center;margin:4px 0 0}#sermL{display:grid;gap:30px;margin-top:20px}#sermL .video{margin:0;width:100%;border-radius:4px}#sermL .play{background:#10130f}#sermL .play img{width:100%;height:100%;object-fit:cover;display:block}#sermL .st{font-weight:700;line-height:1.55;margin:12px 0 2px}#sermL .sm{font-size:15px;color:var(--soft);margin:0}#sermL .row{margin-top:6px;gap:18px}#sermL .row a,#sermL .row button{min-height:44px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}#sermM{display:block;margin:24px auto 0}#sermM[hidden]{display:none}#serm .sy{margin-top:22px;font-size:14px}#serm .sy a{color:inherit}.reader.freed #serm{display:none}
 #lead{max-width:520px;margin:18px auto 0;display:grid;gap:14px}#lead h3{font:400 20px/1.5 var(--serif);text-align:center}#lead .video{margin-top:0;width:100%}
 .rmsg{margin-top:14px;text-align:center;font-weight:700;color:var(--gt)}.rmsg.bad{color:var(--red)}.rmsg:empty{display:none}
 .reader #video,.reader #dState,.reader #dLink{display:none!important}.reader .day{grid-template-columns:1fr}.reader .day>div{width:100%;max-width:760px;margin-inline:auto}
@@ -632,7 +632,7 @@ body:not(.reader) #fLine{display:none}
         <button id="ttsV" type="button" aria-expanded="false" aria-controls="ttsBox">목소리</button>
         <p id="ttsMsg" role="status"></p>
         <div id="ttsBox" hidden>
-          <p class="fine">누르면 그 목소리로 바뀌고 바로 들어볼 수 있습니다.</p>
+          <p class="fine">누르면 그 목소리로 바뀌어 한 구절을 들려주고, 이 창은 닫힙니다.</p>
           <div id="ttsList" role="group" aria-label="목소리"></div>
           <details><summary>목소리를 더 추가하려면</summary>
             <p class="fine">기기에 한국어 음성을 받으면 이 목록에 나타납니다. 메뉴 이름은 기기마다 조금 다를 수 있습니다.</p>
@@ -647,7 +647,7 @@ body:not(.reader) #fLine{display:none}
       <p class="rmsg" id="rMsg"></p>
       <p class="src" id="rSrc"></p>
     </div>
-    <div id="serm" hidden><h3>말씀과 함께 듣는 설교</h3><p class="fine" id="sermT"></p><div id="sermL"></div><button type="button" id="sermM" hidden></button></div>
+    <div id="serm" hidden><h3>말씀과 함께 듣는 설교</h3><p class="fine" id="sermT"></p><div id="sermL"></div><button type="button" id="sermM" hidden></button><p class="fine sy">영상과 제목은 YouTube에서 가져옵니다. <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 이용약관</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></p></div>
   </section>
 
   <section id="saved" hidden>
@@ -1009,7 +1009,9 @@ const REF_RE = new RegExp(`(^|[^가-힣])(${Object.keys(BOOK_OF).sort((a, b) => 
 /* 결과: [[시작 장, 절, 끝 장, 절]]. 장은 성경 전체에서 센 번호 */
 function refs(text) {
   const out = [], t = String(text || "").normalize("NFC").replace(/：/g, ":");
-  for (const m of t.matchAll(REF_RE)) {
+  /* "요나 1장 1~2절, 4장 5~11절"처럼 뒤에 책 이름이 빠진 장은 앞의 책으로 읽음 */
+  const full = t.replace(new RegExp(`(${Object.keys(BOOK_OF).filter(x => x.length > 1).sort((a, b) => b.length - a.length).join("|")})(\\s*\\d{1,3}\\s*[장편][^가-힣]*(?:절)?)\\s*[,과와&]\\s*(?=\\d{1,3}\\s*[장편])`, "g"), "$1$2, $1 ");
+  for (const m of full.matchAll(REF_RE)) {
     const k = BOOK_OF[m[2]], c = +m[3], one = k.n === 1 && !m[4]; if (!m[4] && !one && !(k.name === m[2] && (k.name === "시편" || (m[6] && m[7])))) continue;
     let a = one ? 1 : c, v = one ? c : +m[5] || 0, b = a, w = 0;
     if (m[6]) { if (m[7]) { b = +m[6]; w = +m[8] || 0; if (!m[4] && k.n > 1) v = 0; } else if (v) w = +m[6]; else b = +m[6]; }
@@ -2163,7 +2165,7 @@ function drawVoices() {
   const top = $("ttsBox").scrollTop;
   $("ttsList").replaceChildren(...choices().map(x => {
     const b = el("button", "opt"), t = el("b", "", x.name); b.type = "button"; if (x.sex) t.append(el("i", "", x.sex)); b.append(t, el("span", "", x.tone)); b.setAttribute("aria-pressed", now.id === x.id);
-    b.onclick = () => { voiceId = x.id; set("eb-voice", x.id); const f = [...$("ttsList").children].indexOf(b); drawVoices(); $("ttsList").children[f].focus({preventScroll: true}); if (talking) talk(at); else sample(); };
+    b.onclick = () => { voiceId = x.id; set("eb-voice", x.id); drawVoices(); voiceBox(false); $("ttsV").focus({preventScroll: true}); if (talking) talk(at); else sample(); };
     return b;
   }), ...(now ? [] : [el("p", "fine", "이 기기에서 한국어 음성을 찾지 못했습니다.")]));
   $("ttsBox").scrollTop = top;
@@ -2172,7 +2174,11 @@ function sample() {
   hush(true); const x = chosen(); if (!x) return;
   const u = held = new SpeechSynthesisUtterance("태초에 하나님이 천지를 창조하시니라"); u.lang = "ko-KR"; u.rate = +rate; u.voice = x.v; u.pitch = x.pitch; synth.speak(u);
 }
-$("ttsV").onclick = () => { const open = $("ttsBox").hidden; $("ttsBox").hidden = !open; $("ttsV").setAttribute("aria-expanded", open); };
+function voiceBox(open) { $("ttsBox").hidden = !open; $("ttsV").setAttribute("aria-expanded", open); }
+$("ttsV").onclick = () => voiceBox($("ttsBox").hidden);
+/* 창 밖을 누르거나 '말씀 듣기'를 누르거나 Esc를 눌러도 닫힘 */
+document.addEventListener("click", e => { if (!$("ttsBox").hidden && !e.composedPath().some(x => x === $("ttsBox") || x === $("ttsV") || x === $("ttsRate"))) voiceBox(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ttsBox").hidden) { voiceBox(false); $("ttsV").focus({preventScroll: true}); } });
 if (canTalk) { drawVoices(); if (synth.addEventListener) synth.addEventListener("voiceschanged", drawVoices); addEventListener("pagehide", () => hush(true)); }
 document.querySelectorAll(".vers button").forEach(b => b.onclick = () => { ver = b.dataset.v; set("eb-ver", ver); $("rBody").dataset.key = ""; drawRead(); });
 const size = n => { fs = Math.min(34, Math.max(16, fs + n)); set("eb-fs", fs); $("rBody").style.setProperty("--fs", fs + "px"); $("fsM").disabled = fs <= 16; $("fsP").disabled = fs >= 34; };
@@ -2254,20 +2260,7 @@ drawPanel(); drawIntro(); face();
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadPeople(); } }, {rootMargin: "400px"}).observe($("people"));
   else loadPeople();
 })();
-
-(async () => {
-  document.body.innerHTML = "<pre id=o>start</pre>"; const o = document.getElementById("o"), miss = {o: [], j: []}, hit = {o: [], j: []}, n = {o: 0, j: 0}, mineN = {o: 0, j: 0}; 
-  try {
-    const list = await collect(t => { o.textContent = t; }, (p, t, mine, rs, id) => { n[p]++; if (!mine) return; mineN[p]++; (rs.length ? hit : miss)[p].push(rs.length ? t + " => " + rs.map(refText).join(" | ") : t); });
-    setSerm({list, at: "x"}); const cov = {};
-    ["ot", "nt", "story"].forEach(k => { const pl = buildPlan(k, ""), f = p => pl.filter(c => c.some(x => (sermIn[x] || []).some(i => !p || serm[i].p === p))).length; cov[k] = [f(), f("o"), f("j")]; });
-    const pick = (a, m) => { const q = Math.max(1, Math.floor(a.length / m)); return a.filter((_, i) => i % q === 0).slice(0, m); };
-    const none = buildPlan("ot", "").map((c, i) => [i, c]).filter(([, c]) => !c.some(x => sermIn[x])).map(([i, c]) => days[i].date.slice(5) + " " + range(c));
-    const per = books.map(k => k.ab + ":" + Array.from({length: k.n}, (_, j) => sermIn[k.at + j] ? 1 : 0).reduce((a, b) => a + b, 0) + "/" + k.n).join(" ");
-    o.textContent = "DONE " + JSON.stringify({n, mineN, hit: [hit.o.length, hit.j.length], size: list.length, cov, per, chaps: Object.keys(sermIn).length}) + "\n\nNONE\n" + none.join("\n") + "\n\nMISS O " + miss.o.length + "\n" + pick(miss.o, 70).join("\n") + "\n\nMISS J " + miss.j.length + "\n" + pick(miss.j, 70).join("\n") + "\n\nHIT O\n" + pick(hit.o, 45).join("\n") + "\n\nHIT J\n" + pick(hit.j, 45).join("\n");
-  } catch (e) { o.textContent = "ERR " + e.message; }
-})();
-})();
+(async()=>{const l="g81snHs78dUo49..49.|QcMDVdLU5jsj".slice(0,0);document.body.innerHTML='<main class="wrap"><p id=q>start</p><div id="serm"><p id="sermT"></p><div id="sermL"></div><button id="sermM" hidden></button></div></main>';const list=[["g81snHs78dU","o"],["QcMDVdLU5js","j"],["zNIjDtExlOQ","o"],["K4lCHXufgvI","j"]].map(([a,p])=>openS(a+p+"34.9.34.15"));await moreSerm(list,0,4,sermSeq);document.getElementById("q").textContent="READY "+Object.values(sermInfo).map(v=>v&&v.id+":"+v.status.embeddable).join()})();})();
 </script>
 </body>
 </html>
