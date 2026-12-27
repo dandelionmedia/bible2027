@@ -2494,7 +2494,7 @@ function hymBox(n) {
   const [t, id] = hyms[n - 1], name = `새찬송가 ${n}장 ${t}`, url = "https://www.youtube.com/watch?v=" + id, box = el("div", "hp"), w = el("div", "video"), row = el("div", "row"), a = el("a", "", "노래로 듣기 (유튜브)");
   playIn(w, url, name + " 반주"); a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name); a.target = "_blank"; a.rel = "noopener"; w.firstChild.back = () => { hyOpen = 0; drawHym(); };
   if (isReader()) { const f = btnOf("", async b => { b.disabled = true; const bad = await saveHym(n, !(myHym || {})[n]); b.disabled = false; if (bad) return alert(bad); face2(); mineB(); }, "fv"), face2 = () => { const on = !!(myHym || {})[n]; f.textContent = on ? "★ 내 찬송에 담김" : "☆ 내 찬송에 담기"; f.setAttribute("aria-pressed", on); }; face2(); row.append(f); }
-  const sc = el("a", "", "악보 보기 (네이버)"); sc.href = "https://search.naver.com/search.naver?where=image&query=" + encodeURIComponent(`새찬송가 ${n}장 ${t} 악보`); sc.target = "_blank"; sc.rel = "noopener"; row.append(sc, a); if (n > 1) row.append(btnOf("이전 장", () => openHym(n - 1))); if (n < 645) row.append(btnOf("다음 장", () => openHym(n + 1))); row.append(btnOf("접기", () => { hyOpen = 0; drawHym(); })); box.append(w, row); return box;
+  const sc = el("a", "", "악보 보기 (네이버)"); sc.href = "https://search.naver.com/search.naver?where=image&query=" + encodeURIComponent(`새찬송가 ${n}장 ${t} 악보`); sc.target = "_blank"; sc.rel = "noopener"; const yv = el("a", "", "반주 영상 유튜브에서 열기"); yv.href = url; yv.target = "_blank"; yv.rel = "noopener"; row.append(sc, a, yv); if (n > 1) row.append(btnOf("이전 장", () => openHym(n - 1))); if (n < 645) row.append(btnOf("다음 장", () => openHym(n + 1))); row.append(btnOf("접기", () => { hyOpen = 0; drawHym(); })); box.append(w, row); return box;
 }
 function openHym(n) {
   hush(true); stopVids(); hyOpen = n; if (!hymList().slice(0, hyN).includes(n)) { hyOnly = false; $("hyFind").value = ""; const [a, b] = $("hySub").value.split("-").map(Number); if (n < a || n > b) $("hySub").value = "1-645"; hyN = Math.max(hyN, hymList().indexOf(n) + 20); }
@@ -2759,7 +2759,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280330"; let verAt = 0;
+const BUILD = "202612280333"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
