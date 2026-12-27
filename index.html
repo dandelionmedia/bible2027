@@ -109,11 +109,26 @@ input,textarea{width:100%;min-height:48px;border:1px solid #8fa39b;border-radius
 
 .shelf{margin-top:18px}
 .shelf h3{font:700 16px/1.4 var(--sans);margin:18px 0 6px;color:var(--soft)}
-.books{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 0}
-.book{position:relative;width:46px;min-height:0;padding:0;border:1px solid #9db3aa;border-bottom:5px solid var(--ink);border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--green) var(--p),var(--card) var(--p))}
-.book span{position:absolute;left:3px;right:3px;top:8px;background:var(--card);border-radius:3px;font-size:14px;line-height:1.25;padding:2px 0;font-weight:500}
-.book.done span{background:none;color:#fff;font-weight:700}
-.book[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.books{--row:222px;display:flex;flex-wrap:wrap;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 6px #3a2416,inset 0 10px 24px #0009;
+ background:repeating-linear-gradient(to bottom,#1d120b 0,#2a1a10 208px,#8a5a34 208px,#6b4224 213px,#3a2416 222px)}
+.slot{height:var(--row);padding:0 1px 14px;display:flex;align-items:flex-end}
+.book{position:relative;min-height:0;padding:0;border:0;border-radius:4px 4px 1px 1px;overflow:hidden;color:#f0cf7a;
+ background:linear-gradient(90deg,#0009 0,#0003 14%,#fff3 34%,#fff1 48%,#0003 78%,#000a 100%),var(--c);box-shadow:0 0 0 1px #0006,2px 0 5px #0007;transition:transform .15s}
+.book::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(#d9ae4e,#d9ae4e) 0 9px/100% 1px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 12px/100% 2px no-repeat,
+  linear-gradient(#0008,#fff3 40%,#0009) 0 32px/100% 5px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 39px/100% 1px no-repeat,
+  linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 31px)/100% 1px no-repeat,linear-gradient(#0008,#fff3 40%,#0009) 0 calc(100% - 24px)/100% 5px no-repeat,
+  linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 9px)/100% 2px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 6px)/100% 1px no-repeat}
+.book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#120c08a6;pointer-events:none}
+.book.done::after{display:none}
+.book .cr{position:absolute;left:0;right:0;top:15px;z-index:1;height:14px;background:linear-gradient(#f0cf7a,#f0cf7a) 50% 0/2px 13px no-repeat,linear-gradient(#f0cf7a,#f0cf7a) 50% 4px/8px 2px no-repeat}
+.book .nm{position:absolute;inset:42px 0 34px;z-index:1;display:grid;place-items:center;writing-mode:vertical-rl;font:700 14px/1 var(--serif);letter-spacing:.06em;text-shadow:0 1px 1px #000c;white-space:nowrap}
+.book:not(.done):not(.ing) .nm,.book:not(.done):not(.ing) .cr{opacity:.78}
+.book.done{box-shadow:0 0 0 1px #d9ae4e,2px 0 6px #0008}
+.book[aria-pressed=true]{transform:translateY(-7px);box-shadow:0 0 0 2px #ffe08a,0 8px 14px #000a}
+.book:focus-visible{outline-offset:-3px}
+@media(min-width:800px){.shelf{display:flex;flex-wrap:wrap;gap:0 20px}.shelf>div{max-width:100%}.books{padding:0 14px}}
 .bookinfo{background:var(--card);border-radius:10px;padding:14px 16px;margin-top:16px}
 
 .months{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
@@ -162,7 +177,29 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
 .list .act>*{min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--card)}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.mbars{columns:2;column-gap:40px}.mbars button{break-inside:avoid}
 .list li{grid-template-columns:170px 1fr 170px 190px}.list li>div:first-child{display:contents}.list .s,.list .act{grid-column:auto;grid-row:auto}.list .r{order:0}.list .txt{min-width:0}.list .act{margin:0}.list .s{text-align:left}}
-.nothumb{position:absolute;inset:0 0 60px;display:grid;place-content:center;padding:0 18px;color:var(--soft);font-weight:500}
+.card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px 24px 26px;text-align:center;color:#fff;background:var(--ink);box-shadow:inset 0 0 0 8px var(--ink),inset 0 0 0 9px #d9a52199;container-type:size}
+.card span{font:500 clamp(15px,7cqh,24px)/1.4 var(--sans);color:#ffd873}
+.card strong{font:700 clamp(22px,15cqh,46px)/1.3 var(--serif);word-break:keep-all}
+.card.long strong{font-size:clamp(19px,11cqh,34px)}
+.card.pale{background:var(--empty);color:var(--ink);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px #9db3aa}
+.card.pale span{color:var(--soft)}
+.video .play .card{padding-bottom:62px}
+.state{margin-top:10px;font-weight:700;color:var(--soft)}.state.ok{color:var(--green)}
+.whose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;font-weight:700;color:#ffd873}
+.whose button{background:none;border-color:#8fb0a5;color:#fff;min-height:44px}
+.panel{display:grid;gap:12px;align-content:start}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--green)}
+.fine{font-size:15px;color:var(--soft)}
+.fine li{margin:2px 0}.fine ul{margin:4px 0 0;padding-left:20px}
+.danger{color:var(--red);border-color:var(--red)}
+.people{list-style:none;margin:16px 0 0;padding:0 16px;background:var(--card);border-radius:12px}
+.people li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.people li:first-child{border-top:0}
+.people b{font-size:17px}.people em{font-style:normal;font-size:14px;color:var(--soft);margin-left:6px}
+.people .pb{height:10px;border-radius:5px;background:var(--empty);overflow:hidden;margin:6px 0 2px}
+.people .pb i{display:block;height:100%;background:var(--green)}
+.people .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .sat{color:var(--sat)!important;font-weight:700}
 .sun{color:var(--sun)!important;font-weight:700}
 .grid button.sat{background:#dbe8fb}
@@ -196,6 +233,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 
 <header><div class="wrap">
   <h1>2027 매일 성경읽기</h1>
+  <p class="whose"><span id="whose"></span><button id="toMine" hidden>내 기록 보기</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
     <div class="pct"><span id="pct">0.0</span><small>%</small></div>
@@ -209,7 +247,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#today">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#today">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a></div></nav>
 
 <div class="note" id="note" role="status" hidden><div class="wrap" id="noteText"></div></div>
 
@@ -223,16 +261,37 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
       </div>
       <div>
         <div class="video" id="video"></div>
+        <p class="state" id="dState"></p>
         <p class="memo" id="dMemo"></p>
         <a class="link" id="dLink" target="_blank" rel="noopener">유튜브에서 보기</a>
       </div>
       <div id="editor">
         <div id="login" hidden>
-          <h3>관리자 로그인</h3>
-          <p class="sub">영상 등록과 수정은 관리자만 할 수 있습니다.</p>
+          <h3>함께 읽기</h3>
+          <p class="sub" id="loginText"></p>
           <button id="signin" class="g" disabled>Google 계정으로 로그인</button>
           <p class="msg" id="loginMsg" role="status"></p>
         </div>
+        <form id="join" class="panel" hidden>
+          <h3 id="joinT"></h3>
+          <label>닉네임
+            <input id="nick" maxlength="12" autocomplete="off" placeholder="2~12자">
+          </label>
+          <label class="check"><input type="checkbox" id="pub"><span>'함께 읽는 사람들'에 내 기록 공개하기<br><span class="fine">선택하지 않으면 방문자와 다른 참여자에게 보이지 않습니다.</span></span></label>
+          <div class="fine" id="agreeBox">
+            <ul>
+              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소(로그인용), 닉네임, 읽은 날짜, 영상 링크, 묵상</li>
+              <li>이용 목적: 성경읽기 기록과 진도 표시</li>
+              <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
+              <li>운영자는 관리를 위해 모든 기록을 볼 수 있습니다.</li>
+              <li>동의하지 않아도 기록을 구경할 수 있지만, 참여할 수는 없습니다.</li>
+            </ul>
+            <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
+          </div>
+          <div class="row"><button class="main" id="joinGo"></button><button type="button" id="joinX"></button></div>
+          <button type="button" class="danger" id="leave" hidden>참여 그만하기 (내 기록 모두 삭제)</button>
+          <p class="msg" id="joinMsg" role="status"></p>
+        </form>
         <form id="form">
           <details class="yt">
             <summary>유튜브 제목·설명 복사</summary>
@@ -240,16 +299,16 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
             <pre id="ytD"></pre>
             <div class="row"><button type="button" id="cpT">제목 복사</button><button type="button" id="cpD">설명 복사</button></div>
           </details>
-          <h3>영상 링크 등록</h3>
-          <label>유튜브 링크
+          <h3>읽은 말씀 체크</h3>
+          <label>유튜브 링크 (선택)
             <input id="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
           </label>
           <label>한 줄 묵상 (선택)
             <textarea id="memo" rows="2" maxlength="300"></textarea>
           </label>
-          <div class="row"><button class="main" id="save">읽음으로 등록</button><button type="button" id="del" hidden>기록 삭제</button></div>
+          <div class="row"><button class="main" id="save">읽음 체크</button><button type="button" id="del" hidden>기록 삭제</button></div>
           <p class="msg" id="msg" role="status"></p>
-          <div class="who" id="who" hidden><span id="whoText"></span><button type="button" id="signout">로그아웃</button></div>
+          <div class="who" id="who" hidden><span id="whoText"></span><span class="row"><button type="button" id="mine" hidden>내 정보</button><button type="button" id="signout">로그아웃</button></span></div>
         </form>
       </div>
     </div>
@@ -281,7 +340,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 
   <section id="books">
     <h2>성경 66권 책장</h2>
-    <p class="sub">읽은 만큼 책이 아래부터 채워집니다. 책을 누르면 자세히 볼 수 있습니다.</p>
+    <p class="sub">읽은 만큼 가죽 색이 아래부터 밝아지고, 다 읽은 책에는 금테가 둘립니다. 책을 누르면 자세히 볼 수 있습니다.</p>
     <p class="bookinfo" id="bookInfo" role="status"></p>
     <div class="row seg" id="seg"><button data-t="구약">구약 39권</button><button data-t="신약">신약 27권</button></div>
     <div class="shelf" id="shelf"></div>
@@ -292,6 +351,12 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
     <div class="key"><span><i style="background:var(--green)"></i>읽음</span><span><i style="border:2px dashed var(--late)"></i>미등록</span><span><i style="border:3px solid var(--gold)"></i>오늘</span><span><i style="background:#dbe8fb;border-bottom:4px solid var(--sat)"></i>토요일</span><span><i style="background:#fbe0e0;border-bottom:4px solid var(--sun)"></i>일요일</span></div>
     <div class="calnav"><button id="cPrev" aria-label="이전 달">‹</button><b id="cName" role="status"></b><button id="cNext" aria-label="다음 달">›</button><button id="cAll"></button></div>
     <div class="months" id="months"></div>
+  </section>
+
+  <section id="people">
+    <h2>함께 읽는 사람들</h2>
+    <p class="sub" id="peopleText" role="status">참여자를 불러오는 중입니다.</p>
+    <ul class="people" id="plist"></ul>
   </section>
 </main>
 <footer><div class="wrap">개역한글 성경 · <span id="fPeriod"></span></div></footer>
@@ -308,6 +373,7 @@ const GROUPS = [
  ["신약 · 바울서신","로마서 롬 16,고린도전서 고전 16,고린도후서 고후 13,갈라디아서 갈 6,에베소서 엡 6,빌립보서 빌 4,골로새서 골 4,데살로니가전서 살전 5,데살로니가후서 살후 3,디모데전서 딤전 6,디모데후서 딤후 4,디도서 딛 3,빌레몬서 몬 1"],
  ["신약 · 일반서신과 예언서","히브리서 히 13,야고보서 약 5,베드로전서 벧전 5,베드로후서 벧후 3,요한1서 요일 5,요한2서 요이 1,요한3서 요삼 1,유다서 유 1,요한계시록 계 22"]
 ];
+const LEATHER = ["#6a1f24", "#1f4a38", "#23386b", "#5a3519", "#7a1a2c", "#1b4a5c", "#3a3340"];
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const num = n => n.toLocaleString("ko-KR");
@@ -353,50 +419,177 @@ const set = (k, v) => { try { localStorage.setItem(k, v); return true; } catch {
 let rec = {}, sel, pick = null, part = "", partSet = false, listAll = false;
 function clean(list) {
   const o = {};
-  (Array.isArray(list) ? list : []).forEach(r => { if (r && byDate[r.date] && ytId(r.url)) o[r.date] = {url: String(r.url), memo: String(r.memo || ""), at: String(r.at || "")}; });
+  (Array.isArray(list) ? list : []).forEach(r => { if (r && byDate[r.date] && (r.done === true || ytId(String(r.url || "")))) o[r.date] = {url: ytId(String(r.url || "")) ? String(r.url) : "", memo: String(r.memo || "").slice(0, 300), at: String(r.at || "").slice(0, 16), done: true}; });
   return o;
 }
 const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
 /* 구글 로그인과 저장 (Firebase) */
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
-let fb = null, admin = !FIREBASE;
+const OWNER = "친절한유성쌤";
+let fb = null, admin = false, me = null, member = null, ready = false;
+let view = {type: "owner"}, seq = 0, people = null, ownerStat = null, editMe = false;
+const canEdit = () => !FIREBASE || (view.type === "owner" ? admin : view.type === "me" && !!member);
 async function connect() {
   const [a, u, f] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(`${CDN}firebase-${x}.js`)));
   const app = a.initializeApp(FIREBASE), auth = u.getAuth(app), db = f.getFirestore(app);
   auth.languageCode = "ko";
-  fb = {u, f, auth, db, ref: f.doc(db, "site", "records")};
+  fb = {u, f, auth, db, doc: (...p) => f.doc(db, ...p)};
 }
+const recRef = () => view.type === "owner" ? fb.doc("site", "records") : fb.doc("records", view.type === "me" ? me.uid : view.uid);
+const stamp = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ");
+const chapters = () => days.reduce((n, d) => rec[d.date] ? n + d.b - d.a : n, 0);
+const stat = () => ({days: Object.keys(rec).length, ch: chapters(), last: Object.values(rec).reduce((m, r) => r.at > m ? r.at : m, "").slice(0, 10)});
 async function load() {
-  if (!FIREBASE) { try { rec = clean(JSON.parse(get(LS) || "[]")); } catch { rec = {}; } return; }
-  const snap = await fb.f.getDoc(fb.ref), items = (snap.exists() && snap.data().items) || {};
-  rec = clean(Object.entries(items).map(([date, r]) => ({date, ...r})));
+  if (!FIREBASE) { try { return clean(JSON.parse(get(LS) || "[]")); } catch { return {}; } }
+  const snap = await fb.f.getDoc(recRef()), items = (snap.exists() && snap.data().items) || {};
+  return clean(Object.entries(items).map(([date, r]) => ({date, ...r})));
 }
-async function store(date, url, memo) {
-  const old = rec[date], now = {url, memo, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ")};
-  if (!FIREBASE) {
-    if (url) rec[date] = now; else delete rec[date];
-    if (!set(LS, JSON.stringify(asList()))) { if (old) rec[date] = old; else delete rec[date]; throw new Error("이 브라우저에서는 저장할 수 없습니다. 비공개 창인지 확인하세요."); }
-    return;
+/* 누구의 기록을 볼지 바꾸기 */
+async function show(v) {
+  const my = ++seq;
+  view = v; rec = {}; pick = null; partSet = false;
+  drawAll(); drawDay(); drawPanel(); note("기록을 불러오는 중입니다.");
+  try {
+    const got = await load();
+    if (my !== seq) return;
+    rec = got; if (view.type === "owner") ownerStat = stat();
+    drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
+  } catch (e) {
+    if (my === seq) note(e.code === "permission-denied" ? "공개하지 않은 기록입니다." : "기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
   }
-  try { await fb.f.setDoc(fb.ref, {items: {[date]: url ? now : fb.f.deleteField()}}, {merge: true}); }
-  catch (e) { throw new Error(e.code === "permission-denied" ? "이 계정에는 수정 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요." : "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
-  if (url) rec[date] = now; else delete rec[date];
 }
-/* 보안 규칙이 관리자에게만 admin 문서를 보여 주므로, 읽히면 관리자 */
-async function checkAdmin(user) {
-  admin = false;
+async function store(date, r) {
+  const old = rec[date], put = x => { if (x) rec[date] = x; else delete rec[date]; };
+  put(r);
+  try {
+    if (!FIREBASE) { if (!set(LS, JSON.stringify(asList()))) throw new Error("이 브라우저에서는 저장할 수 없습니다. 비공개 창인지 확인하세요."); return; }
+    const b = fb.f.writeBatch(fb.db);
+    b.set(recRef(), {items: {[date]: r || fb.f.deleteField()}}, {merge: true});
+    if (view.type === "me") b.set(fb.doc("members", me.uid), stat(), {merge: true});
+    await b.commit();
+  } catch (e) {
+    put(old);
+    if (!FIREBASE) throw e;
+    throw new Error(e.code === "permission-denied" ? "저장 권한이 없습니다. 로그아웃한 뒤 다시 로그인해 주세요." : "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+  }
+  if (view.type === "owner") ownerStat = stat();
+  else { Object.assign(member, stat()); const p = people && people.find(x => x.uid === me.uid); if (p) Object.assign(p, stat()); }
+  if (people) drawPeople();
+}
+/* 로그인 상태가 바뀔 때 */
+async function onUser(user) {
+  me = user; admin = false; member = null; ready = false; editMe = false;
   if (user) {
-    try { await fb.f.getDoc(fb.f.doc(fb.db, "admin", "check")); admin = true; tell(""); }
-    catch (e) {
-      if (e.code === "permission-denied") { tell(`${user.email} 계정에는 관리 권한이 없습니다. 다른 계정으로 로그인해 주세요.`, true); await fb.u.signOut(fb.auth); return; }
-      tell("권한을 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
-    }
+    drawPanel();
+    try {
+      try { await fb.f.getDoc(fb.doc("admin", "check")); admin = true; }
+      catch (e) { if (e.code !== "permission-denied") throw e; }
+      if (!admin) { const m = await fb.f.getDoc(fb.doc("members", user.uid)); if (m.exists()) member = m.data(); }
+      if (me !== user) return;
+      ready = true; tell("");
+    } catch { tell("로그인 정보를 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); }
   }
-  $("whoText").textContent = user ? `${user.email} 로그인 중` : "";
-  drawAll(); drawAdmin();
+  const again = !!people; people = null;
+  await show({type: member ? "me" : "owner"});
+  if (again) loadPeople();
 }
-function drawAdmin() {
-  $("login").hidden = admin; $("form").hidden = !admin; $("who").hidden = !(FIREBASE && admin); $("backup").hidden = !admin;
+function drawPanel() {
+  const edit = canEdit(), joining = !!me && ready && !admin && !member;
+  $("form").hidden = !edit || editMe;
+  $("join").hidden = !(joining || (editMe && member));
+  $("login").hidden = edit || joining;
+  $("signin").hidden = !!me;
+  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 누구나 자신의 성경읽기를 기록할 수 있습니다. 영상 없이 체크만 해도 됩니다."
+    : !ready ? "로그인 정보를 확인하는 중입니다." : `${whoseOf()} 기록을 보고 있습니다.`;
+  $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !member;
+  $("whoText").textContent = admin ? `${me.email} (운영자)` : member ? `${member.name}님` : "";
+  $("backup").hidden = !edit;
+  $("whose").textContent = FIREBASE ? `${whoseOf()} 기록` : "";
+  $("toMine").hidden = !(member || admin) || edit;
+  $("joinT").textContent = editMe ? "내 정보" : "성경읽기에 참여하기";
+  $("joinGo").textContent = editMe ? "저장" : "참여하기"; $("joinX").textContent = editMe ? "닫기" : "로그아웃";
+  $("agreeBox").hidden = editMe; $("leave").hidden = !editMe;
+}
+const whoseOf = () => view.type === "owner" ? OWNER + "의" : nameOf() + "님의";
+const nameOf = () => view.type === "owner" ? OWNER : view.type === "me" ? member.name : view.name;
+$("toMine").onclick = () => show({type: admin ? "owner" : "me"});
+$("mine").onclick = () => { editMe = true; $("nick").value = member.name; $("pub").checked = member.public; $("joinMsg").textContent = ""; drawPanel(); };
+$("joinX").onclick = () => { if (editMe) { editMe = false; drawPanel(); } else fb.u.signOut(fb.auth); };
+const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
+$("join").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("nick").value.trim().replace(/\s+/g, " "), pub = $("pub").checked;
+  if (name.length < 2 || name.length > 12) return jsay("닉네임을 2~12자로 적어 주세요.", true);
+  if (!admin && name.replace(/\s/g, "") === OWNER) return jsay("운영자와 같은 닉네임은 쓸 수 없습니다.", true);
+  if (!editMe && !$("agree").checked) return jsay("동의 항목을 확인해 주세요.", true);
+  $("joinGo").disabled = true; jsay("저장하는 중입니다.");
+  try {
+    if (editMe) { await fb.f.setDoc(fb.doc("members", me.uid), {name, public: pub}, {merge: true}); Object.assign(member, {name, public: pub}); }
+    else {
+      const m = {name, public: pub, hidden: false, days: 0, ch: 0, last: ""};
+      await fb.f.setDoc(fb.doc("members", me.uid), m); member = m;
+    }
+    editMe = false; jsay(""); $("agree").checked = false; people = null;
+    await show({type: "me"}); loadPeople();
+  } catch { jsay("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
+  $("joinGo").disabled = false;
+};
+$("leave").onclick = async () => {
+  if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
+  try {
+    const b = fb.f.writeBatch(fb.db);
+    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("members", me.uid)); await b.commit();
+  } catch { return jsay("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
+  let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
+  try { await fb.u.deleteUser(me); }
+  catch { text = "내 기록을 모두 삭제했습니다. 로그인 정보까지 지우려면 운영자에게 요청해 주세요."; await fb.u.signOut(fb.auth); }
+  alert(text);
+};
+/* 함께 읽는 사람들 */
+async function loadPeople() {
+  if (!fb) return;
+  const {collection, query, where, limit, getDocs} = fb.f, c = collection(fb.db, "members"), my = me;
+  try {
+    const q = admin ? query(c, limit(300)) : query(c, where("public", "==", true), where("hidden", "==", false), limit(100));
+    const got = (await getDocs(q)).docs.map(d => ({uid: d.id, ...d.data()}));
+    if (my !== me) return;
+    people = got; drawPeople();
+  } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
+}
+function drawPeople() {
+  const list = people.slice().sort((a, b) => String(b.last).localeCompare(String(a.last)));
+  if (member && !list.some(p => p.uid === me.uid)) list.unshift({uid: me.uid, ...member});
+  $("peopleText").textContent = admin ? `참여자 ${people.length}명입니다. 비공개 기록은 운영자에게만 보입니다.`
+    : people.length ? `${people.length}명이 기록을 공개하고 함께 읽고 있습니다.` : "아직 기록을 공개한 참여자가 없습니다. 로그인하면 함께할 수 있습니다.";
+  const row = (name, st, tags, on, extra) => {
+    const li = el("li"), box = el("div"), b = el("b", "", name), act = el("div", "act"), v = el("button", "", on ? "보는 중" : "기록 보기");
+    box.append(b); tags.forEach(t => box.append(el("em", "", t)));
+    if (st) {
+      const n = Math.max(0, Math.min(total, +st.ch || 0)), pb = el("div", "pb"), i = el("i"); i.style.width = n / total * 100 + "%"; pb.append(i);
+      box.append(pb, el("div", "fine", `${Math.max(0, +st.days || 0)}일 · ${num(n)}장 · ${(n / total * 100).toFixed(1)}%`));
+    }
+    v.disabled = on; v.setAttribute("aria-label", `${name} ${v.textContent}`); act.append(v); if (extra) act.append(extra);
+    li.append(box, act); return [li, v];
+  };
+  const jump = v => { show(v); scrollTo(0, 0); };
+  const [o, ob] = row(OWNER, ownerStat, ["운영자"], view.type === "owner"); ob.onclick = () => jump({type: "owner"});
+  $("plist").replaceChildren(o, ...list.map(p => {
+    const mine = me && p.uid === me.uid, name = String(p.name || "").slice(0, 20), tags = [];
+    if (mine) tags.push("나"); if ((mine || admin) && !p.public) tags.push("비공개"); if (admin && p.hidden) tags.push("숨김");
+    let h = null;
+    if (admin) {
+      h = el("button", "", p.hidden ? "다시 보이기" : "숨기기"); h.setAttribute("aria-label", `${name}님 ${h.textContent}`);
+      h.onclick = async () => {
+        if (!p.hidden && !confirm(`${name}님을 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
+        h.disabled = true;
+        try { await fb.f.setDoc(fb.doc("members", p.uid), {hidden: !p.hidden}, {merge: true}); p.hidden = !p.hidden; drawPeople(); }
+        catch { h.disabled = false; alert("바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
+      };
+    }
+    const [li, b] = row(name, p, tags, mine ? view.type === "me" : view.uid === p.uid, h);
+    b.onclick = () => jump(mine ? {type: "me"} : {type: "member", uid: p.uid, name});
+    return li;
+  }));
 }
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); };
 const LOGIN_ERR = {
@@ -443,7 +636,7 @@ function drawAll() {
 
   drawStatus(today, missed);
   $("missBox").hidden = !missed.length;
-  $("missText").textContent = `${missed.length}일이 비어 있습니다. ${admin ? "날짜를 누르면 바로 등록할 수 있습니다." : ""}`;
+  $("missText").textContent = `${missed.length}일이 비어 있습니다. ${canEdit() ? "날짜를 누르면 바로 등록할 수 있습니다." : ""}`;
   $("miss").replaceChildren(...missed.slice(0, 12).map(d => { const b = el("button", wk(d.date), short(d.date)); b.onclick = () => go(d.date, true); return b; }));
 
   if (!partSet) part = (books.find(k => k.read < k.n) || books[0]).g.slice(0, 2);
@@ -451,14 +644,15 @@ function drawAll() {
   $("shelf").replaceChildren(...GROUPS.filter(([g]) => g.startsWith(part)).map(([g]) => {
     const box = el("div"), row = el("div", "books");
     books.filter(k => k.g === g).forEach(k => {
-      const b = el("button", "book" + (k.read === k.n ? " done" : ""));
-      b.style.height = 58 + Math.sqrt(k.n) * 9 + "px";
+      const b = el("button", "book" + (k.read === k.n ? " done" : k.read ? " ing" : "")), slot = el("div", "slot");
+      b.style.height = 158 + Math.sqrt(k.n) * 3 + "px"; b.style.width = 31 + Math.sqrt(k.n) * 1.5 + "px";
+      b.style.setProperty("--c", LEATHER[GROUPS.findIndex(x => x[0] === k.g)]);
       b.style.setProperty("--p", k.read / k.n * 100 + "%");
-      b.append(el("span", "", k.ab));
+      b.append(el("span", "cr"), el("span", "nm", k.name));
       b.setAttribute("aria-label", `${k.name} ${k.n}장 중 ${k.read}장 읽음`);
       b.setAttribute("aria-pressed", pick === k);
       b.onclick = () => { pick = k; document.querySelectorAll(".book").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBook(); $("bookInfo").scrollIntoView({block: "nearest"}); };
-      row.append(b);
+      slot.append(b); row.append(slot);
     });
     box.append(el("h3", "", g), row); return box;
   }));
@@ -504,7 +698,7 @@ function drawStatus(today, missed) {
   const week = days.filter(d => toT(d.date) >= sun && toT(d.date) < sun + 7 * DAY);
   const tile = (v, t, bad) => { const x = el("div"), b = el("b", bad ? "bad" : "", v); x.append(b, t); return x; };
   $("stats").replaceChildren(
-    byDate[today] ? tile(rec[today] ? "등록 완료" : "등록 전", "오늘 영상") : tile(today < START ? "시작 전" : "기간 종료", "오늘 영상"),
+    byDate[today] ? tile(rec[today] ? "읽음" : "읽기 전", "오늘 말씀") : tile(today < START ? "시작 전" : "기간 종료", "오늘 말씀"),
     tile(week.length ? `${week.filter(d => rec[d.date]).length} / ${week.length}일` : "-", "이번 주 기록"),
     tile(`${run}일`, `연속 기록 (최고 ${best}일)`),
     tile(`${missed.length}일`, "미등록", missed.length > 0));
@@ -528,7 +722,7 @@ function drawList() {
   const show = listAll || full.length <= 8 ? full : full.slice(from, from + 7);
   $("more").hidden = full.length <= 8;
   $("more").textContent = listAll ? "접기" : `${full.length}일 모두 보기`;
-  $("listSum").textContent = `${fMonth === "all" ? "전체 기간" : +fMonth.slice(5) + "월"} ${inM.length}일 중 ${has("done").length}일을 읽고 올렸습니다.`;
+  $("listSum").textContent = `${fMonth === "all" ? "전체 기간" : +fMonth.slice(5) + "월"} ${inM.length}일 중 ${has("done").length}일을 읽었습니다.`;
   $("list").replaceChildren(...(show.length ? show : [null]).map(d => {
     const li = el("li");
     if (!d) { li.textContent = "해당하는 날이 없습니다."; return li; }
@@ -538,10 +732,10 @@ function drawList() {
     left.append(el("div", "d " + wk(d.date), `${korDate(d.date)} · ${d.i + 1}일차`), txt);
     const st = el("div", "s " + ({done: "ok", miss: "bad"}[s] || "wait"), {done: "✓ 읽음", miss: "미등록", today: "오늘", plan: "예정"}[s]);
     if (r && r.at) st.append(el("div", "m", `${+r.at.slice(5, 7)}/${+r.at.slice(8, 10)} ${r.at.slice(11, 16)} 등록`));
-    if (r) { const a = el("a", "", "영상"); a.href = "https://www.youtube.com/watch?v=" + ytId(r.url); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", short(d.date) + " 영상 보기"); act.append(a); }
-    const b = el("button", "", r ? "수정" : "등록"); b.setAttribute("aria-label", `${short(d.date)} ${b.textContent}`);
+    if (r && r.url) { const a = el("a", "", "영상"); a.href = "https://www.youtube.com/watch?v=" + ytId(r.url); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", short(d.date) + " 영상 보기"); act.append(a); }
+    const b = el("button", "", r ? "수정" : "체크"); b.setAttribute("aria-label", `${short(d.date)} ${b.textContent}`);
     b.onclick = () => go(d.date, true);
-    if (admin && s !== "plan") act.append(b);
+    if (canEdit() && s !== "plan") act.append(b);
     right.style.display = "contents"; right.append(st, act);
     li.append(left, right); return li;
   }));
@@ -594,7 +788,7 @@ $("csv").onclick = () => {
 
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
-  const map = {today: "today", status: "status", daily: "status", books: "books", cal: "cal"};
+  const map = {today: "today", status: "status", daily: "status", books: "books", cal: "cal", people: "people"};
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a => a.hash === "#" + map[e.target.id] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), {rootMargin: "-45% 0px -54% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
@@ -603,30 +797,31 @@ function drawBook() {
   const inIt = days.filter(d => d.a < k.at + k.n && d.b > k.at);
   $("bookInfo").textContent = `${k.name}: ${k.n}장 중 ${k.read}장 읽음 (${Math.floor(k.read / k.n * 100)}%) · 읽는 기간 ${short(inIt[0].date)}${inIt.length > 1 ? " ~ " + short(inIt[inIt.length - 1].date) : ""}`;
 }
-/* 영상 칸: 링크가 있으면 유튜브 썸네일을 자동으로 표시 */
+/* 영상 칸: 유튜브 썸네일 대신 날짜와 읽은 말씀을 보여 주는 카드 */
 let shown = null;
 function drawVideo(url) {
-  const v = $("video"), id = ytId(url), tall = /\/shorts\//.test(url), date = sel;
+  const v = $("video"), id = ytId(url), tall = /\/shorts\//.test(url), d = byDate[sel], r = rec[sel], text = range(d.a, d.b);
   shown = id;
-  v.className = "video" + (id && tall ? " v" : ""); v.replaceChildren();
+  v.className = "video"; v.replaceChildren();
+  const card = el("div", "card" + (r || id ? "" : " pale") + (text.length > 14 ? " long" : ""));
+  card.append(el("span", "", `${sel.slice(0, 4)}년 ${korDate(sel)}`), el("strong", "", text));
+  $("dState").textContent = r ? (r.url ? "✓ 읽음" : "✓ 읽음 (영상 없이 체크)") : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다.";
+  $("dState").className = "state" + (r ? " ok" : "");
   $("dLink").hidden = !id;
-  if (!id) return v.append(el("p", "", sel > kst() ? "아직 읽기 전입니다." : "등록된 영상이 없습니다."));
+  if (!id) return v.append(card);
   $("dLink").href = tall ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id;
-  const b = el("button", "play"), im = el("img");
-  im.alt = `${short(date)} 성경읽기 영상`;
-  const fail = () => { im.remove(); b.prepend(el("span", "nothumb", "썸네일이 아직 없습니다. 링크와 공개 설정을 확인해 주세요.")); };
-  im.onerror = fail;
-  im.onload = () => { if (im.naturalWidth <= 120) fail(); };  /* 없는 영상이면 작은 회색 그림이 옵니다 */
-  im.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  b.append(im);
+  const b = el("button", "play");
+  b.append(card); b.setAttribute("aria-label", `${korDate(sel)} ${text} 영상 보기`);
   b.onclick = () => {
-    const f = el("iframe"); f.title = im.alt; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    const f = el("iframe"); f.title = `${short(sel)} 성경읽기 영상`; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
     f.referrerPolicy = "strict-origin-when-cross-origin";
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+    if (tall) v.classList.add("v");
     v.replaceChildren(f);
   };
   v.append(b);
 }
+const label = () => { $("save").textContent = rec[sel] ? "기록 수정" : $("url").value.trim() ? "영상과 함께 등록" : "읽음 체크"; };
 function drawDay() {
   const d = byDate[sel], r = rec[sel];
   $("dDate").textContent = `${korDate(sel)} · ${d.i + 1}일차${sel === kst() ? " · 오늘" : ""}`;
@@ -637,7 +832,7 @@ function drawDay() {
   drawVideo(r ? r.url : "");
   const y = ytText(); $("ytT").textContent = y.t; $("ytD").textContent = y.d;
   $("url").value = r ? r.url : ""; $("memo").value = r ? r.memo : "";
-  $("save").textContent = r ? "기록 수정" : "읽음으로 등록"; $("del").hidden = !r;
+  label(); $("del").hidden = !r;
   say("");
 }
 function say(t, bad) { $("msg").textContent = t; $("msg").className = "msg" + (bad ? " bad" : ""); }
@@ -651,27 +846,28 @@ function note(t, err) { $("note").hidden = !t; $("note").className = "note" + (e
 
 $("prev").onclick = () => go(days[byDate[sel].i - 1].date);
 $("next").onclick = () => go(days[byDate[sel].i + 1].date);
-async function submit(url, memo, okText) {
+async function submit(r, okText) {
   const date = sel;
   $("save").disabled = $("del").disabled = true; say("저장하는 중입니다.");
-  try { await store(date, url, memo); drawAll(); if (sel === date) { drawDay(); } say(okText); }
+  try { await store(date, r); drawAll(); if (sel === date) { drawDay(); } say(okText); }
   catch (e) { say(e.message, true); }
   $("save").disabled = $("del").disabled = false;
 }
 $("url").oninput = () => {
   const url = $("url").value, id = ytId(url), saved = rec[sel] ? ytId(rec[sel].url) : "";
+  label();
   if (id !== shown) drawVideo(url);
   say(id && id !== saved ? `아직 저장 전입니다. '${$("save").textContent}' 버튼을 눌러 주세요.` : "");
 };
 $("form").onsubmit = e => {
   e.preventDefault();
   const url = $("url").value.trim(), id = ytId(url);
-  if (!id) return say("유튜브 영상 링크가 아닙니다. 유튜브의 공유 버튼에서 복사한 링크를 붙여넣어 주세요.", true);
-  const dup = days.find(d => d.date !== sel && rec[d.date] && ytId(rec[d.date].url) === id);
+  if (url && !id) return say("유튜브 영상 링크가 아닙니다. 링크를 다시 복사하거나, 칸을 비우고 체크만 해 주세요.", true);
+  const dup = id && days.find(d => d.date !== sel && rec[d.date] && ytId(rec[d.date].url) === id);
   if (dup && !confirm(`${short(dup.date)}에 등록한 영상과 같은 링크입니다. ${short(sel)}에도 등록할까요?`)) return;
-  submit(url, $("memo").value.trim(), `${short(sel)} 기록을 저장했습니다.`);
+  submit({url, memo: $("memo").value.trim(), at: stamp(), done: true}, `${short(sel)} 기록을 저장했습니다.`);
 };
-$("del").onclick = () => { if (confirm(`${short(sel)} 기록을 삭제할까요?`)) submit("", "", `${short(sel)} 기록을 삭제했습니다.`); };
+$("del").onclick = () => { if (confirm(`${short(sel)} 기록을 삭제할까요?`)) submit(null, `${short(sel)} 기록을 삭제했습니다.`); };
 
 /* 시작 */
 $("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
@@ -679,15 +875,15 @@ const t0 = kst();
 sel = t0 < START ? START : t0 > END ? END : t0;
 fMonth = calM = sel.slice(0, 7);
 drawAll(); drawDay();
-drawAdmin();
+drawPanel();
 (async () => {
-  if (!FIREBASE) { await load(); drawAll(); drawDay(); note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 로그인을 연결하면 모든 기기에서 보입니다."); return; }
+  if (!FIREBASE) { rec = await load(); $("people").hidden = $("navP").hidden = true; drawAll(); drawDay(); note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 로그인을 연결하면 모든 기기에서 보입니다."); return; }
   note("기록을 불러오는 중입니다.");
   try { await connect(); } catch { note("Firebase에 연결하지 못했습니다. 새로고침해 주세요. 계속되면 firebaseConfig 값을 확인하세요.", true); return; }
   $("signin").disabled = false;
-  fb.u.onAuthStateChanged(fb.auth, checkAdmin);
-  try { await load(); drawAll(); drawDay(); note(""); }
-  catch { note("기록을 불러오지 못했습니다. 새로고침해 주세요. 계속되면 Firestore 데이터베이스와 보안 규칙을 확인하세요.", true); }
+  fb.u.onAuthStateChanged(fb.auth, onUser);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadPeople(); } }, {rootMargin: "400px"}).observe($("people"));
+  else loadPeople();
 })();
 })();
 </script>
