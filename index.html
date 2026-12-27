@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 매일 성경읽기</title>
+<meta name="description" content="2027년 1월 1일부터 12월 1일까지 335일, 개역한글 성경 66권을 매일 소리 내어 읽고 영상으로 남기는 기록입니다.">
+
+<script>
+/* ============================================================
+   ★ 바꿀 곳은 여기뿐입니다 ★
+   구글 시트 연결 후 받은 '웹 앱 URL'을 따옴표 안에 붙여넣으세요.
+   (https://script.google.com/macros/s/..../exec 형태)
+   비워두면 시험 모드로, 이 기기의 브라우저에만 저장됩니다.
+   비밀번호는 절대 이 파일에 적지 마세요. 누구나 볼 수 있습니다.
+   ============================================================ */
+const SHEET_URL = "";
+
+const START = "2027-01-01";   // 시작일
+const END   = "2027-12-01";   // 마치는 날
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#edf2ef; --card:#ffffff; --ink:#142b25; --soft:#4b615a; --line:#c9d6d0;
+  --green:#1c5b49; --empty:#dbe5e0; --gold:#d9a521; --red:#c02626; --late:#a34e00; --sat:#1d5fc4; --sun:#c92a2a;
+  --serif:"Gowun Batang","Noto Serif CJK KR",serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+h1,h2,h3,p{margin:0}
+h2{font:700 24px/1.4 var(--serif)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer}
+button.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{background:var(--ink);color:#fff;padding:36px 0 40px}
+header h1{font:700 clamp(28px,6vw,42px)/1.3 var(--serif)}
+.verse{color:#c4d6cf;margin-top:8px;font-family:var(--serif)}
+.score{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 36px;margin-top:28px}
+.pct{font:700 clamp(60px,17vw,104px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.pct small{font-size:.42em;margin-left:4px}
+.facts{display:grid;gap:2px;font-size:17px}
+.facts b{color:#ffd873;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:14px;background:#35514a;border-radius:7px;margin-top:26px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:7px;min-width:0}
+.bar span{position:absolute;top:-5px;width:3px;height:24px;background:#fff;border-radius:2px;margin-left:-1px}
+.pace{margin-top:12px;color:#dfeae6}
+
+.note{background:#fff3cf;color:#4e3a00;padding:12px 0}
+.note.err{background:#fbe1e1;color:#6e1a1a}
+section{padding:36px 0 0}
+.sub{color:var(--soft);margin-top:2px}
+
+.day{display:grid;gap:20px;margin-top:0;background:var(--card);border-radius:14px;padding:20px}
+.dayhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dayhead button{padding:0;width:44px;flex:none;font-size:20px}
+.dayhead div{text-align:center}
+.range{font:700 clamp(25px,6.4vw,34px)/1.35 var(--serif);margin-top:2px}
+.video{position:relative;aspect-ratio:16/9;background:var(--empty);border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--soft)}
+.video.v{max-width:300px;width:100%;margin:0 auto;aspect-ratio:9/16}
+.video iframe,.video .play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;border-radius:0}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.play::after{content:"▶ 영상 보기";position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700}
+.memo{font-family:var(--serif);font-size:18px;white-space:pre-wrap;margin-top:12px}
+.link{display:inline-block;padding:10px 0;color:var(--green);font-weight:700}
+form{display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px;font-weight:700}
+input,textarea{width:100%;min-height:48px;border:1px solid #8fa39b;border-radius:8px;background:#fff;padding:10px 12px;font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .main{flex:1}
+.msg{min-height:1.65em;font-weight:500}
+.msg.bad{color:var(--red)}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:18px}
+@media(min-width:800px){.day{grid-template-columns:1.35fr 1fr;padding:28px;gap:24px 32px}.dayhead{grid-column:1/-1}}
+
+.miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.miss button{border-color:var(--late)}
+
+.shelf{margin-top:18px}
+.shelf h3{font:700 16px/1.4 var(--sans);margin:18px 0 6px;color:var(--soft)}
+.books{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 0}
+.book{position:relative;width:46px;min-height:0;padding:0;border:1px solid #9db3aa;border-bottom:5px solid var(--ink);border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--green) var(--p),var(--card) var(--p))}
+.book span{position:absolute;left:3px;right:3px;top:8px;background:var(--card);border-radius:3px;font-size:14px;line-height:1.25;padding:2px 0;font-weight:500}
+.book.done span{background:none;color:#fff;font-weight:700}
+.book[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.bookinfo{background:var(--card);border-radius:10px;padding:14px 16px;margin-top:16px}
+
+.months{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
+.month{background:var(--card);border-radius:12px;padding:14px}
+.month h3{font:700 19px/1.4 var(--serif);display:flex;justify-content:space-between}
+.month h3 span{font:500 15px/1.8 var(--sans);color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.grid em{font-style:normal;text-align:center;font-size:13px;color:var(--soft)}
+.grid button{padding:0;min-height:44px;border-color:transparent;background:var(--bg);font-variant-numeric:tabular-nums;border-radius:6px}
+.grid button.on{background:var(--green);color:#fff;font-weight:700}
+.grid button.late{border:2px dashed var(--late)}
+.grid button.today{box-shadow:0 0 0 3px var(--gold)}
+.grid button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-4px}
+.grid button.on[aria-pressed=true]{outline-color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--soft);font-size:15px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+footer{padding:44px 0 50px;color:var(--soft);font-size:15px}
+.dayhead .sub{font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex}
+nav a{flex:1;min-height:48px;display:grid;place-items:center;color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+section{scroll-margin-top:48px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.stats div{background:var(--card);padding:14px 16px;color:var(--soft);font-size:15px}
+.stats b{display:block;font:700 26px/1.4 var(--serif);color:var(--ink)}
+.stats b.bad{color:var(--late)}
+.mbars{background:var(--card);border-radius:12px;padding:8px 16px;margin-top:14px}
+.mbars button{display:grid;grid-template-columns:44px 1fr 74px;gap:10px;align-items:center;width:100%;border:0;border-radius:0;padding:0;text-align:left;background:none}
+.mbars button+button{border-top:1px solid var(--bg)}
+.mbars i{height:12px;border-radius:6px;background:var(--empty);overflow:hidden}
+.mbars i u{display:block;height:100%;background:var(--green)}
+.mbars em{font-style:normal;text-align:right;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#fff;padding:0 12px;font-weight:700}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{background:var(--card);border-radius:12px;margin:12px 0 0;padding:0 16px;list-style:none}
+.list li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .d{color:var(--soft);font-size:15px}
+.list .r{font:700 18px/1.5 var(--serif)}
+.list .s .m{font-weight:400}
+.list .m{color:var(--soft);font-size:15px}
+.list .s{text-align:right;font-weight:700;font-size:15px}
+.list .s.ok{color:var(--green)}.list .s.bad{color:var(--late)}.list .s.wait{color:var(--soft);font-weight:500}
+.list .s{grid-column:2;grid-row:1}.list .act{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.list .act>*{min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--card)}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.mbars{columns:2;column-gap:40px}.mbars button{break-inside:avoid}
+.list li{grid-template-columns:170px 1fr 170px 190px}.list li>div:first-child{display:contents}.list .s,.list .act{grid-column:auto;grid-row:auto}.list .r{order:0}.list .txt{min-width:0}.list .act{margin:0}.list .s{text-align:left}}
+.nothumb{position:absolute;inset:0 0 60px;display:grid;place-content:center;padding:0 18px;color:var(--soft);font-weight:500}
+.sat{color:var(--sat)!important;font-weight:700}
+.sun{color:var(--sun)!important;font-weight:700}
+.grid button.sat{background:#dbe8fb}
+.grid button.sun{background:#fbe0e0}
+.grid button.on.sat,.grid button.on.sun{background:var(--green);color:#fff!important}
+.grid button.on.sat{border-bottom:5px solid #8fbcff}
+.grid button.on.sun{border-bottom:5px solid #ff9d9d}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>2027 매일 성경읽기</h1>
+  <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
+  <div class="score">
+    <div class="pct"><span id="pct">0.0</span><small>%</small></div>
+    <div class="facts">
+      <div>성경 1,189장 중 <b id="fCh">0</b>장 읽음</div>
+      <div><span id="fTotal"></span>일 중 <b id="fDay">0</b>일 기록</div>
+      <div>66권 중 <b id="fBook">0</b>권 완독</div>
+    </div>
+  </div>
+  <div class="bar" id="bar" role="img"><i id="barFill"></i><span id="barPlan"></span></div>
+  <p class="pace" id="pace"></p>
+</div></header>
+
+<nav aria-label="바로가기"><div class="wrap"><a href="#today">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a></div></nav>
+
+<div class="note" id="note" role="status" hidden><div class="wrap" id="noteText"></div></div>
+
+<main class="wrap">
+  <section id="today" style="padding-top:22px">
+    <div class="day">
+      <div class="dayhead">
+        <button id="prev" aria-label="전날">‹</button>
+        <div><p class="sub" id="dDate"></p><h2 class="range" id="dRange"></h2></div>
+        <button id="next" aria-label="다음 날">›</button>
+      </div>
+      <div>
+        <div class="video" id="video"></div>
+        <p class="memo" id="dMemo"></p>
+        <a class="link" id="dLink" target="_blank" rel="noopener">유튜브에서 보기</a>
+      </div>
+      <details id="editor">
+        <summary>영상 링크 등록</summary>
+        <form id="form">
+          <label>유튜브 링크
+            <input id="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
+          </label>
+          <label>한 줄 묵상 (선택)
+            <textarea id="memo" rows="2" maxlength="300"></textarea>
+          </label>
+          <label id="pwBox">비밀번호
+            <input id="pw" type="password" autocomplete="current-password">
+          </label>
+          <div class="row"><button class="main" id="save">읽음으로 등록</button><button type="button" id="del" hidden>기록 삭제</button></div>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <section id="missBox" hidden>
+    <h2>아직 등록하지 않은 날</h2>
+    <p class="sub" id="missText"></p>
+    <div class="miss" id="miss"></div>
+  </section>
+
+  <section id="status">
+    <h2>전체 현황</h2>
+    <div class="stats" id="stats"></div>
+    <div class="mbars" id="mbars"></div>
+  </section>
+
+  <section id="daily">
+    <h2>매일 현황</h2>
+    <p class="sub" id="listSum" role="status"></p>
+    <div class="tools">
+      <select id="fMonth" aria-label="달 선택"></select>
+      <span class="row" id="fState"></span>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section id="books">
+    <h2>성경 66권 책장</h2>
+    <p class="sub">읽은 만큼 책이 아래부터 채워집니다. 책을 누르면 자세히 볼 수 있습니다.</p>
+    <p class="bookinfo" id="bookInfo" role="status"></p>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section id="cal">
+    <h2>날짜별 기록</h2>
+    <div class="key"><span><i style="background:var(--green)"></i>읽음</span><span><i style="border:2px dashed var(--late)"></i>미등록</span><span><i style="border:3px solid var(--gold)"></i>오늘</span><span><i style="background:#dbe8fb;border-bottom:4px solid var(--sat)"></i>토요일</span><span><i style="background:#fbe0e0;border-bottom:4px solid var(--sun)"></i>일요일</span></div>
+    <div class="months" id="months"></div>
+  </section>
+</main>
+<footer><div class="wrap">개역한글 성경 · <span id="fPeriod"></span></div></footer>
+
+<script>
+(() => {
+"use strict";
+const GROUPS = [
+ ["구약 · 율법서","창세기 창 50,출애굽기 출 40,레위기 레 27,민수기 민 36,신명기 신 34"],
+ ["구약 · 역사서","여호수아 수 24,사사기 삿 21,룻기 룻 4,사무엘상 삼상 31,사무엘하 삼하 24,열왕기상 왕상 22,열왕기하 왕하 25,역대상 대상 29,역대하 대하 36,에스라 스 10,느헤미야 느 13,에스더 에 10"],
+ ["구약 · 시가서","욥기 욥 42,시편 시 150,잠언 잠 31,전도서 전 12,아가 아 8"],
+ ["구약 · 선지서","이사야 사 66,예레미야 렘 52,예레미야애가 애 5,에스겔 겔 48,다니엘 단 12,호세아 호 14,요엘 욜 3,아모스 암 9,오바댜 옵 1,요나 욘 4,미가 미 7,나훔 나 3,하박국 합 3,스바냐 습 3,학개 학 2,스가랴 슥 14,말라기 말 4"],
+ ["신약 · 복음서와 역사서","마태복음 마 28,마가복음 막 16,누가복음 눅 24,요한복음 요 21,사도행전 행 28"],
+ ["신약 · 바울서신","로마서 롬 16,고린도전서 고전 16,고린도후서 고후 13,갈라디아서 갈 6,에베소서 엡 6,빌립보서 빌 4,골로새서 골 4,데살로니가전서 살전 5,데살로니가후서 살후 3,디모데전서 딤전 6,디모데후서 딤후 4,디도서 딛 3,빌레몬서 몬 1"],
+ ["신약 · 일반서신과 예언서","히브리서 히 13,야고보서 약 5,베드로전서 벧전 5,베드로후서 벧후 3,요한1서 요일 5,요한2서 요이 1,요한3서 요삼 1,유다서 유 1,요한계시록 계 22"]
+];
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const num = n => n.toLocaleString("ko-KR");
+
+/* 성경 목록: at = 이 책 앞까지의 누적 장 수 */
+let total = 0;
+const books = [];
+GROUPS.forEach(([g, s]) => s.split(",").forEach(b => {
+  const [name, ab, n] = b.split(" ");
+  books.push({g, name, ab, n: +n, at: total}); total += +n;
+}));
+
+/* 날짜와 읽기표 */
+const DAY = 864e5, toT = s => Date.parse(s + "T00:00:00Z"), toS = t => new Date(t).toISOString().slice(0, 10);
+const N = Math.round((toT(END) - toT(START)) / DAY) + 1;
+const days = Array.from({length: N}, (_, i) => ({
+  i, date: toS(toT(START) + i * DAY),
+  a: Math.round(i * total / N), b: Math.round((i + 1) * total / N)
+}));
+const byDate = Object.fromEntries(days.map(d => [d.date, d]));
+const kst = () => toS(Date.now() + 9 * 36e5);
+const korDate = s => { const d = new Date(toT(s)); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${"일월화수목금토"[d.getUTCDay()]}요일`; };
+const wk = s => ({0: "sun", 6: "sat"}[new Date(toT(s)).getUTCDay()] || "");
+const short = s => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
+function range(a, b) {
+  return books.filter(k => k.at < b && k.at + k.n > a).map(k => {
+    const f = Math.max(a, k.at) - k.at + 1, t = Math.min(b, k.at + k.n) - k.at, u = k.name === "시편" ? "편" : "장";
+    return `${k.name} ${f === t ? f : f + "~" + t}${u}`;
+  }).join(", ");
+}
+
+/* 유튜브 링크에서 영상 번호 찾기 */
+function ytId(s) {
+  s = (s || "").trim();
+  const m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})(?![\w-])/);
+  return m ? m[1] : "";
+}
+
+/* 저장소 */
+const LS = "bible2027", LSPW = "bible2027pw";
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const set = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+let rec = {}, sel, pick = null;
+function clean(list) {
+  const o = {};
+  (Array.isArray(list) ? list : []).forEach(r => { if (r && byDate[r.date] && ytId(r.url)) o[r.date] = {url: String(r.url), memo: String(r.memo || ""), at: String(r.at || "")}; });
+  return o;
+}
+const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
+async function load() {
+  if (!SHEET_URL) { try { rec = clean(JSON.parse(get(LS) || "[]")); } catch { rec = {}; } return; }
+  const r = await fetch(SHEET_URL + "?t=" + Date.now());
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+  rec = clean(j.records);
+}
+async function store(date, url, memo) {
+  if (!SHEET_URL) {
+    const old = rec[date];
+    if (url) rec[date] = {url, memo, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ")}; else delete rec[date];
+    if (!set(LS, JSON.stringify(asList()))) { if (old) rec[date] = old; else delete rec[date]; throw new Error("이 브라우저에서는 저장할 수 없습니다. 비공개 창인지 확인하세요."); }
+    return;
+  }
+  const d = byDate[date], pw = $("pw").value;
+  let j;
+  try {
+    const r = await fetch(SHEET_URL, {method: "POST", body: JSON.stringify({password: pw, date, day: d.i + 1, range: range(d.a, d.b), url, memo})});
+    j = await r.json();
+  } catch { throw new Error("구글 시트에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
+  if (!j.ok) throw new Error(j.error || "저장하지 못했습니다.");
+  set(LSPW, pw);
+  rec = clean(j.records);
+}
+
+/* 화면 그리기 */
+const readIn = k => days.reduce((s, d) => rec[d.date] ? s + Math.max(0, Math.min(d.b, k.at + k.n) - Math.max(d.a, k.at)) : s, 0);
+function drawAll() {
+  const today = kst(), done = days.filter(d => rec[d.date]);
+  const ch = done.reduce((s, d) => s + d.b - d.a, 0), pct = ch / total * 100;
+  const past = days.filter(d => d.date <= today), plan = past.length ? past[past.length - 1].b : 0;
+  books.forEach(k => k.read = readIn(k));
+  $("pct").textContent = (Math.floor(pct * 10) / 10).toFixed(1);
+  $("fCh").textContent = num(ch); $("fDay").textContent = done.length; $("fTotal").textContent = N;
+  $("fBook").textContent = books.filter(k => k.read === k.n).length;
+  $("barFill").style.width = pct + "%";
+  $("barPlan").style.left = plan / total * 100 + "%";
+  $("bar").setAttribute("aria-label", `읽은 진도 ${pct.toFixed(1)}%, 오늘까지의 계획 ${(plan / total * 100).toFixed(1)}%`);
+  const missed = days.filter(d => d.date < today && !rec[d.date]);
+  let p;
+  if (ch === total) p = "성경 66권을 모두 읽었습니다.";
+  else if (today < START) p = `시작까지 ${Math.round((toT(START) - toT(today)) / DAY)}일 남았습니다. 하루 3~4장씩 읽습니다.`;
+  else {
+    const diff = ch - plan, left = Math.max(0, Math.round((toT(END) - toT(today)) / DAY));
+    const wait = !rec[today] && byDate[today] ? byDate[today].b - byDate[today].a : 0;
+    p = diff > 0 ? `계획보다 ${num(diff)}장 앞서 있습니다.` : diff === 0 ? "계획대로 읽고 있습니다."
+      : diff + wait === 0 ? "어제까지 계획대로 읽었습니다. 오늘 분량이 남아 있습니다." : `오늘까지의 계획보다 ${num(-diff)}장 남아 있습니다.`;
+    p += ` 흰 선은 오늘까지의 계획이고, 마치는 날까지 ${left}일 남았습니다.`;
+  }
+  $("pace").textContent = p;
+
+  drawStatus(today, missed);
+  $("missBox").hidden = !missed.length;
+  $("missText").textContent = `${missed.length}일이 비어 있습니다. 날짜를 누르면 바로 등록할 수 있습니다.`;
+  $("miss").replaceChildren(...missed.slice(0, 12).map(d => { const b = el("button", wk(d.date), short(d.date)); b.onclick = () => go(d.date, true); return b; }));
+
+  $("shelf").replaceChildren(...GROUPS.map(([g]) => {
+    const box = el("div"), row = el("div", "books");
+    books.filter(k => k.g === g).forEach(k => {
+      const b = el("button", "book" + (k.read === k.n ? " done" : ""));
+      b.style.height = 58 + Math.sqrt(k.n) * 9 + "px";
+      b.style.setProperty("--p", k.read / k.n * 100 + "%");
+      b.append(el("span", "", k.ab));
+      b.setAttribute("aria-label", `${k.name} ${k.n}장 중 ${k.read}장 읽음`);
+      b.setAttribute("aria-pressed", pick === k);
+      b.onclick = () => { pick = k; document.querySelectorAll(".book").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBook(); $("bookInfo").scrollIntoView({block: "nearest"}); };
+      row.append(b);
+    });
+    box.append(el("h3", "", g), row); return box;
+  }));
+  drawBook();
+
+  const ms = [...new Set(days.map(d => d.date.slice(0, 7)))];
+  $("months").replaceChildren(...ms.map(m => {
+    const list = days.filter(d => d.date.startsWith(m)), box = el("div", "month"), h = el("h3", "", +m.slice(5) + "월"), g = el("div", "grid");
+    h.append(el("span", "", `${list.filter(d => rec[d.date]).length} / ${list.length}일`));
+    [..."일월화수목금토"].forEach(x => g.append(el("em", {일: "sun", 토: "sat"}[x], x)));
+    list.forEach((d, i) => {
+      const b = el("button", (rec[d.date] ? "on" : d.date < today ? "late" : "") + (d.date === today ? " today" : "") + " " + wk(d.date), +d.date.slice(8));
+      if (!i) b.style.gridColumnStart = new Date(toT(d.date)).getUTCDay() + 1;
+      b.dataset.d = d.date; b.title = range(d.a, d.b);
+      b.setAttribute("aria-label", `${short(d.date)}, ${range(d.a, d.b)}${rec[d.date] ? ", 읽음" : ""}`);
+      b.setAttribute("aria-pressed", d.date === sel);
+      b.onclick = () => go(d.date, true);
+      g.append(b);
+    });
+    box.append(h, g); return box;
+  }));
+}
+const months = [...new Set(days.map(d => d.date.slice(0, 7)))];
+const STATES = [["all", "전체"], ["done", "읽음"], ["miss", "미등록"], ["plan", "예정"]];
+let fMonth = "", fState = "all";
+const stateOf = (d, today) => rec[d.date] ? "done" : d.date < today ? "miss" : d.date === today ? "today" : "plan";
+function drawStatus(today, missed) {
+  /* 연속 기록: 오늘 분량을 아직 안 올렸으면 어제까지로 계산 */
+  let i = days.filter(d => d.date <= today).length - 1, run = 0, best = 0, c = 0;
+  if (i >= 0 && days[i].date === today && !rec[today]) i--;
+  while (i >= 0 && rec[days[i].date]) { run++; i--; }
+  days.forEach(d => { c = rec[d.date] ? c + 1 : 0; best = Math.max(best, c); });
+  const sun = toT(today) - new Date(toT(today)).getUTCDay() * DAY;
+  const week = days.filter(d => toT(d.date) >= sun && toT(d.date) < sun + 7 * DAY);
+  const tile = (v, t, bad) => { const x = el("div"), b = el("b", bad ? "bad" : "", v); x.append(b, t); return x; };
+  $("stats").replaceChildren(
+    byDate[today] ? tile(rec[today] ? "등록 완료" : "등록 전", "오늘 영상") : tile(today < START ? "시작 전" : "기간 종료", "오늘 영상"),
+    tile(week.length ? `${week.filter(d => rec[d.date]).length} / ${week.length}일` : "-", "이번 주 기록"),
+    tile(`${run}일`, `연속 기록 (최고 ${best}일)`),
+    tile(`${missed.length}일`, "미등록", missed.length > 0));
+  $("mbars").replaceChildren(...months.map(m => {
+    const l = days.filter(d => d.date.startsWith(m)), n = l.filter(d => rec[d.date]).length, b = el("button"), t = el("i"), u = el("u");
+    u.style.width = n / l.length * 100 + "%"; t.append(u);
+    b.append(el("b", "", +m.slice(5) + "월"), t, el("em", "", `${n} / ${l.length}일`));
+    b.setAttribute("aria-label", `${+m.slice(5)}월 ${l.length}일 중 ${n}일 기록, 매일 현황 보기`);
+    b.onclick = () => { fMonth = m; fState = "all"; drawList(); $("daily").scrollIntoView(); };
+    return b;
+  }));
+  drawList();
+}
+function drawList() {
+  const today = kst(), inM = days.filter(d => fMonth === "all" || d.date.startsWith(fMonth));
+  const has = k => inM.filter(d => { const s = stateOf(d, today); return k === "all" || s === k || (k === "plan" && s === "today"); });
+  $("fMonth").value = fMonth;
+  $("fState").replaceChildren(...STATES.map(([k, t]) => { const b = el("button", "", `${t} ${has(k).length}`); b.setAttribute("aria-pressed", k === fState); b.onclick = () => { fState = k; drawList(); }; return b; }));
+  const show = has(fState);
+  $("listSum").textContent = `${fMonth === "all" ? "전체 기간" : +fMonth.slice(5) + "월"} ${inM.length}일 중 ${has("done").length}일을 읽고 올렸습니다.`;
+  $("list").replaceChildren(...(show.length ? show : [null]).map(d => {
+    const li = el("li");
+    if (!d) { li.textContent = "해당하는 날이 없습니다."; return li; }
+    const r = rec[d.date], s = stateOf(d, today), left = el("div"), txt = el("div", "txt"), act = el("div", "act"), right = el("div");
+    txt.append(el("div", "r", range(d.a, d.b)));
+    if (r && r.memo) txt.append(el("div", "m", r.memo));
+    left.append(el("div", "d " + wk(d.date), `${korDate(d.date)} · ${d.i + 1}일차`), txt);
+    const st = el("div", "s " + ({done: "ok", miss: "bad"}[s] || "wait"), {done: "✓ 읽음", miss: "미등록", today: "오늘", plan: "예정"}[s]);
+    if (r && r.at) st.append(el("div", "m", `${+r.at.slice(5, 7)}/${+r.at.slice(8, 10)} ${r.at.slice(11, 16)} 등록`));
+    if (r) { const a = el("a", "", "영상"); a.href = "https://www.youtube.com/watch?v=" + ytId(r.url); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", short(d.date) + " 영상 보기"); act.append(a); }
+    const b = el("button", "", r ? "수정" : "등록"); b.setAttribute("aria-label", `${short(d.date)} ${b.textContent}`);
+    b.onclick = () => { go(d.date, true); $("editor").open = true; };
+    if (s !== "plan") act.append(b);
+    right.style.display = "contents"; right.append(st, act);
+    li.append(left, right); return li;
+  }));
+}
+$("fMonth").append(...["all", ...months].map(m => { const o = el("option", "", m === "all" ? "전체 기간" : +m.slice(5) + "월"); o.value = m; return o; }));
+$("fMonth").onchange = e => { fMonth = e.target.value; drawList(); };
+function drawBook() {
+  const k = pick || books.find(x => x.read < x.n) || books[65];
+  const inIt = days.filter(d => d.a < k.at + k.n && d.b > k.at);
+  $("bookInfo").textContent = `${k.name}: ${k.n}장 중 ${k.read}장 읽음 (${Math.floor(k.read / k.n * 100)}%) · 읽는 기간 ${short(inIt[0].date)}${inIt.length > 1 ? " ~ " + short(inIt[inIt.length - 1].date) : ""}`;
+}
+/* 영상 칸: 링크가 있으면 유튜브 썸네일을 자동으로 표시 */
+let shown = null;
+function drawVideo(url) {
+  const v = $("video"), id = ytId(url), tall = /\/shorts\//.test(url), date = sel;
+  shown = id;
+  v.className = "video" + (id && tall ? " v" : ""); v.replaceChildren();
+  $("dLink").hidden = !id;
+  if (!id) return v.append(el("p", "", sel > kst() ? "아직 읽기 전입니다." : "등록된 영상이 없습니다."));
+  $("dLink").href = tall ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id;
+  const b = el("button", "play"), im = el("img");
+  im.alt = `${short(date)} 성경읽기 영상`;
+  const fail = () => { im.remove(); b.prepend(el("span", "nothumb", "썸네일이 아직 없습니다. 링크와 공개 설정을 확인해 주세요.")); };
+  im.onerror = fail;
+  im.onload = () => { if (im.naturalWidth <= 120) fail(); };  /* 없는 영상이면 작은 회색 그림이 옵니다 */
+  im.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  b.append(im);
+  b.onclick = () => {
+    const f = el("iframe"); f.title = im.alt; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+    v.replaceChildren(f);
+  };
+  v.append(b);
+}
+function drawDay() {
+  const d = byDate[sel], r = rec[sel];
+  $("dDate").textContent = `${korDate(sel)} · ${d.i + 1}일차${sel === kst() ? " · 오늘" : ""}`;
+  $("dDate").className = "sub " + wk(sel);
+  $("dRange").textContent = range(d.a, d.b);
+  $("prev").disabled = d.i === 0; $("next").disabled = d.i === N - 1;
+  $("dMemo").textContent = r ? r.memo : "";
+  drawVideo(r ? r.url : "");
+  $("url").value = r ? r.url : ""; $("memo").value = r ? r.memo : "";
+  $("save").textContent = r ? "기록 수정" : "읽음으로 등록"; $("del").hidden = !r;
+  say("");
+}
+function say(t, bad) { $("msg").textContent = t; $("msg").className = "msg" + (bad ? " bad" : ""); }
+function go(date, scroll) {
+  sel = date; drawDay();
+  document.querySelectorAll(".grid button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === sel));
+  if (scroll) $("today").scrollIntoView();
+}
+function note(t, err) { $("note").hidden = !t; $("note").className = "note" + (err ? " err" : ""); $("noteText").textContent = t; }
+
+$("prev").onclick = () => go(days[byDate[sel].i - 1].date);
+$("next").onclick = () => go(days[byDate[sel].i + 1].date);
+async function submit(url, memo, okText) {
+  const date = sel;
+  $("save").disabled = $("del").disabled = true; say("저장하는 중입니다.");
+  try { await store(date, url, memo); drawAll(); if (sel === date) { drawDay(); } say(okText); }
+  catch (e) { say(e.message, true); }
+  $("save").disabled = $("del").disabled = false;
+}
+$("url").oninput = () => {
+  const url = $("url").value, id = ytId(url), saved = rec[sel] ? ytId(rec[sel].url) : "";
+  if (id !== shown) drawVideo(url);
+  say(id && id !== saved ? `아직 저장 전입니다. '${$("save").textContent}' 버튼을 눌러 주세요.` : "");
+};
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const url = $("url").value.trim(), id = ytId(url);
+  if (!id) return say("유튜브 영상 링크가 아닙니다. 유튜브의 공유 버튼에서 복사한 링크를 붙여넣어 주세요.", true);
+  const dup = days.find(d => d.date !== sel && rec[d.date] && ytId(rec[d.date].url) === id);
+  if (dup && !confirm(`${short(dup.date)}에 등록한 영상과 같은 링크입니다. ${short(sel)}에도 등록할까요?`)) return;
+  submit(url, $("memo").value.trim(), `${short(sel)} 기록을 저장했습니다.`);
+};
+$("del").onclick = () => { if (confirm(`${short(sel)} 기록을 삭제할까요?`)) submit("", "", `${short(sel)} 기록을 삭제했습니다.`); };
+
+/* 시작 */
+$("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
+$("pwBox").hidden = !SHEET_URL;
+$("pw").value = get(LSPW) || "";
+$("editor").open = !SHEET_URL || !!get(LSPW);
+const t0 = kst();
+sel = t0 < START ? START : t0 > END ? END : t0;
+fMonth = sel.slice(0, 7);
+drawAll(); drawDay();
+if (!SHEET_URL) note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 시트를 연결하면 모든 기기에서 보입니다.");
+else note("기록을 불러오는 중입니다.");
+load().then(() => { drawAll(); drawDay(); if (SHEET_URL) note(""); })
+  .catch(() => note("구글 시트의 기록을 불러오지 못했습니다. 새로고침해 주세요. 계속되면 웹 앱 URL과 배포 설정(액세스 권한: 모든 사용자)을 확인하세요.", true));
+})();
+</script>
+</body>
+</html>
