@@ -322,6 +322,24 @@ main h2,.range,.month h3,.stats b,.list .r{font-weight:400}
 header{padding-top:28px}#join{scroll-margin-top:132px}
 @media(min-width:800px){nav{top:65px}section{scroll-margin-top:114px}}
 @media(max-width:799px){section{scroll-margin-top:65px}}
+/* 오늘의 말씀 */
+.read{background:var(--card);border-radius:4px;margin-top:16px;padding:20px}
+.read .vers{display:grid;grid-template-columns:1fr 1fr}
+.read .vers button{min-height:52px;border-radius:0;border:0;border-bottom:2px solid var(--line);background:none;color:var(--soft);font-weight:700}
+.read .vers button[aria-pressed=true]{border-bottom-color:#a9823c;color:var(--ink)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chs button[aria-pressed=true]{background:#12281f;border-color:#12281f;color:#e9d3a0;font-weight:700}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.rhead h3{font:400 clamp(24px,6vw,32px)/1.4 var(--serif)}
+.rhead span{display:flex;gap:6px;flex:none}.rhead span button{width:48px;padding:0}
+.vs{list-style:none;margin:16px 0 0;padding:0;font:400 var(--fs,20px)/1.95 var(--serif);max-width:38em}
+.vs li{display:grid;grid-template-columns:1.75em 1fr;margin-bottom:.35em}
+.vs b{font:500 .68em/2.85 var(--sans);color:#8a6a2c;white-space:nowrap}
+.rgo{display:flex;gap:8px;margin-top:26px}.rgo button{flex:1;min-height:52px}
+.src{color:var(--soft);font-size:14px;margin-top:18px}
+.gae{padding:26px 0 4px}.gae p{max-width:34em;color:var(--soft)}
+.gae a{display:inline-grid;place-items:center;min-height:54px;padding:0 26px;margin-top:18px;border-radius:3px;background:#12281f;color:#e9d3a0;font-weight:700;text-decoration:none}
+@media(min-width:800px){.read{padding:28px 40px 36px}.vs{margin-inline:auto}.rhead,.rgo,.src{max-width:760px;margin-inline:auto}}
 #admin .tools input{flex:1 1 200px;min-width:0;width:auto;min-height:44px}
 </style>
 </head>
@@ -351,7 +369,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
   <div class="paper"><div class="wrap how">
     <h2>이렇게 읽습니다</h2>
     <article>
-      <div><h3>오늘 읽을 말씀이 정해져 있습니다</h3><p>1,189장을 335일로 나누었습니다. 하루 3~4장이라 어디까지 읽을지 고민하지 않아도 됩니다.</p></div>
+      <div><h3>오늘 읽을 말씀이 정해져 있습니다</h3><p>1,189장을 335일로 나누었습니다. 하루 3~4장이라 어디까지 읽을지 고민하지 않아도 됩니다. 로그인하면 그날의 성경 본문이 바로 펼쳐집니다.</p></div>
       <div class="card" id="iCard"></div>
     </article>
     <article>
@@ -367,6 +385,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
     <details><summary>영상을 꼭 찍어야 하나요?</summary><p>아닙니다. 영상 없이 '읽음 체크'만 눌러도 됩니다. 영상 링크와 묵상은 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 읽은 날, 진도만 봅니다. 이메일, 영상 링크, 묵상은 본인과 운영자만 봅니다. 원하면 영상과 묵상까지 모두에게 공개할 수 있습니다.</p></details>
+    <details><summary>성경 본문도 볼 수 있나요?</summary><p>로그인하면 그날 읽을 개역한글 본문이 이 홈페이지에 바로 나옵니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
     <details><summary>누가 운영하나요?</summary><p>친절한유성쌤이 운영하고, 직접 매일 말씀을 읽으며 영상으로 기록합니다. '기록 둘러보기'에서 볼 수 있습니다.</p></details>
     </div>
   </div></div>
@@ -396,7 +415,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#today">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#today">오늘</a><a href="#read" id="navR" hidden>말씀</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a></div></nav>
 
 <div class="note" id="note" role="status" hidden><div class="wrap" id="noteText"></div></div>
 
@@ -461,6 +480,19 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
           <div class="who" id="who" hidden><span id="whoText"></span><span class="row"><button type="button" id="mine" hidden>내 정보</button></span></div>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section id="read" hidden>
+    <h2 id="rH"></h2>
+    <p class="sub" id="rSub"></p>
+    <div class="read">
+      <div class="vers"><button data-v="krv">개역한글</button><button data-v="gae">개역개정</button></div>
+      <div class="chs" id="chs"></div>
+      <div class="rhead"><h3 id="rT"></h3><span id="rSize"><button id="fsM" aria-label="글자 작게">가−</button><button id="fsP" aria-label="글자 크게">가+</button></span></div>
+      <div id="rBody"></div>
+      <div class="rgo"><button id="rPrev">이전 장</button><button class="main" id="rNext"></button></div>
+      <p class="src" id="rSrc"></p>
     </div>
   </section>
 
@@ -670,7 +702,7 @@ function drawPanel() {
   $("toAdmin").hidden = !admin; $("toAdmin").textContent = adm ? "홈페이지로" : "관리자 페이지"; $("admin").hidden = !adm; document.body.classList.toggle("adm", adm);
   $("login").hidden = edit || joining;
   $("signin").hidden = !!me;
-  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 영상 없이 체크만 해도 됩니다."
+  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다. 영상 없이 체크만 해도 됩니다."
     : !ready ? "로그인 정보를 확인하는 중입니다." : `${whoseOf()} 기록을 보고 있습니다.${view.brief ? " 영상과 묵상은 본인만 볼 수 있습니다." : ""}`;
   $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !member;
   $("whoText").textContent = admin ? `${me.email} (운영자)` : member ? `${member.name}님` : "";
@@ -679,7 +711,7 @@ function drawPanel() {
   $("toMine").hidden = !(member || admin) || edit || view.type === "me" || adm;
   $("joinT").textContent = editMe ? "내 정보" : member ? "참여자끼리 서로 보이도록 바뀌었습니다. 확인해 주세요." : "성경읽기에 참여하기";
   $("joinGo").textContent = editMe ? "저장" : member ? "동의하고 계속하기" : "참여하기"; $("joinX").textContent = editMe ? "닫기" : "로그아웃";
-  $("agreeBox").hidden = editMe; $("leave").hidden = !member;
+  $("agreeBox").hidden = editMe; $("leave").hidden = !member; if (sel) drawRead();
 }
 const whoseOf = () => view.type === "owner" ? OWNER + "의" : nameOf() + "님의";
 const nameOf = () => view.type === "owner" ? OWNER : view.type === "me" ? member.name : view.name;
@@ -1076,7 +1108,7 @@ $("csv").onclick = () => {
 
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
-  const map = {today: "today", status: "status", daily: "status", books: "books", cal: "cal", people: "people"};
+  const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people"};
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a => a.hash === "#" + map[e.target.id] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), {rootMargin: "-45% 0px -54% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
@@ -1120,7 +1152,7 @@ function drawDay() {
   drawVideo(r ? r.url : "");
   const y = ytText(); $("ytT").textContent = y.t; $("ytD").textContent = y.d;
   $("url").value = r ? r.url : ""; $("memo").value = r ? r.memo : "";
-  label(); $("del").hidden = !r;
+  label(); $("del").hidden = !r; drawRead();
   say("");
 }
 function say(t, bad) { $("msg").textContent = t; $("msg").className = "msg" + (bad ? " bad" : ""); }
@@ -1156,6 +1188,57 @@ $("form").onsubmit = e => {
   submit({url, memo: $("memo").value.trim(), at: stamp(), done: true}, `${short(sel)} 기록을 저장했습니다.`);
 };
 $("del").onclick = () => { if (confirm(`${short(sel)} 기록을 삭제할까요?`)) submit(null, `${short(sel)} 기록을 삭제했습니다.`); };
+
+/* 오늘의 말씀: 개역한글은 krv 폴더의 본문, 개역개정은 대한성서공회 공식 페이지로 연결 */
+const CODES = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
+const texts = {};
+let ver = get("eb-ver") === "gae" ? "gae" : "krv", fs = Math.min(34, Math.max(16, +get("eb-fs") || 20)), rDay = "", rAt = 0;
+const chapsOf = d => books.flatMap((k, i) => Array.from({length: k.n}, (_, c) => ({k, c, code: CODES[i], at: k.at + c}))).filter(x => x.at >= d.a && x.at < d.b);
+const chName = x => `${x.k.name} ${x.c + 1}${x.k.name === "시편" ? "편" : "장"}`;
+function loadBook(code) {
+  return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
+}
+async function drawRead() {
+  const can = !!me && ready && (admin || !!(member && member.shared === true));
+  $("read").hidden = $("navR").hidden = !can;
+  if (!can) return;
+  if (rDay !== sel) { rDay = sel; rAt = 0; }
+  const d = byDate[sel], list = chapsOf(d), x = list[rAt], last = rAt === list.length - 1, unit = chName(x).slice(-1);
+  $("rH").textContent = sel === kst() ? "오늘의 말씀" : `${short(sel)}의 말씀`;
+  $("rSub").textContent = `${korDate(sel)}, ${d.i + 1}일차 · ${range(d.a, d.b)}`;
+  document.querySelectorAll(".vers button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ver));
+  $("chs").replaceChildren(...list.map((y, i) => { const b = el("button", "", chName(y)); b.setAttribute("aria-pressed", i === rAt); b.onclick = () => turnTo(i, false); return b; }));
+  $("rT").textContent = chName(x); $("rSize").hidden = ver !== "krv";
+  $("rPrev").hidden = rAt === 0; $("rPrev").textContent = `이전 ${unit}`;
+  $("rNext").textContent = !last ? `다음: ${chName(list[rAt + 1])}` : canEdit() && !rec[sel] ? "다 읽었습니다, 읽음 체크" : rec[sel] ? "✓ 읽음" : "마지막 장입니다";
+  $("rNext").disabled = last && !(canEdit() && !rec[sel]);
+  if (ver === "gae") {
+    const box = el("div", "gae"), a = el("a", "", `개역개정 ${chName(x)} 열기`);
+    a.href = `https://bible.bskorea.or.kr/bible/NKRV/${x.code}.${x.c + 1}`; a.target = "_blank"; a.rel = "noopener";
+    box.append(el("p", "", "개역개정은 대한성서공회에 저작권이 있어 이 홈페이지에 본문을 실을 수 없습니다. 버튼을 누르면 대한성서공회 공식 성경읽기에서 이 장이 바로 열립니다. 읽고 돌아와 체크해 주세요."), a);
+    $("rBody").replaceChildren(box); $("rSrc").textContent = "성경전서 개역개정판의 저작권은 재단법인 대한성서공회에 있습니다."; return;
+  }
+  $("rSrc").textContent = "본문: 성경전서 개역한글판, 대한성서공회";
+  const key = sel + rAt;
+  if ($("rBody").dataset.key !== key || !$("rBody").querySelector(".vs")) {
+    $("rBody").dataset.key = key; $("rBody").replaceChildren(el("p", "sub", "본문을 불러오는 중입니다."));
+    let ch = null; try { ch = (await loadBook(x.code))[x.c]; } catch {}
+    if (key !== sel + rAt || ver !== "krv") return;
+    if (!ch) return $("rBody").replaceChildren(el("p", "sub", "본문을 불러오지 못했습니다. 인터넷 연결을 확인하고 위의 장 버튼을 다시 눌러 주세요."));
+    const ol = el("ol", "vs"); ol.append(...ch.map(([n, t]) => { const li = el("li"); li.append(el("b", "", n), el("span", "", t)); return li; }));
+    $("rBody").replaceChildren(ol);
+  }
+  $("rBody").style.setProperty("--fs", fs + "px");
+}
+function turnTo(i, top) { rAt = i; $("rBody").dataset.key = ""; drawRead(); if (top) $("read").scrollIntoView(); }
+document.querySelectorAll(".vers button").forEach(b => b.onclick = () => { ver = b.dataset.v; set("eb-ver", ver); $("rBody").dataset.key = ""; drawRead(); });
+const size = n => { fs = Math.min(34, Math.max(16, fs + n)); set("eb-fs", fs); $("rBody").style.setProperty("--fs", fs + "px"); $("fsM").disabled = fs <= 16; $("fsP").disabled = fs >= 34; };
+$("fsM").onclick = () => size(-2); $("fsP").onclick = () => size(2); size(0);
+$("rPrev").onclick = () => turnTo(rAt - 1, true);
+$("rNext").onclick = () => {
+  if (rAt < chapsOf(byDate[sel]).length - 1) return turnTo(rAt + 1, true);
+  $("today").scrollIntoView(); $("form").requestSubmit();
+};
 
 /* 시작 */
 $("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
