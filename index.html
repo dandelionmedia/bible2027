@@ -449,6 +449,15 @@ body:not(.reader) #fLine{display:none}
 .fIn p{font-size:14.5px;line-height:1.7;padding:3px 0}.fIn b{color:#fff}.fIn span{white-space:nowrap}.fIn a{color:inherit;text-decoration:none;display:inline-block;padding:3px 0}.fIn a:hover{color:#fff;text-decoration:underline}
 @media(min-width:900px){.fIn{grid-template-columns:1fr auto;gap:32px}}
 @media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
+/* 참여자는 메뉴마다 그 내용만 */
+.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people){display:none}
+.reader main{min-height:60vh}
+.reader nav a[aria-current]{color:var(--gt);box-shadow:inset 0 -3px 0 var(--green)}
+@media(max-width:799px){.reader nav a[aria-current]{box-shadow:inset 0 3px 0 var(--green)}}
+#newday{background:var(--chip);color:var(--chipT);padding:10px 0}#newday .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#newday p{flex:1 1 160px}#newday button{background:none;border-color:currentColor;font-weight:700}.adm #newday{display:none}
+#resume{display:block;width:100%;max-width:38em;margin:14px auto 0;font-weight:700;color:var(--gt);border-color:currentColor}
+#alG,#alI{flex:1 1 220px}#homeHow ol{margin:0;padding-left:20px}#homeHow li{margin-bottom:6px}#homeHow b{display:block;margin-bottom:6px}#homeHow div+div{margin-top:16px}
+#aIdle[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 /* 맨 위 줄의 관리자 단추 */
 #toAdmin{background:none;border:1px solid #6f7567;color:#f3f1ea}#toAdmin .sm{display:none}#toAdmin.on{background:#d9b873;border-color:#d9b873;color:#15170f}
 [data-theme=light] #toAdmin{border-color:#a7b0a6;color:#171a15}[data-theme=light] #toAdmin.on{background:#12281f;border-color:#12281f;color:#fff}
@@ -539,9 +548,10 @@ body:not(.reader) #fLine{display:none}
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#admin" id="navA" hidden>회원</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a></div></nav>
 
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
+<div id="newday" hidden><div class="wrap"><p id="newdayT"></p><button type="button" id="newdayGo"></button></div></div>
 <div class="note" id="note" role="status" hidden><div class="wrap" id="noteText"></div></div>
 
 <main class="wrap">
@@ -612,6 +622,7 @@ body:not(.reader) #fLine{display:none}
       <div class="vers"><button data-v="krv">개역한글</button><button data-v="gae">개역개정</button></div>
       <div class="chs" id="chs"></div>
       <div class="rhead"><h3 id="rT"></h3><span id="rSize"><button id="fsM" aria-label="글자 작게">가−</button><button id="fsP" aria-label="글자 크게">가+</button></span></div>
+      <button type="button" id="resume" hidden></button>
       <div id="rBody"></div>
       <div class="tts" id="tts" hidden>
         <button id="ttsGo" class="main">말씀 듣기</button>
@@ -719,6 +730,18 @@ body:not(.reader) #fLine{display:none}
         <button type="button" class="main" id="oSave"></button>
         <p class="msg" id="oMsg" role="status"></p>
       </div>
+      <div class="pbox panel">
+        <h3>매일 알림</h3>
+        <p class="fine">휴대폰 달력에 매일 반복되는 일정을 넣습니다. 알림은 달력 앱이 울려 줍니다.</p>
+        <label>알림 시간<input type="time" id="alT" value="06:00"></label>
+        <div class="row"><button type="button" class="main" id="alG">구글 캘린더에 넣기</button><button type="button" id="alI">아이폰·다른 달력에 넣기</button></div>
+        <p class="msg" id="alM" role="status"></p>
+      </div>
+      <div class="pbox panel">
+        <h3>휴대폰 홈 화면에 추가</h3>
+        <p class="fine">앱처럼 아이콘을 눌러 바로 열 수 있습니다.</p>
+        <div id="homeHow"></div>
+      </div>
     </div>
   </section>
 
@@ -730,8 +753,11 @@ body:not(.reader) #fLine{display:none}
     <div class="tools">
       <input id="aFind" type="search" placeholder="닉네임, 이름, 이메일 찾기" aria-label="회원 찾기">
       <select id="aSort" aria-label="정렬"><option value="joined">최근 가입순</option><option value="run">연속 기록순</option><option value="ch">진도순</option><option value="idle">오래 쉰 순</option></select>
+      <button id="aIdle" type="button" aria-pressed="false">3일 이상 쉰 회원만</button>
       <button id="aCsv">회원 명단 내려받기</button>
+      <button id="aAll" type="button">전체 기록 백업</button>
     </div>
+    <p class="msg" id="aMsg" role="status"></p>
     <ul class="people" id="aList"></ul>
     <h3 class="aH">참여자에게 보여 주기</h3>
     <form id="nForm" class="pbox panel">
@@ -778,7 +804,7 @@ body:not(.reader) #fLine{display:none}
         <p><b>민들레미디어</b> · <span>대표 김유성</span> · <span>사업자등록번호 691-02-00760</span></p>
         <p>통신판매업신고 제 2018-수원영통-0484호</p>
         <p>경기도 용인시 수지구 광교중앙로 338, 광교우미뉴브 A동 511호</p>
-        <p>마지막 업데이트 2026.12.27</p>
+        <p>마지막 업데이트 2026.12.28</p>
         <p>© 2026 AI콘텐츠마케팅연구소 유쌤클래스 · 민들레미디어. All rights reserved.</p>
       </div>
     </div>
@@ -1056,7 +1082,7 @@ function drawPanel() {
   $("form").hidden = !edit;
   $("join").hidden = !joining;
   if (joining && member && !$("nick").value) { $("nick").value = member.name; $("pub").checked = member.public; }
-  $("toAdmin").hidden = $("navA").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; document.body.classList.toggle("adm", !!page);
+  $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; document.body.classList.toggle("adm", !!page);
   $("login").hidden = edit || joining;
   $("signin").hidden = !!me;
   $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
@@ -1072,7 +1098,7 @@ function drawPanel() {
 }
 const defTitle = (name, own) => `${name}${own ? "" : "님"}의 기록`;
 const titleOf = () => { const p = view.type === "owner" ? owner : view.type === "me" ? member : view; return p.title || defTitle(p.name, p === owner); };
-$("toMine").onclick = () => show({type: admin ? "owner" : "me"});
+$("toMine").onclick = () => { setTab("read"); show({type: admin ? "owner" : "me"}); };
 $("joinX").onclick = () => { bare(); fb.u.signOut(fb.auth); };
 const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
 $("join").onsubmit = async e => {
@@ -1210,7 +1236,7 @@ function weekRow(h) {
   return box;
 }
 const pctOf = p => { const n = Math.max(0, Math.min(total, +p.ch || 0)); return {n, pct: (n / total * 100).toFixed(1)}; };
-const jump = v => { page = ""; show(v); scrollTo(0, 0); };
+const jump = v => { page = ""; show(v); setTab(v.type === "me" || (admin && v.type === "owner") ? "read" : "status"); scrollTo(0, 0); };
 function personRow(p, o) {
   const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, pct} = pctOf(p);
   box.append(el("b", "", o.name)); o.tags.forEach(t => box.append(el("em", "", t)));
@@ -1243,8 +1269,9 @@ function hideButton(p) {
 function resetButton(p) {
   const b = el("button", "danger", "기록 초기화"), name = cut20(p); b.type = "button"; b.setAttribute("aria-label", `${name} 기록 초기화`);
   b.onclick = () => {
-    const yes = el("button", "danger", "초기화하기"), no = el("button", "", "그만두기"), row = el("div", "row"), msg = el("p", "msg"); yes.type = no.type = "button"; row.append(no, yes); no.onclick = () => $("dlg").close();
-    openDlg("읽기 기록 초기화", el("p", "big", `${name}님의 읽은 기록 ${Math.max(0, +p.days || 0)}일을 모두 지울까요?`), el("p", "", "읽음 체크, 묵상, 밀린 말씀 나누기가 지워지고 되돌릴 수 없습니다."), el("p", "fine", "가입, 닉네임, 읽는 순서, 담은 구절은 그대로 남습니다."), row, msg);
+    const yes = el("button", "danger", "초기화하기"), no = el("button", "", "그만두기"), row = el("div", "row"), msg = el("p", "msg"); yes.type = no.type = "button"; const keep = el("button", "", "먼저 백업하기"); keep.type = "button"; row.append(no, yes); no.onclick = () => $("dlg").close();
+    keep.onclick = async () => { keep.disabled = true; msg.className = "msg"; msg.textContent = "기록을 모으는 중입니다."; try { const rows = await backupOf([p]); saveCsv(`${name.replace(/[\\/:*?"<>|]/g, "")}_성경읽기기록_${kst()}.csv`, rows); msg.textContent = `기록 ${rows.length - 1}건을 내려받았습니다.`; } catch { msg.className = "msg bad"; msg.textContent = "내려받지 못했습니다. 다시 눌러 주세요."; } keep.disabled = false; };
+    openDlg("읽기 기록 초기화", el("p", "big", `${name}님의 읽은 기록 ${Math.max(0, +p.days || 0)}일을 모두 지울까요?`), el("p", "", "읽음 체크, 묵상, 밀린 말씀 나누기가 지워지고 되돌릴 수 없습니다."), el("p", "fine", "가입, 닉네임, 읽는 순서, 담은 구절은 그대로 남습니다."), keep, row, msg);
     yes.onclick = async () => {
       yes.disabled = true; msg.textContent = "초기화하는 중입니다."; const zero = {days: 0, ch: 0, last: "", log: "0".repeat(N)}, w = fb.f.writeBatch(fb.db);
       w.delete(fb.doc("records", p.uid)); w.delete(fb.doc("rests", p.uid)); w.set(fb.doc("members", p.uid), zero, {merge: true});
@@ -1272,11 +1299,10 @@ function drawPeople() {
   if (page === "adm") drawAdmin();
 }
 /* 관리자 페이지 */
-$("navA").onclick = e => { e.preventDefault(); $("toAdmin").click(); };
 $("toAdmin").onclick = async () => {
   page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0);
   if (page !== "adm") return;
-  const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid();
+  const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid(); amsg("");
   $("aText").textContent = "회원 정보를 불러오는 중입니다.";
   try {
     const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(500)));
@@ -1285,6 +1311,39 @@ $("toAdmin").onclick = async () => {
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
+let idleOnly = false;
+$("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); drawAdmin(); };
+const amsg = (t, bad) => { $("aMsg").textContent = t; $("aMsg").className = "msg" + (bad ? " bad" : ""); };
+/* 쉬고 있는 회원에게 보낼 글 */
+function cheerButton({p, h, a}) {
+  const b = el("button", "", "격려 글"), name = cut20(p); b.type = "button"; b.setAttribute("aria-label", `${name}님께 보낼 격려 글`);
+  b.onclick = () => {
+    const t = el("textarea"), row = el("div", "row"), c = el("button", "main", "복사하기"), m = el("button", "", "메일 쓰기"), msg = el("p", "msg"); t.rows = 8; t.maxLength = 1000; c.type = m.type = "button";
+    t.value = `${name}님, 안녕하세요. ${owner.name}입니다.\n\n요즘 많이 바쁘셨지요? 며칠 쉬었어도 괜찮습니다. '남은 날에 나누기'를 누르면 밀린 말씀이 남은 날에 고르게 나뉘어, 오늘부터 편하게 다시 시작할 수 있습니다.\n\n오늘 말씀 한 장부터 함께 읽어요.\nhttps://everydaybible.net/`;
+    const l = el("label", "", "보낼 글 (고쳐 쓸 수 있습니다)"); l.append(t); row.append(c); if (a.email) row.append(m);
+    openDlg(`${name}님께 격려 글`, el("p", "fine", `${h.lastRead ? `마지막으로 읽은 날은 ${short(h.lastRead)}이고, ` : "아직 읽은 날이 없고, "}${h.idle}일째 쉬고 있습니다.`), l, row, msg);
+    c.onclick = async () => { try { await navigator.clipboard.writeText(t.value); msg.textContent = "복사했습니다. 카카오톡이나 문자에 붙여 넣으세요."; } catch { t.focus(); t.select(); msg.textContent = "글을 모두 골랐습니다. 길게 눌러 복사해 주세요."; } };
+    m.onclick = () => { location.href = `mailto:${encodeURIComponent(a.email)}?subject=${encodeURIComponent("함께 성경 읽어요, EVERYDAY BIBLE")}&body=${encodeURIComponent(t.value)}`; };
+  };
+  return b;
+}
+/* 읽기 기록 백업: 회원마다 읽은 날을 한 줄씩 */
+async function backupOf(list, withOwner) {
+  const rows = [["닉네임", "이메일", "날짜", "일차", "읽은 말씀", "한 줄 묵상", "등록 시각"]], add = (name, mail, items, pl) => days.forEach(d => { const r = items[d.date]; if (r) rows.push([name, mail, d.date, d.i + 1, range(pl[d.i]), r.memo || "", r.at || ""]); });
+  if (withOwner) add(owner.name, me.email, ownerRec, buildPlan(owner.plan, owner.rest));
+  for (let i = 0; i < list.length; i += 20) await Promise.all(list.slice(i, i + 20).map(async p => {
+    const [x, t] = await Promise.all([fb.f.getDoc(fb.doc("records", p.uid)), getRest(p.uid)]);
+    p.back = [clean(Object.entries((x.exists() && x.data().items) || {}).map(([date, r]) => ({date, ...r}))), buildPlan(p.plan || "ot", t)];
+  }));
+  list.forEach(p => { add(p.name || "", ((accounts || {})[p.uid] || {}).email || "", ...p.back); delete p.back; });
+  return rows;
+}
+$("aAll").onclick = async () => {
+  if (!people) return; $("aAll").disabled = true; amsg("모든 회원의 기록을 모으는 중입니다.");
+  try { const rows = await backupOf(people, true); saveCsv(`성경읽기_전체기록_${kst()}.csv`, rows); amsg(`회원 ${people.length}명과 운영자의 기록 ${num(rows.length - 1)}건을 내려받았습니다. 묵상이 들어 있으니 다른 사람에게 보내지 마세요.`); }
+  catch { amsg("기록을 모으지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
+  $("aAll").disabled = false;
+};
 function drawAdmin() {
   if (!accounts || !people) return;
   if (document.activeElement !== $("nText")) drawNotice();
@@ -1295,13 +1354,14 @@ function drawAdmin() {
   $("aStats").replaceChildren(tile(`${all.length}명`, "전체 회원"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
+  if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
   list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
   $("aList").replaceChildren(...(list.length ? list.map(x => personRow(x.p, {
     name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", ORDER_NAME[lastOrder(x.p.plan || "ot")]].concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
     mail: [x.a.name, x.a.email].filter(Boolean).join(" · "),
     more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
-    go: () => openPerson(x.p), extra: [hideButton(x.p), resetButton(x.p)]
-  })) : [el("li", "", key ? "찾는 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
+    go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(hideButton(x.p), resetButton(x.p))
+  })) : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
 function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i])}` : "1월 1일부터 12월 1일 사이의 날짜를 골라 주세요."; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
@@ -1415,6 +1475,10 @@ function drawAll() {
     p = diff > 0 ? `계획보다 ${num(diff)}장 앞서 있습니다.` : diff === 0 ? "계획대로 읽고 있습니다."
       : diff + wait === 0 ? "어제까지 계획대로 읽었습니다. 오늘 분량이 남아 있습니다." : `오늘까지의 계획보다 ${num(-diff)}장 남아 있습니다.`;
     p += ` 세로선은 오늘까지의 계획이고, 마치는 날까지 ${left}일 남았습니다.`;
+  }
+  if (isReader() && ch !== total) {
+    const gap = ch - due, wait = !rec[today] && byDate[today] ? byDate[today].b - byDate[today].a : 0, left = Math.max(0, Math.round((toT(END) - toT(today)) / DAY));
+    p = today < START ? `시작까지 ${Math.round((toT(START) - toT(today)) / DAY)}일 남음` : `${gap > 0 ? `계획보다 ${num(gap)}장 앞섬` : gap === 0 ? "계획대로 읽는 중" : gap + wait >= 0 ? "오늘 말씀만 남음" : `계획보다 ${num(-gap)}장 남음`} · 마치는 날까지 ${left}일`;
   }
   $("pace").textContent = p;
 
@@ -1717,7 +1781,7 @@ $("csv").onclick = () => {
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
   const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people"};
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("nav a").forEach(a => a.hash === "#" + map[e.target.id] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), {rootMargin: "-45% 0px -54% 0px"});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.body.classList.contains("reader")) markNav(map[e.target.id]); }), {rootMargin: "-45% 0px -54% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
 const shownBook = () => { const l = books.filter(x => x.g.startsWith(part)); return pick || l.find(x => x.read < x.n) || l[l.length - 1]; };
@@ -1763,6 +1827,7 @@ function go(date, scroll) {
   sel = date; drawDay();
   if (!calAll && calM !== sel.slice(0, 7)) { calM = sel.slice(0, 7); drawCal(); }
   document.querySelectorAll(".grid button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === sel));
+  if (scroll) setTab("read", true);
   if (scroll) $(scroll !== "check" && document.body.classList.contains("reader") ? "read" : "today").scrollIntoView();
 }
 function note(t, err) { $("note").hidden = !t; $("note").className = "note" + (err ? " err" : ""); $("noteText").textContent = t; }
@@ -1790,18 +1855,23 @@ const chName = x => `${x.k.name} ${x.c + 1}${x.k.name === "시편" ? "편" : "�
 function loadBook(code) {
   return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
 }
+const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people"};
+function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; document.body.dataset.tab = k; markNav(k); if (!stay) scrollTo(0, 0); }
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); setTab(k); }));
+addEventListener("popstate", () => { if (document.body.classList.contains("reader")) setTab(TABS[location.hash.slice(1)] || "read"); });
 /* 참여자는 날짜, 말씀, 체크 순서로 한 흐름에. 방문자는 원래 순서 */
 function arrange(on) {
   if (document.body.classList.contains("reader") === on) return;
   const main = document.querySelector("main"), head = document.querySelector(".dayhead"), today = $("today");
-  document.body.classList.toggle("reader", on); $("navT").textContent = on ? "체크" : "오늘";
+  document.body.classList.toggle("reader", on); $("navT").hidden = on; if (on) setTab(TABS[location.hash.slice(1)] || "read", true); else delete document.body.dataset.tab;
   if (on) { $("read").prepend(head); main.insertBefore($("read"), today); }
   else { today.querySelector(".day").prepend(head); today.after($("read")); }
 }
 function drawQuick() {
   const r = rec[sel], edit = canEdit(); $("quick").hidden = !edit; if (!edit) return;
   $("qState").textContent = r ? "✓ 읽음" : !byDate[sel].chs.length ? "이날의 말씀은 남은 날에 나누었습니다." : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다."; $("qState").className = r ? "ok" : ""; $("qGo").hidden = !!r || !byDate[sel].chs.length;
-  $("qGo").disabled = !!FIREBASE && !loaded;
+  $("qGo").disabled = !!FIREBASE && !loaded; $("qGo").textContent = sel === kst() ? "읽음 체크" : `${short(sel)} 읽음 체크`;
 }
 async function drawRead() {
   const can = isReader(); arrange(can); drawNews(); drawLead(); drawQuick();
@@ -1809,7 +1879,7 @@ async function drawRead() {
   $("read").hidden = $("navR").hidden = !can;
   document.body.classList.toggle("freed", can && !byDate[sel].chs.length);
   if (!can || !byDate[sel].chs.length) return hush();
-  if (rDay !== sel) { hush(); rDay = sel; rAt = 0; }
+  if (rDay !== sel) { hush(); rDay = sel; rAt = 0; back = 0; const p = getPos(); if (p && canEdit() && !rec[sel]) { rAt = p.i; back = p.v; } }
   if (ver !== "krv") hush();
   $("tts").hidden = ver !== "krv";
   const d = byDate[sel], list = chapsOf(d), x = list[rAt], last = rAt === list.length - 1, unit = chName(x).slice(-1);
@@ -1822,6 +1892,7 @@ async function drawRead() {
   $("rNext").textContent = !last ? `다음: ${chName(list[rAt + 1])}` : canEdit() && !rec[sel] ? "다 읽었습니다, 읽음 체크" : rec[sel] ? "✓ 읽음" : "마지막 장입니다";
   $("rNext").disabled = last && !(canEdit() && !rec[sel]);
   if (ver === "gae") {
+    $("resume").hidden = true;
     const box = el("div", "gae"), a = el("a", "", `개역개정 ${chName(x)} 열기`);
     a.href = `https://bible.bskorea.or.kr/bible/NKRV/${x.code}.${x.c + 1}`; a.target = "_blank"; a.rel = "noopener";
     box.append(el("p", "", "개역개정은 대한성서공회에 저작권이 있어 이 홈페이지에 본문을 실을 수 없습니다. 버튼을 누르면 대한성서공회 공식 성경읽기에서 이 장이 바로 열립니다. 읽고 돌아와 체크해 주세요."), a);
@@ -1840,15 +1911,33 @@ async function drawRead() {
       li.onclick = e => { if (!e.target.closest(".va") && !String(getSelection())) openVerse(li, i); };
       li.append(no, el("span", "vt", t)); return li;
     }));
-    $("rBody").replaceChildren(ol); markSaved();
+    $("rBody").replaceChildren(ol); markSaved(); drawBack();
   }
   $("rBody").style.setProperty("--fs", fs + "px");
 }
 async function turnTo(i, top) {
-  const going = talking; hush(); rAt = i; $("rBody").dataset.key = ""; const drawn = drawRead();
+  const going = talking; hush(); rAt = i; back = 0; $("resume").hidden = true; savePos(0); $("rBody").dataset.key = ""; const drawn = drawRead();
   if (top) $("read").scrollIntoView();
   if (going) { await drawn; if (rAt === i && lines.length) talk(0); }
 }
+/* 읽던 곳: 이 기기에 마지막 장과 절을 기억 */
+let back = 0, posT = 0;
+function getPos() { try { const p = JSON.parse(get("eb-pos") || "null"), i = p && p.u === (me && me.uid) && p.d === sel ? byDate[sel].chs.indexOf(p.c) : -1; return i < 0 ? null : {i, v: +p.v || 0}; } catch { return null; } }
+function savePos(v) { if (me && canEdit() && !rec[sel] && byDate[sel].chs.length) set("eb-pos", JSON.stringify({u: me.uid, d: sel, c: byDate[sel].chs[rAt], v})); }
+function drawBack() {
+  const b = $("resume"); b.hidden = !(back > 2 && back < lines.length); if (b.hidden) return;
+  b.textContent = `읽던 곳(${back + 1}절)으로 가기`;
+  b.onclick = () => { const li = document.querySelectorAll(".vs li")[back]; back = 0; b.hidden = true; if (li) li.scrollIntoView({block: "center"}); };
+}
+addEventListener("scroll", () => {
+  if (posT || talking || !isReader() || page || document.body.dataset.tab !== "read") return;
+  posT = setTimeout(() => {
+    posT = 0; const ol = document.querySelector(".vs"); if (!ol || ver !== "krv" || talking) return;
+    const line = innerHeight * .4, box = ol.getBoundingClientRect(); if (box.top > line || box.bottom < 0) return;
+    const v = [...ol.children].findIndex(li => li.getBoundingClientRect().bottom > line); savePos(v < 0 ? ol.children.length - 1 : v);
+    if (back && v >= back) { back = 0; $("resume").hidden = true; }
+  }, 400);
+}, {passive: true});
 /* 개역한글 읽어주기: 기기의 한국어 음성으로 한 절씩 읽고, 읽는 절을 표시 */
 const synth = window.speechSynthesis, canTalk = !!synth && "SpeechSynthesisUtterance" in window;
 let voiceId = get("eb-voice"), lines = [], talking = false, at = 0, turnNo = 0, held = null, awake = null, rate = ["0.8", "1", "1.2", "1.5"].includes(get("eb-rate")) ? get("eb-rate") : "1";
@@ -1891,7 +1980,7 @@ function talk(from) {
       if (rAt < chs.length - 1) return turnTo(rAt + 1, true);
       hush(); return tmsg("이날의 말씀을 끝까지 읽었습니다.");
     }
-    at = i;
+    at = i; savePos(i);
     const li = document.querySelectorAll(".vs li"); li.forEach((x, j) => x.classList.toggle("now", j === i));
     if (li[i]) li[i].scrollIntoView({block: "nearest", behavior: "smooth"});
     say1(pieces(lines[i]), () => verse(i + 1));
@@ -1969,6 +2058,49 @@ $("rNext").onclick = () => {
   if (rAt < chapsOf(byDate[sel]).length - 1) return turnTo(rAt + 1, true);
   $("form").requestSubmit();
 };
+
+/* 자정이 지났을 때: 읽는 중이면 알려 주고, 한참 뒤에 다시 열면 새 날짜로 바꿈 */
+const inPlan = d => d < START ? START : d > END ? END : d;
+let dayNow = kst(), awayAt = Date.now();
+function newDay(back) {
+  const old = dayNow, now = kst(); if (now === old) return; dayNow = now;
+  const was = sel, dirty = $("memo").value.trim() !== ((rec[sel] || {}).memo || ""), next = inPlan(now);
+  fMonth = next.slice(0, 7); drawAll(); drawDay2(); if (isReader()) loadExtra();
+  if (was !== inPlan(old) || next === was) { if (next === was) $("newday").hidden = true; return; }
+  if (back && !dirty && !talking && !page) return toToday();
+  $("newdayT").textContent = `${short(now)}이 되었습니다. 지금 화면은 ${short(was)} 말씀입니다.`; $("newdayGo").textContent = `${short(next)} 말씀 보기`; $("newday").hidden = false;
+}
+function drawDay2() { const m = $("memo").value; drawDay(); $("memo").value = m; }
+function toToday() { $("newday").hidden = true; page = ""; go(inPlan(kst()), true); drawPanel(); scrollTo(0, 0); }
+$("newdayGo").onclick = toToday;
+setInterval(() => { if (!document.hidden) newDay(false); }, 30000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) awayAt = Date.now(); else newDay(Date.now() - awayAt > 9e5); });
+addEventListener("pageshow", e => { if (e.persisted) newDay(true); });
+
+/* 매일 알림: 달력에 반복 일정 넣기 */
+function alarm() {
+  const t = $("alT").value; if (!/^\d\d:\d\d$/.test(t)) { $("alM").textContent = "시간을 골라 주세요."; return null; }
+  const today = kst(), d = (today < START ? START : today), c = x => x.replace(/-/g, ""), hm = t.replace(":", ""), end = new Date(toT(d) + (+t.slice(0, 2) * 60 + +t.slice(3) + 15) * 6e4).toISOString();
+  if (d > END) { $("alM").textContent = "읽는 기간이 끝났습니다."; return null; }
+  return {a: `${c(d)}T${hm}00`, b: `${c(end.slice(0, 10))}T${end.slice(11, 13)}${end.slice(14, 16)}00`, title: "매일 성경읽기", text: "오늘의 말씀을 읽고 체크해요. https://everydaybible.net/", t};
+}
+$("alG").onclick = () => {
+  const x = alarm(); if (!x) return; set("eb-alarm", x.t);
+  const u = new URL("https://calendar.google.com/calendar/render"); Object.entries({action: "TEMPLATE", text: x.title, dates: `${x.a}/${x.b}`, details: x.text, ctz: "Asia/Seoul", recur: "RRULE:FREQ=DAILY;UNTIL=20271201T145959Z"}).forEach(([k, v]) => u.searchParams.set(k, v));
+  open(u, "_blank", "noopener"); $("alM").textContent = "열린 구글 캘린더에서 '저장'을 눌러 주세요. 알림은 '일정 시작 시'로 고르면 됩니다.";
+};
+$("alI").onclick = () => {
+  const x = alarm(); if (!x) return; set("eb-alarm", x.t);
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EVERYDAY BIBLE//KO", "BEGIN:VEVENT", "UID:daily-2027@everydaybible.net", `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${x.a}`, `DTEND:${x.b}`, "RRULE:FREQ=DAILY;UNTIL=20271201T235959", `SUMMARY:${x.title}`, `DESCRIPTION:${x.text}`, "URL:https://everydaybible.net/", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${x.title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar;charset=utf-8"})); a.download = "everydaybible.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  $("alM").textContent = "받은 파일을 열고 달력에 '모두 추가'를 눌러 주세요.";
+};
+if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
+/* 홈 화면에 추가 */
+(() => {
+  const ip = /iPhone|iPad|iPod/.test(navigator.userAgent), an = /Android/.test(navigator.userAgent), how = [["아이폰 (사파리)", ["사파리로 everydaybible.net을 엽니다.", "공유 단추(네모에서 화살표가 위로 나온 모양)를 누릅니다.", "'홈 화면에 추가'를 누릅니다."]], ["안드로이드 (크롬)", ["크롬으로 everydaybible.net을 엽니다.", "오른쪽 위 점 세 개를 누릅니다.", "'홈 화면에 추가'를 누릅니다."]]];
+  $("homeHow").replaceChildren(...how.filter((x, i) => ip ? i === 0 : an ? i === 1 : true).map(([t, l]) => { const d = el("div"), o = el("ol"); o.append(...l.map(x => el("li", "", x))); d.append(el("b", "", t), o); return d; }));
+})();
 
 /* 라이트, 다크 */
 function drawTheme() {
