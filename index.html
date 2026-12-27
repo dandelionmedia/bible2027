@@ -9,12 +9,13 @@
 <script>
 /* ============================================================
    ★ 바꿀 곳은 여기뿐입니다 ★
-   구글 시트 연결 후 받은 '웹 앱 URL'을 따옴표 안에 붙여넣으세요.
-   (https://script.google.com/macros/s/..../exec 형태)
-   비워두면 시험 모드로, 이 기기의 브라우저에만 저장됩니다.
-   비밀번호는 절대 이 파일에 적지 마세요. 누구나 볼 수 있습니다.
+   Firebase 콘솔에서 복사한 firebaseConfig의 { ... } 를 null 자리에 넣으세요.
+   예) const FIREBASE = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+   이 값은 프로젝트를 구분하는 주소라서 공개되어도 됩니다.
+   수정 권한은 Firebase 보안 규칙에 적은 구글 계정만 갖습니다.
+   null로 두면 시험 모드로, 이 기기의 브라우저에만 저장됩니다.
    ============================================================ */
-const SHEET_URL = "";
+const FIREBASE = null;
 
 const START = "2027-01-01";   // 시작일
 const END   = "2027-12-01";   // 마치는 날
@@ -80,7 +81,10 @@ input,textarea{width:100%;min-height:48px;border:1px solid #8fa39b;border-radius
 .row .main{flex:1}
 .msg{min-height:1.65em;font-weight:500}
 .msg.bad{color:var(--red)}
-details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:18px}
+#editor h3{font-size:18px}
+.g{width:100%;margin-top:14px;font-weight:700;border-color:#747775}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--soft)}
+.who button{flex:none}
 @media(min-width:800px){.day{grid-template-columns:1.35fr 1fr;padding:28px;gap:24px 32px}.dayhead{grid-column:1/-1}}
 
 .miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -185,22 +189,26 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
         <p class="memo" id="dMemo"></p>
         <a class="link" id="dLink" target="_blank" rel="noopener">유튜브에서 보기</a>
       </div>
-      <details id="editor">
-        <summary>영상 링크 등록</summary>
+      <div id="editor">
+        <div id="login" hidden>
+          <h3>관리자 로그인</h3>
+          <p class="sub">영상 등록과 수정은 관리자만 할 수 있습니다.</p>
+          <button id="signin" class="g" disabled>Google 계정으로 로그인</button>
+          <p class="msg" id="loginMsg" role="status"></p>
+        </div>
         <form id="form">
+          <h3>영상 링크 등록</h3>
           <label>유튜브 링크
             <input id="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/...">
           </label>
           <label>한 줄 묵상 (선택)
             <textarea id="memo" rows="2" maxlength="300"></textarea>
           </label>
-          <label id="pwBox">비밀번호
-            <input id="pw" type="password" autocomplete="current-password">
-          </label>
           <div class="row"><button class="main" id="save">읽음으로 등록</button><button type="button" id="del" hidden>기록 삭제</button></div>
           <p class="msg" id="msg" role="status"></p>
+          <div class="who" id="who" hidden><span id="whoText"></span><button type="button" id="signout">로그아웃</button></div>
         </form>
-      </details>
+      </div>
     </div>
   </section>
 
@@ -292,7 +300,7 @@ function ytId(s) {
 }
 
 /* 저장소 */
-const LS = "bible2027", LSPW = "bible2027pw";
+const LS = "bible2027";
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
 let rec = {}, sel, pick = null;
@@ -302,30 +310,63 @@ function clean(list) {
   return o;
 }
 const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
+/* 구글 로그인과 저장 (Firebase) */
+const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
+let fb = null, admin = !FIREBASE;
+async function connect() {
+  const [a, u, f] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(`${CDN}firebase-${x}.js`)));
+  const app = a.initializeApp(FIREBASE), auth = u.getAuth(app), db = f.getFirestore(app);
+  auth.languageCode = "ko";
+  fb = {u, f, auth, db, ref: f.doc(db, "site", "records")};
+}
 async function load() {
-  if (!SHEET_URL) { try { rec = clean(JSON.parse(get(LS) || "[]")); } catch { rec = {}; } return; }
-  const r = await fetch(SHEET_URL + "?t=" + Date.now());
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error);
-  rec = clean(j.records);
+  if (!FIREBASE) { try { rec = clean(JSON.parse(get(LS) || "[]")); } catch { rec = {}; } return; }
+  const snap = await fb.f.getDoc(fb.ref), items = (snap.exists() && snap.data().items) || {};
+  rec = clean(Object.entries(items).map(([date, r]) => ({date, ...r})));
 }
 async function store(date, url, memo) {
-  if (!SHEET_URL) {
-    const old = rec[date];
-    if (url) rec[date] = {url, memo, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ")}; else delete rec[date];
+  const old = rec[date], now = {url, memo, at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ")};
+  if (!FIREBASE) {
+    if (url) rec[date] = now; else delete rec[date];
     if (!set(LS, JSON.stringify(asList()))) { if (old) rec[date] = old; else delete rec[date]; throw new Error("이 브라우저에서는 저장할 수 없습니다. 비공개 창인지 확인하세요."); }
     return;
   }
-  const d = byDate[date], pw = $("pw").value;
-  let j;
-  try {
-    const r = await fetch(SHEET_URL, {method: "POST", body: JSON.stringify({password: pw, date, day: d.i + 1, range: range(d.a, d.b), url, memo})});
-    j = await r.json();
-  } catch { throw new Error("구글 시트에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
-  if (!j.ok) throw new Error(j.error || "저장하지 못했습니다.");
-  set(LSPW, pw);
-  rec = clean(j.records);
+  try { await fb.f.setDoc(fb.ref, {items: {[date]: url ? now : fb.f.deleteField()}}, {merge: true}); }
+  catch (e) { throw new Error(e.code === "permission-denied" ? "이 계정에는 수정 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요." : "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
+  if (url) rec[date] = now; else delete rec[date];
 }
+/* 보안 규칙이 관리자에게만 admin 문서를 보여 주므로, 읽히면 관리자 */
+async function checkAdmin(user) {
+  admin = false;
+  if (user) {
+    try { await fb.f.getDoc(fb.f.doc(fb.db, "admin", "check")); admin = true; tell(""); }
+    catch (e) {
+      if (e.code === "permission-denied") { tell(`${user.email} 계정에는 관리 권한이 없습니다. 다른 계정으로 로그인해 주세요.`, true); await fb.u.signOut(fb.auth); return; }
+      tell("권한을 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
+    }
+  }
+  $("whoText").textContent = user ? `${user.email} 로그인 중` : "";
+  drawAll(); drawAdmin();
+}
+function drawAdmin() {
+  $("login").hidden = admin; $("form").hidden = !admin; $("who").hidden = !(FIREBASE && admin);
+}
+const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); };
+const LOGIN_ERR = {
+  "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
+  "auth/cancelled-popup-request": "",
+  "auth/popup-blocked": "로그인 창이 차단되었습니다. 크롬이나 사파리에서 이 주소를 열고 팝업을 허용해 주세요.",
+  "auth/unauthorized-domain": `Firebase의 승인된 도메인에 ${location.hostname} 을 추가해 주세요.`,
+  "auth/operation-not-allowed": "Firebase의 로그인 방법에서 Google을 사용 설정해 주세요.",
+  "auth/network-request-failed": "인터넷 연결을 확인하고 다시 눌러 주세요."
+};
+$("signin").onclick = async () => {
+  tell("");
+  const p = new fb.u.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"});
+  try { await fb.u.signInWithPopup(fb.auth, p); }
+  catch (e) { tell(LOGIN_ERR[e.code] ?? "로그인하지 못했습니다. 카카오톡 같은 앱 안의 화면이라면 크롬이나 사파리에서 열어 주세요.", true); }
+};
+$("signout").onclick = () => fb.u.signOut(fb.auth);
 
 /* 화면 그리기 */
 const readIn = k => days.reduce((s, d) => rec[d.date] ? s + Math.max(0, Math.min(d.b, k.at + k.n) - Math.max(d.a, k.at)) : s, 0);
@@ -355,7 +396,7 @@ function drawAll() {
 
   drawStatus(today, missed);
   $("missBox").hidden = !missed.length;
-  $("missText").textContent = `${missed.length}일이 비어 있습니다. 날짜를 누르면 바로 등록할 수 있습니다.`;
+  $("missText").textContent = `${missed.length}일이 비어 있습니다. ${admin ? "날짜를 누르면 바로 등록할 수 있습니다." : ""}`;
   $("miss").replaceChildren(...missed.slice(0, 12).map(d => { const b = el("button", wk(d.date), short(d.date)); b.onclick = () => go(d.date, true); return b; }));
 
   $("shelf").replaceChildren(...GROUPS.map(([g]) => {
@@ -437,8 +478,8 @@ function drawList() {
     if (r && r.at) st.append(el("div", "m", `${+r.at.slice(5, 7)}/${+r.at.slice(8, 10)} ${r.at.slice(11, 16)} 등록`));
     if (r) { const a = el("a", "", "영상"); a.href = "https://www.youtube.com/watch?v=" + ytId(r.url); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", short(d.date) + " 영상 보기"); act.append(a); }
     const b = el("button", "", r ? "수정" : "등록"); b.setAttribute("aria-label", `${short(d.date)} ${b.textContent}`);
-    b.onclick = () => { go(d.date, true); $("editor").open = true; };
-    if (s !== "plan") act.append(b);
+    b.onclick = () => go(d.date, true);
+    if (admin && s !== "plan") act.append(b);
     right.style.display = "contents"; right.append(st, act);
     li.append(left, right); return li;
   }));
@@ -520,17 +561,20 @@ $("del").onclick = () => { if (confirm(`${short(sel)} 기록을 삭제할까요?
 
 /* 시작 */
 $("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
-$("pwBox").hidden = !SHEET_URL;
-$("pw").value = get(LSPW) || "";
-$("editor").open = !SHEET_URL || !!get(LSPW);
 const t0 = kst();
 sel = t0 < START ? START : t0 > END ? END : t0;
 fMonth = sel.slice(0, 7);
 drawAll(); drawDay();
-if (!SHEET_URL) note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 시트를 연결하면 모든 기기에서 보입니다.");
-else note("기록을 불러오는 중입니다.");
-load().then(() => { drawAll(); drawDay(); if (SHEET_URL) note(""); })
-  .catch(() => note("구글 시트의 기록을 불러오지 못했습니다. 새로고침해 주세요. 계속되면 웹 앱 URL과 배포 설정(액세스 권한: 모든 사용자)을 확인하세요.", true));
+drawAdmin();
+(async () => {
+  if (!FIREBASE) { await load(); drawAll(); drawDay(); note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 로그인을 연결하면 모든 기기에서 보입니다."); return; }
+  note("기록을 불러오는 중입니다.");
+  try { await connect(); } catch { note("Firebase에 연결하지 못했습니다. 새로고침해 주세요. 계속되면 firebaseConfig 값을 확인하세요.", true); return; }
+  $("signin").disabled = false;
+  fb.u.onAuthStateChanged(fb.auth, checkAdmin);
+  try { await load(); drawAll(); drawDay(); note(""); }
+  catch { note("기록을 불러오지 못했습니다. 새로고침해 주세요. 계속되면 Firestore 데이터베이스와 보안 규칙을 확인하세요.", true); }
+})();
 })();
 </script>
 </body>
