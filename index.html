@@ -227,13 +227,23 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
  body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
  header{padding:26px 0 28px}.score{margin-top:16px}
 }
+.wk{display:flex;gap:4px;margin:8px 0 2px;list-style:none;padding:0}
+.wk span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--empty);color:var(--soft)}
+.wk .y{background:var(--green);color:#fff;font-weight:700}.wk .n{background:none;border:2px dashed var(--late);color:var(--late)}
+.wk .t{box-shadow:0 0 0 2px var(--gold)}
+.people .fire{color:var(--late);font-weight:700}.people .full{display:inline-block;background:#fff3cf;color:#5a4300;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin-left:6px}
+.mail{font-size:15px;color:var(--soft)}
+.adm main>section:not(#admin){display:none}.adm nav,.adm .score,.adm .bar,.adm .pace,.adm .verse,.adm #whose{display:none}
+.people .act button{white-space:nowrap}
+@media(max-width:799px){.people li{grid-template-columns:minmax(0,1fr)}.people .act{justify-content:flex-start;margin-top:4px}}
+#admin .tools input{flex:1 1 200px;min-width:0;width:auto;min-height:44px}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
   <h1>2027 매일 성경읽기</h1>
-  <p class="whose"><span id="whose"></span><button id="toMine" hidden>내 기록 보기</button></p>
+  <p class="whose"><span id="whose"></span><button id="toMine" hidden>내 기록 보기</button><button id="toAdmin" hidden>관리자 페이지</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
     <div class="pct"><span id="pct">0.0</span><small>%</small></div>
@@ -277,14 +287,15 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
           <label>닉네임
             <input id="nick" maxlength="12" autocomplete="off" placeholder="2~12자">
           </label>
-          <label class="check"><input type="checkbox" id="pub"><span>'함께 읽는 사람들'에 내 기록 공개하기<br><span class="fine">선택하지 않으면 방문자와 다른 참여자에게 보이지 않습니다.</span></span></label>
+          <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 영상 링크와 묵상까지 누구나 볼 수 있습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소(로그인용), 닉네임, 읽은 날짜, 영상 링크, 묵상</li>
-              <li>이용 목적: 성경읽기 기록과 진도 표시</li>
+              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소, 닉네임, 가입일, 읽은 날짜, 영상 링크, 묵상</li>
+              <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
+              <li><b>참여자끼리 보이는 정보: 닉네임, 매일 읽었는지, 진도.</b> 이메일, 영상 링크, 묵상은 보이지 않습니다.</li>
+              <li>운영자는 관리를 위해 이름, 이메일과 모든 기록을 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
-              <li>운영자는 관리를 위해 모든 기록을 볼 수 있습니다.</li>
-              <li>동의하지 않아도 기록을 구경할 수 있지만, 참여할 수는 없습니다.</li>
+              <li>동의하지 않아도 공개된 기록은 구경할 수 있지만, 참여할 수는 없습니다.</li>
             </ul>
             <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
           </div>
@@ -358,6 +369,18 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
     <p class="sub" id="peopleText" role="status">참여자를 불러오는 중입니다.</p>
     <ul class="people" id="plist"></ul>
   </section>
+
+  <section id="admin" hidden>
+    <h2>관리자 페이지</h2>
+    <p class="sub" id="aText" role="status"></p>
+    <div class="stats" id="aStats"></div>
+    <div class="tools">
+      <input id="aFind" type="search" placeholder="닉네임, 이름, 이메일 찾기" aria-label="회원 찾기">
+      <select id="aSort" aria-label="정렬"><option value="joined">최근 가입순</option><option value="run">연속 기록순</option><option value="ch">진도순</option><option value="idle">오래 쉰 순</option></select>
+      <button id="aCsv">회원 명단 내려받기</button>
+    </div>
+    <ul class="people" id="aList"></ul>
+  </section>
 </main>
 <footer><div class="wrap">개역한글 성경 · <span id="fPeriod"></span></div></footer>
 
@@ -427,8 +450,9 @@ const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
 const OWNER = "친절한유성쌤";
 let fb = null, admin = false, me = null, member = null, ready = false;
-let view = {type: "owner"}, seq = 0, people = null, ownerStat = null, editMe = false;
-const canEdit = () => !FIREBASE || (view.type === "owner" ? admin : view.type === "me" && !!member);
+let view = {type: "owner"}, seq = 0, people = null, ownerStat = null, editMe = false, adm = false, accounts = null, loaded = false;
+const isNew = () => !!me && ready && !admin && !(member && member.shared === true);
+const canEdit = () => !FIREBASE || (view.type === "owner" ? admin : view.type === "me" && !!member && member.shared === true);
 async function connect() {
   const [a, u, f] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(`${CDN}firebase-${x}.js`)));
   const app = a.initializeApp(FIREBASE), auth = u.getAuth(app), db = f.getFirestore(app);
@@ -438,27 +462,29 @@ async function connect() {
 const recRef = () => view.type === "owner" ? fb.doc("site", "records") : fb.doc("records", view.type === "me" ? me.uid : view.uid);
 const stamp = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ");
 const chapters = () => days.reduce((n, d) => rec[d.date] ? n + d.b - d.a : n, 0);
-const stat = () => ({days: Object.keys(rec).length, ch: chapters(), last: Object.values(rec).reduce((m, r) => r.at > m ? r.at : m, "").slice(0, 10)});
+const stat = () => ({log: days.map(d => rec[d.date] ? 1 : 0).join(""), days: Object.keys(rec).length, ch: chapters(), last: Object.values(rec).reduce((m, r) => r.at > m ? r.at : m, "").slice(0, 10)});
 async function load() {
   if (!FIREBASE) { try { return clean(JSON.parse(get(LS) || "[]")); } catch { return {}; } }
+  if (view.brief) return clean(days.filter(d => view.log[d.i] === "1").map(d => ({date: d.date, done: true})));
   const snap = await fb.f.getDoc(recRef()), items = (snap.exists() && snap.data().items) || {};
   return clean(Object.entries(items).map(([date, r]) => ({date, ...r})));
 }
 /* 누구의 기록을 볼지 바꾸기 */
 async function show(v) {
   const my = ++seq;
-  view = v; rec = {}; pick = null; partSet = false;
+  view = v; rec = {}; loaded = false; pick = null; partSet = false;
   drawAll(); drawDay(); drawPanel(); note("기록을 불러오는 중입니다.");
   try {
     const got = await load();
     if (my !== seq) return;
-    rec = got; if (view.type === "owner") ownerStat = stat();
+    rec = got; loaded = true; if (view.type === "owner") ownerStat = stat();
     drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
   } catch (e) {
     if (my === seq) note(e.code === "permission-denied" ? "공개하지 않은 기록입니다." : "기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
   }
 }
 async function store(date, r) {
+  if (FIREBASE && !loaded) throw new Error("기록을 아직 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.");
   const old = rec[date], put = x => { if (x) rec[date] = x; else delete rec[date]; };
   put(r);
   try {
@@ -478,7 +504,7 @@ async function store(date, r) {
 }
 /* 로그인 상태가 바뀔 때 */
 async function onUser(user) {
-  me = user; admin = false; member = null; ready = false; editMe = false;
+  me = user; admin = false; member = null; ready = false; editMe = false; adm = false; accounts = null; $("nick").value = ""; $("pub").checked = $("agree").checked = false;
   if (user) {
     drawPanel();
     try {
@@ -494,21 +520,23 @@ async function onUser(user) {
   if (again) loadPeople();
 }
 function drawPanel() {
-  const edit = canEdit(), joining = !!me && ready && !admin && !member;
+  const edit = canEdit(), joining = isNew() && !(member && view.type !== "me");
   $("form").hidden = !edit || editMe;
   $("join").hidden = !(joining || (editMe && member));
+  if (joining && member && !$("nick").value) { $("nick").value = member.name; $("pub").checked = member.public; }
+  $("toAdmin").hidden = !admin; $("toAdmin").textContent = adm ? "홈페이지로" : "관리자 페이지"; $("admin").hidden = !adm; document.body.classList.toggle("adm", adm);
   $("login").hidden = edit || joining;
   $("signin").hidden = !!me;
-  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 누구나 자신의 성경읽기를 기록할 수 있습니다. 영상 없이 체크만 해도 됩니다."
-    : !ready ? "로그인 정보를 확인하는 중입니다." : `${whoseOf()} 기록을 보고 있습니다.`;
+  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 영상 없이 체크만 해도 됩니다."
+    : !ready ? "로그인 정보를 확인하는 중입니다." : `${whoseOf()} 기록을 보고 있습니다.${view.brief ? " 영상과 묵상은 본인만 볼 수 있습니다." : ""}`;
   $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !member;
   $("whoText").textContent = admin ? `${me.email} (운영자)` : member ? `${member.name}님` : "";
   $("backup").hidden = !edit;
   $("whose").textContent = FIREBASE ? `${whoseOf()} 기록` : "";
-  $("toMine").hidden = !(member || admin) || edit;
-  $("joinT").textContent = editMe ? "내 정보" : "성경읽기에 참여하기";
-  $("joinGo").textContent = editMe ? "저장" : "참여하기"; $("joinX").textContent = editMe ? "닫기" : "로그아웃";
-  $("agreeBox").hidden = editMe; $("leave").hidden = !editMe;
+  $("toMine").hidden = !(member || admin) || edit || view.type === "me" || adm;
+  $("joinT").textContent = editMe ? "내 정보" : member ? "참여자끼리 서로 보이도록 바뀌었습니다. 확인해 주세요." : "성경읽기에 참여하기";
+  $("joinGo").textContent = editMe ? "저장" : member ? "동의하고 계속하기" : "참여하기"; $("joinX").textContent = editMe ? "닫기" : "로그아웃";
+  $("agreeBox").hidden = editMe; $("leave").hidden = !member;
 }
 const whoseOf = () => view.type === "owner" ? OWNER + "의" : nameOf() + "님의";
 const nameOf = () => view.type === "owner" ? OWNER : view.type === "me" ? member.name : view.name;
@@ -522,12 +550,17 @@ $("join").onsubmit = async e => {
   if (name.length < 2 || name.length > 12) return jsay("닉네임을 2~12자로 적어 주세요.", true);
   if (!admin && name.replace(/\s/g, "") === OWNER) return jsay("운영자와 같은 닉네임은 쓸 수 없습니다.", true);
   if (!editMe && !$("agree").checked) return jsay("동의 항목을 확인해 주세요.", true);
+  if (member && !loaded) return jsay("기록을 아직 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.", true);
   $("joinGo").disabled = true; jsay("저장하는 중입니다.");
   try {
     if (editMe) { await fb.f.setDoc(fb.doc("members", me.uid), {name, public: pub}, {merge: true}); Object.assign(member, {name, public: pub}); }
     else {
-      const m = {name, public: pub, hidden: false, days: 0, ch: 0, last: ""};
-      await fb.f.setDoc(fb.doc("members", me.uid), m); member = m;
+      const joined = (member && member.joined) || kst(), old = member || {hidden: false};
+      if (!member) rec = {};
+      const m = {name, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db);
+      b.set(fb.doc("members", me.uid), m);
+      b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined});
+      await b.commit(); member = m;
     }
     editMe = false; jsay(""); $("agree").checked = false; people = null;
     await show({type: "me"}); loadPeople();
@@ -538,59 +571,128 @@ $("leave").onclick = async () => {
   if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
   try {
     const b = fb.f.writeBatch(fb.db);
-    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("members", me.uid)); await b.commit();
+    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("members", me.uid)); await b.commit();
   } catch { return jsay("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
   let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
   try { await fb.u.deleteUser(me); }
   catch { text = "내 기록을 모두 삭제했습니다. 로그인 정보까지 지우려면 운영자에게 요청해 주세요."; await fb.u.signOut(fb.auth); }
   alert(text);
 };
-/* 함께 읽는 사람들 */
+/* 함께 읽는 사람들: 참여자끼리는 닉네임, 매일 읽었는지, 진도만 보임 */
 async function loadPeople() {
   if (!fb) return;
-  const {collection, query, where, limit, getDocs} = fb.f, c = collection(fb.db, "members"), my = me;
+  const {query, where, limit, getDocs, getDoc} = fb.f, c = fb.f.collection(fb.db, "members"), my = me;
   try {
-    const q = admin ? query(c, limit(300)) : query(c, where("public", "==", true), where("hidden", "==", false), limit(100));
-    const got = (await getDocs(q)).docs.map(d => ({uid: d.id, ...d.data()}));
+    const q = admin ? query(c, limit(500))
+      : member && member.shared ? query(c, where("shared", "==", true), where("hidden", "==", false), limit(300))
+      : query(c, where("public", "==", true), where("hidden", "==", false), limit(100));
+    const [got, own] = await Promise.all([getDocs(q), ownerStat ? null : getDoc(fb.doc("site", "records"))]);
     if (my !== me) return;
-    people = got; drawPeople();
+    if (own && !ownerStat) {
+      const keep = rec; rec = clean(Object.entries((own.exists() && own.data().items) || {}).map(([date, r]) => ({date, ...r}))); ownerStat = stat(); rec = keep;
+    }
+    people = got.docs.map(d => ({uid: d.id, ...d.data()})); drawPeople();
   } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
 }
-function drawPeople() {
-  const list = people.slice().sort((a, b) => String(b.last).localeCompare(String(a.last)));
-  if (member && !list.some(p => p.uid === me.uid)) list.unshift({uid: me.uid, ...member});
-  $("peopleText").textContent = admin ? `참여자 ${people.length}명입니다. 비공개 기록은 운영자에게만 보입니다.`
-    : people.length ? `${people.length}명이 기록을 공개하고 함께 읽고 있습니다.` : "아직 기록을 공개한 참여자가 없습니다. 로그인하면 함께할 수 있습니다.";
-  const row = (name, st, tags, on, extra) => {
-    const li = el("li"), box = el("div"), b = el("b", "", name), act = el("div", "act"), v = el("button", "", on ? "보는 중" : "기록 보기");
-    box.append(b); tags.forEach(t => box.append(el("em", "", t)));
-    if (st) {
-      const n = Math.max(0, Math.min(total, +st.ch || 0)), pb = el("div", "pb"), i = el("i"); i.style.width = n / total * 100 + "%"; pb.append(i);
-      box.append(pb, el("div", "fine", `${Math.max(0, +st.days || 0)}일 · ${num(n)}장 · ${(n / total * 100).toFixed(1)}%`));
-    }
-    v.disabled = on; v.setAttribute("aria-label", `${name} ${v.textContent}`); act.append(v); if (extra) act.append(extra);
-    li.append(box, act); return [li, v];
-  };
-  const jump = v => { show(v); scrollTo(0, 0); };
-  const [o, ob] = row(OWNER, ownerStat, ["운영자"], view.type === "owner"); ob.onclick = () => jump({type: "owner"});
-  $("plist").replaceChildren(o, ...list.map(p => {
-    const mine = me && p.uid === me.uid, name = String(p.name || "").slice(0, 20), tags = [];
-    if (mine) tags.push("나"); if ((mine || admin) && !p.public) tags.push("비공개"); if (admin && p.hidden) tags.push("숨김");
-    let h = null;
-    if (admin) {
-      h = el("button", "", p.hidden ? "다시 보이기" : "숨기기"); h.setAttribute("aria-label", `${name}님 ${h.textContent}`);
-      h.onclick = async () => {
-        if (!p.hidden && !confirm(`${name}님을 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
-        h.disabled = true;
-        try { await fb.f.setDoc(fb.doc("members", p.uid), {hidden: !p.hidden}, {merge: true}); p.hidden = !p.hidden; drawPeople(); }
-        catch { h.disabled = false; alert("바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
-      };
-    }
-    const [li, b] = row(name, p, tags, mine ? view.type === "me" : view.uid === p.uid, h);
-    b.onclick = () => jump(mine ? {type: "me"} : {type: "member", uid: p.uid, name});
-    return li;
-  }));
+/* 읽은 날 표시(log)로 연속 기록과 최근 7일 계산 */
+function habit(p) {
+  const today = kst(), log = /^[01]{335}$/.test(p.log) ? p.log : "", end = days.filter(d => d.date <= today).length - 1;
+  const now = byDate[today] ? log[end] === "1" : false;
+  let i = byDate[today] && !now ? end - 1 : end, run = 0;
+  while (i >= 0 && log[i] === "1") { run++; i--; }
+  const from = Math.max(0, days.findIndex(d => d.date >= (p.joined || START))), until = byDate[today] ? end - 1 : end;
+  const full = !!log && until >= from && !log.slice(from, until + 1).includes("0");
+  const li = log.lastIndexOf("1", Math.max(end, 0)), lastRead = end >= 0 && li >= 0 ? days[li].date : "";
+  const idle = end < 0 ? 0 : Math.round((toT(today) - toT(lastRead || (p.joined > START ? p.joined : START))) / DAY);
+  return {log, end, now, run, full, lastRead, idle, joined: p.joined || ""};
 }
+function weekRow(h) {
+  const box = el("div", "wk"), today = kst();
+  if (h.end < 0 || !h.log) return null;
+  const list = days.slice(Math.max(0, h.end - 6), h.end + 1);
+  list.forEach(d => { const y = h.log[d.i] === "1", t = d.date === today; box.append(el("span", (y ? "y" : t || d.date < h.joined ? "" : "n") + (t ? " t" : ""), "일월화수목금토"[new Date(toT(d.date)).getUTCDay()])); });
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", "최근 7일: " + list.map(d => `${short(d.date)} ${h.log[d.i] === "1" ? "읽음" : "안 읽음"}`).join(", "));
+  return box;
+}
+const pctOf = p => { const n = Math.max(0, Math.min(total, +p.ch || 0)); return {n, pct: (n / total * 100).toFixed(1)}; };
+const jump = v => { adm = false; show(v); scrollTo(0, 0); };
+function personRow(p, o) {
+  const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, pct} = pctOf(p);
+  box.append(el("b", "", o.name)); o.tags.forEach(t => box.append(el("em", "", t)));
+  if (h.full) box.append(el("span", "full", "빠짐없이 읽는 중"));
+  if (o.mail) box.append(el("div", "mail", o.mail));
+  const w = weekRow(h); if (w) box.append(w);
+  const pb = el("div", "pb"), i = el("i"); i.style.width = pct + "%"; pb.append(i); box.append(pb);
+  const line = el("div", "fine"); if (h.run) line.append(el("span", "fire", `${h.run}일 연속`), " · ");
+  line.append(`${Math.max(0, +p.days || 0)}일 · ${num(n)}장 · ${pct}%${o.more || ""}`); box.append(line);
+  v.disabled = !!o.on; v.setAttribute("aria-label", `${o.name} ${v.textContent}`); v.onclick = o.go; act.append(v);
+  if (o.extra) act.append(o.extra);
+  li.append(box, act); return li;
+}
+const cut20 = p => String(p.name || "").slice(0, 20);
+function openPerson(p) {
+  if (me && p.uid === me.uid) return jump({type: "me"});
+  jump({type: "member", uid: p.uid, name: cut20(p), brief: !admin && !p.public, log: String(p.log || "")});
+}
+function hideButton(p) {
+  const b = el("button", "", p.hidden ? "다시 보이기" : "숨기기"); b.setAttribute("aria-label", `${cut20(p)} ${b.textContent}`);
+  b.onclick = async () => {
+    if (!p.hidden && !confirm(`${cut20(p)}님을 다른 참여자와 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
+    b.disabled = true;
+    try { await fb.f.setDoc(fb.doc("members", p.uid), {hidden: !p.hidden}, {merge: true}); p.hidden = !p.hidden; drawPeople(); }
+    catch { b.disabled = false; alert("바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
+  };
+  return b;
+}
+function drawPeople() {
+  const list = people.filter(p => !(admin && (p.hidden || !p.shared)));
+  if (member && !list.some(p => p.uid === me.uid)) list.push({uid: me.uid, ...member});
+  const all = [{owner: true, name: OWNER, ...(ownerStat || {})}, ...list].map(p => ({p, h: habit(p)}));
+  all.sort((a, b) => b.h.run - a.h.run || (+b.p.days || 0) - (+a.p.days || 0));
+  const today = kst(), done = all.filter(x => x.h.now).length;
+  $("peopleText").textContent = !(admin || (member && member.shared)) ? "로그인해서 참여하면 참여자들이 매일 읽고 있는지 서로 볼 수 있습니다. 지금은 공개한 기록만 보입니다."
+    : byDate[today] ? `오늘 ${all.length}명 중 ${done}명이 읽었습니다. 연속으로 읽은 날이 많은 순서입니다.`
+    : today < START ? `${all.length}명이 함께합니다. 1월 1일부터 매일 읽은 표시가 나타납니다.` : `${all.length}명이 함께 읽었습니다.`;
+  $("plist").replaceChildren(...all.map(({p}) => {
+    if (p.owner) return personRow(p, {name: OWNER, tags: ["운영자"], on: view.type === "owner", go: () => jump({type: "owner"})});
+    const mine = me && p.uid === me.uid;
+    return personRow(p, {name: cut20(p), tags: mine ? ["나"].concat(p.hidden ? ["숨김"] : []) : [], on: mine ? view.type === "me" : view.uid === p.uid, go: () => openPerson(p)});
+  }));
+  if (adm) drawAdmin();
+}
+/* 관리자 페이지 */
+$("toAdmin").onclick = async () => {
+  adm = !adm; drawPanel(); scrollTo(0, 0);
+  if (!adm) return;
+  $("aText").textContent = "회원 정보를 불러오는 중입니다.";
+  try {
+    const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(500)));
+    accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
+    await loadPeople(); if (!people) throw 0; drawAdmin();
+  } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
+};
+const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
+function drawAdmin() {
+  if (!accounts || !people) return;
+  const all = roster(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
+  const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
+  const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length;
+  $("aText").textContent = "회원가입을 마친 사람의 목록입니다. 이 페이지는 운영자 계정에만 보입니다.";
+  $("aStats").replaceChildren(tile(`${all.length}명`, "전체 회원"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
+  const joined = x => x.p.joined || x.a.joined || "";
+  const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
+  list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
+  $("aList").replaceChildren(...(list.length ? list.map(x => personRow(x.p, {
+    name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리"].concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
+    mail: [x.a.name, x.a.email].filter(Boolean).join(" · "),
+    more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
+    go: () => openPerson(x.p), extra: hideButton(x.p)
+  })) : [el("li", "", key ? "찾는 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
+}
+$("aFind").oninput = $("aSort").onchange = () => drawAdmin();
+$("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "구글 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김"]].concat(
+  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
@@ -774,15 +876,18 @@ $("cpT").onclick = () => copy($("cpT"), ytText().t);
 $("cpD").onclick = () => copy($("cpD"), ytText().d);
 
 /* 백업: 엑셀에서 열리는 CSV */
+function saveCsv(name, rows) {
+  const q = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const a = el("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(x => x.map(q).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
 $("csv").onclick = () => {
-  const today = kst(), q = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const rows = [["날짜", "일차", "읽을 범위", "상태", "유튜브 링크", "한 줄 묵상", "등록 시각"]].concat(days.map(d => {
+  const today = kst();
+  saveCsv(`성경읽기기록_${today}.csv`, [["날짜", "일차", "읽을 범위", "상태", "유튜브 링크", "한 줄 묵상", "등록 시각"]].concat(days.map(d => {
     const r = rec[d.date] || {};
     return [d.date, d.i + 1, range(d.a, d.b), {done: "읽음", miss: "미등록", today: "오늘", plan: "예정"}[stateOf(d, today)], r.url || "", r.memo || "", r.at || ""];
-  }));
-  const a = el("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(x => x.map(q).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
-  a.download = `성경읽기기록_${today}.csv`; document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  })));
   $("csvMsg").textContent = `${Object.keys(rec).length}일의 기록을 파일로 만들었습니다.`;
 };
 
@@ -805,7 +910,7 @@ function drawVideo(url) {
   v.className = "video"; v.replaceChildren();
   const card = el("div", "card" + (r || id ? "" : " pale") + (text.length > 14 ? " long" : ""));
   card.append(el("span", "", `${sel.slice(0, 4)}년 ${korDate(sel)}`), el("strong", "", text));
-  $("dState").textContent = r ? (r.url ? "✓ 읽음" : "✓ 읽음 (영상 없이 체크)") : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다.";
+  $("dState").textContent = r ? (r.url || view.brief ? "✓ 읽음" : "✓ 읽음 (영상 없이 체크)") : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다.";
   $("dState").className = "state" + (r ? " ok" : "");
   $("dLink").hidden = !id;
   if (!id) return v.append(card);
