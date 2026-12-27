@@ -2087,7 +2087,7 @@ function alarm() {
 $("alG").onclick = () => {
   const x = alarm(); if (!x) return; set("eb-alarm", x.t);
   const u = new URL("https://calendar.google.com/calendar/render"); Object.entries({action: "TEMPLATE", text: x.title, dates: `${x.a}/${x.b}`, details: x.text, ctz: "Asia/Seoul", recur: "RRULE:FREQ=DAILY;UNTIL=20271201T145959Z"}).forEach(([k, v]) => u.searchParams.set(k, v));
-  open(u, "_blank", "noopener"); $("alM").textContent = "열린 구글 캘린더에서 '저장'을 눌러 주세요. 알림은 '일정 시작 시'로 고르면 됩니다.";
+  open(u, "_blank", "noopener"); $("alM").textContent = "열린 구글 캘린더에서 '저장'을 눌러 주세요. 알림이 '30분 전'으로 되어 있으면 30을 0으로 바꿔야 정한 시간에 울립니다.";
 };
 $("alI").onclick = () => {
   const x = alarm(); if (!x) return; set("eb-alarm", x.t);
