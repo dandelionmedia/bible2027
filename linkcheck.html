@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>link</title><pre id="o">wait</pre><script>
+const H="www.gapck.org www.pck.or.kr www.pgak.net kmc.or.kr agk.or.kr www.koreabaptist.or.kr www.kehc.org kosin.org www.rpck.tv www.sungkyul.org www.hapshin.org na.or.kr www.cco.or.kr www.koreafg.net www.lck.or.kr jmckorea.org www.pckd1961.org ws333.org kjpa.cc hohun1962.net rpck.co.kr www.hypck.org www.prok.org www.skh.or.kr www.salvationarmy.or.kr www.salvationarmy.kr www.cbck.or.kr orthodoxkorea.org www.hdjongkyo.co.kr www.ucck.org zzz-not-exist-1.or.kr".split(" ");
+Promise.all(H.map(h=>Promise.race([fetch("https://"+h+"/",{mode:"no-cors"}).then(()=>h+" ok",e=>h+" FAIL"),new Promise(r=>setTimeout(()=>r(h+" timeout"),15000))]))).then(a=>o.textContent="DONE\n"+a.join("\n"));
+</script>
