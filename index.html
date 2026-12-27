@@ -460,7 +460,7 @@ body:not(.reader) #fLine{display:none}
 .fBr{display:contents}.fBr>div{grid-column:1/-1}.fTx{grid-column:1/-1;grid-row:3;border-top:1px solid #ffffff1f;padding:10px 74px 0 0;margin-top:6px;font-size:13.5px;line-height:1.75}.fTx p{margin:0}.fTx b{color:#fff}.fTx span{white-space:nowrap}.fTx span::before{content:"·";margin:0 5px 0 2px;opacity:.7}.fTx .ad{white-space:normal}.fTx a{color:inherit;text-decoration:none}.fTx a:hover{color:#fff;text-decoration:underline}
 @media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
 /* 참여자는 메뉴마다 그 내용만 */
-.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig{display:none}
+.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn{display:none}
 .reader main{min-height:60vh}
 #fFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#fKeys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}#fKeys button{padding:0;font-weight:700;font-size:18px}#fKeys button[aria-pressed=true],#fTools button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 @media(min-width:800px){#fKeys{grid-template-columns:repeat(14,1fr)}}#fTools{margin-top:10px}#fMsg{margin:14px 0 0}
@@ -470,6 +470,8 @@ body:not(.reader) #fLine{display:none}
 #fOne h4{font:400 24px/1.4 var(--serif);margin:32px 0 0}#fOne details{background:var(--card);border-radius:4px;margin-top:8px}#fOne summary{cursor:pointer;padding:13px 18px;font-weight:700;min-height:48px}#fOne summary span{font-weight:400;color:var(--soft);margin-left:8px;font-size:15px}#fOne .rf{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}#fOne .rf button{min-height:40px;padding:0 10px;font-size:15px}#fOne .rf button.al{border-style:dashed}#fOne .rf button[aria-expanded=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 #fOne .vv{flex:1 0 100%;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:4px 0 8px}#fOne .vv p{font:400 18px/1.85 var(--serif);margin:0}#fOne .vv .fine{font:400 14px/1.6 var(--sans);margin-top:4px}#fOne .vv .row{margin-top:4px;gap:18px}#fOne .vv .row a,#fOne .vv .row button{border:0;background:none;padding:0;min-height:40px;display:inline-grid;place-items:center;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.vv mark,#dlg mark{background:var(--hl);color:inherit;padding:0 1px}#dlg .chap{list-style:none;margin:0;padding:0;font:400 18px/1.85 var(--serif)}#dlg .chap li{padding:3px 6px}#dlg .chap li.on{background:var(--pick);box-shadow:inset 3px 0 0 var(--gold)}#dlg .chap sup{color:var(--num);margin-right:6px;font-family:var(--sans);font-size:12px}#fig>.sy{margin-top:26px;font-size:14px}#fig>.sy a{color:inherit}
 .fNote a{display:inline-block;margin-left:10px;color:inherit;font-weight:700;text-underline-offset:4px;padding:8px 2px}#idaL .row .main{white-space:nowrap}#idea .pbox{margin-top:16px}@media(max-width:560px){.fNote a{display:block;margin:0;padding:6px}}
+#hyFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#hyTools{margin-top:10px}#hyTools select{max-width:100%}#hyTools button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hyMsg{margin:14px 0 0}#hyL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}#hyL:empty{display:none}#hyL li{border-bottom:1px solid var(--line)}#hyL li:last-child{border-bottom:0}#hyL .hb{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-align:left;border:0;background:none;padding:13px 18px;border-radius:0}#hyL .hb:hover{background:var(--pick)}#hyL .hb i{font:400 22px/1.3 var(--serif);color:var(--num)}#hyL .hb b{font:400 20px/1.45 var(--serif)}#hyL .hb span{font-size:14px;color:var(--soft);white-space:nowrap}#hyL .hp{padding:4px 18px 20px;max-width:760px;margin:0 auto}#hyL .hp .video{margin:0;width:100%;border-radius:4px}#hyL .hp .row{margin-top:8px;gap:0 20px}#hyL .hp .row a,#hyL .hp .row button{min-height:44px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}#hyL .hp button.fv[aria-pressed=true]{font-weight:700;color:var(--gt)}#hymn>.sy{margin-top:26px;font-size:14px}#hymn>.sy a{color:inherit}
+@media(min-width:900px){#hyL{display:grid;grid-template-columns:1fr 1fr}#hyL li.op{grid-column:1/-1}}@media(max-width:480px){#hyL .hb{grid-template-columns:46px minmax(0,1fr)}#hyL .hb span{grid-column:2}nav .wrap{gap:0!important;padding:5px 4px!important}}
 .ideas{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.ideas:empty{display:none}.ideas li{background:var(--card);border-radius:4px;padding:18px 20px}.ideas b{font-size:18px}.ideas em{font-style:normal;font-size:14px;font-weight:700;color:var(--gt);margin-left:10px}.ideas .fine{margin:2px 0 0}.ideas .x{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;line-height:1.75}.ideas .re{border-left:3px solid var(--gold);padding-left:12px}.ideas .row{margin-top:12px;gap:8px}.ideas .row button,.ideas select{min-height:44px}#gB{margin-top:14px}
 #inv{background:#12281f;color:#fff;border-radius:4px;padding:22px 20px;margin-top:16px}#inv h3{font:400 24px/1.45 var(--serif);color:#f0dba8}#inv p{margin:6px 0 0}#inv .row{margin-top:16px;gap:10px}#inv button{min-height:50px;padding:0 26px;font-weight:700;background:none;color:#fff;border-color:#9db3aa}#inv button.main{background:#d9b873;color:#15170f;border-color:#d9b873}#tMy.dot{position:relative}#tMy.dot::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#d9a521}
 #favL{display:grid;gap:30px 24px;margin-top:16px}#favL article{min-width:0}@media(min-width:620px){#favL{grid-template-columns:1fr 1fr}}@media(min-width:960px){#favL{grid-template-columns:repeat(3,1fr)}}
@@ -593,7 +595,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#fig" id="navF" aria-label="성경인물">인물</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a></div></nav>
 
 <div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
@@ -779,6 +781,17 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     </div>
     <div id="fOne" hidden></div>
     <p class="fine sy">구절 위치와 가족 관계는 STEPBible.org의 <a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">TIPNR 자료</a>(Tyndale House, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>)를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다. 절 번호와 위치는 개역개정과 함께 쓸 수 있고, 이름은 개역한글 본문에서 가져와 개역개정과 표기가 조금 다를 수 있습니다.</p>
+  </section>
+
+  <section id="hymn">
+    <h2>찬송가</h2>
+    <p class="sub" id="hyT">새찬송가 645장을 장 번호, 제목, 주제로 찾고, 가사가 나오는 반주 영상에 맞춰 부를 수 있습니다. 악보도 장마다 찾아볼 수 있습니다.</p>
+    <input id="hyFind" type="search" autocomplete="off" placeholder="장 번호나 제목 (예: 305)" aria-label="찬송가 찾기">
+    <div class="tools" id="hyTools"><select id="hySub" aria-label="주제 고르기"></select><button type="button" id="hyMine" aria-pressed="false" hidden>내 찬송</button></div>
+    <p class="fine" id="hyMsg" role="status"></p>
+    <ul id="hyL"></ul>
+    <button type="button" class="more" id="hyM" hidden></button>
+    <p class="fine sy">반주 영상은 유튜브 채널 <a href="https://www.youtube.com/@CMR-kr" target="_blank" rel="noopener">크리스찬 뮤직 라디오</a>에서 재생됩니다. 가사와 악보는 한국찬송가공회의 저작물이라 이 홈페이지에 직접 싣지 않고, 영상과 검색으로 연결합니다. <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 이용약관</a></p>
   </section>
 
   <section id="idea" hidden>
@@ -1175,7 +1188,7 @@ async function sermNeed(lot) {
   try { const d = await yt("videos", {part: "snippet,status,contentDetails", id: need.map(x => x.id).join(","), fields: "items(id,snippet(title,channelTitle,thumbnails/medium/url,thumbnails/standard/url),status(embeddable,privacyStatus),contentDetails/duration)"}); need.forEach(x => sermInfo[x.id] = null); d.items.forEach(v => sermInfo[v.id] = v); }
   catch { need.forEach(x => { if (!(x.id in sermInfo)) sermInfo[x.id] = undefined; }); }
 }
-const stopVids = () => document.querySelectorAll("#sermL iframe,#tvL iframe,#favL iframe").forEach(f => { if (f.back) f.back(); });
+const stopVids = () => document.querySelectorAll("#sermL iframe,#tvL iframe,#favL iframe,#hyL iframe").forEach(f => { if (f.back) f.back(); });
 /* EVERYDAY BIBLE TV: 성경 책과 장으로 모아 보기 */
 let tvP = "", tvG = "", tvK = null, tvC = "", tvKey = "", tvSeq = 0;
 const tvIn = (x, k) => x.r.find(([a, , b]) => b >= k.at && a < k.at + k.n), tvAt = (x, k) => { const y = tvIn(x, k); return [Math.max(y[0], k.at), y[0] < k.at ? 0 : y[1]]; };
@@ -1371,7 +1384,7 @@ async function onUser(user) {
   if (!user || ((get("eb-people") || "").includes('"u":"') && !(get("eb-people") || "").includes(`"u":"${user.uid}"`))) forget();
   const again = !!people; people = null;
   if (member) loadOwner().catch(() => {});
-  mine = amens = thanks = favs = groups = ideas = null; favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
+  mine = amens = thanks = favs = groups = ideas = myHym = null; hyOnly = false; drawHym(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
   await show({type: member ? "me" : "owner"});
   autoSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
   if (isReader() ? document.body.dataset.tab === "people" || kept("eb-people", 6e5) : again) loadPeople();
@@ -2130,7 +2143,7 @@ async function loadAmens(ms) {
 async function loadExtra() {
   const my = me, {getDoc} = fb.f;
   await Promise.all([
-    getDoc(fb.doc("mine", my.uid)).then(x => { if (my !== me) return; const {thanks: t, fav: f, ...v} = (x.exists() && x.data().verses) || {}; mine = v; favs = Object.fromEntries(Object.entries(f || {}).filter(([k, y]) => y && /^[\w-]{11}[ojx]\d/.test(y.e || "") && y.e.startsWith(k))); drawFavB(); thanks = Object.fromEntries(Object.entries(t || {}).filter(([d, x]) => byDate[d] && x).map(([d, x]) => [d, String(x).slice(0, 500)])); if (sel && !thxDirty()) fillThx(); }, () => {}),
+    getDoc(fb.doc("mine", my.uid)).then(x => { if (my !== me) return; const {thanks: t, fav: f, hym: y1, ...v} = (x.exists() && x.data().verses) || {}; mine = v; favs = Object.fromEntries(Object.entries(f || {}).filter(([k, y]) => y && /^[\w-]{11}[ojx]\d/.test(y.e || "") && y.e.startsWith(k))); drawFavB(); myHym = {...(y1 || {})}; drawHym(); thanks = Object.fromEntries(Object.entries(t || {}).filter(([d, x]) => byDate[d] && x).map(([d, x]) => [d, String(x).slice(0, 500)])); if (sel && !thxDirty()) fillThx(); }, () => {}),
     loadAmens(18e5)
   ]);
   if (my !== me) return; drawSaved(); markSaved(); if (people) drawPeople(); else drawAmenMe();
@@ -2165,7 +2178,7 @@ function openVerse(li, i) {
   btn("카드 만들기", () => verseCard(li.v)); box.append(msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
 }
 async function saveVerse(v, on) {
-  if (on && Object.keys(mine).length >= 298) return "구절은 298개까지 담을 수 있습니다. 담은 구절을 정리해 주세요.";
+  if (on && Object.keys(mine).length >= 297) return "구절은 297개까지 담을 수 있습니다. 담은 구절을 정리해 주세요.";
   const d = {r: v.r, t: v.t, at: stamp()};
   try { await fb.f.setDoc(fb.doc("mine", me.uid), {verses: {[v.id]: on ? d : fb.f.deleteField()}}, {merge: true}); }
   catch { return "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."; }
@@ -2324,7 +2337,7 @@ $("csv").onclick = () => {
 
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
-  const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", idea: "read"};
+  const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", idea: "read"};
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.body.classList.contains("reader")) markNav(map[e.target.id]); }), {rootMargin: "-45% 0px -54% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
@@ -2401,9 +2414,9 @@ const chName = x => `${x.k.name} ${x.c + 1}${x.k.name === "시편" ? "편" : "�
 function loadBook(code) {
   return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
 }
-const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", idea: "read"};
+const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", idea: "read"};
 function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
-function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") drawTV(); if (k === "fig") loadFig(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") drawTV(); if (k === "fig") loadFig(); if (k === "hymn") loadHym(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); if (was) drawPanel(); } else figHash(); });
 /* 성경인물: people.json 을 열 때 한 번만 받음. 한 줄 = [이름, 영어, 여성, 시대, 지파, 다른 이름, 한 줄 소개, 설명, [부모, 형제, 배우자, 자녀], 구절, 지파 이름, 주요] */
@@ -2463,6 +2476,46 @@ function drawOne(i) {
   $("fList").hidden = true; $("fOne").hidden = false;
 }
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); loadFig(); } }, {rootMargin: "600px"}); io.observe($("fig")); } else loadFig();
+/* 찬송가: hymn.json = [제목, 반주 영상] 645개. 가사는 싣지 않고 유튜브 영상으로 보여 줌 */
+const HSUB = [["예배", 1, 62, "송영 1 경배 8 찬양 18 주일 42 봉헌 49 예배_마침 53 아침과_저녁 58"], ["성부 하나님", 63, 79, "창조주 63 섭리 78"], ["성자 예수님", 80, 181, "예수_그리스도 80 구주_강림 97 성탄 106 주현 130 생애 134 종려주일 139 고난 143 부활 159 재림 174"], ["성령", 182, 197, "성령_강림 182 은사 196"], ["성경", 198, 206], ["교회", 207, 223, "하나님_나라 207 헌신과_봉사 211 성도의_교제 219"], ["성례", 224, 233, "세례 224 성찬 227"], ["천국", 234, 249], ["구원", 250, 289, "회개와_용서 250 거듭남 283 거룩한_생활 286"], ["그리스도인의 삶", 290, 494], ["전도와 선교", 495, 549, "전도 495 세계_선교 502 전도와_교훈 513 부르심과_영접 519 믿음과_확신 540"], ["행사와 절기", 550, 594, "새해 550 가정 555 어린이 560 젊은이 571 어버이 576 나라_사랑 580 종교개혁 585 감사절 587"], ["예식", 595, 613], ["경배와 찬양", 614, 624], ["영창과 기도송", 625, 645]];
+const HSUBS = HSUB.flatMap(([g, a, b, t]) => { const x = t ? t.split(" ") : [], l = []; for (let i = 0; i < x.length; i += 2) l.push([x[i].replace(/_/g, " "), +x[i + 1], i + 3 < x.length ? +x[i + 3] - 1 : b, 1]); return [[g, a, b], ...l]; });
+let hyms = null, hyBusy = null, myHym = null, hyOnly = false, hyN = 40, hyOpen = 0;
+const hyTag = n => { const x = HSUBS.filter(([, a, b]) => n >= a && n <= b); return x[x.length - 1][0]; };
+function loadHym() {
+  if (hyms) return Promise.resolve(); return hyBusy = hyBusy || fetch("hymn.json?v=1").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { hyms = x; $("hySub").replaceChildren(...[["모든 주제", 1, 645], ...HSUBS].map(([t, a, b, sub], i) => { const o = el("option", "", `${sub ? "  · " : ""}${t} (${a}~${b}장)`); o.value = a + "-" + b; return o; })); drawHym(); })
+    .catch(() => { $("hyMsg").textContent = "찬송가 목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 '찬송'을 다시 눌러 주세요."; }).finally(() => { hyBusy = null; });
+}
+async function saveHym(n, on) {
+  if (!myHym) return "아직 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.";
+  try { await fb.f.setDoc(fb.doc("mine", me.uid), {verses: {hym: {[n]: on ? stamp() : fb.f.deleteField()}}}, {merge: true}); } catch (e) { return why(e); }
+  if (on) myHym[n] = stamp(); else delete myHym[n]; return "";
+}
+function hymBox(n) {
+  const [t, id] = hyms[n - 1], name = `새찬송가 ${n}장 ${t}`, url = "https://www.youtube.com/watch?v=" + id, box = el("div", "hp"), w = el("div", "video"), row = el("div", "row"), a = el("a", "", "노래로 듣기 (유튜브)");
+  playIn(w, url, name + " 반주"); a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name); a.target = "_blank"; a.rel = "noopener"; w.firstChild.back = () => { hyOpen = 0; drawHym(); };
+  if (isReader()) { const f = btnOf("", async b => { b.disabled = true; const bad = await saveHym(n, !(myHym || {})[n]); b.disabled = false; if (bad) return alert(bad); face2(); mineB(); }, "fv"), face2 = () => { const on = !!(myHym || {})[n]; f.textContent = on ? "★ 내 찬송에 담김" : "☆ 내 찬송에 담기"; f.setAttribute("aria-pressed", on); }; face2(); row.append(f); }
+  const sc = el("a", "", "악보 보기 (네이버)"); sc.href = "https://search.naver.com/search.naver?where=image&query=" + encodeURIComponent(`새찬송가 ${n}장 ${t} 악보`); sc.target = "_blank"; sc.rel = "noopener"; row.append(sc, a); if (n > 1) row.append(btnOf("이전 장", () => openHym(n - 1))); if (n < 645) row.append(btnOf("다음 장", () => openHym(n + 1))); row.append(btnOf("접기", () => { hyOpen = 0; drawHym(); })); box.append(w, row); return box;
+}
+function openHym(n) {
+  hush(true); stopVids(); hyOpen = n; if (!hymList().slice(0, hyN).includes(n)) { hyOnly = false; $("hyFind").value = ""; const [a, b] = $("hySub").value.split("-").map(Number); if (n < a || n > b) $("hySub").value = "1-645"; hyN = Math.max(hyN, hymList().indexOf(n) + 20); }
+  drawHym(); const x = document.querySelector("#hyL .op"); if (x) { x.querySelector(".hb").focus({preventScroll: true}); const y = x.getBoundingClientRect().top; if (y < 130 || y > innerHeight * .5) scrollBy(0, y - 140); }
+}
+function hymList() {
+  const q = bare2($("hyFind").value.replace(/장\s*$/, "").trim()), [a, b] = $("hySub").value.split("-").map(Number), l = hyms.map((_, i) => i + 1).filter(n => n >= a && n <= b && (!hyOnly || (myHym || {})[n]));
+  if (!q) return l; if (/^\d+$/.test(q)) return l.filter(n => String(n).startsWith(q)).sort((x, y) => (y === +q) - (x === +q) || x - y); return l.filter(n => bare2(hyms[n - 1][0]).includes(q));
+}
+const mineB = () => { $("hyMine").hidden = !isReader(); $("hyMine").textContent = `내 찬송 ${Object.keys(myHym || {}).length}`; $("hyMine").setAttribute("aria-pressed", hyOnly); };
+function drawHym() {
+  mineB(); if (!hyms) return; const list = hymList(), left = list.length - hyN;
+  $("hyMsg").textContent = list.length ? `찬송가 ${num(list.length)}장` : hyOnly ? "아직 담은 찬송이 없습니다. 찬송을 열고 '내 찬송에 담기'를 눌러 보세요." : "찾는 찬송이 없습니다. 장 번호나 제목의 일부만 적어 보세요.";
+  const old = document.querySelector("#hyL .op"), keepIt = old && +old.dataset.n === hyOpen && list.slice(0, hyN).includes(hyOpen) ? old : null;
+  if (keepIt) { [...$("hyL").children].forEach(x => { if (x !== keepIt) x.remove(); }); } else $("hyL").replaceChildren();
+  list.slice(0, hyN).forEach(n => { if (keepIt && n === hyOpen) { keepIt.past = true; return; } const li = el("li"), b = btnOf("", () => hyOpen === n ? (hyOpen = 0, drawHym()) : openHym(n), "hb"); li.dataset.n = n; b.append(el("i", "", n), el("b", "", hyms[n - 1][0]), el("span", "", hyTag(n))); b.setAttribute("aria-expanded", n === hyOpen); b.setAttribute("aria-label", `${n}장 ${hyms[n - 1][0]}`); li.append(b); if (n === hyOpen) { li.className = "op"; li.append(hymBox(n)); } if (keepIt && !keepIt.past) keepIt.before(li); else $("hyL").append(li); }); if (keepIt) keepIt.past = false;
+  $("hyM").hidden = left < 1; $("hyM").textContent = `찬송 더 보기 (${num(left)}장)`;
+}
+const hyRe = () => { hyN = 40; hyOpen = 0; drawHym(); };
+$("hyFind").oninput = () => hyms ? hyRe() : loadHym(); $("hySub").onchange = hyRe; $("hyM").onclick = () => { hyN += 80; drawHym(); }; $("hyMine").onclick = () => { hyOnly = !hyOnly; hyRe(); };
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); loadHym(); } }, {rootMargin: "600px"}); io.observe($("hymn")); } else loadHym();
 /* 참여자는 날짜, 말씀, 체크 순서로 한 흐름에. 방문자는 원래 순서 */
 function arrange(on) {
   if (document.body.classList.contains("reader") === on) return;
@@ -2706,7 +2759,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280317"; let verAt = 0;
+const BUILD = "202612280330"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
