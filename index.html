@@ -8,14 +8,16 @@
 
 <script>
 /* ============================================================
-   ★ 바꿀 곳은 여기뿐입니다 ★
-   Firebase 콘솔에서 복사한 firebaseConfig의 { ... } 를 null 자리에 넣으세요.
-   예) const FIREBASE = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+   Firebase 연결 값입니다. 바꾸지 마세요.
    이 값은 프로젝트를 구분하는 주소라서 공개되어도 됩니다.
    수정 권한은 Firebase 보안 규칙에 적은 구글 계정만 갖습니다.
-   null로 두면 시험 모드로, 이 기기의 브라우저에만 저장됩니다.
    ============================================================ */
-const FIREBASE = null;
+const FIREBASE = {
+  apiKey: "AIzaSyAmvi5nYWN2eSzXVaVvAlZmcNB65czJhYM",
+  authDomain: "bible2027-bea5f.firebaseapp.com",
+  projectId: "bible2027-bea5f",
+  appId: "1:912758597258:web:cd5de85afcce256bb9af73"
+};
 
 const START = "2027-01-01";   // 시작일
 const END   = "2027-12-01";   // 마치는 날
