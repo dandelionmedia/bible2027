@@ -340,6 +340,13 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .gae{padding:26px 0 4px}.gae p{max-width:34em;color:var(--soft)}
 .gae a{display:inline-grid;place-items:center;min-height:54px;padding:0 26px;margin-top:18px;border-radius:3px;background:#12281f;color:#e9d3a0;font-weight:700;text-decoration:none}
 @media(min-width:800px){.read{padding:28px 40px 36px}.vs{margin-inline:auto}.rhead,.rgo,.src{max-width:760px;margin-inline:auto}}
+/* 읽어주기 */
+.tts{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px -20px 0;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
+.tts .main{flex:1 1 90px;padding:0 10px;min-height:50px;max-width:260px}.tts select{min-width:0;flex:0 1 auto;max-width:150px;padding:0 6px}
+.tts p{flex-basis:100%;font-size:15px;color:var(--soft)}.tts p:empty{display:none}
+.vs li{cursor:pointer;border-radius:3px;scroll-margin:190px 0 200px}.vs li.now{background:#f6ecd0;box-shadow:0 0 0 6px #f6ecd0}
+@media(max-width:799px){.tts{bottom:calc(57px + env(safe-area-inset-bottom))}}
+@media(min-width:800px){.tts{margin:26px -40px 0;padding:14px 40px;justify-content:center}}
 /* 내 정보 */
 .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .pgrid{display:grid;gap:16px;margin-top:16px;align-items:start}.pbox{background:var(--card);border-radius:4px;padding:22px 20px;gap:16px}.pbox h3{font:400 22px/1.4 var(--serif)}
@@ -402,7 +409,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>읽는 순서를 바꿀 수 있나요?</summary><p>됩니다. 로그인한 뒤 '내 정보'에서 구약부터, 신약부터, 성경 스토리별 중에 고르면 됩니다. 도중에 바꿔도 이미 읽은 기록은 그대로 남고, 남은 장만 새 순서로 다시 나눕니다.</p></details>
     <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 읽은 날, 진도만 봅니다. 이메일, 영상 링크, 묵상은 본인과 운영자만 봅니다. 원하면 영상과 묵상까지 모두에게 공개할 수 있습니다.</p></details>
-    <details><summary>성경 본문도 볼 수 있나요?</summary><p>로그인하면 그날 읽을 개역한글 본문이 이 홈페이지에 바로 나옵니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
+    <details><summary>성경 본문도 볼 수 있나요?</summary><p>로그인하면 그날 읽을 개역한글 본문이 이 홈페이지에 바로 나오고, 소리로 들을 수도 있습니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
     <details><summary>누가 운영하나요?</summary><p>친절한유성쌤이 운영하고, 직접 매일 말씀을 읽으며 영상으로 기록합니다. '기록 둘러보기'에서 볼 수 있습니다.</p></details>
     </div>
   </div></div>
@@ -510,6 +517,13 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
       <div class="chs" id="chs"></div>
       <div class="rhead"><h3 id="rT"></h3><span id="rSize"><button id="fsM" aria-label="글자 작게">가−</button><button id="fsP" aria-label="글자 크게">가+</button></span></div>
       <div id="rBody"></div>
+      <div class="tts" id="tts" hidden>
+        <button id="ttsGo" class="main">말씀 듣기</button>
+        <button id="ttsRe" hidden>처음부터</button>
+        <select id="ttsRate" aria-label="읽는 속도"><option value="0.8">0.8배</option><option value="1">1배</option><option value="1.2">1.2배</option><option value="1.5">1.5배</option></select>
+        <select id="ttsVoice" aria-label="목소리" hidden></select>
+        <p id="ttsMsg" role="status"></p>
+      </div>
       <div class="rgo"><button id="rPrev">이전 장</button><button class="main" id="rNext"></button></div>
       <p class="src" id="rSrc"></p>
     </div>
@@ -1370,8 +1384,10 @@ function loadBook(code) {
 async function drawRead() {
   const can = !!me && ready && (admin || !!(member && member.shared === true));
   $("read").hidden = $("navR").hidden = !can;
-  if (!can) return;
-  if (rDay !== sel) { rDay = sel; rAt = 0; }
+  if (!can) return hush();
+  if (rDay !== sel) { hush(); rDay = sel; rAt = 0; }
+  if (ver !== "krv") hush();
+  $("tts").hidden = ver !== "krv";
   const d = byDate[sel], list = chapsOf(d), x = list[rAt], last = rAt === list.length - 1, unit = chName(x).slice(-1);
   $("rH").textContent = sel === kst() ? "오늘의 말씀" : `${short(sel)}의 말씀`;
   $("rSub").textContent = `${korDate(sel)}, ${d.i + 1}일차 · ${range(d.chs)}${lastOrder(plan) === "story" ? ` · ${storyOf[d.chs[0]]}` : ""}`;
@@ -1390,16 +1406,85 @@ async function drawRead() {
   $("rSrc").textContent = "본문: 성경전서 개역한글판, 대한성서공회";
   const key = sel + rAt;
   if ($("rBody").dataset.key !== key || !$("rBody").querySelector(".vs")) {
-    $("rBody").dataset.key = key; $("rBody").replaceChildren(el("p", "sub", "본문을 불러오는 중입니다."));
+    lines = []; $("rBody").dataset.key = key; $("rBody").replaceChildren(el("p", "sub", "본문을 불러오는 중입니다."));
     let ch = null; try { ch = (await loadBook(x.code))[x.c]; } catch {}
     if (key !== sel + rAt || ver !== "krv") return;
     if (!ch) return $("rBody").replaceChildren(el("p", "sub", "본문을 불러오지 못했습니다. 인터넷 연결을 확인하고 위의 장 버튼을 다시 눌러 주세요."));
-    const ol = el("ol", "vs"); ol.append(...ch.map(([n, t]) => { const li = el("li"); li.append(el("b", "", n), el("span", "", t)); return li; }));
+    lines = ch.map(x => x[1]);
+    const ol = el("ol", "vs"); ol.append(...ch.map(([n, t], i) => { const li = el("li"); li.onclick = () => { if (canTalk && !String(getSelection())) talk(i); }; li.append(el("b", "", n), el("span", "", t)); return li; }));
     $("rBody").replaceChildren(ol);
   }
   $("rBody").style.setProperty("--fs", fs + "px");
 }
-function turnTo(i, top) { rAt = i; $("rBody").dataset.key = ""; drawRead(); if (top) $("read").scrollIntoView(); }
+async function turnTo(i, top) {
+  const going = talking; hush(); rAt = i; $("rBody").dataset.key = ""; const drawn = drawRead();
+  if (top) $("read").scrollIntoView();
+  if (going) { await drawn; if (rAt === i && lines.length) talk(0); }
+}
+/* 개역한글 읽어주기: 기기의 한국어 음성으로 한 절씩 읽고, 읽는 절을 표시 */
+const synth = window.speechSynthesis, canTalk = !!synth && "SpeechSynthesisUtterance" in window;
+let lines = [], talking = false, at = 0, turnNo = 0, held = null, awake = null, rate = ["0.8", "1", "1.2", "1.5"].includes(get("eb-rate")) ? get("eb-rate") : "1";
+const tmsg = t => { $("ttsMsg").textContent = t; };
+const voices = () => canTalk ? synth.getVoices().filter(v => /^ko/i.test(v.lang)) : [];
+/* 긴 절은 도중에 끊기는 기기가 있어 띄어쓰기에서 나눠 읽음 */
+function pieces(t) {
+  const out = []; let s = "";
+  t.replace(/[\[\]「」]/g, " ").replace(/\s+/g, " ").trim().split(" ").forEach(w => { if (s && (s + " " + w).length > 80) { out.push(s); s = w; } else s = s ? s + " " + w : w; });
+  if (s) out.push(s); return out;
+}
+function keys() {
+  $("ttsGo").textContent = talking ? "잠시 멈춤" : at ? "이어 듣기" : "말씀 듣기";
+  $("ttsRe").hidden = talking || !at;
+}
+function hush(keep) {
+  if (!canTalk) return;
+  turnNo++; if (talking || synth.speaking) synth.cancel();
+  talking = false; if (!keep) { at = 0; document.querySelectorAll(".vs .now").forEach(x => x.classList.remove("now")); tmsg(""); }
+  if (awake) { awake.release().catch(() => {}); awake = null; }
+  keys();
+}
+async function stayAwake() { try { const w = await navigator.wakeLock.request("screen"); if (talking && !awake) awake = w; else w.release(); } catch {} }
+function talk(from) {
+  hush(true); const no = turnNo, chs = chapsOf(byDate[sel]); talking = true; at = from; tmsg(""); keys(); stayAwake();
+  const voice = voices().find(v => v.voiceURI === get("eb-voice"));
+  const say1 = (list, then) => {
+    if (no !== turnNo) return;
+    if (!list.length) return then();
+    const u = held = new SpeechSynthesisUtterance(list[0]);
+    u.lang = "ko-KR"; u.rate = +rate; if (voice) u.voice = voice;
+    u.onend = () => say1(list.slice(1), then);
+    u.onerror = e => { if (no !== turnNo) return; hush(true); tmsg(e.error === "interrupted" || e.error === "canceled" ? "" : "이 기기에서 소리를 내지 못했습니다. 한국어 음성이 설치되어 있는지 확인해 주세요."); };
+    synth.speak(u);
+  };
+  const verse = i => {
+    if (no !== turnNo) return;
+    if (i >= lines.length) {
+      if (rAt < chs.length - 1) return turnTo(rAt + 1, true);
+      hush(); return tmsg("이날의 말씀을 끝까지 읽었습니다.");
+    }
+    at = i;
+    const li = document.querySelectorAll(".vs li"); li.forEach((x, j) => x.classList.toggle("now", j === i));
+    if (li[i]) li[i].scrollIntoView({block: "nearest", behavior: "smooth"});
+    say1(pieces(lines[i]), () => verse(i + 1));
+  };
+  if (from) verse(from); else say1([chName(chs[rAt])], () => verse(0));
+}
+$("ttsGo").onclick = () => {
+  if (!canTalk) return tmsg("이 화면에서는 읽어주기를 쓸 수 없습니다. 크롬이나 사파리에서 열어 주세요.");
+  if (talking) return hush(true);
+  if (!lines.length) return;
+  if (synth.getVoices().length && !voices().length) return tmsg("이 기기에 한국어 음성이 없습니다. 기기 설정의 음성(TTS)에서 한국어를 설치해 주세요.");
+  talk(at);
+};
+$("ttsRe").onclick = () => talk(0);
+$("ttsRate").value = rate; $("ttsRate").onchange = e => { rate = e.target.value; set("eb-rate", rate); if (talking) talk(at); };
+function drawVoices() {
+  const v = voices(); $("ttsVoice").hidden = v.length < 2;
+  $("ttsVoice").replaceChildren(...v.map((x, i) => { const o = el("option", "", `목소리 ${i + 1}`); o.value = x.voiceURI; return o; }));
+  const want = v.find(x => x.voiceURI === get("eb-voice")) || v.find(x => x.default) || v[0]; if (want) $("ttsVoice").value = want.voiceURI;
+}
+$("ttsVoice").onchange = e => { set("eb-voice", e.target.value); if (talking) talk(at); };
+if (canTalk) { drawVoices(); if (synth.addEventListener) synth.addEventListener("voiceschanged", drawVoices); addEventListener("pagehide", () => hush(true)); }
 document.querySelectorAll(".vers button").forEach(b => b.onclick = () => { ver = b.dataset.v; set("eb-ver", ver); $("rBody").dataset.key = ""; drawRead(); });
 const size = n => { fs = Math.min(34, Math.max(16, fs + n)); set("eb-fs", fs); $("rBody").style.setProperty("--fs", fs + "px"); $("fsM").disabled = fs <= 16; $("fsP").disabled = fs >= 34; };
 $("fsM").onclick = () => size(-2); $("fsP").onclick = () => size(2); size(0);
