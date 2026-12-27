@@ -450,11 +450,14 @@ body:not(.reader) #fLine{display:none}
 #dlgB{display:grid;gap:14px;margin-top:14px}#dlgB img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}#dlgB .row>button{flex:1}#dlgB .big{font:400 21px/1.6 var(--serif)}
 /* 맨 아래 운영자 정보 */
 .fNote{padding-top:36px;padding-bottom:32px;text-align:center}
-.fDark{background:#0a0f20;color:#a9b0c0;padding:18px 0 40px}
+.fDark{background:#12281f;color:#b9c7be;padding:18px 0 40px}[data-theme=dark] .fDark{background:#10130f;color:#adb3a8;border-top:1px solid #d9b87333}
+#goTop{position:fixed;right:18px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;width:50px;height:50px;min-height:0;padding:0;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:3px;background:#12281f;color:#fff;border:1px solid #ffffff55;font:700 12px/1 var(--sans);letter-spacing:.04em;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#goTop::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(3px) rotate(45deg)}#goTop.on{opacity:1;visibility:visible}[data-theme=dark] #goTop{background:#d9b873;color:#15170f;border-color:#d9b873}
+.reader:not(.adm)[data-tab=read] #goTop{bottom:calc(150px + env(safe-area-inset-bottom))}.intro #goTop,.adm #goTop{bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:800px){#goTop,.intro #goTop,.adm #goTop{right:28px;bottom:28px;width:56px;height:56px;font-size:13px}.reader:not(.adm)[data-tab=read] #goTop{bottom:100px}}@media(min-width:1200px){.reader:not(.adm)[data-tab=read] #goTop{bottom:28px}}@media(min-width:800px){.fDark{padding-bottom:92px}}@media print{#goTop{display:none}}
 .fDark .wrap{max-width:1140px}
 .fBr summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;color:#d9c274;font-weight:700;font-size:13px;letter-spacing:.16em}.fBr summary::-webkit-details-marker{display:none}.fBr summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.fBr[open] summary::after{transform:translateY(2px) rotate(225deg)}.fBr summary:focus-visible{outline:2px solid #d9c274;outline-offset:4px}.fBr>div{margin:8px 0 6px}
 .fBr div{display:flex;flex-wrap:wrap;gap:12px}.fBr a{display:grid;place-items:center;height:58px;padding:0 18px;background:#fff;border-radius:12px}.fBr img{display:block;width:auto;height:34px}.fBr a:nth-child(2) img{height:26px}
-.fLine{border-top:1px solid #20273a;margin:12px 0 22px}
+.fLine{border-top:1px solid #ffffff1f;margin:12px 0 22px}
 .fIn{display:grid;gap:26px}.fIn img{display:block;width:266px;max-width:100%;height:auto;margin-bottom:12px}
 .fIn p{font-size:14.5px;line-height:1.7;padding:3px 0}.fIn b{color:#fff}.fIn span{white-space:nowrap}.fIn a{color:inherit;text-decoration:none;display:inline-block;padding:3px 0}.fIn a:hover{color:#fff;text-decoration:underline}
 @media(min-width:900px){.fIn{grid-template-columns:1fr auto;gap:32px}}
@@ -832,6 +835,7 @@ body:not(.reader) #fLine{display:none}
     <div class="row catchRow"><button type="button" id="certTry">완독 증서 미리보기</button></div>
   </section>
 </main>
+<button type="button" id="goTop" aria-label="맨 위로 이동">TOP</button>
 <dialog id="dlg" aria-labelledby="dlgH">
   <div class="dHead"><h3 id="dlgH"></h3><button type="button" id="dlgX">닫기</button></div>
   <div id="dlgB"></div>
@@ -2365,6 +2369,10 @@ $("alI").onclick = () => {
   $("alM").textContent = "받은 파일을 열고 달력에 '모두 추가'를 눌러 주세요.";
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
+/* 맨 위로 */
+const topKey = () => $("goTop").classList.toggle("on", scrollY > 500);
+addEventListener("scroll", topKey, {passive: true});
+$("goTop").onclick = () => { scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); $("goTop").blur(); };
 /* 홈 화면에 추가 */
 (() => {
   const ip = /iPhone|iPad|iPod/.test(navigator.userAgent), an = /Android/.test(navigator.userAgent), how = [["아이폰 (사파리)", ["사파리로 everydaybible.net을 엽니다.", "공유 단추(네모에서 화살표가 위로 나온 모양)를 누릅니다.", "'홈 화면에 추가'를 누릅니다."]], ["안드로이드 (크롬)", ["크롬으로 everydaybible.net을 엽니다.", "오른쪽 위 점 세 개를 누릅니다.", "'홈 화면에 추가'를 누릅니다."]]];
