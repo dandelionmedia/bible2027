@@ -460,7 +460,7 @@ body:not(.reader) #fLine{display:none}
 .fBr{display:contents}.fBr>div{grid-column:1/-1}.fTx{grid-column:1/-1;grid-row:3;border-top:1px solid #ffffff1f;padding:10px 74px 0 0;margin-top:6px;font-size:13.5px;line-height:1.75}.fTx p{margin:0}.fTx b{color:#fff}.fTx span{white-space:nowrap}.fTx span::before{content:"·";margin:0 5px 0 2px;opacity:.7}.fTx .ad{white-space:normal}.fTx a{color:inherit;text-decoration:none}.fTx a:hover{color:#fff;text-decoration:underline}
 @media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
 /* 참여자는 메뉴마다 그 내용만 */
-.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn,.reader:not(.adm)[data-tab=ccm] main>section:not(#ccm),.reader:not([data-tab=ccm]) #ccm{display:none}
+.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn,.reader:not(.adm)[data-tab=ccm] main>section:not(#ccm),.reader:not([data-tab=ccm]) #ccm,.reader:not(.adm)[data-tab=church] main>section:not(#church),.reader:not([data-tab=church]) #church{display:none}
 .reader main{min-height:60vh}
 #ccPick{margin:22px 0 28px;max-width:620px}#ccPick h3{font:400 24px/1.4 var(--serif);margin:0 0 12px}#ccPick[hidden]{display:none}#tvTh{margin-top:14px}#tvTh[hidden]{display:none}#tvThB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tvThB button{min-height:48px;padding:0 18px;font-weight:700}#tvThB button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#tvThF{width:100%;min-height:50px;margin-top:12px;font-size:18px}.nw{margin:26px 0 34px}.nw h3{font:400 24px/1.4 var(--serif);margin:0}.nw .fine{margin:4px 0 0}#hyNew{margin-top:44px}#tvNew{padding-bottom:30px;border-bottom:1px solid var(--line)}.hyS{font:400 22px/1.4 var(--serif);margin:22px 0 0}#hySit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#hySit button{min-height:44px;padding:0 15px;font-size:17px}#hySit button[hidden]{display:none}#hySit button[aria-pressed=true],#ccTools button[aria-pressed=true],#ccBy button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hySit .mo{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
 #ccFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#ccTools,#ccBy{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}#ccBy{margin-top:18px}#ccMsg{margin:14px 0 0}#ccL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}#ccL:empty{display:none}#ccL li{border-bottom:1px solid var(--line)}#ccL li:last-child{border-bottom:0}#ccL button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;border:0;background:none;padding:13px 18px;border-radius:0}#ccL button:hover{background:var(--pick)}#ccL b{font:400 21px/1.4 var(--serif)}#ccL span{grid-column:1;font-size:15px;color:var(--soft);line-height:1.5}#ccL em{grid-column:2;grid-row:1/3;font-style:normal;font-size:15px;color:var(--soft);white-space:nowrap}
@@ -509,6 +509,12 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
 #ttsBox ul{margin:0 0 8px;padding-left:20px;font-size:15px}#ttsBox li{margin-bottom:8px}
 @media(max-width:560px){.fDark{padding:8px 0 12px}.fTop{gap:10px;min-height:40px}.fTop img{width:104px}.fTop a{font-size:12.5px}.fDark .wrap{gap:0 8px}.fBr summary{font-size:11px;letter-spacing:.06em;gap:6px;min-height:40px}.fTx{font-size:12px;line-height:1.6;padding:7px 0 0;margin-top:0;letter-spacing:-.02em}.fTx .cp{padding-right:58px}.fTx p+p{margin-top:3px}.fNote{padding-top:12px;padding-bottom:12px;font-size:12.5px;letter-spacing:-.03em}.fTx span::before{display:none}.fTx span,.fTx b{margin-right:5px;white-space:nowrap}.fTop a{white-space:nowrap}.fBr summary{white-space:nowrap}}
 @media(max-width:345px){.fTop{gap:6px}.fTop img{width:84px}.fTop a{font-size:11.5px}.fBr summary{font-size:10px;letter-spacing:0;gap:4px}}
+@media(max-width:799px){nav .wrap{flex-wrap:wrap;gap:3px 2px}nav a{flex:1 0 19%;min-height:40px}section{scroll-margin-top:166px}}
+#chTab{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}#chTab button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#chFind{width:100%;min-height:50px;margin-top:10px;font-size:18px}#chMsg{margin:12px 0 0}#chMsg:empty{display:none}#chBox h3{font:400 26px/1.4 var(--serif);margin:34px 0 10px}#chBox p{line-height:1.75}#chBox>.fine{margin:0 0 12px}
+.chL{list-style:none;margin:0;padding:0;background:var(--card);border-radius:4px}.chL>li{border-bottom:1px solid var(--line)}.chL>li:last-child{border:0}.chL summary{display:block;font-weight:400;list-style:none;cursor:pointer;padding:14px 44px 14px 18px;position:relative;min-height:48px}.chL summary::-webkit-details-marker{display:none}.chL summary::after{content:"";position:absolute;right:20px;top:24px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.chL [open]>summary::after{transform:rotate(225deg);top:29px}.chL summary:hover{background:var(--pick)}.chL summary b{display:block;font:400 21px/1.4 var(--serif)}.chL summary span{display:block;font-size:16px;color:var(--soft);line-height:1.55}.chB{padding:2px 18px 22px}.chB dl{margin:12px 0 0;display:grid;gap:12px}.chB dt{font-weight:700;font-size:15px;color:var(--soft)}.chB dd{margin:2px 0 0;line-height:1.75}.chB dd ul{margin:0;padding-left:20px}.chB dd li{margin:3px 0}.chB a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 20px;background:var(--ink);color:var(--inv);text-decoration:none;font-weight:700;border-radius:4px}@media(min-width:800px){.chB dl{grid-template-columns:1fr 1fr;gap:16px 32px}.chB dl>.w{grid-column:1/-1}}
+.lv{display:inline-block;padding:3px 9px;border-radius:3px;font-size:15px;font-weight:700;line-height:1.5;border:1px solid #8b2020;color:#8b2020;background:var(--card)}.lv.i{background:#8b2020;color:#fff}.lv.n{border-color:var(--soft);color:var(--ink)}[data-theme=dark] .lv{border-color:#f0a59a;color:#f6b9b0}[data-theme=dark] .lv.i{background:#a83232;border-color:#a83232;color:#fff}[data-theme=dark] .lv.n{border-color:var(--soft);color:var(--ink)}.lvs{display:flex;flex-wrap:wrap;gap:6px}
+.chT{overflow-x:auto;background:var(--card);border-radius:4px;-webkit-overflow-scrolling:touch}.chT table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}.chT th,.chT td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.chT thead th{font-size:15px;color:var(--soft);white-space:nowrap}.chT tbody th{font:400 19px/1.4 var(--serif);background:var(--card)}.chT tr:last-child>*{border-bottom:0}.chT.mx table{min-width:760px}.chT.mx tbody th{position:sticky;left:0;z-index:1;min-width:128px;max-width:150px;font-size:17px}.chT.mx thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.chT.mx td{padding:10px 8px;white-space:nowrap}.chT.mx small{display:block;font-size:14px;color:var(--soft);padding-left:2px}@media(max-width:799px){.chT:not(.mx) thead{display:none}.chT:not(.mx) tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}.chT:not(.mx) tr:last-child{border:0}.chT:not(.mx) th,.chT:not(.mx) td{display:block;border:0;padding:3px 0}.chT:not(.mx) td{padding-left:112px;position:relative}.chT:not(.mx) td::before{content:attr(data-l);position:absolute;left:0;width:104px;line-height:1.75;font-size:14px;font-weight:700;color:var(--soft)}.chT:not(.mx) tbody th{font-size:22px}}
+.chY{list-style:none;margin:0;padding:6px 18px;background:var(--card);border-radius:4px}.chY li{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.65}.chY li:last-child{border:0}.chY b{font:400 20px/1.5 var(--serif)}.chN{background:var(--card);border-radius:4px;padding:16px 18px;margin-top:18px}.chN p{margin:0}.chN p+p{margin-top:8px}.chN ul{margin:6px 0 0;padding-left:20px;line-height:1.75}.chN h3#chBox{margin:0}#chBox .chN h3{margin:0 0 4px;font-size:22px}.chW{list-style:none;margin:0;padding:0}.chW.box{background:var(--card);border-radius:4px;padding:4px 18px}.chW li{padding:13px 0;border-bottom:1px solid var(--line)}.chW li:last-child{border:0}.chW b{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.chW .lv{font-weight:500}.chO{display:flex;flex-wrap:wrap;gap:4px 18px;line-height:2.4;background:var(--card);border-radius:4px;padding:10px 18px}.chO a,#chSrc a{color:inherit}#chSrc{margin-top:28px;font-size:14px;line-height:1.75}
 </style>
 </head>
 <body>
@@ -551,6 +557,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
       <li><b>성경인물</b><span>2,990명을 이름으로 찾고, 가족과 나오는 구절을 봅니다. 12제자는 더 자세히 볼 수 있습니다.</span><button type="button" data-go="fig">바로 보기</button></li>
       <li><b>찬송</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다. 심방, 결혼, 장례 같은 상황별로도 찾습니다.</span><button type="button" data-go="hymn">바로 보기</button></li>
       <li><b>CCM</b><span>우리나라와 외국의 찬양팀, 가수별로 유튜브 영상을 봅니다.</span><button type="button" data-go="ccm">바로 보기</button></li>
+      <li><b>기독교</b><span>우리나라 교단이 어떻게 다른지 비교하고, 총회가 결의한 이단의 특징을 봅니다.</span><button type="button" data-go="church">바로 보기</button></li>
       <li><b>마이페이지</b><span>내 기록과 묵상, 감사, 담은 구절, 즐겨찾기한 설교와 찬송이 모입니다.</span><em>로그인 후</em></li>
     </ul>
     <h2 class="h2b">이렇게 읽습니다</h2>
@@ -622,7 +629,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a><a href="#ccm" id="navC">CCM</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a><a href="#ccm" id="navC">CCM</a><a href="#church" id="navX">기독교</a></div></nav>
 
 <div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
@@ -839,6 +846,16 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     </div>
     <div id="ccOne" hidden></div>
     <p class="fine sy">2026년 12월 28일에 음원 순위와 찬양 사이트, 유튜브 채널을 확인해 모았습니다. 모든 찬양팀과 가수는 아닙니다. 빠진 분이 있으면 <a href="#idea" class="ccI">기능 제안</a>으로 알려 주세요. 영상은 유튜브에서 재생됩니다. <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 이용약관</a></p>
+  </section>
+
+  <section id="church">
+    <h2>기독교</h2>
+    <p class="sub">우리나라 교단이 서로 어떻게 다른지, 어떤 단체가 이단으로 결의되었는지 한눈에 봅니다.</p>
+    <div class="tools" id="chTab" role="group" aria-label="볼 내용 고르기"><button type="button" data-v="d" aria-pressed="true">교단</button><button type="button" data-v="t" aria-pressed="false">한눈에 비교</button><button type="button" data-v="c" aria-pressed="false">이단</button></div>
+    <input id="chFind" type="search" autocomplete="off" placeholder="교단, 교회, 단체 이름 찾기" aria-label="교단과 단체 찾기">
+    <p class="fine" id="chMsg" role="status"></p>
+    <div id="chBox"></div>
+    <p class="fine sy" id="chSrc" hidden></p>
   </section>
 
   <section id="idea" hidden>
@@ -2434,7 +2451,7 @@ $("csv").onclick = () => {
 
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
-  const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", idea: "read"};
+  const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.body.classList.contains("reader")) markNav(map[e.target.id]); }), {rootMargin: "-45% 0px -54% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
@@ -2511,9 +2528,9 @@ const chName = x => `${x.k.name} ${x.c + 1}${x.k.name === "시편" ? "편" : "�
 function loadBook(code) {
   return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
 }
-const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", idea: "read"};
+const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
 function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
-function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); if (was) drawPanel(); } else { figHash(); ccHash(); } });
 /* 성경인물: people.json 을 열 때 한 번만 받음. 한 줄 = [이름, 영어, 여성, 시대, 지파, 다른 이름, 한 줄 소개, 설명, [부모, 형제, 배우자, 자녀], 구절, 지파 이름, 주요] */
@@ -2588,6 +2605,52 @@ function drawOne(i) {
   $("fList").hidden = true; $("fOne").hidden = false;
 }
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); loadFig(); } }, {rootMargin: "600px"}); io.observe($("fig")); } else loadFig();
+/* 기독교: church.json = 교파, 교단, 이단 결의. 판단은 적지 않고 총회 결의와 연도를 옮김 */
+let chD = null, chBusy = null, chV = "d", chShown = "";
+const CHL = {"이": ["이단", "i"], "성": ["이단성", ""], "사": ["사이비", ""], "금": ["참여 금지", "n"], "주": ["주의", "n"]};
+const chLink = (h, t, c) => { const a = el("a", c || "", t); a.href = (["www.gapck.org", "www.hapshin.org", "www.rpck.tv", "www.pck.or.kr"].includes(h) ? "http://" : "https://") + h; a.target = "_blank"; a.rel = "noopener"; return a; };
+const chLv = r => { const [t, c] = CHL[r[2]]; return el("span", "lv " + c, t); };
+const chDl = rows => { const d = el("dl"); rows.forEach(([t, v, w]) => { if (!v || v.length === 0) return; const x = el("div", w ? "w" : ""), dd = el("dd"); if (Array.isArray(v)) { const u = el("ul"); v.forEach(i => u.append(el("li", "", i))); dd.append(u); } else dd.append(v); x.append(el("dt", "", t), dd); d.append(x); }); return d; };
+const chRow = (n, s, fill) => { const li = el("li"), d = el("details"), m = el("summary"); m.append(el("b", "", n), el("span", "", s)); d.append(m); d.addEventListener("toggle", () => { if (d.open && d.children.length < 2) { const b = el("div", "chB"); fill(b); d.append(b); } }); li.append(d); return li; };
+const chTable = (head, rows, cls) => { const w = el("div", "chT " + (cls || "")), t = el("table"), h = el("tr"); head.forEach(x => { const c = el("th", "", x); c.scope = "col"; h.append(c); }); const th = el("thead"), tb = el("tbody"); th.append(h); rows.forEach(r => { const tr = el("tr"); r.forEach((c, i) => { const x = el(i ? "td" : "th"); if (i) x.dataset.l = head[i]; else x.scope = "row"; x.append(c); tr.append(x); }); tb.append(tr); }); t.append(th, tb); w.append(t); if (cls) { w.tabIndex = 0; w.setAttribute("role", "region"); w.setAttribute("aria-label", "교단별 결의 표"); } return w; };
+const chGroup = (list, key, make) => { const out = []; [...new Set(list.map(x => x[0]))].forEach(g => { const u = el("ul", "chL"); list.filter(x => x[0] === g).forEach(x => u.append(make(x))); out.push(el("h3", "", g), u); }); return out; };
+const chWho = f => { const li = el("li"), l = el("div", "lvs"); f[1].forEach(r => { const c = /이단 (집단과 다르|옹호)|이단성 없/.test(r) ? "n" : /이단(?!성)/.test(r) ? "i" : /이단성|사이비/.test(r) ? "" : "n"; l.append(el("span", "lv " + c, r)); }); li.append(el("b", "", f[0]), l); return li; };
+const chFull = all => { const G = [["ㄱ", "가"], ["ㄴ부터 ㅁ까지", "나"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ, ㅊ", "자"], ["ㅋ부터 ㅎ까지, 영문", "카"]], at = n => { const c = n.replace(/^『/, ""); if (/^[A-Z]/.test(c)) return 6; let k = 0; G.forEach((g, i) => { if (c.localeCompare(g[1], "ko") >= 0) k = i; }); return k; }, u = el("ul", "chL");
+  G.forEach((g, i) => { const x = all.filter(f => at(f[0]) === i); u.append(chRow(g[0], `${x.length}건`, b => { const o = el("ul", "chW"); x.forEach(f => o.append(chWho(f))); b.append(o); })); });
+  const p = el("p", "fine", "월간 「현대종교」가 모은 교단 결의를 대표자와 단체 이름의 가나다순으로 간추렸습니다. 이단부터 주의까지 단계가 섞여 있으니 결의 내용을 함께 보십시오. 같은 결의를 여러 해 되풀이한 것은 줄여 적었습니다. "); p.append(chLink("", "")); const a = p.lastChild; a.href = "http://www.hdjongkyo.co.kr/m/sub/sub_page07.html"; a.textContent = "현대종교에서 원문 보기"; a.style.color = "inherit"; return [el("h3", "", `교단 결의 전체 목록 (${all.length}건)`), p, u]; };
+const chNote = (t, ...p) => { const b = el("div", "chN"); if (t) b.append(el("h3", "", t)); p.forEach(x => { if (Array.isArray(x)) { const u = el("ul"); x.forEach(i => u.append(el("li", "", i))); b.append(u); } else b.append(el("p", "", x)); }); return b; };
+const chDen = d => chRow(d[1], d[3], b => { b.append(chDl([["흔히 부르는 이름", d[2]], ["어떻게 다른가", d[4], 1], ["교인과 교회", d[6]], ["여성 목사 안수", d[5]], ["널리 알려진 교회", d[7].join(", "), 1]]), chLink(d[8], "공식 홈페이지", "go")); });
+const chCult = c => chRow(c[1], c[4], b => { const l = el("div", "lvs"); c[7].forEach(r => { const x = chLv(r); x.textContent = `${r[0]} ${r[1]} ${x.textContent}`.replace("  ", " "); l.append(x); }); b.append(chDl([["다른 이름", c[2]], ["시작", c[3]], ["특징", c[5], 1], ["이렇게 만납니다", c[6], 1], ["총회 결의", l, 1], ["함께 알아 둘 점", c[8], 1]])); });
+function loadCh() {
+  if (chD) return drawCh(); $("chMsg").textContent = "불러오는 중입니다.";
+  chBusy = chBusy || fetch("church.json?v=1").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
+}
+function drawCh() {
+  if (!chD) return; const q = bare2($("chFind").value.trim()), key = chV + q; if (key === chShown) return; chShown = key; const B = $("chBox"), X = chD;
+  document.querySelectorAll("#chTab button").forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.v === chV)); $("chMsg").textContent = "";
+  if (q) {
+    const hit = x => bare2(x.flat(3).join(" ")).includes(q), a = X.den.filter(x => hit([x[1], x[2], x[7], x[0]])), c = X.cult.filter(x => hit([x[1], x[2], x[3]])), f = X.full.filter(x => hit([x[0]])), out = [];
+    if (a.length) { const u = el("ul", "chL"); a.forEach(x => u.append(chDen(x))); out.push(el("h3", "", "교단"), u); } if (c.length) { const u = el("ul", "chL"); c.forEach(x => u.append(chCult(x))); out.push(el("h3", "", "이단 결의 단체와 주의 단체"), u); }
+    if (f.length) { const u = el("ul", "chW box"); f.forEach(x => u.append(chWho(x))); out.push(el("h3", "", "교단 결의 목록"), u); } B.replaceChildren(...out); $("chMsg").textContent = a.length + c.length + f.length ? `교단 ${a.length}곳, 단체 설명 ${c.length}건, 결의 목록 ${f.length}건을 찾았습니다.` : "이 목록에는 없습니다. 목록에 없다고 해서 이단이라거나 안전하다는 뜻은 아닙니다."; return;
+  }
+  if (chV === "d") {
+    const o = el("div", "chO"); X.more.forEach(([n, h]) => o.append(h ? chLink(h, n) : el("span", "", n)));
+    B.replaceChildren(...chGroup(X.den, 0, chDen), el("h3", "", "한국교회총연합의 다른 회원 교단"), el("p", "fine", "밑줄이 있는 이름은 홈페이지로 이어집니다. '예장'은 대한예수교장로회의 줄임말입니다."), o,
+      chNote("알아 두세요", "문화체육관광부의 2018년 조사에서 개신교 교단은 374개였고, 그중 286곳의 이름이 '대한예수교장로회'로 시작했습니다. 이곳에는 교인이 많거나 연합기관에 속한 주요 교단을 담았습니다.", "'널리 알려진 교회'는 역사와 규모로 이름난 곳의 예이며 순위나 추천이 아닙니다. 교회의 소속은 바뀔 수 있습니다."));
+  } else if (chV === "t") {
+    const y = el("ol", "chY"); X.tree.forEach(([a, b]) => { const li = el("li"); li.append(el("b", "", a), el("span", "", b)); y.append(li); });
+    B.replaceChildren(el("h3", "", "교파는 이렇게 다릅니다"), chTable(["교파", "시작", "다스리는 방식", "강조하는 신앙", "세례"], X.fam), el("h3", "", "교단은 이렇게 다릅니다"), el("p", "fine", "교인 수는 2026년 총회에 보고된 숫자이며, '약'이 붙은 숫자는 교단 발표나 언론 보도입니다."), chTable(["교단", "특징", "교인과 교회", "여성 목사 안수", "홈페이지"], X.den.filter(d => d[0] !== "천주교와 정교회").map(d => [d[2].split(",")[0], d[3], d[6], d[5], (() => { const a = chLink(d[8], d[8].replace("www.", "")); a.style.color = "inherit"; return a; })()])), el("h3", "", "장로교가 나뉜 역사"), y, chNote("", "교단이 달라도 삼위일체 하나님, 예수 그리스도의 십자가와 부활, 믿음으로 얻는 구원을 함께 고백합니다. 이름과 제도가 다르다고 해서 이단은 아닙니다."));
+  } else {
+    const cols = ["통합", "합동", "고신", "합신", "기성", "기감"], one = (c, n) => { const r = c[7].find(x => x[0] === n), w = el("div"); if (r) w.append(chLv(r), el("small", "", r[1] || "연도 미확인")); return w; };
+    B.replaceChildren(chNote("먼저 읽어 주세요", "각 교단 총회가 결의한 내용을 옮긴 것이며, 이 웹사이트의 판단이 아닙니다. 교단마다 결의가 다르고, 해당 단체는 대부분 결의를 받아들이지 않습니다. 결의는 교리에 대한 판단이지 신도 한 사람 한 사람에 대한 판단이 아닙니다."),
+      chNote("성경으로 구별하기", ["예수님이 하나님이시며 사람으로 오셨음을 믿는가 (요한일서 4:1~3)", "사람을 재림주, 보혜사, 하나님으로 높이지 않는가 (마태복음 24:23~26)", "예수님을 믿는 믿음 말고 다른 조건을 구원에 덧붙이지 않는가 (갈라디아서 1:6~9)", "성경 말고 다른 책이나 계시를 더하지 않는가 (요한계시록 22:18~19)", "교회 이름을 숨기거나, 가족과 목회자에게 말하지 말라고 하지 않는가 (고린도후서 4:2)"]),
+      el("h3", "", "교단별 결의 한눈에 보기"), el("p", "fine", "표를 옆으로 밀면 더 볼 수 있습니다. 빈칸은 이 자료에서 결의를 확인하지 못했다는 뜻입니다."), chTable(["단체", ...cols, "그 밖"], X.cult.map(c => { const w = el("div"); c[7].filter(r => !cols.includes(r[0])).forEach(r => { w.append(chLv(r), el("small", "", r[0] + " " + r[1])); }); return [c[1], ...cols.map(n => one(c, n)), w]; }), "mx"),
+      el("p", "fine", "'이단'은 이단으로 결의한 것, '이단성'은 이단의 요소가 있다고 본 것, '참여 금지'와 '주의'는 그보다 낮은 단계입니다."), ...chGroup(X.cult, 0, chCult),
+      ...chFull(X.full), chNote("도움이 필요하면", "혼자 따지거나 가족을 다그치기보다 다니는 교회의 목회자와 이단 상담 기관에 먼저 상의하십시오. 감금이나 폭행처럼 위험한 일이 있으면 112에 신고하십시오."));
+  }
+}
+document.querySelectorAll("#chTab button").forEach(b => b.onclick = () => { chV = b.dataset.v; $("chFind").value = ""; drawCh(); }); $("chFind").oninput = drawCh;
+
 /* 찬송가: hymn.json = [제목, 반주 영상] 645개. 가사는 싣지 않고 유튜브 영상으로 보여 줌 */
 const HSUB = [["예배", 1, 62, "송영 1 경배 8 찬양 18 주일 42 봉헌 49 예배_마침 53 아침과_저녁 58"], ["성부 하나님", 63, 79, "창조주 63 섭리 78"], ["성자 예수님", 80, 181, "예수_그리스도 80 구주_강림 97 성탄 106 주현 130 생애 134 종려주일 139 고난 143 부활 159 재림 174"], ["성령", 182, 197, "성령_강림 182 은사 196"], ["성경", 198, 206], ["교회", 207, 223, "하나님_나라 207 헌신과_봉사 211 성도의_교제 219"], ["성례", 224, 233, "세례 224 성찬 227"], ["천국", 234, 249], ["구원", 250, 289, "회개와_용서 250 거듭남 283 거룩한_생활 286"], ["그리스도인의 삶", 290, 494], ["전도와 선교", 495, 549, "전도 495 세계_선교 502 전도와_교훈 513 부르심과_영접 519 믿음과_확신 540"], ["행사와 절기", 550, 594, "새해 550 가정 555 어린이 560 젊은이 571 어버이 576 나라_사랑 580 종교개혁 585 감사절 587"], ["예식", 595, 613], ["경배와 찬양", 614, 624], ["영창과 기도송", 625, 645]];
 const HSUBS = HSUB.flatMap(([g, a, b, t]) => { const x = t ? t.split(" ") : [], l = []; for (let i = 0; i < x.length; i += 2) l.push([x[i].replace(/_/g, " "), +x[i + 1], i + 3 < x.length ? +x[i + 3] - 1 : b, 1]); return [[g, a, b], ...l]; });
@@ -2689,7 +2752,7 @@ function ccOpen(c) {
   $("ccOne").replaceChildren(btnOf("CCM 목록으로", () => { history.pushState(null, "", "#ccm"); ccHash(); }), el("h3", "", c[0]), p, by, v, msg, more); $("ccOne").hidden = false; run("", true);
 }
 $("ccFind").oninput = () => { ccN = 20; drawCc(); }; $("ccM").onclick = () => { ccN += 40; drawCc(); }; document.querySelectorAll("#ccTools button").forEach(b => b.onclick = () => { ccK = b.dataset.k; ccN = 20; drawCc(); });
-drawCc(); if (/^#ccm-/.test(location.hash)) ccHash();
+drawCc(); if (/^#ccm-/.test(location.hash)) ccHash(); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); loadCh(); } }, {rootMargin: "600px"}).observe($("church"));
 /* 참여자는 날짜, 말씀, 체크 순서로 한 흐름에. 방문자는 원래 순서 */
 function arrange(on) {
   if (document.body.classList.contains("reader") === on) return;
@@ -2933,7 +2996,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280427"; let verAt = 0;
+const BUILD = "202612280445"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
