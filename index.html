@@ -7,6 +7,15 @@
 <meta name="description" content="하루 서너 장씩 335일, 개역한글 성경 66권을 함께 읽습니다. 매일 읽은 말씀을 체크하고 진도와 연속 기록을 확인하세요.">
 
 <meta name="theme-color" content="#10130f">
+<script>
+/* 화면이 그려지기 전에 라이트, 다크를 정함 */
+(() => {
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  window.themeMode = () => { try { return localStorage.getItem("eb-theme") || "auto"; } catch { return window.themeKeep || "auto"; } };
+  window.paintTheme = () => { const m = themeMode(), t = m === "auto" ? (dark.matches ? "dark" : "light") : m; document.documentElement.dataset.theme = t; document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#10130f" : "#ffffff"; return t; };
+  paintTheme();
+})();
+</script>
 <link rel="canonical" href="https://everydaybible.net/">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -46,7 +55,8 @@ const END   = "2027-12-01";   // 마치는 날
 :root{
   color-scheme:light;
   --bg:#edf2ef; --card:#ffffff; --ink:#142b25; --soft:#4b615a; --line:#c9d6d0;
-  --green:#1c5b49; --empty:#dbe5e0; --gold:#d9a521; --red:#c02626; --late:#a34e00; --sat:#1d5fc4; --sun:#c92a2a;
+  --green:#1c5b49; --empty:#dbe5e0; --gold:#d9a521; --red:#c02626; --late:#a34e00; --sat:#1d5fc4; --sun:#bf2323;
+  --gt:#1c5b49; --inv:#fff; --field:#fff; --edge:#8fa39b; --satb:#dbe8fb; --sunb:#fbe0e0; --hl:#f6ecd0; --num:#8a6a2c; --pick:#fbf7ec; --chip:#fff3cf; --chipT:#5a4300; --err:#fbe1e1; --errT:#6e1a1a; --rim:#9db3aa;
   --serif:"Gowun Batang","Noto Serif CJK KR",serif;
   --sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
 }
@@ -62,7 +72,7 @@ button.main{background:var(--green);border-color:var(--green);color:#fff;font-we
 button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-header{background:var(--ink);color:#fff;padding:36px 0 40px}
+header{background:var(--ink);color:var(--inv);padding:36px 0 40px}
 header h1{font:700 clamp(28px,6vw,42px)/1.3 var(--serif)}
 .verse{color:#c4d6cf;margin-top:8px;font-family:var(--serif)}
 .score{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 36px;margin-top:28px}
@@ -75,8 +85,8 @@ header h1{font:700 clamp(28px,6vw,42px)/1.3 var(--serif)}
 .bar span{position:absolute;top:-5px;width:3px;height:24px;background:#fff;border-radius:2px;margin-left:-1px}
 .pace{margin-top:12px;color:#dfeae6}
 
-.note{background:#fff3cf;color:#4e3a00;padding:12px 0}
-.note.err{background:#fbe1e1;color:#6e1a1a}
+.note{background:var(--chip);color:var(--chipT);padding:12px 0}
+.note.err{background:var(--err);color:var(--errT)}
 section{padding:36px 0 0}
 .sub{color:var(--soft);margin-top:2px}
 
@@ -89,12 +99,12 @@ section{padding:36px 0 0}
 .video.v{max-width:300px;width:100%;margin:0 auto;aspect-ratio:9/16}
 .video iframe,.video .play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;border-radius:0}
 .video img{width:100%;height:100%;object-fit:cover;display:block}
-.play::after{content:"▶ 영상 보기";position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700}
+.play::after{content:"▶ 영상 보기";position:absolute;left:12px;bottom:12px;background:#142b25;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700}
 .memo{font-family:var(--serif);font-size:18px;white-space:pre-wrap;margin-top:12px}
-.link{display:inline-block;padding:10px 0;color:var(--green);font-weight:700}
+.link{display:inline-block;padding:10px 0;color:var(--gt);font-weight:700}
 form{display:grid;gap:12px;align-content:start}
 label{display:grid;gap:4px;font-weight:700}
-input,textarea{width:100%;min-height:48px;border:1px solid #8fa39b;border-radius:8px;background:#fff;padding:10px 12px;font-weight:400}
+input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-radius:8px;background:var(--field);padding:10px 12px;font-weight:400}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .main{flex:1}
 .msg{min-height:1.65em;font-weight:500}
@@ -163,8 +173,8 @@ section{scroll-margin-top:48px}
 .mbars i u{display:block;height:100%;background:var(--green)}
 .mbars em{font-style:normal;text-align:right;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#fff;padding:0 12px;font-weight:700}
-.tools button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{min-height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--field);padding:0 12px;font-weight:700}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 .list{background:var(--card);border-radius:12px;margin:12px 0 0;padding:0 16px;list-style:none}
 .list li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
@@ -173,7 +183,7 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
 .list .s .m{font-weight:400}
 .list .m{color:var(--soft);font-size:15px}
 .list .s{text-align:right;font-weight:700;font-size:15px}
-.list .s.ok{color:var(--green)}.list .s.bad{color:var(--late)}.list .s.wait{color:var(--soft);font-weight:500}
+.list .s.ok{color:var(--gt)}.list .s.bad{color:var(--late)}.list .s.wait{color:var(--soft);font-weight:500}
 .list .s{grid-column:2;grid-row:1}.list .act{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
 .list .act>*{min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--card)}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.mbars{columns:2;column-gap:40px}.mbars button{break-inside:avoid}
@@ -182,10 +192,10 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
 .card span{font:500 clamp(15px,7cqh,24px)/1.4 var(--sans);color:#ffd873}
 .card strong{font:700 clamp(22px,15cqh,46px)/1.3 var(--serif);word-break:keep-all}
 .card.long strong{font-size:clamp(19px,11cqh,34px)}
-.card.pale{background:var(--empty);color:var(--ink);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px #9db3aa}
+.card.pale{background:var(--empty);color:var(--ink);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px var(--rim)}
 .card.pale span{color:var(--soft)}
 .video .play .card{padding-bottom:62px}
-.state{margin-top:10px;font-weight:700;color:var(--soft)}.state.ok{color:var(--green)}
+.state{margin-top:10px;font-weight:700;color:var(--soft)}.state.ok{color:var(--gt)}
 .whose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:14px;font-weight:700;color:#ffd873}
 .whose button{background:none;border-color:#8fb0a5;color:#fff;min-height:44px}
 .panel{display:grid;gap:12px;align-content:start}
@@ -203,8 +213,8 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
 .people .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .sat{color:var(--sat)!important;font-weight:700}
 .sun{color:var(--sun)!important;font-weight:700}
-.grid button.sat{background:#dbe8fb}
-.grid button.sun{background:#fbe0e0}
+.grid button.sat{background:var(--satb)}
+.grid button.sun{background:var(--sunb)}
 .grid button.on.sat,.grid button.on.sun{background:var(--green);color:#fff!important}
 .grid button.on.sat{border-bottom:5px solid #8fbcff}
 .grid button.on.sun{border-bottom:5px solid #ff9d9d}
@@ -215,7 +225,7 @@ select{min-height:44px;border:1px solid #8fa39b;border-radius:8px;background:#ff
 details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
 .more{width:100%;margin-top:10px;font-weight:700}
 .seg{margin-top:14px}.seg button{flex:1;max-width:200px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
 .calnav{display:flex;gap:8px;align-items:center;margin-top:14px}
 .calnav button{min-width:44px;padding:0 14px}.calnav b{flex:1;text-align:center;font:700 19px/1.4 var(--serif)}
 .months.one{grid-template-columns:minmax(0,440px)}
@@ -223,7 +233,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 @media(max-width:799px){
  nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  nav a{min-height:56px}
- nav a[aria-current]{color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+ nav a[aria-current]{color:var(--gt);box-shadow:inset 0 3px 0 var(--green)}
  section{scroll-margin-top:0}
  body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
  header{padding:26px 0 28px}.score{margin-top:16px}
@@ -232,7 +242,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 .wk span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--empty);color:var(--soft)}
 .wk .y{background:var(--green);color:#fff;font-weight:700}.wk .n{background:none;border:2px dashed var(--late);color:var(--late)}
 .wk .t{box-shadow:0 0 0 2px var(--gold)}
-.people .fire{color:var(--late);font-weight:700}.people .full{display:inline-block;background:#fff3cf;color:#5a4300;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin-left:6px}
+.people .fire{color:var(--late);font-weight:700}.people .full{display:inline-block;background:var(--chip);color:var(--chipT);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin-left:6px}
 .mail{font-size:15px;color:var(--soft)}
 .adm main>section:not(#admin):not(#profile){display:none}.adm nav,.adm .score,.adm .bar,.adm .pace,.adm .verse,.adm #whose{display:none}
 .people .act button{white-space:nowrap}
@@ -302,14 +312,14 @@ header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
 .intro footer{padding:26px 0;background:#10130f;color:#9da196;text-align:center;border-top:1px solid #2b2f27}
 @media(max-width:799px){.intro{padding-bottom:0!important}}
 /* 로그인 뒤 화면도 같은 재질로 */
-header{background:#10130f;border-bottom:1px solid #d9b87355}
+header{background:#10130f;color:#f3f1ea;border-bottom:1px solid #d9b87355}
 header .brand{letter-spacing:.06em;color:#e9d3a0}header .brandsub{font-weight:400}
 .pct{font-weight:400}.facts b,.whose{color:#e9d3a0}
 .bar{height:6px;border-radius:0;background:#33382f}.bar i{border-radius:0;background:linear-gradient(90deg,#a9823c,#e9d3a0)}.bar span{width:2px;top:-6px;height:18px}
 main h2,.range,.month h3,.stats b,.list .r{font-weight:400}
 .day,.stats,.mbars,.list,.month,.people,.bookinfo,.video{border-radius:4px}button,input,textarea,select{border-radius:3px}
 .card{background:#12281f;box-shadow:inset 0 0 0 8px #12281f,inset 0 0 0 9px #d9b87380}.card span{color:#e9d3a0}.card strong{font-weight:400}
-.card.pale{background:var(--empty);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px #9db3aa}.card.pale span{color:var(--soft)}
+.card.pale{background:var(--empty);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px var(--rim)}.card.pale span{color:var(--soft)}
 /* 맨 위 고정 줄: 로그인, 로그아웃 */
 #top{position:sticky;top:0;z-index:9;background:#10130f;color:#f3f1ea;border-bottom:1px solid #d9b87355}
 #top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
@@ -334,7 +344,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .rhead span{display:flex;gap:6px;flex:none}.rhead span button{width:48px;padding:0}
 .vs{list-style:none;margin:16px 0 0;padding:0;font:400 var(--fs,20px)/1.95 var(--serif);max-width:38em}
 .vs li{display:grid;grid-template-columns:1.75em 1fr;margin-bottom:.35em}
-.vs b{font:500 .68em/2.85 var(--sans);color:#8a6a2c;white-space:nowrap}
+.vs b{font:500 .68em/2.85 var(--sans);color:var(--num);white-space:nowrap}
 .rgo{display:flex;gap:8px;margin-top:26px}.rgo button{flex:1;min-height:52px}
 .src{color:var(--soft);font-size:14px;margin-top:18px}
 .gae{padding:26px 0 4px}.gae p{max-width:34em;color:var(--soft)}
@@ -344,7 +354,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .tts{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px -20px 0;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
 .tts .main{flex:1 1 90px;padding:0 10px;min-height:50px;max-width:260px}.tts select{min-width:0;flex:0 1 auto;max-width:150px;padding:0 6px}
 .tts p{flex-basis:100%;font-size:15px;color:var(--soft)}.tts p:empty{display:none}
-.vs li{cursor:pointer;border-radius:3px;scroll-margin:190px 0 200px}.vs li.now{background:#f6ecd0;box-shadow:0 0 0 6px #f6ecd0}
+.vs li{cursor:pointer;border-radius:3px;scroll-margin:190px 0 200px}.vs li.now{background:var(--hl);box-shadow:0 0 0 6px var(--hl)}
 @media(max-width:799px){.tts{bottom:calc(57px + env(safe-area-inset-bottom))}}
 @media(min-width:800px){.tts{margin:26px -40px 0;padding:14px 40px;justify-content:center}}
 /* 내 정보 */
@@ -353,7 +363,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .pshow,.pacc{display:grid;gap:2px}.pshow{background:#10130f;border-radius:4px;padding:14px 16px}.pshow .fine{color:#b9bcb1}.pshow b{color:#e9d3a0;font:700 18px/1.5 var(--sans)}
 .pacc{border-top:1px solid var(--line);padding-top:16px}
 .opts{display:grid;gap:8px}.opt{display:grid;gap:2px;text-align:left;padding:14px 16px;height:auto}.opt b{font-size:17px}.opt span{color:var(--soft);font-size:15px;white-space:normal}
-.opt[aria-pressed=true]{border-color:#a9823c;box-shadow:inset 0 0 0 1px #a9823c;background:#fbf7ec}
+.opt[aria-pressed=true]{border-color:#a9823c;box-shadow:inset 0 0 0 1px #a9823c;background:var(--pick)}
 .owhen{font-weight:700}.oprev{list-style:none;margin:0;padding:0}.oprev li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.oprev span{color:var(--soft)}.oprev b{font:400 17px/1.6 var(--serif)}
 .parts li{grid-template-columns:1fr auto}.parts span{font-size:15px}
 @media(min-width:800px){.pgrid{grid-template-columns:1fr 1.15fr;gap:20px}.pbox{padding:28px}}
@@ -362,6 +372,52 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 .iord{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
 #intro .iord button{background:none;border-color:#4a5044;color:#d9dbd2;padding:0 16px}#intro .iord button[aria-pressed=true]{border-color:var(--g);color:var(--gs)}
 #admin .tools input{flex:1 1 200px;min-width:0;width:auto;min-height:44px}
+/* 다크 모드 */
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#0f1512;--card:#1a221e;--ink:#eceee7;--soft:#aebab3;--line:#35413b;--green:#2b7560;--empty:#2b3631;--red:#ff9a90;--late:#f0a860;--sat:#93bdff;--sun:#ffa3a3;
+  --gt:#7fcdb2;--inv:#15170f;--field:#121915;--edge:#6d7d75;--satb:#22314a;--sunb:#482a2b;--hl:#40371d;--num:#d1ac62;--pick:#2a2a1c;--chip:#40361a;--chipT:#f3dfa4;--err:#4a2423;--errT:#ffd0ca;--rim:#5d6f66}
+[data-theme=dark] .paper{background:#171c18;color:#eceee7}
+[data-theme=dark] .how article p,[data-theme=dark] .how article .eg,[data-theme=dark] .ask details p{color:#b4bbb0}
+[data-theme=dark] .ask details{border-color:#3a4239}
+[data-theme=dark] .how .wk span{color:#b4bbb0;box-shadow:inset 0 0 0 1px #59625a}[data-theme=dark] .how .wk .y{color:#e9d3a0;box-shadow:inset 0 0 0 3px #12281f,inset 0 0 0 4px #d9b87399}[data-theme=dark] .how .wk .t{box-shadow:inset 0 0 0 1px #d9b873}
+[data-theme=dark] .chs button[aria-pressed=true],[data-theme=dark] .gae a{background:#e9d3a0;border-color:#e9d3a0;color:#15170f}
+[data-theme=dark] .pshow{background:#0d110e}
+/* 라이트 모드: 어둡던 띠를 밝게 */
+[data-theme=light] #top{background:#fff;color:#171a15;border-bottom-color:#d5d9ce}
+[data-theme=light] #top .mark{color:#12281f}
+[data-theme=light] #top .startM{color:#a3231d}
+[data-theme=light] #tIn{background:#12281f;border-color:#12281f;color:#fff}[data-theme=light] #tIn:hover{background:#1c5b49}
+[data-theme=light] #signout{border-color:#12281f;color:#12281f}[data-theme=light] #signout:hover{background:#12281f;color:#fff}
+[data-theme=light] #tMe,[data-theme=light] #top #tDark{border-color:#a7b0a6;color:#171a15}
+[data-theme=light] header{background:#fbfbf8;color:#171a15;border-bottom-color:#d5d9ce}
+[data-theme=light] header .brand,[data-theme=light] .facts b,[data-theme=light] .whose{color:#77561a}
+[data-theme=light] .verse,[data-theme=light] .pace{color:#4b554c}
+[data-theme=light] .bar{background:#dde1d6}[data-theme=light] .bar i{background:linear-gradient(90deg,#a9823c,#c79f51)}[data-theme=light] .bar span{background:#171a15}
+[data-theme=light] .whose button{border-color:#a7b0a6;color:#171a15}
+[data-theme=light] .plan{background:#fff;color:#171a15}[data-theme=light] .plan .dt{color:#77561a}
+[data-theme=light] .plan .hint,[data-theme=light] .rule em{color:#5e655b}[data-theme=light] .rule svg{filter:brightness(.62)}
+[data-theme=light] #intro .iord button{border-color:#a7b0a6;color:#3d443b}[data-theme=light] #intro .iord button[aria-pressed=true]{border-color:#12281f;background:#12281f;color:#e9d3a0}
+[data-theme=light] .intro footer{background:#f4f5f1;color:#5e655b;border-top-color:#d5d9ce}
+@media(max-width:799px){
+ [data-theme=light] .hero,[data-theme=light] .end{background:#f4f5f1;color:#171a15}
+ [data-theme=light] .hero .shot::after,[data-theme=light] .end .shot::after{display:none}
+ [data-theme=light] .hero .copy{margin-top:30px}
+ [data-theme=light] .about,[data-theme=light] .end p{color:#565b52}
+ [data-theme=light] #intro .plain{color:#171a15;text-decoration-color:#77561a}
+ [data-theme=light] #intro .gold{background:#12281f;border-color:#12281f;color:#fff}
+ [data-theme=light] #intro .msg{color:#a3231d}
+}
+#top #tDark{width:44px;padding:0;display:grid;place-items:center;background:none;border:1px solid #6f7567;color:#f3f1ea}#tDark svg{width:21px;height:21px}
+#tDark .i-sun,[data-theme=dark] #tDark .i-moon{display:none}[data-theme=dark] #tDark .i-sun{display:block}
+@media(max-width:560px){#top .wrap{gap:6px}#top button{padding:0 11px}#top .mark{line-height:1.25;white-space:normal;letter-spacing:.07em;font-size:15px}}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.themes button{flex:1 1 90px}.themes button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
+/* 목소리 고르기 */
+#ttsV{min-width:0;flex:0 1 auto;max-width:170px;min-height:44px;padding:0 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ttsBox{flex-basis:100%;max-height:min(46vh,380px);overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+#ttsBox .fine{margin:0 0 10px}#ttsList{display:grid;gap:8px}
+@media(min-width:800px){#ttsList{grid-template-columns:1fr 1fr}}
+#ttsBox .opt b i{font:500 14px/1 var(--sans);font-style:normal;color:var(--soft);margin-left:8px}
+#ttsBox ul{margin:0 0 8px;padding-left:20px;font-size:15px}#ttsBox li{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -369,6 +425,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 <div id="top"><div class="wrap">
   <a href="./" class="mark">EVERYDAY BIBLE</a>
   <span id="tWho" hidden></span>
+  <button id="tDark" type="button"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></svg></button>
   <button id="tMe" hidden>내 정보</button>
   <button id="signout" hidden>로그아웃</button>
   <button class="startB" id="tIn" disabled>Google 로그인</button>
@@ -521,8 +578,19 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
         <button id="ttsGo" class="main">말씀 듣기</button>
         <button id="ttsRe" hidden>처음부터</button>
         <select id="ttsRate" aria-label="읽는 속도"><option value="0.8">0.8배</option><option value="1">1배</option><option value="1.2">1.2배</option><option value="1.5">1.5배</option></select>
-        <select id="ttsVoice" aria-label="목소리" hidden></select>
+        <button id="ttsV" type="button" aria-expanded="false" aria-controls="ttsBox">목소리</button>
         <p id="ttsMsg" role="status"></p>
+        <div id="ttsBox" hidden>
+          <p class="fine">누르면 그 목소리로 바뀌고 바로 들어볼 수 있습니다.</p>
+          <div id="ttsList" role="group" aria-label="목소리"></div>
+          <details><summary>목소리를 더 추가하려면</summary>
+            <p class="fine">기기에 한국어 음성을 받으면 이 목록에 나타납니다. 메뉴 이름은 기기마다 조금 다를 수 있습니다.</p>
+            <ul>
+              <li><b>PC</b>: 마이크로소프트 엣지로 열면 자연스러운 남자 목소리 인준과 현수가 바로 나옵니다.</li>
+              <li><b>아이폰</b>: 설정의 손쉬운 사용에서 읽어주기 음성, 한국어 순서로 들어가 민수를 받습니다.</li>
+              <li><b>안드로이드</b>: 설정에서 '텍스트 음성 변환'을 찾아 Google 음성 엔진을 고르고, 한국어 음성 데이터를 받습니다.</li>
+            </ul></details>
+        </div>
       </div>
       <div class="rgo"><button id="rPrev">이전 장</button><button class="main" id="rNext"></button></div>
       <p class="src" id="rSrc"></p>
@@ -563,7 +631,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 
   <section id="cal">
     <h2>날짜별 기록</h2>
-    <div class="key"><span><i style="background:var(--green)"></i>읽음</span><span><i style="border:2px dashed var(--late)"></i>미등록</span><span><i style="border:3px solid var(--gold)"></i>오늘</span><span><i style="background:#dbe8fb;border-bottom:4px solid var(--sat)"></i>토요일</span><span><i style="background:#fbe0e0;border-bottom:4px solid var(--sun)"></i>일요일</span></div>
+    <div class="key"><span><i style="background:var(--green)"></i>읽음</span><span><i style="border:2px dashed var(--late)"></i>미등록</span><span><i style="border:3px solid var(--gold)"></i>오늘</span><span><i style="background:var(--satb);border-bottom:4px solid var(--sat)"></i>토요일</span><span><i style="background:var(--sunb);border-bottom:4px solid var(--sun)"></i>일요일</span></div>
     <div class="calnav"><button id="cPrev" aria-label="이전 달">‹</button><b id="cName" role="status"></b><button id="cNext" aria-label="다음 달">›</button><button id="cAll"></button></div>
     <div class="months" id="months"></div>
   </section>
@@ -576,6 +644,7 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 
   <section id="profile" hidden>
     <div class="ptop"><h2>내 정보</h2><button id="pBack">기록으로 돌아가기</button></div>
+    <div class="pbox" style="margin-top:16px"><h3>화면 모드</h3><div class="themes" role="group" aria-label="화면 모드"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button><button type="button" data-t="auto">기기 설정 따름</button></div></div>
     <div class="pgrid">
       <form id="pForm" class="pbox panel">
         <h3>이름과 기록 제목</h3>
@@ -1131,7 +1200,7 @@ function drawAll() {
     const wait = !rec[today] && byDate[today] ? byDate[today].b - byDate[today].a : 0;
     p = diff > 0 ? `계획보다 ${num(diff)}장 앞서 있습니다.` : diff === 0 ? "계획대로 읽고 있습니다."
       : diff + wait === 0 ? "어제까지 계획대로 읽었습니다. 오늘 분량이 남아 있습니다." : `오늘까지의 계획보다 ${num(-diff)}장 남아 있습니다.`;
-    p += ` 흰 선은 오늘까지의 계획이고, 마치는 날까지 ${left}일 남았습니다.`;
+    p += ` 세로선은 오늘까지의 계획이고, 마치는 날까지 ${left}일 남았습니다.`;
   }
   $("pace").textContent = p;
 
@@ -1423,7 +1492,7 @@ async function turnTo(i, top) {
 }
 /* 개역한글 읽어주기: 기기의 한국어 음성으로 한 절씩 읽고, 읽는 절을 표시 */
 const synth = window.speechSynthesis, canTalk = !!synth && "SpeechSynthesisUtterance" in window;
-let lines = [], talking = false, at = 0, turnNo = 0, held = null, awake = null, rate = ["0.8", "1", "1.2", "1.5"].includes(get("eb-rate")) ? get("eb-rate") : "1";
+let voiceId = get("eb-voice"), lines = [], talking = false, at = 0, turnNo = 0, held = null, awake = null, rate = ["0.8", "1", "1.2", "1.5"].includes(get("eb-rate")) ? get("eb-rate") : "1";
 const tmsg = t => { $("ttsMsg").textContent = t; };
 const voices = () => canTalk ? synth.getVoices().filter(v => /^ko/i.test(v.lang)) : [];
 /* 긴 절은 도중에 끊기는 기기가 있어 띄어쓰기에서 나눠 읽음 */
@@ -1446,12 +1515,12 @@ function hush(keep) {
 async function stayAwake() { try { const w = await navigator.wakeLock.request("screen"); if (talking && !awake) awake = w; else w.release(); } catch {} }
 function talk(from) {
   hush(true); const no = turnNo, chs = chapsOf(byDate[sel]); talking = true; at = from; tmsg(""); keys(); stayAwake();
-  const voice = voices().find(v => v.voiceURI === get("eb-voice"));
+  const pick = chosen();
   const say1 = (list, then) => {
     if (no !== turnNo) return;
     if (!list.length) return then();
     const u = held = new SpeechSynthesisUtterance(list[0]);
-    u.lang = "ko-KR"; u.rate = +rate; if (voice) u.voice = voice;
+    u.lang = "ko-KR"; u.rate = +rate; if (pick) { u.voice = pick.v; u.pitch = pick.pitch; }
     u.onend = () => say1(list.slice(1), then);
     u.onerror = e => { if (no !== turnNo) return; hush(true); tmsg(e.error === "interrupted" || e.error === "canceled" ? "" : "이 기기에서 소리를 내지 못했습니다. 한국어 음성이 설치되어 있는지 확인해 주세요."); };
     synth.speak(u);
@@ -1478,12 +1547,59 @@ $("ttsGo").onclick = () => {
 };
 $("ttsRe").onclick = () => talk(0);
 $("ttsRate").value = rate; $("ttsRate").onchange = e => { rate = e.target.value; set("eb-rate", rate); if (talking) talk(at); };
-function drawVoices() {
-  const v = voices(); $("ttsVoice").hidden = v.length < 2;
-  $("ttsVoice").replaceChildren(...v.map((x, i) => { const o = el("option", "", `목소리 ${i + 1}`); o.value = x.voiceURI; return o; }));
-  const want = v.find(x => x.voiceURI === get("eb-voice")) || v.find(x => x.default) || v[0]; if (want) $("ttsVoice").value = want.voiceURI;
+/* 알려진 한국어 음성: [찾을 이름, 보일 이름, 성별, 분위기] */
+const VOICES = [
+  [/hyunsu/i, "현수", "남자", "젊고 부드러운 톤. 옆에서 이야기해 주는 분위기"],
+  [/injoon/i, "인준", "남자", "차분하고 묵직한 톤. 뉴스나 다큐 해설 분위기"],
+  [/sun-?hi/i, "선히", "여자", "밝고 또렷한 톤. 아나운서가 읽는 분위기"],
+  [/heami/i, "해미", "여자", "또박또박 끊어 읽는 톤. 기계 음성 느낌이 조금 있음"],
+  [/minsu|민수/i, "민수", "남자", "담백하고 차분한 톤. 조용히 낭독하는 분위기"],
+  [/yuna|유나/i, "유나", "여자", "맑고 단정한 톤. 친절한 안내 분위기"],
+  [/jian|지안/i, "지안", "여자", "부드럽고 편안한 톤. 책을 읽어주는 분위기"],
+  [/suhyun|수현/i, "수현", "여자", "차분하고 고른 톤. 조용히 낭독하는 분위기"],
+  [/sora|소라/i, "소라", "여자", "산뜻하고 가벼운 톤. 일상 대화 분위기"],
+  [/eddy|에디/i, "에디", "남자", "가볍고 젊은 톤. 기계 음성 느낌이 있음"],
+  [/reed|리드/i, "리드", "남자", "중간 높이의 고른 톤. 기계 음성 느낌이 있음"],
+  [/rocko|로코/i, "로코", "남자", "굵고 낮은 톤. 기계 음성 느낌이 있음"],
+  [/grandpa|할아버지/i, "할아버지", "남자", "나이 든 어르신 톤. 기계 음성 느낌이 있음"],
+  [/grandma|할머니/i, "할머니", "여자", "나이 든 어르신 톤. 기계 음성 느낌이 있음"],
+  [/flo\b|플로/i, "플로", "여자", "밝고 가벼운 톤. 기계 음성 느낌이 있음"],
+  [/sandy|샌디/i, "샌디", "여자", "높고 산뜻한 톤. 기계 음성 느낌이 있음"],
+  [/shelley|셸리|쉘리/i, "셸리", "여자", "중간 높이의 고른 톤. 기계 음성 느낌이 있음"],
+  [/-x-koc|한국어 3/i, "구글 남자 1", "남자", "차분하고 또렷한 톤. 안내 해설 분위기"],
+  [/-x-kod|한국어 4/i, "구글 남자 2", "남자", "낮고 묵직한 톤. 천천히 낭독하는 분위기"],
+  [/-x-kob|ko-kr-language|한국어 2/i, "구글 여자 1", "여자", "부드럽고 단정한 톤. 친절한 안내 분위기"],
+  [/-x-ism|한국어 1/i, "구글 여자 2", "여자", "밝고 또렷한 톤. 소식을 전하는 분위기"],
+  [/google 한국의/i, "구글 여자", "여자", "또박또박 고른 톤. 안내 방송 분위기"]
+];
+/* 남자 음성이 없는 기기에는 기본 음성의 높이를 낮춘 목소리를 함께 보여줌 */
+function choices() {
+  const seen = {}, out = voices().slice().sort((a, b) => b.localService - a.localService).map(v => {
+    const k = VOICES.find(x => x[0].test(v.name + " " + v.voiceURI)), hi = /premium|enhanced|프리미엄|고급|향상/i.test(v.name + v.voiceURI);
+    return {id: v.voiceURI, v, pitch: 1, name: (k ? k[1] : "기기 기본 음성") + (hi ? " 고음질" : ""), sex: k ? k[2] : "", tone: k ? k[3] : "이 기기에 들어 있는 한국어 음성. 눌러서 들어보세요"};
+  }).filter(x => { if (x.sex && seen[x.name]) return false; const n = seen[x.name] = (seen[x.name] || 0) + 1; if (n > 1) x.name += " " + n; return true; });
+  if (out.length && !out.some(x => x.sex === "남자")) {
+    const base = out.find(x => x.v.default) || out[0];
+    out.push({id: base.id + "|low", v: base.v, pitch: .55, name: "낮은 남자 톤", sex: "남자 느낌", tone: `${base.name}의 음 높이를 낮춰 굵게 만든 목소리. 묵직하지만 조금 기계 같을 수 있음`});
+  }
+  return out.sort((a, b) => /^남/.test(b.sex) - /^남/.test(a.sex));
 }
-$("ttsVoice").onchange = e => { set("eb-voice", e.target.value); if (talking) talk(at); };
+const chosen = () => { const c = choices(); return c.find(x => x.id === voiceId) || c.find(x => x.v.default && x.pitch === 1) || c.find(x => x.pitch === 1); };
+function drawVoices() {
+  const now = chosen(); $("ttsV").textContent = now ? now.name : "목소리";
+  const top = $("ttsBox").scrollTop;
+  $("ttsList").replaceChildren(...choices().map(x => {
+    const b = el("button", "opt"), t = el("b", "", x.name); b.type = "button"; if (x.sex) t.append(el("i", "", x.sex)); b.append(t, el("span", "", x.tone)); b.setAttribute("aria-pressed", now.id === x.id);
+    b.onclick = () => { voiceId = x.id; set("eb-voice", x.id); const f = [...$("ttsList").children].indexOf(b); drawVoices(); $("ttsList").children[f].focus({preventScroll: true}); if (talking) talk(at); else sample(); };
+    return b;
+  }), ...(now ? [] : [el("p", "fine", "이 기기에서 한국어 음성을 찾지 못했습니다.")]));
+  $("ttsBox").scrollTop = top;
+}
+function sample() {
+  hush(true); const x = chosen(); if (!x) return;
+  const u = held = new SpeechSynthesisUtterance("태초에 하나님이 천지를 창조하시니라"); u.lang = "ko-KR"; u.rate = +rate; u.voice = x.v; u.pitch = x.pitch; synth.speak(u);
+}
+$("ttsV").onclick = () => { const open = $("ttsBox").hidden; $("ttsBox").hidden = !open; $("ttsV").setAttribute("aria-expanded", open); };
 if (canTalk) { drawVoices(); if (synth.addEventListener) synth.addEventListener("voiceschanged", drawVoices); addEventListener("pagehide", () => hush(true)); }
 document.querySelectorAll(".vers button").forEach(b => b.onclick = () => { ver = b.dataset.v; set("eb-ver", ver); $("rBody").dataset.key = ""; drawRead(); });
 const size = n => { fs = Math.min(34, Math.max(16, fs + n)); set("eb-fs", fs); $("rBody").style.setProperty("--fs", fs + "px"); $("fsM").disabled = fs <= 16; $("fsP").disabled = fs >= 34; };
@@ -1493,6 +1609,18 @@ $("rNext").onclick = () => {
   if (rAt < chapsOf(byDate[sel]).length - 1) return turnTo(rAt + 1, true);
   $("today").scrollIntoView(); $("form").requestSubmit();
 };
+
+/* 라이트, 다크 */
+function drawTheme() {
+  const t = paintTheme(); $("tDark").setAttribute("aria-label", t === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기"); $("tDark").title = t === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기";
+  document.querySelectorAll(".themes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === themeMode()));
+}
+const setTheme = m => { window.themeKeep = m; set("eb-theme", m); drawTheme(); };
+$("tDark").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+document.querySelectorAll(".themes button").forEach(b => b.onclick = () => setTheme(b.dataset.t));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawTheme);
+addEventListener("storage", e => { if (e.key === "eb-theme") drawTheme(); });
+drawTheme();
 
 /* 시작 */
 $("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
