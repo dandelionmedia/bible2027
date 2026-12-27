@@ -407,11 +407,14 @@ header{padding-top:28px}#join{scroll-margin-top:132px}
 @media(max-width:560px){#top .wrap{gap:6px}#top button{padding:0 11px}#top .mark{line-height:1.12;white-space:normal;letter-spacing:.05em;font-size:21px;padding:10px 0}}
 .themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.themes button{flex:1 1 90px}.themes button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
 /* 로그인한 참여자: 오늘 말씀이 먼저 */
-.reader:not(.adm) header{padding:14px 0 16px}
+.reader:not(.adm) header{padding:24px 0 26px}
 .reader:not(.adm) header .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px}
-.reader:not(.adm) header h1,.reader .verse,.reader .facts{display:none}
-.reader .whose{margin:0}.reader .score{margin:0}.reader .pct{font-size:30px}
-.reader .bar{grid-column:1/-1;margin-top:12px}.reader .pace{grid-column:1/-1;font-size:15px;margin-top:10px}
+.reader:not(.adm) header h1,.reader .verse{display:none}
+.reader:not(.adm) header .score{display:contents}.reader .whose{margin:0;font-size:22px;line-height:1.4}.reader:not(.adm) .pct{font-size:46px;line-height:1.1;grid-column:2;grid-row:1;justify-self:end}.reader:not(.adm) .bar span{top:-5px;height:22px}
+.reader:not(.adm) .bar{grid-column:1/-1;grid-row:2;margin-top:16px;height:12px}.reader:not(.adm) .pace{grid-column:1/-1;grid-row:3;font-size:17px;font-weight:700;margin-top:14px}
+.reader:not(.adm) .facts{display:none}
+@media(min-width:800px){.reader:not(.adm) header{padding:32px 0 34px}.reader .whose{font-size:28px}.reader:not(.adm) .pct{font-size:64px}.reader:not(.adm) .bar{height:14px;margin-top:20px}.reader:not(.adm) .bar span{top:-6px;height:26px}.reader:not(.adm) .pace{font-size:19px;grid-column:1;margin-top:18px}.reader:not(.adm) .facts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px;grid-column:2;grid-row:3;font-size:17px;margin-top:18px}}
+nav a:focus-visible{outline-offset:-3px}
 .reader #rH,.reader #rSub{display:none}
 .reader #read{padding-top:22px}.reader #read>.dayhead{background:none}
 body:not(.reader) #fLine{display:none}
