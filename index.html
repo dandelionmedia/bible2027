@@ -238,7 +238,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 .wk .t{box-shadow:0 0 0 2px var(--gold)}
 .people .fire{color:var(--late);font-weight:700}.people .full{display:inline-block;background:var(--chip);color:var(--chipT);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin-left:6px}
 .mail{font-size:15px;color:var(--soft)}
-.adm main>section:not(#admin):not(#profile):not(#my){display:none}.adm nav,.adm .score,.adm .bar,.adm .pace,.adm .verse,.adm #whose{display:none}
+.adm main>section:not(#admin):not(#profile):not(#my){display:none}body.adm:not(.pg) nav,.adm .score,.adm .bar,.adm .pace,.adm .verse,.adm #whose{display:none}
 .people .act button{white-space:nowrap}
 @media(max-width:799px){.people li{grid-template-columns:minmax(0,1fr)}.people .act{justify-content:flex-start;margin-top:4px}}
 .brand{font:400 clamp(28px,6vw,42px)/1.2 "Marcellus",var(--serif);color:#ecc96f;letter-spacing:.02em}
@@ -462,7 +462,10 @@ body:not(.reader) #fLine{display:none}
 /* 참여자는 메뉴마다 그 내용만 */
 .reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv{display:none}
 .reader main{min-height:60vh}
-.reader nav a[aria-current]{color:var(--gt);box-shadow:inset 0 -3px 0 var(--green)}
+nav{background:#fff;border-bottom:2px solid #12281f;box-shadow:0 3px 10px #0000000f}nav .wrap{gap:6px;padding-top:7px;padding-bottom:7px}nav a{font-size:19px;letter-spacing:-.01em;border-radius:4px;color:#171a15}nav a:hover{background:#e6ece8}
+nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{background:#26312b;border-bottom-color:#d9b873}[data-theme=dark] nav a{color:#fff}[data-theme=dark] nav a:hover{background:#37453d}[data-theme=dark] nav a[aria-current]{background:#d9b873;color:#15170f}
+@media(max-width:799px){nav .wrap{gap:3px;padding:5px 8px}nav a{font-size:17px;min-height:42px}section{scroll-margin-top:122px}}@media(max-width:345px){nav a{font-size:15px}#myTab{gap:4px}#myTab button{font-size:14px;padding:0 2px}}@media(min-width:800px){section{scroll-margin-top:134px}}
+.rgoB{border:0;background:none;padding:0;min-height:0;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-decoration-thickness:1px;text-underline-offset:5px;padding:4px 0}.rgoB::after{content:"›";margin-left:8px;color:var(--gt);display:inline-block}.rgoB:hover{color:var(--gt)}
 .tip{background:#d9b873;color:#15170f;padding:10px 0;position:relative;z-index:8}.tip .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tip p{flex:1 1 180px;font-weight:700;line-height:1.5}.tip button{background:#15170f;color:#fff;border-color:#15170f;font-weight:700}
 #newday{background:var(--chip);color:var(--chipT);padding:10px 0}#newday .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#newday p{flex:1 1 160px}#newday button{background:none;border-color:currentColor;font-weight:700}.adm #newday{display:none}
 #resume{display:block;width:100%;max-width:38em;margin:14px auto 0;font-weight:700;color:var(--gt);border-color:currentColor}
@@ -476,7 +479,7 @@ body:not(.reader) #fLine{display:none}
 @media(max-width:345px){#top .mark{font-size:18px}.reader #top button{padding:0 6px;font-size:13px}.reader.own #top button{padding:0 4px;font-size:12px}.reader.own #top .wrap{gap:3px}.reader.own #top .mark{letter-spacing:-.02em}}
 @media(min-width:561px) and (max-width:860px){.reader #top .wrap{gap:8px}.reader #top button{padding:0 12px}.own #toAdmin .lg{display:none}.own #toAdmin .sm{display:inline}.own #tWho{display:none}}
 [data-theme=light] #top #tMe.on,[data-theme=light] #top #tMy.on{background:#12281f;border-color:#12281f;color:#fff}
-#thx{width:100%;margin-top:-6px}#tCardBox{margin-top:20px;gap:8px}#tCardBox select{min-height:44px}.tpick{max-height:180px;overflow:auto;border:1px solid var(--line);padding:4px 12px;margin:8px 0}.tpick .check{padding:8px 0;font-weight:400;font-size:15px}#myMap{margin-top:22px;display:grid;gap:5px}#myMap div{display:grid;grid-template-columns:34px repeat(31,1fr);gap:2px;align-items:center}#myMap b{font:500 13px/1 var(--sans);color:var(--soft)}#myMap i,#myKey i{background:var(--empty);aspect-ratio:1;border-radius:2px}#myMap i.on,#myKey i.on{background:var(--gt)}#myMap i.no,#myKey i.no{background:none;box-shadow:inset 0 0 0 1.5px var(--late)}#myMap i.now{outline:2px solid var(--ink);outline-offset:1px}#myKey{margin:10px 0 0}#myKey i{display:inline-block;width:12px;margin:0 6px 0 0;vertical-align:-1px}#myKey i+i,#myKey i:not(:first-child){margin-left:12px}#myTab{display:flex;gap:6px;margin-top:28px}#myTab button{flex:1 1 0;padding:0 4px;font-weight:700}#myTab button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#my [data-p]>.sub{margin-top:16px}#my [data-p]>.pbox{margin-top:14px}@media(min-width:800px){#myMap{gap:6px}#myMap div{grid-template-columns:44px repeat(31,1fr);gap:4px}#myMap{max-width:760px}}#my .myL li{grid-template-columns:1fr}.myL .t{margin:8px 0 0;font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.myL textarea{width:100%;margin-top:10px}.myL .act{justify-content:flex-start!important;flex-wrap:wrap;margin-top:10px!important;gap:8px!important}
+#thx{width:100%;margin-top:-6px}#tCardBox{margin-top:20px;gap:8px}#tCardBox select{min-height:44px}.tpick{max-height:180px;overflow:auto;border:1px solid var(--line);padding:4px 12px;margin:8px 0}.tpick .check{padding:8px 0;font-weight:400;font-size:15px}#myMap{margin-top:22px;display:grid;gap:0}#myMap button:hover{background:var(--card)}#myMap button:hover b{color:var(--ink)}#myMs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}#myMs button{display:grid;gap:1px;padding:7px 2px;line-height:1.3}#myMs span{font-size:13px;color:var(--soft)}#myMs button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#myMs button[aria-pressed=true] span{color:inherit}#myMh{font:400 22px/1.5 var(--serif);margin-top:24px}@media(min-width:800px){#myMs{grid-template-columns:repeat(12,1fr)}}#myMap button{min-height:0;padding:4px 0;margin:-1px 0;border:0;background:none;display:grid;grid-template-columns:34px repeat(31,minmax(0,1fr));gap:2px;align-items:center}#myMap b{font:500 13px/1 var(--sans);color:var(--soft)}#myMap i,#myKey i{background:var(--empty);aspect-ratio:1;border-radius:2px}#myMap i.on,#myKey i.on{background:var(--gt)}#myMap i.no,#myKey i.no{background:none;box-shadow:inset 0 0 0 1.5px var(--late)}#myMap i.now{outline:2px solid var(--ink);outline-offset:1px}#myKey{margin:10px 0 0}#myKey i{display:inline-block;width:12px;margin:0 6px 0 0;vertical-align:-1px}#myKey i+i,#myKey i:not(:first-child){margin-left:12px}#myTab{display:flex;gap:6px;margin-top:28px}#myTab{scroll-margin-top:130px}#myTab button{flex:1 1 auto;min-width:0;padding:0 4px;white-space:nowrap;font-weight:700}#myTab button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#my [data-p]>.sub{margin-top:16px}#my [data-p]>.pbox{margin-top:14px}@media(min-width:800px){#myMap button{grid-template-columns:44px repeat(31,1fr);gap:4px}#myMap{max-width:760px}}#my .myL li{grid-template-columns:1fr}.myL .t{margin:8px 0 0;font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.myL textarea{width:100%;margin-top:10px}.myL .act{justify-content:flex-start!important;flex-wrap:wrap;margin-top:10px!important;gap:8px!important}
 /* 목소리 고르기 */
 #ttsV{min-width:0;flex:0 1 auto;max-width:170px;min-height:44px;padding:0 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ttsBox{flex-basis:100%;max-height:min(46vh,380px);overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
@@ -485,6 +488,7 @@ body:not(.reader) #fLine{display:none}
 #ttsBox .opt b i{font:500 14px/1 var(--sans);font-style:normal;color:var(--soft);margin-left:8px}
 #ttsBox ul{margin:0 0 8px;padding-left:20px;font-size:15px}#ttsBox li{margin-bottom:8px}
 @media(max-width:560px){.fDark{padding:8px 0 12px}.fTop{gap:10px;min-height:40px}.fTop img{width:104px}.fTop a{font-size:12.5px}.fDark .wrap{gap:0 8px}.fBr summary{font-size:11px;letter-spacing:.06em;gap:6px;min-height:40px}.fTx{font-size:12px;line-height:1.6;padding:7px 0 0;margin-top:0;letter-spacing:-.02em}.fTx .cp{padding-right:58px}.fTx p+p{margin-top:3px}.fNote{padding-top:12px;padding-bottom:12px;font-size:12.5px;letter-spacing:-.03em}.fTx span::before{display:none}.fTx span,.fTx b{margin-right:5px;white-space:nowrap}.fTop a{white-space:nowrap}.fBr summary{white-space:nowrap}}
+@media(max-width:345px){.fTop{gap:6px}.fTop img{width:84px}.fTop a{font-size:11.5px}.fBr summary{font-size:10px;letter-spacing:0;gap:4px}}
 </style>
 </head>
 <body>
@@ -751,10 +755,11 @@ body:not(.reader) #fLine{display:none}
     <div class="ptop"><h2>마이페이지</h2><button id="myBack">기록으로 돌아가기</button></div>
     <p class="sub" id="myT"></p>
     <div class="stats" id="myS"></div>
-    <div id="myMap" role="img"></div>
+    <div id="myMap"></div>
     <p class="fine" id="myKey"><i class="on"></i>읽은 날 <i class="no"></i>못 읽은 날 <i></i>남은 날</p>
-    <div class="seg" id="myTab" role="group" aria-label="모아 보기"><button type="button" data-k="read"></button><button type="button" data-k="verse"></button><button type="button" data-k="thx"></button></div>
+    <div class="seg" id="myTab" role="group" aria-label="모아 보기"><button type="button" data-k="mon"></button><button type="button" data-k="read"></button><button type="button" data-k="verse"></button><button type="button" data-k="thx"></button></div>
     <p class="msg" id="myMsg" role="status"></p>
+    <div data-p="mon"><p class="sub">달을 고르고 성경 말씀을 누르면 그 본문으로 이동합니다.</p><div id="myMs" role="group" aria-label="달 고르기"></div><h3 id="myMh" role="status"></h3><ul class="list" id="myML"></ul></div>
     <div data-p="read"><p class="sub" id="myRT"></p><ul class="list myL" id="myR"></ul><button class="more" id="myRM" hidden></button></div>
     <div data-p="verse" id="saved"><p class="sub" id="savedT"></p><ul class="list" id="savedL"></ul><button class="more" id="savedM" hidden></button></div>
     <div data-p="thx">
@@ -1287,7 +1292,7 @@ function drawPanel() {
   $("form").hidden = !edit;
   $("join").hidden = !joining;
   if (joining && member && !$("nick").value) { $("nick").value = member.name; $("pub").checked = member.public; }
-  $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; $("my").hidden = page !== "my"; $("tMe").classList.toggle("on", page === "me"); $("tMy").classList.toggle("on", page === "my"); drawMy(); document.body.classList.toggle("adm", !!page);
+  $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; $("my").hidden = page !== "my"; $("tMe").classList.toggle("on", page === "me"); $("tMy").classList.toggle("on", page === "my"); drawMy(); document.body.classList.toggle("adm", !!page); document.body.classList.toggle("pg", page === "my" || page === "me"); markNav(page ? "" : document.body.dataset.tab || "");
   $("login").hidden = edit || joining;
   $("signin").hidden = !!me;
   $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
@@ -1362,7 +1367,7 @@ function drawTitle() {
 $("pName").oninput = $("pTitle").oninput = drawTitle;
 $("mine").onclick = $("tMe").onclick = openMe;
 /* 마이페이지: 읽은 현황, 담은 구절, 감사 */
-let myK = "read", myN = {}, myEdit = "";
+let myK = "mon", myMon = "", myN = {}, myEdit = "";
 async function openMy() {
   if (!canEdit()) await show({type: admin ? "owner" : "me"});
   if (!canEdit()) return;
@@ -1381,11 +1386,14 @@ function drawMy() {
   let i = days.filter(d => d.date <= today).length - 1, run = 0; if (i >= 0 && days[i].date === today && !rec[today]) i--; while (i >= 0 && rec[days[i].date]) { run++; i--; }
   $("myT").textContent = `${mineNow().name}님의 성경읽기, 담은 구절, 감사를 모았습니다. 감사와 구절은 나만 볼 수 있습니다.`;
   $("myS").replaceChildren(tile(`${st.days}일`, `읽은 날 (${N}일 중)`), tile(`${num(st.ch)}장`, `읽은 장 (전체의 ${Math.floor(st.ch / total * 100)}%)`), tile(`${run}일`, "연속 기록"), tile(`${days.filter(d => stateOf(d, today) === "miss").length}일`, "못 읽은 날"));
-  $("myMap").setAttribute("aria-label", `335일 중 ${st.days}일 읽음`);
-  $("myMap").replaceChildren(...[...new Set(days.map(d => d.date.slice(0, 7)))].map(m => { const x = el("div"); x.append(el("b", "", +m.slice(5) + "월"), ...days.filter(d => d.date.startsWith(m)).map(d => { const y = stateOf(d, today); return el("i", (rec[d.date] ? "on" : y === "miss" ? "no" : "") + (d.date === today ? " now" : "")); })); return x; }));
-  const names = {read: `읽은 기록 ${rDates.length}`, verse: `담은 구절 ${nV}`, thx: `감사 ${tDates.length}`};
+  $("myMap").replaceChildren(...[...new Set(days.map(d => d.date.slice(0, 7)))].map(m => { const x = el("button"); x.type = "button"; x.setAttribute("aria-label", `${+m.slice(5)}월 현황 보기`); x.onclick = () => { myK = "mon"; myMon = m; mmsg(""); drawMy(); $("myTab").scrollIntoView({behavior: "smooth"}); }; x.append(el("b", "", +m.slice(5) + "월"), ...days.filter(d => d.date.startsWith(m)).map(d => { const y = stateOf(d, today); return el("i", (rec[d.date] ? "on" : y === "miss" ? "no" : "") + (d.date === today ? " now" : "")); })); return x; }));
+  const names = {mon: "월별 현황", read: `기록 ${rDates.length}`, verse: `구절 ${nV}`, thx: `감사 ${tDates.length}`};
   document.querySelectorAll("#myTab button").forEach(b => { b.textContent = names[b.dataset.k]; b.setAttribute("aria-pressed", b.dataset.k === myK); });
   document.querySelectorAll("#my [data-p]").forEach(x => { x.hidden = x.dataset.p !== myK; });
+  if (!months.includes(myMon)) myMon = inPlan(today).slice(0, 7);
+  $("myMs").replaceChildren(...months.map(m => { const l = days.filter(d => d.date.startsWith(m)), b = el("button"); b.type = "button"; b.append(el("b", "", +m.slice(5) + "월"), el("span", "", `${l.filter(d => rec[d.date]).length}/${l.length}`)); b.setAttribute("aria-pressed", m === myMon); b.setAttribute("aria-label", `${+m.slice(5)}월, ${l.length}일 중 ${l.filter(d => rec[d.date]).length}일 읽음`); b.onclick = () => { myMon = m; drawMy(); }; return b; }));
+  const inM = days.filter(d => d.date.startsWith(myMon)); $("myMh").textContent = `${+myMon.slice(5)}월 ${inM.length}일 중 ${inM.filter(d => rec[d.date]).length}일을 읽었습니다`;
+  $("myML").replaceChildren(...inM.map(d => { const li = el("li"), z = stateOf(d, today), left = el("div"); left.append(el("div", "d " + wk(d.date), `${korDate(d.date)} · ${d.i + 1}일차`), refGo(d, "r")); li.append(left, el("div", "s " + ({done: "ok", miss: "bad"}[z] || "wait"), {done: "✓ 읽음", miss: "못 읽음", today: "오늘", plan: "예정", free: "나눔"}[z])); return li; }));
   $("myRT").textContent = rDates.length ? "최근에 읽은 날부터 보입니다." : "아직 체크한 날이 없습니다. 말씀을 읽고 '읽음 체크'를 누르면 여기에 모입니다.";
   myList("read", rDates, "myR", "myRM", d => rec[d].memo, 300, "묵상 수정", "묵상 적기", (d, t) => store(d, {...rec[d], memo: t}).then(() => "", e => e.message), "읽은 기록 삭제", `읽은 기록과 묵상을 삭제할까요? 그날은 읽지 않은 날이 됩니다.`, d => store(d, null).then(() => "", e => e.message));
   $("myTT").textContent = !thanks ? "감사 내용을 불러오는 중입니다." : tDates.length ? `${tDates.length}일의 감사를 적었습니다.` : "아직 적은 감사가 없습니다. 위에 첫 감사를 적어 보세요.";
@@ -1398,7 +1406,7 @@ function myList(k, dates, ul, more, text, max, fix, add, save, cut, ask, drop) {
   const redo = () => { drawAll(); if (byDate[sel]) drawDay(); drawMy(); drawTDate(); };
   $(ul).replaceChildren(...dates.slice(0, n).map(d => {
     const li = el("li"), t = text(d), act = el("div", "act"), btn = (x, f, c) => { const b = el("button", c || "", x); b.type = "button"; b.setAttribute("aria-label", `${short(d)} ${x}`); b.onclick = () => f(b); act.append(b); return b; };
-    li.append(el("div", "d", korDate(d)), el("div", "r", byDate[d].chs.length ? range(byDate[d].chs) : "남은 날에 나눈 날"));
+    li.append(el("div", "d", korDate(d)), refGo(byDate[d], "r"));
     if (myEdit === k + d) {
       const a = el("textarea"); a.rows = 3; a.maxLength = max; a.value = t; a.setAttribute("aria-label", `${short(d)} ${fix}`); li.append(a);
       btn("저장", async b => { const v = a.value.trim(); if (k === "thx" && !v) return mmsg("내용을 적어 주세요. 지우려면 '삭제'를 눌러 주세요.", true); b.disabled = true; mmsg("저장하는 중입니다."); const bad = await save(d, v); if (bad) { b.disabled = false; return mmsg(bad, true); } myEdit = ""; mmsg(`${short(d)} 내용을 수정했습니다.`); redo(); }, "main");
@@ -1839,6 +1847,12 @@ function drawCal() {
 const months = [...new Set(days.map(d => d.date.slice(0, 7)))];
 const STATES = [["all", "전체"], ["done", "읽음"], ["miss", "미등록"], ["plan", "예정"]];
 let fMonth = "", fState = "all";
+/* 성경 말씀을 누르면 그날의 본문으로 이동 */
+function refGo(d, c) {
+  if (!isReader() || !d.chs.length) return el("div", c, d.chs.length ? range(d.chs) : "남은 날에 나눈 날");
+  const x = el("div", c), b = el("button", "rgoB", range(d.chs)); b.type = "button"; b.setAttribute("aria-label", `${short(d.date)} ${range(d.chs)} 본문 보기`);
+  b.onclick = () => { const was = page; page = ""; go(d.date, true); if (was) drawPanel(); scrollTo(0, 0); }; x.append(b); return x;
+}
 const stateOf = (d, today) => rec[d.date] ? "done" : !d.chs.length ? "free" : d.date < today ? "miss" : d.date === today ? "today" : "plan";
 function drawStatus(today, missed) {
   /* 연속 기록: 오늘 분량을 아직 안 올렸으면 어제까지로 계산 */
@@ -1879,7 +1893,7 @@ function drawList() {
     const li = el("li");
     if (!d) { li.textContent = "해당하는 날이 없습니다."; return li; }
     const r = rec[d.date], s = stateOf(d, today), left = el("div"), txt = el("div", "txt"), act = el("div", "act"), right = el("div");
-    txt.append(el("div", "r", range(d.chs)));
+    txt.append(refGo(d, "r"));
     if (r && r.memo) txt.append(el("div", "m", r.memo));
     left.append(el("div", "d " + wk(d.date), `${korDate(d.date)} · ${d.i + 1}일차`), txt);
     const st = el("div", "s " + ({done: "ok", miss: "bad"}[s] || "wait"), {done: "✓ 읽음", miss: "미등록", today: "오늘", plan: "예정", free: "나눔"}[s]);
@@ -2201,8 +2215,8 @@ function loadBook(code) {
 const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv"};
 function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
 function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") drawTV(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
-document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); setTab(k); }));
-addEventListener("popstate", () => { if (document.body.classList.contains("reader")) setTab(TABS[location.hash.slice(1)] || "read"); });
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
+addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; setTab(TABS[location.hash.slice(1)] || "read"); if (was) drawPanel(); } });
 /* 참여자는 날짜, 말씀, 체크 순서로 한 흐름에. 방문자는 원래 순서 */
 function arrange(on) {
   if (document.body.classList.contains("reader") === on) return;
@@ -2304,6 +2318,8 @@ function hush(keep) {
   keys();
 }
 async function stayAwake() { try { const w = await navigator.wakeLock.request("screen"); if (talking && !awake) awake = w; else w.release(); } catch {} }
+/* 숫자를 한자어로: 1장 → 일장, 17장 → 십칠장, 119편 → 백십구편, 요한1서 → 요한일서 */
+const sino = t => t.replace(/\d+/g, m => { const D = "영일이삼사오육칠팔구", U = ["", "십", "백", "천"]; if (m.length > 4) return m; if (+m === 0) return "영"; return [...String(+m)].map((c, i, a) => { const u = U[a.length - 1 - i]; return c === "0" ? "" : (c === "1" && u ? "" : D[c]) + u; }).join(""); });
 function talk(from) {
   if ($("lead").querySelector("iframe")) drawLead(true); stopVids();
   hush(true); const no = turnNo, chs = chapsOf(byDate[sel]); talking = true; at = from; tmsg(""); keys(); stayAwake();
@@ -2328,7 +2344,7 @@ function talk(from) {
     if (li[i]) li[i].scrollIntoView({block: "nearest", behavior: "smooth"});
     say1(pieces(lines[i]), () => verse(i + 1));
   };
-  if (from) verse(from); else say1([chName(chs[rAt])], () => verse(0));
+  if (from) verse(from); else say1([sino(chName(chs[rAt]))], () => verse(0));
 }
 $("ttsGo").onclick = () => {
   if (!canTalk) return tmsg("이 화면에서는 읽어주기를 쓸 수 없습니다. 크롬이나 사파리에서 열어 주세요.");
@@ -2444,7 +2460,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280216"; let verAt = 0;
+const BUILD = "202612280233"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
