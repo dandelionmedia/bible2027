@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 매일 성경읽기</title>
-<meta name="description" content="2027년 1월 1일부터 12월 1일까지 335일, 개역한글 성경 66권을 매일 소리 내어 읽고 영상으로 남기는 기록입니다.">
+<title>EVERYDAY BIBLE | 2027 매일 성경읽기</title>
+<meta name="description" content="하루 서너 장씩 335일, 개역한글 성경 66권을 함께 읽습니다. 매일 읽은 말씀을 체크하고 진도와 연속 기록을 확인하세요.">
 
 <meta name="theme-color" content="#142b25">
 <link rel="canonical" href="https://dandelionmedia.github.io/bible2027/">
@@ -14,8 +14,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://dandelionmedia.github.io/bible2027/">
-<meta property="og:title" content="2027 매일 성경읽기">
-<meta property="og:description" content="335일 동안 개역한글 성경 66권을 매일 읽고 영상으로 남깁니다.">
+<meta property="og:site_name" content="EVERYDAY BIBLE">
+<meta property="og:title" content="EVERYDAY BIBLE | 2027 매일 성경읽기">
+<meta property="og:description" content="하루 서너 장씩 335일, 성경 66권을 함께 읽습니다.">
 <meta property="og:image" content="https://dandelionmedia.github.io/bible2027/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,7 +41,7 @@ const END   = "2027-12-01";   // 마치는 날
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -236,14 +237,109 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 .adm main>section:not(#admin){display:none}.adm nav,.adm .score,.adm .bar,.adm .pace,.adm .verse,.adm #whose{display:none}
 .people .act button{white-space:nowrap}
 @media(max-width:799px){.people li{grid-template-columns:minmax(0,1fr)}.people .act{justify-content:flex-start;margin-top:4px}}
+.brand{font:400 clamp(28px,6vw,42px)/1.2 "Marcellus",var(--serif);color:#ecc96f;letter-spacing:.02em}
+header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
+/* 첫 화면 (로그인 전 소개) */
+#intro{display:none}
+.intro #intro{display:block}.intro>header,.intro>nav,.intro>.note,.intro>main{display:none}
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .wrap{padding-top:clamp(36px,8vh,84px)}
+.hero h1{font:400 clamp(50px,15.6vw,148px)/.98 "Marcellus",var(--serif);color:#ecc96f;margin-left:-.03em;word-break:normal;overflow-wrap:normal}
+.hero h1 span{display:block}
+.hero .lead{font:700 clamp(21px,5.6vw,30px)/1.5 var(--serif);margin-top:24px}
+.hero .about{color:#cfddd7;margin-top:8px;max-width:34em}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.go button{min-height:52px;padding:0 22px;font-weight:700}
+@media(max-width:799px){.intro{padding-bottom:0!important}.go{gap:8px}.go button{flex:1 1 auto;padding:0 14px}}
+.go .gold{background:#ecc96f;border-color:#ecc96f;color:#142b25}
+.go .line{background:none;border-color:#8fb0a5;color:#fff}
+#intro .msg{color:#ffc9c9;min-height:0;margin-top:8px}
+.hero .lead,.how article p,.end h2{text-wrap:balance}
+@media(min-width:800px){.hero h1{font-size:min(12.6vw,138px);white-space:nowrap}.hero h1 span{display:inline}.hero .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}.hero .go{margin:0;justify-content:flex-end}}
+.pick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2px 24px;margin-top:clamp(34px,6vh,60px)}
+.pick b{display:block;font:700 clamp(25px,6.6vw,40px)/1.35 var(--serif);min-height:1.35em}
+.pick span{color:#ffd873}.pick p{color:#cfddd7;font-size:15px}
+.edge{position:relative;height:clamp(190px,27vh,250px);margin-top:18px;padding:0 14px;background:linear-gradient(#5d1a20,#3d0f14);box-shadow:inset 0 2px 0 #8c3a40}
+.leaf{position:relative;height:calc(100% - 34px);top:14px;box-shadow:inset 0 14px 18px -10px #4a2e06cc,inset 0 -16px 20px -10px #4a2e06cc,inset 16px 0 16px -10px #4a2e06aa,inset -16px 0 16px -10px #4a2e06aa,0 0 0 1px #2a0a0d;
+ background:repeating-linear-gradient(90deg,#0000 0 2px,#6b450f4d 2px 3px),repeating-linear-gradient(90deg,#fff0 0 11px,#fff6d02e 11px 13px,#7a511540 13px 14px,#fff0 14px 23px),linear-gradient(100deg,#b98a34,#f0d389 18%,#c99a3f 34%,#f6e0a0 52%,#c4933a 70%,#eccb78 86%,#b07f2c)}
+.tab{position:absolute;width:30px;height:38px;margin-left:-15px;border-radius:15px 15px 4px 4px;background:#1b1210;color:#f3d98f;font:700 14px/38px var(--serif);text-align:center;box-shadow:inset 0 5px 6px #000,0 1px 0 #fff3b0;letter-spacing:-.04em}
+.tab.on{background:#8f1d26;color:#fff}
+.rib{position:absolute;top:-14px;bottom:-20px;width:9px;margin-left:-4.5px;background:linear-gradient(90deg,#8f1620,#d8323f 45%,#9c1a25);box-shadow:2px 0 5px #0007;pointer-events:none}
+.edge input{position:absolute;inset:0 14px;width:calc(100% - 28px);height:100%;margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.edge:focus-within{outline:3px solid #fff;outline-offset:-3px}
+.how{padding-top:clamp(52px,9vh,96px)}
+.how h2,.ask h2{font-size:clamp(26px,6.4vw,36px)}
+.how article{display:grid;gap:18px;margin-top:44px}
+.how h3,.end h2{font:700 clamp(21px,5.4vw,26px)/1.45 var(--serif)}
+.how article p{margin-top:6px;color:var(--soft);max-width:30em}
+.how .card{position:relative;inset:auto;aspect-ratio:16/9;border-radius:10px;width:100%}
+.how .wk{gap:clamp(5px,1.8vw,12px)}.how .wk span{width:clamp(36px,10.4vw,52px);height:clamp(36px,10.4vw,52px);font-size:17px}
+.how .eg{font-size:15px;color:var(--soft);margin-top:8px}
+@media(min-width:800px){.how article{grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-top:64px}}
+.ask h2{margin-bottom:16px}
+.ask{padding-top:clamp(56px,10vh,104px);max-width:760px}
+.ask details{border-top:1px solid #a9bbb3}.ask details:last-child{border-bottom:1px solid #a9bbb3}
+.ask summary{min-height:60px;font-size:17px}.ask details p{padding:0 0 18px;color:var(--soft)}
+.end{background:var(--ink);color:#fff;margin-top:clamp(56px,10vh,104px);padding:clamp(48px,9vh,88px) 0}
+.end p{color:#cfddd7;margin-top:6px}
+.intro footer{padding:26px 0;background:var(--ink);color:#b9cbc4}
 #admin .tools input{flex:1 1 200px;min-width:0;width:auto;min-height:44px}
 </style>
 </head>
 <body>
 
+<div id="intro">
+  <div class="hero">
+    <div class="wrap">
+      <h1><span>EVERYDAY</span> <span>BIBLE</span></h1>
+      <div class="cols">
+        <div>
+          <p class="lead">하루 서너 장, 335일이면 성경 한 권을 다 읽습니다.</p>
+          <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
+        </div>
+        <div>
+          <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="line tourB">기록 둘러보기</button></div>
+          <p class="msg startM" role="status"></p>
+        </div>
+      </div>
+      <div class="pick"><div><span id="iDate"></span><b id="iRange"></b></div><p>금빛 책장을 좌우로 밀면 그날 읽을 말씀이 나옵니다.</p></div>
+    </div>
+    <div class="edge"><div class="leaf" id="leaf" aria-hidden="true"></div><input type="range" id="iDay" min="0" step="1" aria-label="읽는 날짜 고르기"></div>
+  </div>
+  <div class="wrap how">
+    <h2>이렇게 읽습니다</h2>
+    <article>
+      <div><h3>오늘 읽을 말씀이 정해져 있습니다</h3><p>1,189장을 335일로 나누었습니다. 하루 3~4장이라 어디까지 읽을지 고민하지 않아도 됩니다.</p></div>
+      <div class="card" id="iCard"></div>
+    </article>
+    <article>
+      <div><h3>읽었으면 체크하고, 함께 이어 갑니다</h3><p>버튼 하나로 체크합니다. 읽는 모습을 유튜브에 올렸다면 링크와 한 줄 묵상도 남길 수 있습니다. 참여자끼리 최근 7일과 연속 기록이 보입니다.</p></div>
+      <div><div class="wk" role="img" aria-label="예시: 7일 중 6일을 읽고 오늘이 남은 모습"><span class="y">월</span><span class="y">화</span><span class="y">수</span><span class="y">목</span><span class="y">금</span><span class="y">토</span><span class="t">일</span></div><p class="eg">예시 화면: 6일을 읽고 오늘이 남았습니다.</p></div>
+    </article>
+    <article>
+      <div><h3>읽은 만큼 책장이 채워집니다</h3><p>한 권을 다 읽으면 가죽 색이 살아나고 금테가 둘립니다. 66권이 모두 빛나면 완독입니다.</p></div>
+      <div><div class="books" id="iShelf" aria-hidden="true"></div><p class="eg">예시 화면: 창세기부터 레위기까지 읽은 책장입니다.</p></div>
+    </article>
+  </div>
+  <div class="wrap"><div class="ask">
+    <h2>궁금한 점</h2>
+    <details><summary>영상을 꼭 찍어야 하나요?</summary><p>아닙니다. 영상 없이 '읽음 체크'만 눌러도 됩니다. 영상 링크와 묵상은 선택입니다.</p></details>
+    <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
+    <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 읽은 날, 진도만 봅니다. 이메일, 영상 링크, 묵상은 본인과 운영자만 봅니다. 원하면 영상과 묵상까지 모두에게 공개할 수 있습니다.</p></details>
+    <details><summary>누가 운영하나요?</summary><p>친절한유성쌤이 운영하고, 직접 매일 말씀을 읽으며 영상으로 기록합니다. '기록 둘러보기'에서 볼 수 있습니다.</p></details>
+  </div></div>
+  <div class="end"><div class="wrap">
+    <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
+    <p>시편 119편 105절</p>
+    <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="line tourB">기록 둘러보기</button></div>
+    <p class="msg startM" role="status"></p>
+  </div></div>
+</div>
+
 <header><div class="wrap">
-  <h1>2027 매일 성경읽기</h1>
-  <p class="whose"><span id="whose"></span><button id="toMine" hidden>내 기록 보기</button><button id="toAdmin" hidden>관리자 페이지</button></p>
+  <h1 class="brand">EVERYDAY BIBLE</h1>
+  <p class="brandsub">2027 매일 성경읽기</p>
+  <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><button id="toMine" hidden>내 기록 보기</button><button id="toAdmin" hidden>관리자 페이지</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
     <div class="pct"><span id="pct">0.0</span><small>%</small></div>
@@ -504,7 +600,9 @@ async function store(date, r) {
 }
 /* 로그인 상태가 바뀔 때 */
 async function onUser(user) {
-  me = user; admin = false; member = null; ready = false; editMe = false; adm = false; accounts = null; $("nick").value = ""; $("pub").checked = $("agree").checked = false;
+  const from = document.body.classList.contains("intro");
+  known = false; set("eb-in", user ? "1" : "0");
+  me = user; admin = false; member = null; ready = false; editMe = false; adm = false; accounts = null; face(); $("nick").value = ""; $("pub").checked = $("agree").checked = false;
   if (user) {
     drawPanel();
     try {
@@ -518,6 +616,7 @@ async function onUser(user) {
   const again = !!people; people = null;
   await show({type: member ? "me" : "owner"});
   if (again) loadPeople();
+  if (from && isNew()) $("join").scrollIntoView({block: "center"});
 }
 function drawPanel() {
   const edit = canEdit(), joining = isNew() && !(member && view.type !== "me");
@@ -542,7 +641,7 @@ const whoseOf = () => view.type === "owner" ? OWNER + "의" : nameOf() + "님의
 const nameOf = () => view.type === "owner" ? OWNER : view.type === "me" ? member.name : view.name;
 $("toMine").onclick = () => show({type: admin ? "owner" : "me"});
 $("mine").onclick = () => { editMe = true; $("nick").value = member.name; $("pub").checked = member.public; $("joinMsg").textContent = ""; drawPanel(); };
-$("joinX").onclick = () => { if (editMe) { editMe = false; drawPanel(); } else fb.u.signOut(fb.auth); };
+$("joinX").onclick = () => { if (editMe) { editMe = false; drawPanel(); } else { bare(); fb.u.signOut(fb.auth); } };
 const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
 $("join").onsubmit = async e => {
   e.preventDefault();
@@ -693,7 +792,7 @@ function drawAdmin() {
 $("aFind").oninput = $("aSort").onchange = () => drawAdmin();
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "구글 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김"]].concat(
   roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : ""])));
-const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); };
+const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => x.textContent = t); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
   "auth/cancelled-popup-request": "",
@@ -702,13 +801,51 @@ const LOGIN_ERR = {
   "auth/operation-not-allowed": "Firebase의 로그인 방법에서 Google을 사용 설정해 주세요.",
   "auth/network-request-failed": "인터넷 연결을 확인하고 다시 눌러 주세요."
 };
-$("signin").onclick = async () => {
+const signIn = $("signin").onclick = async () => {
   tell("");
   const p = new fb.u.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"});
   try { await fb.u.signInWithPopup(fb.auth, p); }
   catch (e) { tell(LOGIN_ERR[e.code] ?? "로그인하지 못했습니다. 카카오톡 같은 앱 안의 화면이라면 크롬이나 사파리에서 열어 주세요.", true); }
 };
-$("signout").onclick = () => fb.u.signOut(fb.auth);
+const bare = () => history.replaceState(null, "", location.pathname + location.search);
+$("signout").onclick = () => { bare(); fb.u.signOut(fb.auth); };
+
+/* 첫 화면: 로그인 전이고 주소에 #이 없을 때만 보임 */
+let known = get("eb-in") === "1";
+function face() {
+  const on = !me && !known && !location.hash;
+  if (document.body.classList.contains("intro") !== on) { document.body.classList.toggle("intro", on); scrollTo(0, 0); }
+  $("toIntro").hidden = !!me;
+}
+document.querySelectorAll(".startB").forEach(b => b.onclick = () => signIn());
+document.querySelectorAll(".tourB").forEach(b => b.onclick = () => { history.pushState(null, "", "#today"); face(); });
+$("toIntro").onclick = () => { history.pushState(null, "", location.pathname + location.search); face(); };
+addEventListener("popstate", face);
+function drawIntro() {
+  const TABS = "창 신 삼상 대상 욥 시 사 겔 마 요 롬 계".split(" "), leaf = $("leaf"), rib = el("i", "rib"), inp = $("iDay");
+  const tabs = TABS.map((ab, i) => {
+    const k = books.find(x => x.ab === ab), t = el("span", "tab", ab);
+    t.style.left = `clamp(16px, ${(k.at + k.n / 2) / total * 100}%, calc(100% - 16px))`; t.style.top = 10 + (i % 4) * 21 + "%";
+    leaf.append(t); return {t, a: k.at, b: books[books.indexOf(k)].at + k.n};
+  });
+  leaf.append(rib); inp.max = N - 1; inp.value = byDate[sel].i;
+  const turn = () => {
+    const d = days[+inp.value], text = range(d.a, d.b);
+    $("iDate").textContent = `${korDate(d.date)}, ${d.i + 1}일차`; $("iRange").textContent = text;
+    inp.setAttribute("aria-valuetext", `${korDate(d.date)} ${text}`);
+    rib.style.left = `calc(${d.i / (N - 1) * 100}% + ${(0.5 - d.i / (N - 1)) * 16}px)`;
+    tabs.forEach(x => x.t.classList.toggle("on", x.a < d.b && x.b > d.a));
+  };
+  inp.oninput = turn; turn();
+  const d = byDate[sel], text = range(d.a, d.b);
+  $("iCard").append(el("span", "", `2027년 ${korDate(sel)}`), el("strong", "", text)); if (text.length > 14) $("iCard").classList.add("long");
+  $("iShelf").append(...books.slice(0, 7).map((k, i) => {
+    const b = el("div", "book" + (i < 3 ? " done" : i === 3 ? " ing" : "")), slot = el("div", "slot");
+    b.style.height = 158 + Math.sqrt(k.n) * 3 + "px"; b.style.width = 31 + Math.sqrt(k.n) * 1.5 + "px";
+    b.style.setProperty("--c", LEATHER[i < 5 ? 0 : 1]); b.style.setProperty("--p", i === 3 ? "40%" : "0%");
+    b.append(el("span", "cr"), el("span", "nm", k.name)); slot.append(b); return slot;
+  }));
+}
 
 /* 화면 그리기 */
 const readIn = k => days.reduce((s, d) => rec[d.date] ? s + Math.max(0, Math.min(d.b, k.at + k.n) - Math.max(d.a, k.at)) : s, 0);
@@ -854,7 +991,7 @@ $("cAll").onclick = () => { calAll = !calAll; drawCal(); };
 function ytText() {
   const d = byDate[sel], names = books.filter(k => k.at < d.b && k.at + k.n > d.a).map(k => "#" + k.name);
   return {
-    t: `[${d.i + 1}일차] ${range(d.a, d.b)} | 2027 매일 성경읽기`,
+    t: `[${d.i + 1}일차] ${range(d.a, d.b)} | EVERYDAY BIBLE 2027 매일 성경읽기`,
     d: [`2027년 ${korDate(sel)}, ${d.i + 1}일차 성경읽기입니다.`, `오늘 읽은 말씀: ${range(d.a, d.b)} (개역한글)`,
         `전체 1,189장 중 ${num(d.b)}장까지, ${N}일 계획의 ${(d.b / total * 100).toFixed(1)}%입니다.`, "",
         "매일의 기록과 전체 진도 보기", "https://dandelionmedia.github.io/bible2027/", "",
@@ -980,12 +1117,12 @@ const t0 = kst();
 sel = t0 < START ? START : t0 > END ? END : t0;
 fMonth = calM = sel.slice(0, 7);
 drawAll(); drawDay();
-drawPanel();
+drawPanel(); drawIntro(); face();
 (async () => {
   if (!FIREBASE) { rec = await load(); $("people").hidden = $("navP").hidden = true; drawAll(); drawDay(); note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 로그인을 연결하면 모든 기기에서 보입니다."); return; }
   note("기록을 불러오는 중입니다.");
-  try { await connect(); } catch { note("Firebase에 연결하지 못했습니다. 새로고침해 주세요. 계속되면 firebaseConfig 값을 확인하세요.", true); return; }
-  $("signin").disabled = false;
+  try { await connect(); } catch { known = false; face(); tell("연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); note("연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); return; }
+  $("signin").disabled = false; document.querySelectorAll(".startB").forEach(b => b.disabled = false);
   fb.u.onAuthStateChanged(fb.auth, onUser);
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadPeople(); } }, {rootMargin: "400px"}).observe($("people"));
   else loadPeople();
