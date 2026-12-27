@@ -2617,13 +2617,13 @@ const chGroup = (list, key, make) => { const out = []; [...new Set(list.map(x =>
 const chWho = f => { const li = el("li"), l = el("div", "lvs"); f[1].forEach(r => { const c = /이단 (집단과 다르|옹호)|이단성 없/.test(r) ? "n" : /이단(?!성)/.test(r) ? "i" : /이단성|사이비/.test(r) ? "" : "n"; l.append(el("span", "lv " + c, r)); }); li.append(el("b", "", f[0]), l); return li; };
 const chFull = all => { const G = [["ㄱ", "가"], ["ㄴ부터 ㅁ까지", "나"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ, ㅊ", "자"], ["ㅋ부터 ㅎ까지, 영문", "카"]], at = n => { const c = n.replace(/^『/, ""); if (/^[A-Z]/.test(c)) return 6; let k = 0; G.forEach((g, i) => { if (c.localeCompare(g[1], "ko") >= 0) k = i; }); return k; }, u = el("ul", "chL");
   G.forEach((g, i) => { const x = all.filter(f => at(f[0]) === i); u.append(chRow(g[0], `${x.length}건`, b => { const o = el("ul", "chW"); x.forEach(f => o.append(chWho(f))); b.append(o); })); });
-  const p = el("p", "fine", "월간 「현대종교」가 모은 교단 결의를 대표자와 단체 이름의 가나다순으로 간추렸습니다. 이단부터 주의까지 단계가 섞여 있으니 결의 내용을 함께 보십시오. 같은 결의를 여러 해 되풀이한 것은 줄여 적었습니다. "); p.append(chLink("", "")); const a = p.lastChild; a.href = "http://www.hdjongkyo.co.kr/m/sub/sub_page07.html"; a.textContent = "현대종교에서 원문 보기"; a.style.color = "inherit"; return [el("h3", "", `교단 결의 전체 목록 (${all.length}건)`), p, u]; };
+  const p = el("p", "fine", "월간 「현대종교」가 모은 교단 결의를 대표자와 단체 이름의 가나다순으로 간추리고, 2026년 총회 결의를 보도에서 더했습니다. 이단부터 주의까지 단계가 섞여 있으니 결의 내용을 함께 보십시오. 같은 결의를 여러 해 되풀이한 것은 줄여 적었으니 정확한 내용은 원문에서 확인하십시오. "); p.append(chLink("", "")); const a = p.lastChild; a.href = "http://www.hdjongkyo.co.kr/m/sub/sub_page07.html"; a.textContent = "현대종교에서 원문 보기"; a.style.color = "inherit"; return [el("h3", "", `교단 결의 전체 목록 (${all.length}건)`), p, u]; };
 const chNote = (t, ...p) => { const b = el("div", "chN"); if (t) b.append(el("h3", "", t)); p.forEach(x => { if (Array.isArray(x)) { const u = el("ul"); x.forEach(i => u.append(el("li", "", i))); b.append(u); } else b.append(el("p", "", x)); }); return b; };
 const chDen = d => chRow(d[1], d[3], b => { b.append(chDl([["흔히 부르는 이름", d[2]], ["어떻게 다른가", d[4], 1], ["교인과 교회", d[6]], ["여성 목사 안수", d[5]], ["널리 알려진 교회", d[7].join(", "), 1]]), chLink(d[8], "공식 홈페이지", "go")); });
 const chCult = c => chRow(c[1], c[4], b => { const l = el("div", "lvs"); c[7].forEach(r => { const x = chLv(r); x.textContent = `${r[0]} ${r[1]} ${x.textContent}`.replace("  ", " "); l.append(x); }); b.append(chDl([["다른 이름", c[2]], ["시작", c[3]], ["특징", c[5], 1], ["이렇게 만납니다", c[6], 1], ["총회 결의", l, 1], ["함께 알아 둘 점", c[8], 1]])); });
 function loadCh() {
   if (chD) return drawCh(); $("chMsg").textContent = "불러오는 중입니다.";
-  chBusy = chBusy || fetch("church.json?v=1").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
+  chBusy = chBusy || fetch("church.json?v=2").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
 }
 function drawCh() {
   if (!chD) return; const q = bare2($("chFind").value.trim()), key = chV + q; if (key === chShown) return; chShown = key; const B = $("chBox"), X = chD;
@@ -2996,7 +2996,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280445"; let verAt = 0;
+const BUILD = "202612280447"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
