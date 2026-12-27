@@ -6,7 +6,7 @@
 <title>EVERYDAY BIBLE | 2027 매일 성경읽기</title>
 <meta name="description" content="하루 서너 장씩 335일, 개역한글 성경 66권을 함께 읽습니다. 매일 읽은 말씀을 체크하고 진도와 연속 기록을 확인하세요.">
 
-<meta name="theme-color" content="#142b25">
+<meta name="theme-color" content="#10130f">
 <link rel="canonical" href="https://everydaybible.net/">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="EVERYDAY BIBLE">
 <meta property="og:title" content="EVERYDAY BIBLE | 2027 매일 성경읽기">
 <meta property="og:description" content="하루 서너 장씩 335일, 성경 66권을 함께 읽습니다.">
-<meta property="og:image" content="https://everydaybible.net/og.png">
+<meta property="og:image" content="https://everydaybible.net/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -240,73 +240,115 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 .brand{font:400 clamp(28px,6vw,42px)/1.2 "Marcellus",var(--serif);color:#ecc96f;letter-spacing:.02em}
 header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
 /* 첫 화면 (로그인 전 소개) */
-#intro{display:none}
+#intro{display:none;--n:#10130f;--g:#d9b873;--gs:#e9d3a0;background:var(--n)}
 .intro #intro{display:block}.intro>header,.intro>nav,.intro>.note,.intro>main{display:none}
-.hero{background:var(--ink);color:#fff;overflow:hidden}
-.hero .wrap{padding-top:clamp(36px,8vh,84px)}
-.hero h1{font:400 clamp(50px,15.6vw,148px)/.98 "Marcellus",var(--serif);color:#ecc96f;margin-left:-.03em;word-break:normal;overflow-wrap:normal}
-.hero h1 span{display:block}
-.hero .lead{font:700 clamp(21px,5.6vw,30px)/1.5 var(--serif);margin-top:24px}
-.hero .about{color:#cfddd7;margin-top:8px;max-width:34em}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.go button{min-height:52px;padding:0 22px;font-weight:700}
-@media(max-width:799px){.intro{padding-bottom:0!important}.go{gap:8px}.go button{flex:1 1 auto;padding:0 14px}}
-.go .gold{background:#ecc96f;border-color:#ecc96f;color:#142b25}
-.go .line{background:none;border-color:#8fb0a5;color:#fff}
-#intro .msg{color:#ffc9c9;min-height:0;margin-top:8px}
-.hero .lead,.how article p,.end h2{text-wrap:balance}
-@media(min-width:800px){.hero h1{font-size:min(12.6vw,138px);white-space:nowrap}.hero h1 span{display:inline}.hero .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}.hero .go{margin:0;justify-content:flex-end}}
-.pick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2px 24px;margin-top:clamp(34px,6vh,60px)}
-.pick b{display:block;font:700 clamp(25px,6.6vw,40px)/1.35 var(--serif);min-height:1.35em}
-.pick span{color:#ffd873}.pick p{color:#cfddd7;font-size:15px}
-.edge{position:relative;height:clamp(190px,27vh,250px);margin-top:18px;padding:0 14px;background:linear-gradient(#5d1a20,#3d0f14);box-shadow:inset 0 2px 0 #8c3a40}
-.leaf{position:relative;height:calc(100% - 34px);top:14px;box-shadow:inset 0 14px 18px -10px #4a2e06cc,inset 0 -16px 20px -10px #4a2e06cc,inset 16px 0 16px -10px #4a2e06aa,inset -16px 0 16px -10px #4a2e06aa,0 0 0 1px #2a0a0d;
- background:repeating-linear-gradient(90deg,#0000 0 2px,#6b450f4d 2px 3px),repeating-linear-gradient(90deg,#fff0 0 11px,#fff6d02e 11px 13px,#7a511540 13px 14px,#fff0 14px 23px),linear-gradient(100deg,#b98a34,#f0d389 18%,#c99a3f 34%,#f6e0a0 52%,#c4933a 70%,#eccb78 86%,#b07f2c)}
-.tab{position:absolute;width:30px;height:38px;margin-left:-15px;border-radius:15px 15px 4px 4px;background:#1b1210;color:#f3d98f;font:700 14px/38px var(--serif);text-align:center;box-shadow:inset 0 5px 6px #000,0 1px 0 #fff3b0;letter-spacing:-.04em}
-.tab.on{background:#8f1d26;color:#fff}
-.rib{position:absolute;top:-14px;bottom:-20px;width:9px;margin-left:-4.5px;background:linear-gradient(90deg,#8f1620,#d8323f 45%,#9c1a25);box-shadow:2px 0 5px #0007;pointer-events:none}
-.edge input{position:absolute;inset:0 14px;width:calc(100% - 28px);height:100%;margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.edge:focus-within{outline:3px solid #fff;outline-offset:-3px}
-.how{padding-top:clamp(52px,9vh,96px)}
-.how h2,.ask h2{font-size:clamp(26px,6.4vw,36px)}
-.how article{display:grid;gap:18px;margin-top:44px}
-.how h3,.end h2{font:700 clamp(21px,5.4vw,26px)/1.45 var(--serif)}
-.how article p{margin-top:6px;color:var(--soft);max-width:30em}
-.how .card{position:relative;inset:auto;aspect-ratio:16/9;border-radius:10px;width:100%}
-.how .wk{gap:clamp(5px,1.8vw,12px)}.how .wk span{width:clamp(36px,10.4vw,52px);height:clamp(36px,10.4vw,52px);font-size:17px}
-.how .eg{font-size:15px;color:var(--soft);margin-top:8px}
-@media(min-width:800px){.how article{grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-top:64px}}
-.ask h2{margin-bottom:16px}
-.ask{padding-top:clamp(56px,10vh,104px);max-width:760px}
-.ask details{border-top:1px solid #a9bbb3}.ask details:last-child{border-bottom:1px solid #a9bbb3}
-.ask summary{min-height:60px;font-size:17px}.ask details p{padding:0 0 18px;color:var(--soft)}
-.end{background:var(--ink);color:#fff;margin-top:clamp(56px,10vh,104px);padding:clamp(48px,9vh,88px) 0}
-.end p{color:#cfddd7;margin-top:6px}
-.intro footer{padding:26px 0;background:var(--ink);color:#b9cbc4}
+.intro{background:#10130f}
+#intro h2,#intro h3,#intro strong{font-weight:400}
+.hero{position:relative;color:#f3f1ea;background:var(--n);overflow:hidden}
+.hero .shot img{display:block;width:100%;height:auto}
+#intro button{font-weight:500;border-radius:2px}
+#intro .plain{background:none;border:0;padding:0 2px;color:#f3f1ea;text-decoration:underline;text-decoration-color:#d9b87399;text-decoration-thickness:1px;text-underline-offset:7px}
+#intro .plain:hover{text-decoration-color:var(--gs)}
+#intro .gold{min-height:56px;padding:0 30px;background:var(--g);border-color:var(--g);color:#15170f}
+#intro .gold:hover{background:var(--gs);border-color:var(--gs)}
+#intro .gold:disabled{opacity:1}
+.hero .lead{font:400 clamp(33px,9.4vw,40px)/1.42 var(--serif);letter-spacing:-.02em}
+.about{color:#b9bcb1;margin-top:18px;max-width:27em;line-height:1.85}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+#intro .msg{color:#ffb9ae;min-height:0;margin-top:12px}
+.hero .copy{position:relative;margin-top:-26px;padding-bottom:72px}
+.hero .shot{position:relative}.hero .shot::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(#10130f00,#10130f)}
+@media(min-width:800px){
+ .hero{min-height:min(100vh,940px);display:grid;align-items:center}
+ .hero .shot{position:absolute;inset:0}.hero .shot img{height:100%;object-fit:cover;object-position:12% 50%}
+ .hero .shot::after{inset:0;height:auto;background:linear-gradient(90deg,#10130fe6,#10130f00 46%),linear-gradient(0deg,#10130f,#10130f00 22%)}
+ #top .wrap,.hero .copy{width:100%;max-width:1240px;padding-left:40px;padding-right:40px}
+ .intro #top{margin-bottom:-65px}
+ .hero .copy{margin:0 auto;padding-top:96px;padding-bottom:70px}
+ .hero .lead{font-size:clamp(36px,3.9vw,58px);line-height:1.36}.about{font-size:17px;margin-top:24px}.go{margin-top:44px}
+}
+@media(min-width:800px) and (max-width:1199px){.hero .shot img{object-position:52% 50%}.hero .shot::after{background:linear-gradient(90deg,#10130f 12%,#10130f00 62%),linear-gradient(0deg,#10130f,#10130f00 22%)}.about{max-width:21em}.hero .go{flex-direction:column;align-items:flex-start}}
+.plan{color:#f3f1ea;padding:clamp(64px,11vh,120px) 0 clamp(76px,13vh,140px);text-align:center}
+.plan .dt{color:var(--g)}
+.plan .rg{font:400 clamp(30px,8.4vw,62px)/1.35 var(--serif);letter-spacing:-.02em;margin-top:8px;min-height:1.35em}
+.rule{position:relative;height:92px;margin-top:clamp(28px,5vh,52px)}
+.rule svg{position:absolute;inset:0;width:100%;height:64px;display:block;overflow:visible}
+.rule em{position:absolute;top:70px;transform:translateX(-50%);font:400 14px/1 var(--sans);color:#9da196;white-space:nowrap}
+.rib{position:absolute;top:-10px;height:78px;width:7px;margin-left:-3.5px;background:linear-gradient(90deg,#7d1019,#c12a36 45%,#8a141e);clip-path:polygon(0 0,100% 0,100% 100%,50% 92%,0 100%);pointer-events:none}
+.rule input{position:absolute;inset:-14px 0 0;width:100%;height:92px;margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.rule:focus-within{outline:2px solid var(--g);outline-offset:14px}
+.plan .hint{color:#9da196;font-size:15px;margin-top:14px}
+.paper{background:#f4f5f1;color:#171a15;padding:clamp(72px,12vh,140px) 0}
+.paper h2{font-size:clamp(30px,7.6vw,44px);line-height:1.4;letter-spacing:-.02em}
+.how article{display:grid;gap:26px;margin-top:64px}
+.how h3{font:400 clamp(23px,6vw,29px)/1.5 var(--serif);letter-spacing:-.01em}
+.how article p{margin-top:12px;color:#565b52;max-width:29em;line-height:1.85}
+.how .card{position:relative;inset:auto;aspect-ratio:16/9;width:100%;background:#12281f;box-shadow:inset 0 0 0 10px #12281f,inset 0 0 0 11px #d9b87380}
+.how .card span{color:var(--gs)}
+.how .wk{gap:clamp(5px,1.8vw,14px);margin:0}.how .wk span{width:clamp(38px,10.8vw,58px);height:clamp(38px,10.8vw,58px);font:400 17px/1 var(--serif);background:none;box-shadow:inset 0 0 0 1px #a7aca0;color:#565b52}
+.how .wk .y{background:#12281f;color:var(--gs);box-shadow:inset 0 0 0 3px #12281f,inset 0 0 0 4px #d9b87399}.how .wk .t{box-shadow:inset 0 0 0 1px #9c7a33}
+.how .books{border-radius:2px}
+.how article .eg{font-size:14px;color:#6b7066;margin-top:12px}
+.ask{max-width:760px;margin-top:clamp(88px,15vh,160px)}.ask h2{margin-bottom:26px}
+.ask details{border-top:1px solid #c9ccc2}.ask details:last-child{border-bottom:1px solid #c9ccc2}
+.ask summary{min-height:72px;font:400 19px/1.5 var(--serif)}.ask details p{padding:0 0 26px;color:#565b52;line-height:1.85}
+@media(min-width:800px){.how article{grid-template-columns:1fr 1.2fr;gap:88px;align-items:center;margin-top:104px}}
+.end{color:#f3f1ea;text-align:center;padding-bottom:clamp(64px,11vh,120px)}
+.end .shot{position:relative;height:clamp(220px,46vw,520px);overflow:hidden}.end .shot img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;display:block}
+.end .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#10130f33,#10130f00 30%,#10130f)}
+.end h2{font:400 clamp(25px,6.6vw,42px)/1.6 var(--serif);letter-spacing:-.02em;margin-top:clamp(28px,5vh,56px)}
+.end p{color:#b9bcb1;margin-top:12px}.end .go{justify-content:center}
+.lead,.how h3,.hint,.how article p,.end h2{text-wrap:balance}
+.intro footer{padding:26px 0;background:#10130f;color:#9da196;text-align:center;border-top:1px solid #2b2f27}
+@media(max-width:799px){.intro{padding-bottom:0!important}}
+/* 로그인 뒤 화면도 같은 재질로 */
+header{background:#10130f;border-bottom:1px solid #d9b87355}
+header .brand{letter-spacing:.06em;color:#e9d3a0}header .brandsub{font-weight:400}
+.pct{font-weight:400}.facts b,.whose{color:#e9d3a0}
+.bar{height:6px;border-radius:0;background:#33382f}.bar i{border-radius:0;background:linear-gradient(90deg,#a9823c,#e9d3a0)}.bar span{width:2px;top:-6px;height:18px}
+main h2,.range,.month h3,.stats b,.list .r{font-weight:400}
+.day,.stats,.mbars,.list,.month,.people,.bookinfo,.video{border-radius:4px}button,input,textarea,select{border-radius:3px}
+.card{background:#12281f;box-shadow:inset 0 0 0 8px #12281f,inset 0 0 0 9px #d9b87380}.card span{color:#e9d3a0}.card strong{font-weight:400}
+.card.pale{background:var(--empty);box-shadow:inset 0 0 0 8px var(--empty),inset 0 0 0 9px #9db3aa}.card.pale span{color:var(--soft)}
+/* 맨 위 고정 줄: 로그인, 로그아웃 */
+#top{position:sticky;top:0;z-index:9;background:#10130f;color:#f3f1ea;border-bottom:1px solid #d9b87355}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+#top .mark{margin-right:auto;font:400 clamp(15px,4.3vw,17px)/1 "Marcellus",var(--serif);letter-spacing:.1em;color:#e9d3a0;text-decoration:none;white-space:nowrap;padding:14px 0}
+#tWho{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#top button{flex:none;min-height:44px;padding:0 18px;font-weight:700;border-radius:3px;white-space:nowrap}
+#tIn{background:#d9b873;border-color:#d9b873;color:#15170f}#tIn:hover{background:#e9d3a0}#tIn:disabled{opacity:1}
+#signout{background:none;border:1px solid #d9b873;color:#e9d3a0}#signout:hover{background:#d9b873;color:#15170f}
+#top .startM{max-width:1240px;margin:0 auto;padding:0 18px 12px;color:#ffb9ae}#top .startM:empty{display:none}
+header{padding-top:28px}#join{scroll-margin-top:132px}
+@media(min-width:800px){nav{top:65px}section{scroll-margin-top:114px}}
+@media(max-width:799px){section{scroll-margin-top:65px}}
 #admin .tools input{flex:1 1 200px;min-width:0;width:auto;min-height:44px}
 </style>
 </head>
 <body>
 
+<div id="top"><div class="wrap">
+  <a href="./" class="mark">EVERYDAY BIBLE</a>
+  <span id="tWho" hidden></span>
+  <button id="signout" hidden>로그아웃</button>
+  <button class="startB" id="tIn" disabled>Google 로그인</button>
+</div><p class="startM" role="status"></p></div>
+
 <div id="intro">
   <div class="hero">
-    <div class="wrap">
-      <h1><span>EVERYDAY</span> <span>BIBLE</span></h1>
-      <div class="cols">
-        <div>
-          <p class="lead">하루 서너 장, 335일이면 성경 한 권을 다 읽습니다.</p>
-          <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
-        </div>
-        <div>
-          <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="line tourB">기록 둘러보기</button></div>
-          <p class="msg startM" role="status"></p>
-        </div>
-      </div>
-      <div class="pick"><div><span id="iDate"></span><b id="iRange"></b></div><p>금빛 책장을 좌우로 밀면 그날 읽을 말씀이 나옵니다.</p></div>
+    <picture class="shot"><source media="(min-width:800px)" srcset="hero.webp" width="2000" height="1125"><img src="hero-m.webp" width="1080" height="1200" alt="금박으로 EVERYDAY BIBLE이라고 새긴 초록 가죽 성경책" fetchpriority="high"></picture>
+    <div class="wrap copy">
+      <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
+      <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
+      <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
     </div>
-    <div class="edge"><div class="leaf" id="leaf" aria-hidden="true"></div><input type="range" id="iDay" min="0" step="1" aria-label="읽는 날짜 고르기"></div>
   </div>
-  <div class="wrap how">
+  <div class="plan"><div class="wrap">
+    <p class="dt" id="iDate"></p><p class="rg" id="iRange"></p>
+    <div class="rule" id="leaf"><input type="range" id="iDay" min="0" step="1" aria-label="읽는 날짜 고르기"></div>
+    <p class="hint">붉은 책갈피를 좌우로 옮기면 그날 읽을 말씀이 나옵니다.</p>
+  </div></div>
+  <div class="paper"><div class="wrap how">
     <h2>이렇게 읽습니다</h2>
     <article>
       <div><h3>오늘 읽을 말씀이 정해져 있습니다</h3><p>1,189장을 335일로 나누었습니다. 하루 3~4장이라 어디까지 읽을지 고민하지 않아도 됩니다.</p></div>
@@ -320,25 +362,26 @@ header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
       <div><h3>읽은 만큼 책장이 채워집니다</h3><p>한 권을 다 읽으면 가죽 색이 살아나고 금테가 둘립니다. 66권이 모두 빛나면 완독입니다.</p></div>
       <div><div class="books" id="iShelf" aria-hidden="true"></div><p class="eg">예시 화면: 창세기부터 레위기까지 읽은 책장입니다.</p></div>
     </article>
-  </div>
-  <div class="wrap"><div class="ask">
+    <div class="ask">
     <h2>궁금한 점</h2>
     <details><summary>영상을 꼭 찍어야 하나요?</summary><p>아닙니다. 영상 없이 '읽음 체크'만 눌러도 됩니다. 영상 링크와 묵상은 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 읽은 날, 진도만 봅니다. 이메일, 영상 링크, 묵상은 본인과 운영자만 봅니다. 원하면 영상과 묵상까지 모두에게 공개할 수 있습니다.</p></details>
     <details><summary>누가 운영하나요?</summary><p>친절한유성쌤이 운영하고, 직접 매일 말씀을 읽으며 영상으로 기록합니다. '기록 둘러보기'에서 볼 수 있습니다.</p></details>
+    </div>
   </div></div>
-  <div class="end"><div class="wrap">
-    <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
-    <p>시편 119편 105절</p>
-    <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="line tourB">기록 둘러보기</button></div>
-    <p class="msg startM" role="status"></p>
-  </div></div>
+  <div class="end">
+    <div class="shot"><img src="edge.webp" width="1800" height="810" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
+      <p>시편 119편 105절</p>
+      <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
+    </div>
+  </div>
 </div>
 
 <header><div class="wrap">
-  <h1 class="brand">EVERYDAY BIBLE</h1>
-  <p class="brandsub">2027 매일 성경읽기</p>
+  <h1>2027 매일 성경읽기</h1>
   <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><button id="toMine" hidden>내 기록 보기</button><button id="toAdmin" hidden>관리자 페이지</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
@@ -415,7 +458,7 @@ header .brandsub{font:700 18px/1.5 var(--serif);margin-top:4px}
           </label>
           <div class="row"><button class="main" id="save">읽음 체크</button><button type="button" id="del" hidden>기록 삭제</button></div>
           <p class="msg" id="msg" role="status"></p>
-          <div class="who" id="who" hidden><span id="whoText"></span><span class="row"><button type="button" id="mine" hidden>내 정보</button><button type="button" id="signout">로그아웃</button></span></div>
+          <div class="who" id="who" hidden><span id="whoText"></span><span class="row"><button type="button" id="mine" hidden>내 정보</button></span></div>
         </form>
       </div>
     </div>
@@ -616,9 +659,10 @@ async function onUser(user) {
   const again = !!people; people = null;
   await show({type: member ? "me" : "owner"});
   if (again) loadPeople();
-  if (from && isNew()) $("join").scrollIntoView({block: "center"});
+  if (from && isNew()) $("join").scrollIntoView();
 }
 function drawPanel() {
+  drawTop();
   const edit = canEdit(), joining = isNew() && !(member && view.type !== "me");
   $("form").hidden = !edit || editMe;
   $("join").hidden = !(joining || (editMe && member));
@@ -792,7 +836,7 @@ function drawAdmin() {
 $("aFind").oninput = $("aSort").onchange = () => drawAdmin();
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "구글 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김"]].concat(
   roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : ""])));
-const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => x.textContent = t); };
+const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => x.textContent = bad ? t : ""); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
   "auth/cancelled-popup-request": "",
@@ -807,6 +851,10 @@ const signIn = $("signin").onclick = async () => {
   try { await fb.u.signInWithPopup(fb.auth, p); }
   catch (e) { tell(LOGIN_ERR[e.code] ?? "로그인하지 못했습니다. 카카오톡 같은 앱 안의 화면이라면 크롬이나 사파리에서 열어 주세요.", true); }
 };
+function drawTop() {
+  $("tIn").hidden = !!me || known; $("signout").hidden = $("tWho").hidden = !me;
+  if (me) $("tWho").textContent = admin ? "운영자" : (member ? member.name : me.displayName || me.email || "") + "님";
+}
 const bare = () => history.replaceState(null, "", location.pathname + location.search);
 $("signout").onclick = () => { bare(); fb.u.signOut(fb.auth); };
 
@@ -815,26 +863,24 @@ let known = get("eb-in") === "1";
 function face() {
   const on = !me && !known && !location.hash;
   if (document.body.classList.contains("intro") !== on) { document.body.classList.toggle("intro", on); scrollTo(0, 0); }
-  $("toIntro").hidden = !!me;
+  $("toIntro").hidden = !!me; drawTop();
 }
 document.querySelectorAll(".startB").forEach(b => b.onclick = () => signIn());
 document.querySelectorAll(".tourB").forEach(b => b.onclick = () => { history.pushState(null, "", "#today"); face(); });
 $("toIntro").onclick = () => { history.pushState(null, "", location.pathname + location.search); face(); };
 addEventListener("popstate", face);
 function drawIntro() {
-  const TABS = "창 신 삼상 대상 욥 시 사 겔 마 요 롬 계".split(" "), leaf = $("leaf"), rib = el("i", "rib"), inp = $("iDay");
-  const tabs = TABS.map((ab, i) => {
-    const k = books.find(x => x.ab === ab), t = el("span", "tab", ab);
-    t.style.left = `clamp(16px, ${(k.at + k.n / 2) / total * 100}%, calc(100% - 16px))`; t.style.top = 10 + (i % 4) * 21 + "%";
-    leaf.append(t); return {t, a: k.at, b: books[books.indexOf(k)].at + k.n};
-  });
-  leaf.append(rib); inp.max = N - 1; inp.value = byDate[sel].i;
+  const rule = $("leaf"), rib = el("i", "rib"), inp = $("iDay"), at = i => i / (N - 1) * 100;
+  /* 눈금: 한 주에 하나, 달의 첫날은 길게 */
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true");
+  const tick = (i, h, c) => { const l = document.createElementNS(NS, "line"); l.setAttribute("x1", at(i) + "%"); l.setAttribute("x2", at(i) + "%"); l.setAttribute("y1", 60 - h); l.setAttribute("y2", 60); l.setAttribute("stroke", c); svg.append(l); };
+  days.forEach(d => { const first = d.date.endsWith("-01"); if (first) tick(d.i, 34, "#e9d3a0"); else if (d.i % 7 === 0) tick(d.i, 14, "#d9b87399");
+    if (first && +d.date.slice(5, 7) % 2) { const m = el("em", "", +d.date.slice(5, 7) + "월"); m.style.left = `clamp(12px, ${at(d.i)}%, calc(100% - 12px))`; rule.insertBefore(m, inp); } });
+  rule.prepend(svg); rule.insertBefore(rib, inp); inp.max = N - 1; inp.value = byDate[sel].i;
   const turn = () => {
     const d = days[+inp.value], text = range(d.a, d.b);
     $("iDate").textContent = `${korDate(d.date)}, ${d.i + 1}일차`; $("iRange").textContent = text;
-    inp.setAttribute("aria-valuetext", `${korDate(d.date)} ${text}`);
-    rib.style.left = `calc(${d.i / (N - 1) * 100}% + ${(0.5 - d.i / (N - 1)) * 16}px)`;
-    tabs.forEach(x => x.t.classList.toggle("on", x.a < d.b && x.b > d.a));
+    inp.setAttribute("aria-valuetext", `${korDate(d.date)} ${text}`); rib.style.left = at(d.i) + "%";
   };
   inp.oninput = turn; turn();
   const d = byDate[sel], text = range(d.a, d.b);
