@@ -449,6 +449,10 @@ body:not(.reader) #fLine{display:none}
 .fIn p{font-size:14.5px;line-height:1.7;padding:3px 0}.fIn b{color:#fff}.fIn span{white-space:nowrap}.fIn a{color:inherit;text-decoration:none;display:inline-block;padding:3px 0}.fIn a:hover{color:#fff;text-decoration:underline}
 @media(min-width:900px){.fIn{grid-template-columns:1fr auto;gap:32px}}
 @media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
+/* 맨 위 줄의 관리자 단추 */
+#toAdmin{background:none;border:1px solid #6f7567;color:#f3f1ea}#toAdmin .sm{display:none}#toAdmin.on{background:#d9b873;border-color:#d9b873;color:#15170f}
+[data-theme=light] #toAdmin{border-color:#a7b0a6;color:#171a15}[data-theme=light] #toAdmin.on{background:#12281f;border-color:#12281f;color:#fff}
+@media(max-width:560px){#toAdmin .lg{display:none}#toAdmin .sm{display:inline}.own #top .wrap{padding:0 12px;gap:5px}.own #top button{padding:0 7px;font-size:14px}.own #top #tDark{width:44px;padding:0}.own #top .mark{font-size:13px;letter-spacing:.04em}}
 /* 목소리 고르기 */
 #ttsV{min-width:0;flex:0 1 auto;max-width:170px;min-height:44px;padding:0 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ttsBox{flex-basis:100%;max-height:min(46vh,380px);overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
@@ -465,6 +469,7 @@ body:not(.reader) #fLine{display:none}
   <span id="tWho" hidden></span>
   <button id="tDark" type="button"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></svg></button>
   <button id="tMe" hidden>내 정보</button>
+  <button id="toAdmin" hidden><span class="lg">관리자 페이지</span><span class="sm">관리자</span></button>
   <button id="signout" hidden>로그아웃</button>
   <button class="startB" id="tIn" disabled>Google 로그인</button>
 </div><p class="startM" role="status"></p></div>
@@ -520,7 +525,7 @@ body:not(.reader) #fLine{display:none}
 
 <header><div class="wrap">
   <h1>2027 매일 성경읽기</h1>
-  <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><button id="toMine" hidden>내 기록 보기</button><button id="toAdmin" hidden>관리자 페이지</button></p>
+  <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><button id="toMine" hidden>내 기록 보기</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
     <div class="pct"><span id="pct">0.0</span><small>%</small></div>
@@ -1051,7 +1056,7 @@ function drawPanel() {
   $("form").hidden = !edit;
   $("join").hidden = !joining;
   if (joining && member && !$("nick").value) { $("nick").value = member.name; $("pub").checked = member.public; }
-  $("toAdmin").hidden = $("navA").hidden = !admin; $("toAdmin").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; document.body.classList.toggle("adm", !!page);
+  $("toAdmin").hidden = $("navA").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; document.body.classList.toggle("adm", !!page);
   $("login").hidden = edit || joining;
   $("signin").hidden = !!me;
   $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
