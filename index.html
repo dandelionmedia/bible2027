@@ -481,7 +481,7 @@ body:not(.reader) #fLine{display:none}
 .fBr{display:contents}.fBr>div{grid-column:1/-1}.fTx{grid-column:1/-1;grid-row:3;border-top:1px solid #ffffff1f;padding:10px 74px 0 0;margin-top:6px;font-size:13.5px;line-height:1.75}.fTx p{margin:0}.fTx b{color:#fff}.fTx span{white-space:nowrap}.fTx span::before{content:"·";margin:0 5px 0 2px;opacity:.7}.fTx .ad{white-space:normal}.fTx a{color:inherit;text-decoration:none}.fTx a:hover{color:#fff;text-decoration:underline}
 @media(max-width:560px){.fBr div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.fBr a{padding:0 9px;height:48px;border-radius:10px}.fBr img,.fBr a:nth-child(2) img{width:100%;height:auto;max-height:30px;object-fit:contain}}
 /* 참여자는 메뉴마다 그 내용만 */
-.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn,.reader:not(.adm)[data-tab=ccm] main>section:not(#ccm),.reader:not([data-tab=ccm]) #ccm,.reader:not(.adm)[data-tab=church] main>section:not(#church),.reader:not([data-tab=church]) #church{display:none}
+.reader:not(.adm)[data-tab=read] main>section:not(#read):not(#today):not(#saved),.reader:not(.adm)[data-tab=status] main>section:not(#status):not(#daily):not(#missBox),.reader:not(.adm)[data-tab=books] main>section:not(#books),.reader:not(.adm)[data-tab=cal] main>section:not(#cal),.reader:not(.adm)[data-tab=people] main>section:not(#people),.reader:not(.adm)[data-tab=tv] main>section:not(#tv),.reader:not([data-tab=tv]) #tv,.reader:not(.adm)[data-tab=sermon] main>section:not(#sermon),.reader:not([data-tab=sermon]) #sermon,.reader:not(.adm)[data-tab=fig] main>section:not(#fig),.reader:not([data-tab=fig]) #fig,.reader:not(.adm)[data-tab=hymn] main>section:not(#hymn),.reader:not([data-tab=hymn]) #hymn,.reader:not(.adm)[data-tab=ccm] main>section:not(#ccm),.reader:not([data-tab=ccm]) #ccm,.reader:not(.adm)[data-tab=church] main>section:not(#church),.reader:not([data-tab=church]) #church{display:none}
 .reader main{min-height:60vh}
 #ccPick{margin:22px 0 28px;max-width:620px}#ccPick h3{font:400 24px/1.4 var(--serif);margin:0 0 12px}#ccPick[hidden]{display:none}#tvTh{margin-top:14px}#tvTh[hidden]{display:none}#tvThB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tvThB button{min-height:48px;padding:0 18px;font-weight:700}#tvThB button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#tvThF{width:100%;min-height:50px;margin-top:12px;font-size:18px}.nw{margin:26px 0 34px}.nw h3{font:400 24px/1.4 var(--serif);margin:0}.nw .fine{margin:4px 0 0}#hyNew{margin-top:44px}#tvNew{padding-bottom:30px;border-bottom:1px solid var(--line)}.hyS{font:400 22px/1.4 var(--serif);margin:22px 0 0}#hySit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#hySit button{min-height:44px;padding:0 15px;font-size:17px}#hySit button[hidden]{display:none}#hySit button[aria-pressed=true],#ccTools button[aria-pressed=true],#ccBy button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hySit .mo{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:5px}
 #ccFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#ccTools,#ccBy{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}#ccBy{margin-top:18px}#ccMsg{margin:14px 0 0}#ccL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}#ccL:empty{display:none}#ccL li{border-bottom:1px solid var(--line)}#ccL li:last-child{border-bottom:0}#ccL button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;border:0;background:none;padding:13px 18px;border-radius:0}#ccL button:hover{background:var(--pick)}#ccL b{font:400 21px/1.4 var(--serif)}#ccL span{grid-column:1;font-size:15px;color:var(--soft);line-height:1.5}#ccL em{grid-column:2;grid-row:1/3;font-style:normal;font-size:15px;color:var(--soft);white-space:nowrap}
@@ -530,7 +530,14 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
 #ttsBox ul{margin:0 0 8px;padding-left:20px;font-size:15px}#ttsBox li{margin-bottom:8px}
 @media(max-width:560px){.fDark{padding:8px 0 12px}.fTop{gap:10px;min-height:40px}.fTop img{width:104px}.fTop a{font-size:12.5px}.fDark .wrap{gap:0 8px}.fBr summary{font-size:11px;letter-spacing:.06em;gap:6px;min-height:40px}.fTx{font-size:12px;line-height:1.6;padding:7px 0 0;margin-top:0;letter-spacing:-.02em}.fTx .cp{padding-right:58px}.fTx p+p{margin-top:3px}.fNote{padding-top:12px;padding-bottom:12px;font-size:12.5px;letter-spacing:-.03em}.fTx span::before{display:none}.fTx span,.fTx b{margin-right:5px;white-space:nowrap}.fTop a{white-space:nowrap}.fBr summary{white-space:nowrap}}
 @media(max-width:345px){.fTop{gap:6px}.fTop img{width:84px}.fTop a{font-size:11.5px}.fBr summary{font-size:10px;letter-spacing:0;gap:4px}}
-@media(max-width:799px){nav .wrap{flex-wrap:wrap;gap:3px 2px}nav a{flex:1 0 19%;min-height:40px}section{scroll-margin-top:166px}}
+@media(max-width:799px){nav .wrap{flex-wrap:wrap;gap:3px 2px}nav a{flex:1 0 19%;min-height:40px}.reader nav a{flex-basis:15.500%}section{scroll-margin-top:166px}}
+/* 설교노트 */
+#snForm{gap:14px}#snForm .panel{gap:14px}#snForm label{min-width:0}.snTwo{display:grid;gap:14px}#snForm select{width:100%;min-height:48px}#snText,#snPray{line-height:1.8;font-size:17px;field-sizing:content}#snText{min-height:300px}#snPray{min-height:110px}#snGo{min-height:54px}
+#snPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#snRefs:empty{display:none}.snR{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 18px}.snR:last-child{margin-bottom:0}.snR .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.snR .h button{flex:none;white-space:nowrap}.snR b{font:400 20px/1.5 var(--serif)}.snR ol{list-style:none;margin:6px 0 0;padding:0;font:400 17px/1.85 var(--serif)}#snForm .snR ol{max-height:260px;overflow:auto}.snR li{display:grid;grid-template-columns:1.9em 1fr}.snR li span{color:var(--num);font:500 14px/2.2 var(--sans)}
+#snFind{margin-top:16px;min-height:50px}#snL h3{font:400 21px/1.4 var(--serif);margin:26px 0 10px}#snL .ideas{margin:0}#snL .ideas li{padding:0}#snL .ideas button{display:block;width:100%;height:auto;text-align:left;border:0;padding:16px 20px;background:none}#snL .ideas button b{display:block;margin:2px 0;font-weight:700;line-height:1.5}#snL .ideas button span{display:block;font-size:15px;color:var(--soft)}#snL .ideas .c{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;color:var(--ink)}
+.snD{background:var(--chip);color:var(--chipT);border-radius:4px;padding:12px 16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.snD p{flex:1 1 200px}.snD button{background:none;border-color:currentColor;font-weight:700}
+#snOne .pbox{margin-top:16px}#snOne h2{font-size:clamp(25px,6.4vw,34px);margin-top:4px}#snOne h3{margin-bottom:10px}#snOne .x{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:17px}#snOne .row{margin-top:16px}
+@media(min-width:800px){.snTwo{grid-template-columns:1fr 1fr}#snPick{grid-template-columns:2fr 1fr 1fr 1fr}}
 #chTab{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}#chTab button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#chFind{width:100%;min-height:50px;margin-top:10px;font-size:18px}#chMsg{margin:12px 0 0}#chMsg:empty{display:none}#chBox h3{font:400 26px/1.4 var(--serif);margin:34px 0 10px}#chBox p{line-height:1.75}#chBox>.fine{margin:0 0 12px}
 .chL{list-style:none;margin:0;padding:0;background:var(--card);border-radius:4px}.chL>li{border-bottom:1px solid var(--line)}.chL>li:last-child{border:0}.chL summary{display:block;font-weight:400;list-style:none;cursor:pointer;padding:14px 44px 14px 18px;position:relative;min-height:48px}.chL summary::-webkit-details-marker{display:none}.chL summary::after{content:"";position:absolute;right:20px;top:24px;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.chL [open]>summary::after{transform:rotate(225deg);top:29px}.chL summary:hover{background:var(--pick)}.chL summary b{display:block;font:400 21px/1.4 var(--serif)}.chL summary span{display:block;font-size:16px;color:var(--soft);line-height:1.55}.chB{padding:2px 18px 22px}.chB dl{margin:12px 0 0;display:grid;gap:12px}.chB dt{font-weight:700;font-size:15px;color:var(--soft)}.chB dd{margin:2px 0 0;line-height:1.75}.chB dd ul{margin:0;padding-left:20px}.chB dd li{margin:3px 0}.chB a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 20px;background:var(--ink);color:var(--inv);text-decoration:none;font-weight:700;border-radius:4px}@media(min-width:800px){.chB dl{grid-template-columns:1fr 1fr;gap:16px 32px}.chB dl>.w{grid-column:1/-1}}
 .lv{display:inline-block;padding:3px 9px;border-radius:3px;font-size:15px;font-weight:700;line-height:1.5;border:1px solid #8b2020;color:#8b2020;background:var(--card)}.lv.i{background:#8b2020;color:#fff}.lv.n{border-color:var(--soft);color:var(--ink)}[data-theme=dark] .lv{border-color:#f0a59a;color:#f6b9b0}[data-theme=dark] .lv.i{background:#a83232;border-color:#a83232;color:#fff}[data-theme=dark] .lv.n{border-color:var(--soft);color:var(--ink)}.lvs{display:flex;flex-wrap:wrap;gap:6px}
@@ -576,6 +583,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
       <li><b>현황, 책장, 달력</b><span>얼마나 읽었는지 진도와 책장, 날짜별 달력으로 봅니다.</span><button type="button" data-go="status">바로 보기</button></li>
       <li><b>함께</b><span>참여자끼리 읽은 날을 보며 격려하고, 가족이나 구역 모임을 만들어 링크로 초대합니다.</span><button type="button" data-go="people">바로 보기</button></li>
       <li><b>TV</b><span>성경별, 날짜별로 설교를 찾고, 테마별에서 옥한흠 목사 명설교를 모아 봅니다.</span><em>로그인 후</em></li>
+      <li><b>설교노트</b><span>예배에서 들은 설교의 제목과 성경구절, 내용을 적어 둡니다. 나만 볼 수 있습니다.</span><em>로그인 후</em></li>
       <li><b>성경인물</b><span>2,990명을 이름으로 찾고, 가족과 나오는 구절을 봅니다. 12제자는 더 자세히 볼 수 있습니다.</span><button type="button" data-go="fig">바로 보기</button></li>
       <li><b>찬송</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다. 심방, 결혼, 장례 같은 상황별로도 찾습니다.</span><button type="button" data-go="hymn">바로 보기</button></li>
       <li><b>CCM</b><span>우리나라와 외국의 찬양팀, 가수별로 유튜브 영상을 봅니다.</span><button type="button" data-go="ccm">바로 보기</button></li>
@@ -618,7 +626,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <details><summary>매일 무엇을 하면 되나요?</summary><p>그날 말씀을 읽고 '읽음 체크'를 누르면 됩니다. 한 줄 묵상과 감사는 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>읽는 순서를 바꿀 수 있나요?</summary><p>됩니다. 로그인한 뒤 '내 정보'에서 구약부터, 신약부터, 성경 스토리별 중에 고르면 됩니다. 도중에 바꿔도 이미 읽은 기록은 그대로 남고, 남은 장만 새 순서로 다시 나눕니다.</p></details>
-    <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 모임 이름, 읽은 날, 진도만 봅니다. 이메일과 묵상은 본인과 운영자만 봅니다. 감사 내용과 마음에 담은 구절은 본인만 봅니다. 원하면 묵상까지 모두에게 공개할 수 있습니다.</p></details>
+    <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 모임 이름, 읽은 날, 진도만 봅니다. 이메일과 묵상은 본인과 운영자만 봅니다. 감사 내용, 마음에 담은 구절, 설교노트는 본인만 봅니다. 원하면 묵상까지 모두에게 공개할 수 있습니다.</p></details>
     <details><summary>성경 본문도 볼 수 있나요?</summary><p>로그인하면 그날 읽을 개역한글 본문이 이 홈페이지에 바로 나오고, 소리로 들을 수도 있습니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
     <details><summary>설교 영상은 어디서 가져오나요?</summary><p>유튜브의 옥한흠 채널과 새로남교회 채널에 공개된 영상입니다. 제목에 적힌 성경 본문으로 찾아 유튜브 화면 그대로 보여 드립니다.</p></details>
     <details><summary>교회 구역이나 가족끼리 볼 수 있나요?</summary><p>됩니다. '함께' 메뉴에서 모임을 만들고 초대 링크를 보내면 됩니다. 링크를 받은 사람이 수락하면 같은 모임끼리 모아 볼 수 있습니다.</p></details>
@@ -652,7 +660,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a><a href="#ccm" id="navC">CCM</a><a href="#church" id="navX">기독교</a></div></nav>
+<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#sermon" id="navN" hidden aria-label="설교노트">노트</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a><a href="#ccm" id="navC">CCM</a><a href="#church" id="navX">기독교</a></div></nav>
 
 <div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
@@ -810,6 +818,45 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     </div>
   </section>
 
+  <section id="sermon" hidden>
+    <div id="snList">
+      <div class="ptop"><h2>설교노트</h2><button type="button" class="main" id="snNew">새 노트 쓰기</button></div>
+      <p class="sub" id="snT" role="status"></p>
+      <div id="snDraft"></div>
+      <div id="snBar" hidden><input id="snFind" type="search" autocomplete="off" placeholder="제목, 성경, 내용, 설교자 찾기" aria-label="설교노트 찾기"><div class="tools"><select id="snBy" aria-label="예배 고르기"></select><button type="button" id="snCsv">모두 내려받기</button></div></div>
+      <div id="snL"></div>
+      <button type="button" class="more" id="snM" hidden></button>
+    </div>
+    <form id="snForm" hidden>
+      <div class="ptop"><h2 id="snFH"></h2><button type="button" id="snX">그만두기</button></div>
+      <p class="fine" id="snDr" role="status"></p>
+      <div class="pbox panel">
+        <div class="snTwo"><label>날짜<input type="date" id="snDate" min="2026-12-01" max="2027-12-31" required></label>
+        <label>예배<select id="snKind"></select></label></div>
+        <label id="snKindB" hidden>예배 이름<input id="snKindT" maxlength="20" autocomplete="off" placeholder="예: 헌신예배, 구역예배"></label>
+        <label>설교 제목<input id="snTitle" maxlength="80" autocomplete="off" placeholder="설교 제목을 적어 주세요"></label>
+        <div class="snTwo"><label>교회 (선택)<input id="snCh" maxlength="30" autocomplete="off"></label>
+        <label>설교자 (선택)<input id="snWho" maxlength="30" autocomplete="off"></label></div>
+      </div>
+      <div class="pbox panel">
+        <h3>성경구절</h3>
+        <p class="fine">책, 장, 절을 고르면 개역한글 본문이 아래에 바로 들어갑니다.</p>
+        <div id="snPick" role="group" aria-label="성경구절 고르기"><select id="snB" aria-label="성경 책"></select><select id="snC" aria-label="장" disabled></select><select id="snV" aria-label="시작 절" disabled></select><select id="snW" aria-label="끝 절" disabled></select></div>
+        <div id="snRefs"></div>
+        <button type="button" id="snAdd" hidden>다른 구절 더 넣기</button>
+        <p class="msg" id="snRM" role="status" hidden></p>
+      </div>
+      <div class="pbox panel">
+        <label>설교 내용<textarea id="snText" rows="12" maxlength="10000" placeholder="들은 말씀을 자유롭게 적어 보세요"></textarea></label>
+        <label>결단과 기도 (선택)<textarea id="snPray" rows="4" maxlength="2000" placeholder="이번 주에 실천할 일이나 기도를 적어 보세요"></textarea></label>
+      </div>
+      <div class="row"><button class="main" id="snGo">노트 저장</button></div>
+      <p class="msg" id="snMsg" role="status"></p>
+      <p class="fine">설교노트는 내 계정에 저장되고 홈페이지에서는 나만 볼 수 있습니다. 운영자의 매일 백업에도 들어갑니다. 다른 사람의 개인정보는 적지 마세요. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+    </form>
+    <div id="snOne" hidden></div>
+  </section>
+
   <section id="fig">
     <h2 id="fH">성경인물</h2>
     <div id="fList">
@@ -879,7 +926,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   </section>
 
   <section id="my" hidden>
-    <div class="ptop"><h2>마이페이지</h2><div class="row"><button type="button" class="mineGo">나만의 계획</button><button type="button" class="ideaGo">기능 제안</button><button id="myBack">기록으로 돌아가기</button></div></div>
+    <div class="ptop"><h2>마이페이지</h2><div class="row"><button type="button" id="mySn">설교노트</button><button type="button" class="mineGo">나만의 계획</button><button type="button" class="ideaGo">기능 제안</button><button id="myBack">기록으로 돌아가기</button></div></div>
     <p class="sub" id="myT"></p>
     <div id="inv" hidden></div>
     <div class="stats" id="myS"></div>
@@ -1009,10 +1056,10 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
           <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획</li>
+              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트</li>
               <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
-              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절은 보이지 않습니다.</li>
-              <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용과 저장한 구절은 본인만 볼 수 있습니다.</li>
+              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
+              <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
               <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 공개된 기록은 구경할 수 있지만, 참여할 수는 없습니다.</li>
             </ul>
@@ -1651,7 +1698,7 @@ async function onUser(user) {
   if (!user || ((get("eb-people") || "").includes('"u":"') && !(get("eb-people") || "").includes(`"u":"${user.uid}"`))) forget();
   const again = !!people; people = null;
   if (member) loadOwner().catch(() => {});
-  mine = amens = thanks = favs = groups = ideas = myHym = null; hyOnly = false; drawHym(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
+  mine = amens = thanks = favs = groups = ideas = myHym = notes = null; hyOnly = false; drawHym(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
   await show({type: member ? "me" : "owner"});
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
   if (isReader() ? document.body.dataset.tab === "people" || kept("eb-people", 6e5) : again) loadPeople();
@@ -1723,6 +1770,7 @@ $("joinDel").onclick = async () => {
 $("leave").onclick = async () => {
   if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
   try {
+    const sn = await fb.f.getDocs(snQ()); for (let i = 0; i < sn.docs.length; i += 400) { const c = fb.f.writeBatch(fb.db); sn.docs.slice(i, i + 400).forEach(d => c.delete(d.ref)); await c.commit(); } setDrafts({});
     const b = fb.f.writeBatch(fb.db);
     b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("members", me.uid)); b.delete(fb.doc("rests", me.uid)); b.delete(fb.doc("mine", me.uid)); clearTimeout(cardT); b.set(fb.doc("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true});
     const [gs, ids] = await Promise.all(["groups", "ideas"].map(c => fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, c), fb.f.where(c === "groups" ? "owner" : "uid", "==", me.uid), fb.f.limit(100))))); [...gs.docs, ...ids.docs].forEach(d => b.delete(d.ref));
@@ -2344,7 +2392,7 @@ function drawTop() {
   if (me) $("tWho").textContent = admin ? `${owner.name} (운영자)` : (member ? member.name : me.displayName || me.email || "") + "님";
 }
 const bare = () => history.replaceState(null, "", location.pathname + location.search);
-$("signout").onclick = () => { bare(); fb.u.signOut(fb.auth); };
+$("signout").onclick = () => { if (Object.keys(drafts()).length && !confirm("저장하지 않은 설교노트가 있습니다. 로그아웃하면 지워집니다. 로그아웃할까요?")) return; setDrafts({}); bare(); fb.u.signOut(fb.auth); };
 
 /* 첫 화면: 로그인 전이고 주소에 #이 없을 때만 보임 */
 let known = get("eb-in") === "1";
@@ -2920,11 +2968,135 @@ const chName = x => `${x.k.name} ${x.c + 1}${x.k.name === "시편" ? "편" : "�
 function loadBook(code) {
   return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
 }
-const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
+const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", sermon: "sermon", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
 function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
-function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "sermon") snHash(); if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); if (was) drawPanel(); } else { figHash(); ccHash(); } });
+/* 설교노트: notes 문서 하나가 노트 하나. 쓴 사람만 읽고 고칠 수 있음.
+   refs 는 "JHN.3.16.18"(책.장.시작 절.끝 절, 0.0 은 장 전체)만 저장하고 본문은 krv 폴더에서 보여 줌.
+   저장하기 전에 쓰던 글은 이 기기에 남겨 두어, 화면이 닫혀도 이어 쓸 수 있음 */
+const SN_KIND = ["주일예배", "주일 오후·저녁예배", "수요예배", "금요기도회", "새벽기도회", "구역·소그룹예배", "청년·학생예배", "부흥회·집회"], SN_KEYS = ["date", "kind", "church", "preacher", "title", "refs", "text", "pray"];
+let notes = null, notesBusy = null, snN = 30, snY = 0, snId = "", snNewId = "", snBase = "", snRefs = [], snCur = "", snDrawn = 0;
+const snQ = () => fb.f.query(fb.f.collection(fb.db, "notes"), fb.f.where("uid", "==", me.uid), fb.f.limit(2000));
+function drafts() { try { const x = JSON.parse(get("eb-sn")); return x && me && x.u === me.uid && x.d || {}; } catch { return {}; } }
+function setDrafts(d) { if (Object.keys(d).length) return set("eb-sn", JSON.stringify({u: me.uid, d})); try { localStorage.removeItem("eb-sn"); } catch {} return true; }
+const dropDraft = id => { const d = drafts(); delete d[id]; setDrafts(d); };
+const snRef = x => { const [b, c, v, w] = x.split("."), k = books[CODES.indexOf(b)], a = k.at + +c - 1; return refText([a, +v, a, +w > +v ? +w : 0]); };
+const okRef = x => { const m = /^([1-3A-Z]{3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(x), k = m && books[CODES.indexOf(m[1])]; return !!k && +m[2] >= 1 && +m[2] <= k.n; };
+const snRefText = x => x.refs.map(snRef).join(", "), snDay = d => `${d.slice(0, 4)}년 ${korDate(d)}`;
+const snTidy = x => ({...Object.fromEntries(SN_KEYS.map(k => [k, String(x[k] || "")])), refs: (Array.isArray(x.refs) ? x.refs : []).filter(okRef), at: String(x.at || "")});
+const snSort = () => notes.sort((a, b) => b.date.localeCompare(a.date) || b.at.localeCompare(a.at));
+function loadNotes() {
+  const my = me; return notesBusy = notesBusy || fb.f.getDocs(snQ()).then(x => { if (me !== my) return; notes = x.docs.map(d => ({id: d.id, ...snTidy(d.data())})); snSort(); }).finally(() => { notesBusy = null; });
+}
+const snGo = (h, swap) => { history[swap ? "replaceState" : "pushState"](null, "", "#sermon" + h); snHash(); scrollTo(0, 0); };
+/* 주소에 따라 목록, 쓰기(-new, -번호-edit), 보기(-번호) */
+async function snHash() {
+  const m = /^#sermon(?:-(\w+))?(-edit)?$/.exec(location.hash), id = m && m[1] || "", was = !$("snList").hidden, no = ++snDrawn, first = !notes;
+  if (was) snY = scrollY;
+  if (!notes) {
+    ["snForm", "snOne", "snBar", "snM"].forEach(k => { $(k).hidden = true; }); $("snList").hidden = false; $("snL").replaceChildren(); $("snDraft").replaceChildren(); $("snT").textContent = "설교노트를 불러오는 중입니다."; $("snNew").disabled = true;
+    const my = me; let bad = false; try { await loadNotes(); } catch { bad = true; }
+    if (no !== snDrawn || me !== my) return;
+    if (bad || !notes) { $("snT").textContent = "설교노트를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; $("snL").replaceChildren(btnOf("다시 불러오기", () => snHash())); return; }
+  }
+  $("snNew").disabled = false; const x = notes.find(n => n.id === id), form = id === "new" || !!x && !!m[2];
+  $("snList").hidden = form || !!x; $("snForm").hidden = !form; $("snOne").hidden = form || !x;
+  if (form) snForm(x); else if (x) snView(x); else { drawSn(); if (first) scrollTo(0, 0); else if (!was) scrollTo(0, snY); }
+}
+function drawSn() {
+  const q = bareName($("snFind").value).toLowerCase(), kinds = [...new Set(notes.map(x => x.kind))], by = kinds.includes($("snBy").value) ? $("snBy").value : "";
+  $("snBy").replaceChildren(...["", ...kinds].map(k => { const o = el("option", "", k || "모든 예배"); o.value = k; return o; })); $("snBy").value = by;
+  const list = notes.filter(x => (!by || x.kind === by) && (!q || bareName([x.title, x.church, x.preacher, x.text, x.pray, snRefText(x)].join("|")).toLowerCase().includes(q)));
+  $("snBar").hidden = !notes.length;
+  $("snT").textContent = !notes.length ? "예배에서 들은 말씀을 적어 두는 나만의 공간입니다. '새 노트 쓰기'를 눌러 첫 설교를 적어 보세요." : q || by ? `노트 ${notes.length}개 중 ${list.length}개를 찾았습니다.` : `노트 ${notes.length}개를 적었습니다. 나만 볼 수 있습니다.`;
+  $("snDraft").replaceChildren(...Object.entries(drafts()).filter(([id]) => id === "new" || notes.some(x => x.id === id)).map(([id, d]) => { const x = el("div", "snD"); x.append(el("p", "", `저장하지 않은 노트가 있습니다: ${d.title || "제목 없음"}`), btnOf("이어 쓰기", () => snGo(id === "new" ? "-new" : `-${id}-edit`)), btnOf("지우기", () => { if (confirm("저장하지 않은 내용을 지울까요?")) { dropDraft(id); drawSn(); } })); return x; }));
+  const out = []; let mon = "", ul;
+  list.slice(0, snN).forEach(x => {
+    if (x.date.slice(0, 7) !== mon) { mon = x.date.slice(0, 7); ul = el("ul", "ideas"); out.push(el("h3", "", `${mon.slice(0, 4)}년 ${+mon.slice(5)}월`), ul); }
+    const li = el("li"), b = btnOf("", () => snGo("-" + x.id)); b.append(el("span", "", [korDate(x.date), x.kind, x.preacher].filter(Boolean).join(" · ")), el("b", "", x.title)); if (x.refs.length) b.append(el("span", "", snRefText(x))); if (x.text) b.append(el("span", "c", x.text.slice(0, 200))); li.append(b); ul.append(li);
+  });
+  $("snL").replaceChildren(...out); $("snM").hidden = list.length <= snN; $("snM").textContent = `더 보기 (${list.length - snN}개)`;
+}
+$("snFind").oninput = $("snBy").onchange = () => { snN = 30; drawSn(); }; $("snM").onclick = () => { snN += 50; drawSn(); }; $("snNew").onclick = () => snGo("-new");
+$("mySn").onclick = () => { page = ""; history.pushState(null, "", "#sermon"); setTab("sermon"); drawPanel(); scrollTo(0, 0); };
+$("snCsv").onclick = () => saveCsv(`설교노트_${kst()}.csv`, [["날짜", "예배", "교회", "설교자", "설교 제목", "성경구절", "설교 내용", "결단과 기도", "마지막 저장"], ...[...notes].reverse().map(x => [x.date, x.kind, x.church, x.preacher, x.title, snRefText(x), x.text, x.pray, x.at])]);
+/* 고른 구절의 본문. drop 이 있으면 '빼기' 단추를 붙임 */
+function snText(ref, drop) {
+  const [code, c, v, w] = ref.split("."), box = el("div", "snR"), h = el("div", "h"), ol = el("ol"); h.append(el("b", "", snRef(ref)));
+  if (drop) { const b = btnOf("빼기", drop); b.setAttribute("aria-label", `${snRef(ref)} 빼기`); h.append(b); } else if (+v) h.append(btnOf("장 전체 보기", () => chapDlg(CODES.indexOf(code), +c, +v, [], +w)));
+  ol.append(el("li", "", "")); ol.firstChild.append(el("span"), "본문을 불러오는 중입니다."); box.append(h, ol);
+  loadBook(code).then(t => ol.replaceChildren(...t[c - 1].filter(([n]) => !+v || parseInt(n) >= +v && parseInt(n) <= +w || inVerse(n, +v)).map(([n, x]) => { const li = el("li"); li.append(el("span", "", n), el("div", "", x)); return li; })), () => { ol.firstChild.lastChild.textContent = "본문을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; });
+  return box;
+}
+function snView(x) {
+  const top = el("div", "ptop"), row = el("div", "row"), msg = el("p", "msg"), out = [top, el("p", "sub", [snDay(x.date), x.kind, x.church, x.preacher].filter(Boolean).join(" · ")), el("h2", "", x.title)];
+  const part = (t, ...n) => { const b = el("div", "pbox"); b.append(el("h3", "", t), ...n); out.push(b); }; msg.setAttribute("role", "status");
+  top.append(btnOf("목록으로", () => snGo("")));
+  if (x.refs.length) part("성경구절", ...x.refs.map(r => snText(r))); if (x.text) part("설교 내용", el("p", "x", x.text)); if (x.pray) part("결단과 기도", el("p", "x", x.pray));
+  row.append(btnOf("수정", () => snGo(`-${x.id}-edit`), "main"), btnOf("글 복사", async () => {
+    const t = [x.title, [snDay(x.date), x.kind, x.church, x.preacher].filter(Boolean).join(" · "), snRefText(x), x.text, x.pray && "결단과 기도\n" + x.pray].filter(Boolean).join("\n\n");
+    try { await navigator.clipboard.writeText(t); msg.className = "msg"; msg.textContent = "노트를 복사했습니다. 원하는 곳에 붙여 넣으세요."; } catch { msg.className = "msg bad"; msg.textContent = "복사하지 못했습니다. 글을 길게 눌러 직접 복사해 주세요."; }
+  }), btnOf("삭제", async b => {
+    if (!confirm(`'${x.title}' 노트를 삭제할까요? 되돌릴 수 없습니다.`)) return; b.disabled = true;
+    try { await fb.f.deleteDoc(fb.doc("notes", x.id)); } catch (e) { b.disabled = false; msg.className = "msg bad"; msg.textContent = e.code === "permission-denied" ? why(e) : "삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."; return; }
+    notes = notes.filter(y => y !== x); dropDraft(x.id); snGo("", true);
+  }));
+  out.push(row, msg, el("p", "fine", `마지막 저장 ${x.at}`)); $("snOne").replaceChildren(...out);
+}
+/* 쓰기 */
+const snsay = (t, bad) => { $("snMsg").textContent = t; $("snMsg").className = "msg" + (bad ? " bad" : ""); };
+const snAll = () => [...new Set([...snRefs, ...(snCur ? [snCur] : [])])];
+const snRead = () => ({date: $("snDate").value, kind: $("snKind").value || $("snKindT").value.trim(), church: $("snCh").value.trim(), preacher: $("snWho").value.trim(), title: $("snTitle").value.trim().replace(/\s+/g, " "), refs: snAll(), text: $("snText").value.trim(), pray: $("snPray").value.trim()});
+function snForm(x) {
+  const id = x ? x.id : "new", d = drafts()[id], today = kst(), base = x || {date: today, kind: {3: "수요예배", 5: "금요기도회"}[new Date(toT(today)).getUTCDay()] || "주일예배", church: notes.length ? notes[0].church : "", preacher: "", title: "", refs: [], text: "", pray: ""}, v = snTidy(d || base);
+  snId = id; snNewId = x ? "" : newId();
+  $("snFH").textContent = x ? "설교노트 수정" : "새 설교노트"; $("snDr").textContent = d ? "저장하지 않고 두었던 내용을 다시 불러왔습니다." : "";
+  $("snDate").value = v.date; const own = !SN_KIND.includes(v.kind); $("snKind").value = own ? "" : v.kind; $("snKindT").value = own ? v.kind : ""; $("snKindB").hidden = !own;
+  $("snCh").value = v.church; $("snWho").value = v.preacher; $("snTitle").value = v.title; $("snText").value = v.text; $("snPray").value = v.pray;
+  snRefs = v.refs; snClear(); snsay(""); $("snGo").disabled = false; drawRefs();
+  if (d) { const y = snTidy(base); snBase = JSON.stringify(SN_KEYS.map(k => y[k])); } else snBase = snNow();
+}
+const snNow = () => { const x = snRead(); return JSON.stringify(SN_KEYS.map(k => x[k])); };
+function snKeep() { if ($("snForm").hidden) return; if (snNow() === snBase) { dropDraft(snId); $("snDr").textContent = ""; return; } const ok = setDrafts({...drafts(), [snId]: snRead()}); $("snDr").textContent = ok ? "쓰는 중인 내용은 이 기기에 임시로 남겨 둡니다. 다 쓰면 '노트 저장'을 눌러 주세요." : ""; }
+$("snForm").addEventListener("input", snKeep);
+$("snKind").append(...[...SN_KIND, ""].map(k => { const o = el("option", "", k || "직접 적기"); o.value = k; return o; }));
+$("snKind").onchange = () => { $("snKindB").hidden = !!$("snKind").value; snKeep(); if (!$("snKind").value) $("snKindT").focus(); };
+/* 성경구절 고르기: 책, 장, 절을 고르는 대로 본문이 들어감 */
+const snOpts = (id, list) => { $(id).replaceChildren(...list.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; })); };
+{ const group = t => { const g = el("optgroup"); g.label = t; g.append(...books.filter(k => k.g.startsWith(t)).map(k => { const o = el("option", "", k.name); o.value = CODES[books.indexOf(k)]; return o; })); return g; }; const o = el("option", "", "성경 고르기"); o.value = ""; $("snB").append(o, group("구약"), group("신약")); }
+function snClear() { snCur = ""; $("snB").value = ""; snOpts("snC", [["", "장"]]); snOpts("snV", [["0", "장 전체"]]); snOpts("snW", [["0", "끝 절"]]); $("snC").disabled = $("snV").disabled = $("snW").disabled = true; }
+function drawRefs() {
+  const all = snAll(); $("snRefs").replaceChildren(...all.map(r => snText(r, () => { snRefs = snRefs.filter(y => y !== r); if (r === snCur) snClear(); drawRefs(); snKeep(); })));
+  $("snAdd").hidden = !snCur; $("snRM").hidden = all.length < 10; $("snRM").textContent = "성경구절은 노트 하나에 10곳까지 넣을 수 있습니다."; $("snB").disabled = all.length >= 10 && !snCur; if (all.length >= 10) $("snAdd").hidden = true;
+}
+const snSet = () => { snCur = $("snC").value ? [$("snB").value, $("snC").value, $("snV").value, $("snV").value === "0" ? "0" : $("snW").value].join(".") : ""; drawRefs(); snKeep(); };
+$("snB").onchange = () => {
+  const b = $("snB").value; if (!b) { snClear(); drawRefs(); return snKeep(); } const k = books[CODES.indexOf(b)], u = k.name === "시편" ? "편" : "장";
+  snOpts("snC", [...(k.n > 1 ? [["", `${u} 고르기`]] : []), ...Array.from({length: k.n}, (_, i) => [i + 1, `${i + 1}${u}`])]); $("snC").disabled = false; $("snC").onchange();
+};
+$("snC").onchange = async () => {
+  const b = $("snB").value, c = $("snC").value, whole = b === "PSA" ? "편 전체" : "장 전체"; snOpts("snV", [["0", whole]]); snOpts("snW", [["0", "끝 절"]]); $("snV").disabled = $("snW").disabled = true; snSet(); if (!c) return;
+  let t; try { t = (await loadBook(b))[c - 1]; } catch { return; } if ($("snB").value !== b || $("snC").value !== c || !snCur) return;
+  snOpts("snV", [["0", whole], ...t.map(([n]) => [parseInt(n), `${n}절부터`])]); $("snV").disabled = false;
+};
+$("snV").onchange = () => {
+  const v = +$("snV").value, l = [...$("snV").options].slice(1).filter(o => +o.value >= v); snOpts("snW", v ? l.map(o => [Math.max(...o.textContent.match(/\d+/g).map(Number)), o.textContent.replace("부터", "까지")]) : [["0", "끝 절"]]); $("snW").disabled = !v; snSet();
+};
+$("snW").onchange = snSet;
+$("snAdd").onclick = () => { snRefs = snAll(); snClear(); drawRefs(); $("snB").focus(); };
+$("snX").onclick = () => { if (snNow() !== snBase && !confirm("저장하지 않은 내용을 지우고 그만둘까요?")) return; dropDraft(snId); snGo(snId === "new" ? "" : "-" + snId, true); };
+$("snForm").onsubmit = async e => {
+  e.preventDefault(); const v = snRead(), my = me, key = snId, id = key === "new" ? snNewId : key;
+  if (!/^202[67]-\d\d-\d\d$/.test(v.date)) return snsay("예배 날짜를 골라 주세요.", true); if (!v.kind) return snsay("예배 이름을 적어 주세요.", true); if (!v.title) { $("snTitle").focus(); return snsay("설교 제목을 적어 주세요.", true); }
+  const d = {...v, at: stamp()}; $("snGo").disabled = true; snsay("저장하는 중입니다.");
+  try { await fb.f.setDoc(fb.doc("notes", id), {uid: my.uid, ...d}); } catch (x) { if (me === my && snId === key) { $("snGo").disabled = false; snsay(why(x) + " 쓴 내용은 이 기기에 남아 있습니다.", true); } return; }
+  if (me !== my) return; const same = snId === key && !$("snForm").hidden; notes = notes.filter(x => x.id !== id).concat({id, ...d}); snSort();
+  if (!same) { dropDraft(key); return; }
+  if (JSON.stringify(SN_KEYS.map(k => snRead()[k])) !== JSON.stringify(SN_KEYS.map(k => v[k]))) { if (key === "new") { const w = snRead(); dropDraft("new"); setDrafts({...drafts(), [id]: w}); snGo(`-${id}-edit`, true); } else { snBase = JSON.stringify(SN_KEYS.map(k => v[k])); snKeep(); $("snGo").disabled = false; } return snsay("저장했습니다. 저장하는 동안 더 쓴 내용은 한 번 더 저장해 주세요."); }
+  dropDraft(key); snGo("-" + id, true);
+};
 /* 성경인물: people.json 을 열 때 한 번만 받음. 한 줄 = [이름, 영어, 여성, 시대, 지파, 다른 이름, 한 줄 소개, 설명, [부모, 형제, 배우자, 자녀], 구절, 지파 이름, 주요] */
 const ERA = ["홍수 이전", "족장 시대", "출애굽, 광야, 정복", "사사 시대", "통일왕국", "분열왕국", "포로와 귀환", "신약"], CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], SOFT = {ㄲ: "ㄱ", ㄸ: "ㄷ", ㅃ: "ㅂ", ㅆ: "ㅅ", ㅉ: "ㅈ"}, choOf = t => { const c = CHO[Math.floor((t.charCodeAt(0) - 44032) / 588)] || ""; return SOFT[c] || c; };
 let figs = null, figBusy = null, fKey = "", fN = 40, fMain = false, fSex = "", fApo = false, apos = null;
@@ -3157,7 +3329,7 @@ function drawQuick() {
 async function drawRead() {
   const can = isReader(); arrange(can); drawNews(); drawLead(); drawSerm(); drawQuick();
   $("chkT").textContent = can ? `${short(sel)} 읽은 말씀 체크` : "읽은 말씀 체크";
-  $("read").hidden = $("navR").hidden = $("tv").hidden = $("navTV").hidden = !can;
+  $("read").hidden = $("navR").hidden = $("tv").hidden = $("navTV").hidden = $("sermon").hidden = $("navN").hidden = !can;
   document.body.classList.toggle("freed", can && !byDate[sel].chs.length);
   if (!can || !byDate[sel].chs.length) return hush();
   if (rDay !== sel) { hush(); rDay = sel; rAt = 0; back = 0; const p = getPos(); if (p && canEdit() && !rec[sel]) { rAt = p.i; back = p.v; } }
@@ -3351,7 +3523,7 @@ const inPlan = d => d < START ? START : d > LAST ? LAST : d;
 let dayNow = kst(), awayAt = Date.now();
 function newDay(back) {
   const old = dayNow, now = kst(); if (now === old) return; dayNow = now;
-  const was = sel, dirty = $("memo").value.trim() !== ((rec[sel] || {}).memo || "") || thxDirty(), next = inPlan(now);
+  const was = sel, dirty = $("memo").value.trim() !== ((rec[sel] || {}).memo || "") || thxDirty() || !$("snForm").hidden, next = inPlan(now);
   fMonth = next.slice(0, 7); drawAll(); drawDay2(); if (isReader()) loadExtra();
   if (was !== inPlan(old) || next === was) { if (next === was) $("newday").hidden = true; return; }
   if (back && !dirty && !talking && !page) return toToday();
@@ -3384,7 +3556,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281640"; let verAt = 0;
+const BUILD = "202612281700"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
