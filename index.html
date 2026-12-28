@@ -1743,7 +1743,9 @@ function playIn(v, url, title) {
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && fb && isReader() && !admin && Date.now() - ownerAt > 3e5) { loadOwner().catch(() => {}); loadExtra(); } });
 const planOf = v => v.type === "owner" ? owner.plan : v.type === "me" ? member.plan : v.plan;
-const restOf = v => (v.type === "owner" ? owner.rest : v.type === "me" ? member.rest : v.rest) || "";
+/* 운영자가 모임 전용 계획표(g)로 읽는 동안, 참여하지 않은 방문자에게는 운영자 기록 대신 기본 계획표를 보여 줌 */
+const plainView = v => v.type === "owner" && !isReader() && ((parseMine(owner.rest) || {steps: []}).steps.pop() || {}).by === "g";
+const restOf = v => (plainView(v) ? "" : v.type === "owner" ? owner.rest : v.type === "me" ? member.rest : v.rest) || "";
 const getRest = uid => fb.f.getDoc(fb.doc("rests", uid)).then(x => x.exists() ? String(x.data().rest || "") : "", e => { if (e.code === "permission-denied") return ""; throw e; });
 /* 누구의 기록을 볼지 바꾸기 */
 async function show(v) {
@@ -1753,7 +1755,7 @@ async function show(v) {
   try {
     const got = await load();
     if (my !== seq) return;
-    applyPlan(planOf(v) || "ot", restOf(v)); rec = got; loaded = true; if (view.type === "owner") ownerStat = stat();
+    applyPlan(planOf(v) || "ot", restOf(v)); rec = plainView(v) ? {} : got; loaded = true; if (view.type === "owner") ownerStat = plainView(v) ? stat(ownerRec, buildPlan(owner.plan, owner.rest)) : stat();
     else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days || (t.goal && t.goal !== member.goal)) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); putCard(); } }
     drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
   } catch (e) {
@@ -1841,7 +1843,7 @@ function drawPanel() {
   drawYear();
 }
 const defTitle = (name, own) => `${name}${own ? "" : "님"}의 기록`;
-const titleOf = () => { const p = view.type === "owner" ? owner : view.type === "me" ? member : view; return p.title || defTitle(p.name, p === owner); };
+const titleOf = () => { if (plainView(view)) return "기본 계획표"; const p = view.type === "owner" ? owner : view.type === "me" ? member : view; return p.title || defTitle(p.name, p === owner); };
 $("toMine").onclick = () => { setTab("read"); show({type: admin ? "owner" : "me"}); };
 $("joinX").onclick = () => { bare(); fb.u.signOut(fb.auth); };
 const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
@@ -3104,7 +3106,7 @@ function drawDay() {
   $("dRange").textContent = rangeOf(d);
   $("prev").disabled = d.i === 0; $("next").disabled = d.i === N - 1;
   $("dMemo").textContent = r && !(canEdit() && isReader()) ? r.memo : ""; $("dMemo").parentNode.hidden = isReader() && !$("dMemo").textContent;
-  drawVideo(view.type === "owner" ? ownVid(sel) : "");
+  drawVideo(view.type === "owner" && !plainView(view) ? ownVid(sel) : "");
   $("memo").value = r ? r.memo : ""; fillThx();
   label(); $("del").hidden = !r; drawRead();
   say("");
@@ -3818,7 +3820,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612282330"; let verAt = 0;
+const BUILD = "202612282340"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
