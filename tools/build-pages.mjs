@@ -172,7 +172,7 @@ ${PSRC}`
 /* ---------- AI시대 신앙생활 칼럼 ----------
    columns.json 가운데 여는 날(d)이 된 것만 만듦. 번호는 순서이고 홈페이지의 #column-번호와 같음 */
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), kDay = d => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
-const cols = json("columns.json").map((x, i) => ({...x, n: i + 1})).filter(x => x.d <= today), last = cols[cols.length - 1];
+const cols = json("columns.json").map((x, i) => ({...x, n: i + 1})).filter(x => x.d <= today).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n), last = cols[cols.length - 1];
 const CSRC = `<p class="fine">이 칼럼은 AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다. 성경 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료).</p>`;
 const cLink = x => `<a href="/column/${x.n}/">${esc(x.t)} <span>${kDay(x.d)}</span></a>`;
 cols.forEach((x, i) => {
@@ -188,7 +188,7 @@ cols.forEach((x, i) => {
 ${x.p.map(y => `<p>${esc(y)}</p>`).join("\n")}
 <h2>오늘 해 볼 일</h2><p>${esc(x.q)}</p>
 ${x.r ? `<p class="fine">자료: ${x.r.map(([n, u]) => ext(u, n)).join(", ")}</p>` : ""}
-<div class="pn">${i ? `<a rel="prev" href="/column/${x.n - 1}/">‹ ${esc(cols[i - 1].t)}</a>` : "<span></span>"}${cols[i + 1] ? `<a rel="next" href="/column/${x.n + 1}/">${esc(cols[i + 1].t)} ›</a>` : ""}</div>
+<div class="pn">${i ? `<a rel="prev" href="/column/${cols[i - 1].n}/">‹ ${esc(cols[i - 1].t)}</a>` : "<span></span>"}${cols[i + 1] ? `<a rel="next" href="/column/${cols[i + 1].n}/">${esc(cols[i + 1].t)} ›</a>` : ""}</div>
 ${CSRC}`
   });
 });
