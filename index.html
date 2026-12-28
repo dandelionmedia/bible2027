@@ -636,7 +636,8 @@ body:not(.reader) .onlyR{display:none}
 .bibTop h2{color:var(--gl);font:400 clamp(32px,6vw,44px)/1.3 var(--serif)}.bibTop .sub{color:#c9d2c8;margin-top:4px}
 .bibTop form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:620px;margin:22px auto 0}.bibTop input{min-width:0;min-height:54px;font-size:18px;background:#fdfbf4;color:#171a15;border:1px solid #d9b873}.bibTop input::placeholder{color:#6b6f63}
 .bibTop form button{min-width:84px;font-weight:700;background:#d9b873;color:#15170f;border-color:#d9b873}.bibTop form button:hover{background:#e9d3a0}
-#bibS{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#bibS:empty,#bibM:empty{display:none}#bibS button,#bibL{min-height:44px;padding:0 18px;background:none;border-color:#d9b87399;color:var(--gl);font-weight:700}#bibS button:hover,#bibL:hover{background:#ffffff1a}#bibM{color:#f3dfa4;margin-top:12px}#bibL{margin-top:14px}#bibL[hidden]{display:none}
+#bibJ{display:grid;grid-template-columns:repeat(14,minmax(0,1fr)) auto;gap:6px;max-width:760px;margin:14px auto 0}#bibJ button{min-height:46px;padding:0;background:#ffffff14;border-color:#d9b87366;color:#fff;font-size:19px;font-weight:700}#bibJ button.del{padding:0 12px;font-size:15px;color:var(--gl)}#bibJ button:hover:enabled{background:#ffffff2e}#bibJ button:disabled{opacity:.32}#bibJ button.del{white-space:nowrap}@media(max-width:699px){#bibJ{grid-template-columns:repeat(5,minmax(0,1fr))}#bibJ button.del{padding:0;letter-spacing:-.05em}}
+#bibS{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#bibS:empty,#bibM:empty{display:none}#bibS button{min-height:46px;padding:0 16px;background:#fdfbf4;border-color:#d9b873;color:#12281f;font:400 19px/1.3 var(--serif)}#bibL{min-height:44px;padding:0 18px;background:none;border-color:#d9b87399;color:var(--gl);font-weight:700}#bibS button:hover{background:#e9d3a0}#bibL:hover{background:#ffffff1a}#bibM{color:#f3dfa4;margin-top:12px}#bibL{margin-top:14px}#bibL[hidden]{display:none}
 .bibTop.in{padding:18px 20px}.bibTop.in h2,.bibTop.in .sub,.bibTop.in #bibL{display:none}.bibTop.in form{margin-top:0}
 .bibT{display:none}.bibC{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.bibC>div{min-width:0;background:var(--card);border-top:3px solid #b8924a;border-radius:4px;padding:28px 32px 32px}.bibC h3{font:400 28px/1.4 var(--serif);text-align:center}.bibC h3 small{font:400 16px/1 var(--sans);color:var(--soft);margin-left:10px}
 .bibC h4{display:flex;align-items:center;gap:12px;margin:26px 0 6px;font:700 17px/1.4 var(--serif);color:var(--num)}.bibC h4::before{content:"";flex:none;width:9px;height:24px;border-radius:2px;background:linear-gradient(90deg,#0006,#ffffff38 40%,#0005),var(--c);box-shadow:0 0 0 1px #0003}.bibC h4::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -653,7 +654,7 @@ body:not(.reader) .onlyR{display:none}
 @media(min-width:1000px){.bibC{grid-template-columns:1fr 1fr;align-items:start}.bibK{grid-template-columns:280px 1fr;align-items:start}.bibCov{padding:64px 26px}.bibR{grid-template-columns:270px minmax(0,1fr);align-items:start}
 .bibSd{position:sticky;top:calc(var(--topH,65px) + 125px)}.bibSd .bibP{grid-template-columns:1fr 1fr}.bibSd .bibP select:first-child{grid-column:1/-1}.bibSd h4{display:block;font:400 17px/1.5 var(--serif);color:var(--gl);margin-top:18px}.bibSd .bibG{display:grid;position:relative;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;max-height:calc(100vh - 500px);min-height:130px;overflow:auto}.bibSd .bibG button{min-height:38px;font-size:16px;background:none;color:#f3f1ea;border-color:#ffffff2e}.bibSd .bibG button:hover{background:#ffffff1f}.bibSd .bibG button[aria-current]{background:#d9b873;border-color:#d9b873;color:#15170f;font-weight:700}}
 @media(max-width:999px){.bibT{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.bibT button{min-height:52px;font-weight:700}.bibT button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}.bibC>div[data-off]{display:none}}
-@media(max-width:560px){.bibTop{padding:30px 22px 26px}.bibC>div{padding:20px 14px 24px}.bibC ul{gap:0 6px}.bibC li button{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:58px;padding:7px 8px;font-size:19px;letter-spacing:-.02em}.bibC li button span{font-size:13px}.bibN{padding:20px 16px}}@media(max-width:345px){.bibC>div{padding-inline:8px}.bibC li button{font-size:17px;letter-spacing:-.05em;padding-inline:5px}}
+@media(max-width:560px){.bibTop{padding:30px 22px 26px}.bibC>div{padding:20px 14px 24px}.bibC ul{gap:0 6px}.bibC li button{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:58px;padding:7px 8px;font-size:19px;letter-spacing:-.02em}.bibC li button span{font-size:13px}.bibN{padding:20px 16px}}@media(max-width:345px){#bibJ button.del{font-size:13px}.bibC>div{padding-inline:8px}.bibC li button{font-size:17px;letter-spacing:-.05em;padding-inline:5px}}
 #snFind{margin-top:16px;min-height:50px}#snL h3{font:400 21px/1.4 var(--serif);margin:26px 0 10px}#snL .ideas{margin:0}#snL .ideas li{padding:0}#snL .ideas button{display:block;width:100%;height:auto;text-align:left;border:0;padding:16px 20px;background:none}#snL .ideas button b{display:block;margin:2px 0;font-weight:700;line-height:1.5}#snL .ideas button span{display:block;font-size:15px;color:var(--soft)}#snL .ideas .c{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;color:var(--ink)}
 .snD{background:var(--chip);color:var(--chipT);border-radius:4px;padding:12px 16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.snD p{flex:1 1 200px}.snD button{background:none;border-color:currentColor;font-weight:700}
 #snOne .pbox{margin-top:16px}#snOne h2{font-size:clamp(25px,6.4vw,34px);margin-top:4px}#snOne h3{margin-bottom:10px}#snOne .x{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:17px}#snOne .row{margin-top:16px}
@@ -993,8 +994,9 @@ body:not(.reader) .onlyR{display:none}
   <section id="bible" class="bib" hidden>
     <div class="bibTop" id="bibTop">
       <h2>성경</h2>
-      <p class="sub">개역한글 66권, 찾고 싶은 말씀을 적거나 아래 차례에서 고르세요.</p>
-      <form id="bibF" role="search"><input id="bibQ" type="search" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 요한복음 3:16" aria-label="책과 장, 절 또는 단어로 찾기"><button>찾기</button></form>
+      <p class="sub">책 이름의 초성만 눌러도 바로 찾습니다. 요한복음은 ㅇㅎㅂㅇ</p>
+      <form id="bibF" role="search"><input id="bibQ" type="search" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: ㅇㅎㅂㅇ" aria-label="책 이름의 초성, 책과 장, 절 또는 단어로 찾기"><button>찾기</button></form>
+      <div id="bibJ" role="group" aria-label="초성 고르기"></div>
       <div id="bibS" role="group" aria-label="책 바로 고르기"></div>
       <p id="bibM" role="status"></p>
       <button type="button" id="bibL" hidden></button>
@@ -3799,7 +3801,7 @@ const unitOf = k => books[k].name === "시편" ? "편" : "장", bibSay = t => { 
 function bibGo(k, c, v, w) { history.pushState(null, "", "#bible" + (k < 0 ? "" : "-" + [CODES[k], c, v, w].filter(Boolean).join("-"))); bibHash(); if (k < 0) $("bible").scrollIntoView(); else if (!v) $("bibB").scrollIntoView(); }
 const bibG = k => GROUPS.findIndex(g => g[0] === books[k].g), bibBack = () => btnOf("‹ 성경 차례", () => bibGo(-1), "bibBk");
 function bibHash() {
-  const m = /^#bible-(\w{3})(?:-(\d+))?(?:-(\d+))?(?:-(\d+))?$/.exec(location.hash), k = m ? CODES.indexOf(m[1]) : -1, c = k < 0 ? 0 : books[k].n === 1 ? 1 : +m[2] || 0; bibNo++; bibSay(""); $("bibS").replaceChildren(); $("bibTop").classList.toggle("in", k >= 0);
+  const m = /^#bible-(\w{3})(?:-(\d+))?(?:-(\d+))?(?:-(\d+))?$/.exec(location.hash), k = m ? CODES.indexOf(m[1]) : -1, c = k < 0 ? 0 : books[k].n === 1 ? 1 : +m[2] || 0; bibNo++; bibSay(""); bibFind(true); $("bibTop").classList.toggle("in", k >= 0);
   if (k < 0) return bibBooks(); if (c < 1 || c > books[k].n) return bibChaps(k); return bibRead(k, c, +m[3] || 0, +m[4] || 0);
 }
 /* 차례: 넓은 화면은 구약과 신약을 나란히, 좁은 화면은 위 단추로 하나씩 */
@@ -3852,14 +3854,26 @@ function bibVerse(li, ref) {
   if (mine) box.append(btnOf(kt(), async b => { b.disabled = true; const on = !mine[li.v.id]; msg.textContent = await saveVerse(li.v, on) || (on ? "마이페이지에 담았습니다." : ""); b.disabled = false; b.textContent = kt(); }));
   box.append(btnOf("설교노트에 넣기", () => { snPut = ref; page = ""; history.pushState(null, "", "#sermon-new"); setTab("sermon"); }), btnOf("카드 만들기", () => verseCard(li.v)), msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
 }
-/* 적는 동안 맞는 책을 바로 고르게 보여 줌. 첫소리(ㅇㅎㅂㅇ)로도 찾음 */
-$("bibQ").oninput = () => {
-  const q = bareName($("bibQ").value), cho = /^[ㄱ-ㅎ]+$/.test(q), hit = !q || /\d/.test(q) ? [] : books.map((b, k) => k).filter(k => { const n = books[k].name; return cho ? [...n].map(choOf).join("").startsWith([...q].map(c => SOFT[c] || c).join("")) : n.includes(q) || books[k].ab.startsWith(q); });
-  const rank = k => books[k].ab === q ? 0 : books[k].name.startsWith(q) ? 1 : 2; bibSay(""); $("bibS").replaceChildren(...hit.sort((a, b) => rank(a) - rank(b) || a - b).slice(0, 8).map(k => btnOf(books[k].name, () => { $("bibQ").value = ""; bibGo(k); })));
-};
+/* 초성(ㅇㅎㅂㅇ)이나 이름 일부로 맞는 책을 바로 보여 줌. 뒤에 장과 절을 붙여도 됨(ㅇㅎㅂㅇ 3:16).
+   초성 단추는 눌러서 적는 자판이고, 더 누르면 맞는 책이 없는 초성은 꺼 둠 */
+const JAMO = [..."ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"], isCho = q => /^[ㄱ-ㅎ]+$/.test(q);
+function bibHits(q) {
+  if (!q) return []; const l = [...q], fit = k => { const n = [...bareName(books[k].name)].filter(c => /[가-힣]/.test(c)); return l.length <= n.length && l.every((c, i) => /[ㄱ-ㅎ]/.test(c) ? choOf(n[i]) === (SOFT[c] || c) : n[i] === c); };
+  const rank = k => books[k].ab === q ? 0 : fit(k) ? 1 : 2; return books.map((b, k) => k).filter(k => fit(k) || books[k].name.includes(q) || books[k].ab.startsWith(q)).sort((a, b) => rank(a) - rank(b) || a - b);
+}
+/* 적은 글을 책 이름과 장, 절로 나눔 */
+const bibCut = () => { const m = /^([ㄱ-ㅎ가-힣]+)(?:(\d+)(?:[장편:](?:(\d+)절?(?:[-~](\d+)절?)?)?)?)?$/.exec(bibText($("bibQ").value)); return m ? {q: m[1], c: +m[2] || 0, v: +m[3] || 0, w: +m[4] || 0} : null; };
+function bibFind(clear) {
+  if (clear) $("bibQ").value = ""; const x = bibCut(), hit = x ? bibHits(x.q).filter(k => x.c <= books[k].n) : [], cho = x && isCho(x.q) && !x.c ? x.q : "";
+  $("bibS").replaceChildren(...hit.map(k => btnOf(books[k].name + (x.c ? ` ${x.c}${x.v ? ":" + x.v + (x.w ? "~" + x.w : "") : unitOf(k)}` : ""), () => bibGo(k, x.c, x.v, x.w))));
+  [...$("bibJ").children].forEach((b, i) => { b.disabled = i < JAMO.length ? !bibHits(cho + JAMO[i]).length : !$("bibQ").value; });
+}
+$("bibJ").append(...JAMO.map(c => { const b = btnOf(c, () => { const q = bareName($("bibQ").value); $("bibQ").value = (isCho(q) ? q : "") + c; bibSay(""); bibFind(); }); b.setAttribute("aria-label", "초성 " + c); return b; }), btnOf("지우기", () => { $("bibQ").value = [...$("bibQ").value.trim()].slice(0, -1).join(""); bibSay(""); bibFind(); }, "del"));
+$("bibQ").oninput = () => { bibSay(""); bibFind(); };
 /* 책과 장, 절이면 바로 열고, 그 밖의 글은 '성경 검색'으로 넘겨 단어로 찾음 */
 $("bibF").onsubmit = e => {
-  e.preventDefault(); const q = $("bibQ").value.trim(), x = placeOf(q, true), only = books.findIndex(b => bareName(b.name) === bibText(q)); $("bibQ").blur(); if (!q) return bibSay("책 이름과 장, 절을 적어 주세요. 예: 요한복음 3:16");
+  e.preventDefault(); const q = $("bibQ").value.trim(), x = placeOf(q, true), only = books.findIndex(b => bareName(b.name) === bibText(q)); $("bibQ").blur(); if (!q) return bibSay("책 이름의 초성을 누르거나 적어 주세요. 예: ㅇㅎㅂㅇ");
+  const cut = bibCut(); if (cut && /[ㄱ-ㅎ]/.test(cut.q)) { const l = bibHits(cut.q), k = l[0]; if (l.length === 1 && cut.c <= books[k].n) return bibGo(k, cut.c, cut.v, cut.w); return bibSay($("bibS").childElementCount ? "맞는 책이 여러 권입니다. 위에서 골라 주세요." : l.length ? `그 책에는 ${cut.c}${unitOf(k)}이 없습니다.` : "그 초성으로 시작하는 책이 없습니다."); }
   if (only >= 0) return bibGo(only);
   if (x) return x.c < 1 || x.c > books[x.k].n ? bibSay(`${books[x.k].name}${(books[x.k].name.charCodeAt(books[x.k].name.length - 1) - 44032) % 28 ? "은" : "는"} ${books[x.k].n}${unitOf(x.k)}까지 있습니다.`) : bibGo(x.k, x.c, x.v, x.w);
   if (/\d/.test(q)) return bibSay("그 자리를 찾지 못했습니다. '요한복음 3:16'이나 '요 3:16'처럼 적어 주세요.");
@@ -4342,7 +4356,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290530"; let verAt = 0;
+const BUILD = "202612290600"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
