@@ -484,8 +484,19 @@ body:not(.reader) #fLine{display:none}
 #news{background:var(--chip);color:var(--chipT);padding:10px 0}.adm #news{display:none}
 #news .wrap{display:flex;align-items:center;gap:12px}#news p{flex:1;min-width:0;white-space:pre-wrap}#news b{flex:none}#news a{color:inherit}
 #news button{flex:none;background:none;border-color:currentColor}
-.gTag{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:2px 10px;margin-left:8px;font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.gTag.own{background:var(--gold);color:#1a1503}.people li.top{margin:0 -16px;padding:14px 16px;background:var(--pick);border-radius:4px 4px 0 0;box-shadow:inset 4px 0 0 var(--gold)}
+.gTag{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:2px 10px;margin-left:8px;font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.gTag.own{background:var(--gold);color:#1a1503}
 .gTag.no{background:none;color:var(--late);box-shadow:inset 0 0 0 1px currentColor}
+/* 관리자 회원 목록: 모임별 묶음 안에 한 사람이 한 줄, 누르면 펼쳐짐 */
+#aList{margin-top:16px}.mBox{background:var(--card);border-radius:4px;margin-top:12px;overflow:hidden}.mBox.top{background:var(--pick);box-shadow:inset 4px 0 0 var(--gold)}
+#aList .mHd,#aList .mRow{width:100%;border:0;border-radius:0;background:none;text-align:left}#aList .mHd:focus-visible,#aList .mRow:focus-visible{outline-offset:-3px}
+#aList .mHd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:12px 40px 12px 16px;position:relative;background:var(--empty)}.mHd b{font-size:18px}.mHd span{font-size:15px}.mHd .late{color:var(--late);font-weight:700}
+.mHd::after,.mRow::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}.mHd::after{position:absolute;right:20px;top:calc(50% - 7px)}[aria-expanded=true].mHd::after,[aria-expanded=true].mRow::after{transform:rotate(225deg)}
+.mCols,#aList .mRow{display:grid;grid-template-columns:minmax(0,1.5fr) 124px minmax(0,1fr) 116px 16px;gap:4px 16px;align-items:center;padding:8px 16px}.mCols{font-size:14px;color:var(--soft);padding-bottom:0}
+.mBox li{border-top:1px solid var(--line)}.mBox ul{list-style:none;margin:0;padding:0}#aList .mRow{min-height:52px}#aList .mRow:hover{background:var(--pick)}.mRow .nm{font-weight:700;font-size:17px}.mRow .nm em{font:400 14px/1.5 var(--sans);color:var(--soft);margin-left:6px}
+.st{justify-self:start;border-radius:6px;padding:2px 10px;font-size:15px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--edge)}.st.ok{background:var(--green);color:#fff;box-shadow:none}.st.rest{background:var(--late);color:var(--inv);box-shadow:none}.st.wait{background:var(--empty);color:var(--ink);box-shadow:none}
+.mRow .pr{display:flex;align-items:center;gap:10px;font-size:15px}.mRow .pr i{flex:1;height:8px;border-radius:4px;background:var(--empty);overflow:hidden}.mRow .pr u{display:block;height:100%;background:var(--green)}.mRow .pr span{min-width:46px;text-align:right}.mRow .la{font-size:15px}.mRow .la small{display:none}
+.mMore{padding:4px 16px 16px;overflow-wrap:anywhere}.mMore .fire{color:var(--late);font-weight:700}.mMore .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.mNo{padding:14px 16px}
+@media(max-width:799px){.mCols{display:none}#aList .mRow{grid-template-columns:minmax(0,1fr) auto 16px;padding:12px 16px}.mRow .st{grid-area:1/2}.mRow::after{grid-area:1/3}.mRow .pr{grid-area:2/1}.mRow .la{grid-area:2/2/3/4;justify-self:end}.mRow .la small{display:inline;font-size:inherit;color:var(--soft)}}
 .gPick{list-style:none;margin:0;padding:0;max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.gPick li{padding:10px 12px;border-top:1px solid var(--line)}.gPick li:first-child{border-top:0}.gPick label{display:flex;flex-direction:row;align-items:center;gap:12px;cursor:pointer}.gPick input{width:20px;height:20px;min-height:0;flex:none;margin:0}.gPick span{min-width:0}.gPick small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .aH{font:400 22px/1.4 var(--serif);margin-top:34px}#admin form{margin-top:16px}#admin form label{gap:6px}.act .danger{color:var(--red);border-color:var(--red)}
 /* 아멘, 따라잡기, 구절, 완독 */
@@ -1089,7 +1100,7 @@ body:not(.reader) .onlyR{display:none}
       <button id="aAll" type="button">전체 기록 백업</button>
     </div>
     <p class="msg" id="aMsg" role="status"></p>
-    <ul class="people" id="aList"></ul>
+    <div id="aList"></div>
     <h3 class="aH">모임 관리</h3>
     <p class="sub" id="gaT"></p>
     <p class="msg" id="gaM" role="status"></p>
@@ -2142,15 +2153,14 @@ const pctOf = p => { const own = String(p.log || "").length === ALL.length && +p
 const jump = v => { page = ""; show(v); setTab(v.type === "me" || (admin && v.type === "owner") ? "read" : "status"); scrollTo(0, 0); };
 function personRow(p, o) {
   const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, own, all, pct} = pctOf(p);
-  box.append(el("b", "", o.name)); if (o.badge) box.append(el("span", "gTag own", o.badge)); if (o.grp) box.append(el("span", o.noGrp ? "gTag no" : "gTag", o.noGrp ? o.grp : `모임: ${o.grp}`)); o.tags.forEach(t => box.append(el("em", "", t)));
+  box.append(el("b", "", o.name)); o.tags.forEach(t => box.append(el("em", "", t)));
   if (h.full) box.append(el("span", "full", "빠짐없이 읽는 중"));
-  if (o.mail) box.append(el("div", "mail", o.mail));
   const w = weekRow(h); if (w) box.append(w);
   const pb = el("div", "pb"), i = el("i"); i.style.width = pct + "%"; pb.append(i); box.append(pb);
   const line = el("div", "fine"); if (h.run) line.append(el("span", "fire", `${h.run}일 연속`), " · ");
-  line.append(`${Math.max(0, +p.days || 0)}일 · ${own ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%${o.more || ""}`); box.append(line);
+  line.append(`${Math.max(0, +p.days || 0)}일 · ${own ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%`); box.append(line);
   v.disabled = !!o.on; v.setAttribute("aria-label", `${o.name} ${v.textContent}`); v.onclick = o.go; act.append(v);
-  if (o.extra) act.append(...o.extra); if (o.amen) { const x = amenButton(o.amen, o.name); if (x) act.prepend(x); }
+  if (o.amen) { const x = amenButton(o.amen, o.name); if (x) act.prepend(x); }
   li.append(box, act); return li;
 }
 const cut20 = p => String(p.name || "").slice(0, 20);
@@ -2559,12 +2569,32 @@ const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && a
 /* 로그인만 하고 '참여하기'를 마치지 않은 사람 */
 const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid) && !(YEAR < THIS_YEAR && yearBase && yearBase.has(uid))).map(([uid, a]) => ({uid, a})); };
 const inBase = uid => YEAR > FIRST && !!yearBase && yearBase.has(uid);
-function waitRow({uid, a}) {
-  const li = el("li"), box = el("div"); box.append(el("b", "", String(a.name || "이름 없음").slice(0, 100)), el("em", "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전"));
-  box.append(el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · ${inBase(uid) ? `회원이지만 ${YEAR}년 화면에 아직 들어오지 않았습니다.` : "아직 닉네임을 정하지 않아 읽기 기록이 없습니다."}`)); li.append(box); return li;
+/* 관리자 회원 목록 한 줄. x = {id, name, tags, st: [모양, 글], pct, last, more: 펼쳤을 때 만들 내용} */
+const mOpen = new Set(), mShut = new Set(), mShutF = new Set();
+function foldBtn(b, body, on, turn) { const put = v => { b.setAttribute("aria-expanded", v); body.hidden = !v; }; put(on); b.type = "button"; b.onclick = () => { const v = body.hidden; put(v); turn(v); }; }
+function memRow(x, tag = "li") {
+  const li = el(tag), b = el("button", "mRow"), nm = el("span", "nm", x.name), pr = el("span", "pr"), la = el("span", "la"), more = el("div", "mMore"), fill = () => { if (!more.firstChild) more.append(...x.more().filter(Boolean)); };
+  nm.append(...x.tags); if (x.pct) { const i = el("i"), u = el("u"); u.style.width = x.pct + "%"; i.append(u); pr.append(i, el("span", "", x.pct + "%")); } else pr.textContent = "기록 없음";
+  la.append(el("small", "", "마지막 "), x.last ? short(x.last) : "없음"); b.append(nm, el("span", "st " + x.st[0], x.st[1]), pr, la);
+  b.setAttribute("aria-label", [x.name, ...x.tags.map(t => t.textContent), x.st[1], x.pct ? `진도 ${x.pct}%` : "기록 없음", `마지막 읽은 날 ${x.last ? short(x.last) : "없음"}`].join(", "));
+  if (mOpen.has(x.id)) fill(); foldBtn(b, more, mOpen.has(x.id), v => { if (v) fill(); mOpen[v ? "add" : "delete"](x.id); }); li.append(b, more); return li;
+}
+const stOf = h => h.now ? ["ok", "오늘 읽음"] : h.idle >= 3 ? ["rest", `${h.idle}일째 쉼`] : kst() < START ? ["", "시작 전"] : h.log[h.end] === "2" ? ["", "쉬는 날"] : ["", "오늘 읽기 전"];
+/* 펼친 내용: 계정, 최근 7일, 자세한 진도, 버튼 */
+function memMore(p, h, mail, tags, tail, acts) {
+  const {n, own, all, pct} = pctOf(p), line = el("div", "fine"), act = el("div", "act"); act.append(...acts);
+  if (h.run) line.append(el("span", "fire", `${h.run}일 연속`), " · "); line.append(`${Math.max(0, +p.days || 0)}일 · ${own ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%${tail}`);
+  return [el("div", "mail", mail), el("div", "fine", tags.concat(h.full ? ["빠짐없이 읽는 중"] : []).join(" · ")), weekRow(h), line, act];
+}
+const waitRow = ({uid, a}) => memRow({id: uid, name: String(a.name || "이름 없음").slice(0, 100), tags: [], st: ["wait", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전"], more: () => [
+  el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · ${inBase(uid) ? `회원이지만 ${YEAR}년 화면에 아직 들어오지 않았습니다.` : "아직 닉네임을 정하지 않아 읽기 기록이 없습니다."}`)]});
+/* 접고 펼치는 묶음. 찾거나 골라 볼 때는 모두 펼쳐서 보여 주고, 접은 상태도 따로 기억 */
+function memBox(id, name, info, rows, picked) {
+  const box = el("div", "mBox"), h = el("button", "mHd"), ul = el("ul"), shut = picked ? mShutF : mShut; h.append(el("b", "", name), ...info); ul.append(...rows);
+  foldBtn(h, ul, !shut.has(id), v => shut[v ? "delete" : "add"](id)); box.append(h, ul); return box;
 }
 let idleOnly = false;
-$("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); drawAdmin(); };
+$("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); mShutF.clear(); drawAdmin(); };
 const amsg = (t, bad) => { $("aMsg").textContent = t; $("aMsg").className = "msg" + (bad ? " bad" : ""); };
 /* 쉬고 있는 회원에게 보낼 글 */
 function cheerButton({p, h, a}) {
@@ -2615,13 +2645,21 @@ function drawAdmin() {
   const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 회원을 넣거나, 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("회원 넣기", () => fillG(k), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(k))] : []), btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
   const wl = idleOnly || gOn ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
   /* 운영자는 정렬, 검색, 모임별 보기와 상관없이 늘 맨 위 */
-  const op = {owner: true, name: owner.name, plan: owner.plan, ...(ownerStat || {})}, oh = habit(op), oRow = personRow(op, {name: owner.name, badge: "관리자", grp: groups ? grpOf(op) || "모임 없음" : "", noGrp: !gidOf(op), tags: [planTag(op)], mail: me.email, more: ` · 마지막 ${oh.lastRead ? short(oh.lastRead) : "없음"}`, on: view.type === "owner" && page !== "adm", go: () => jump({type: "owner"})}); oRow.className = "top";
-  $("aList").replaceChildren(oRow, ...wl.map(waitRow), ...(list.length ? list.map(x => personRow(x.p, {
-    name: cut20(x.p), grp: groups ? grpOf(x.p) || "모임 없음" : "", noGrp: !gidOf(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
-    mail: [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "),
-    more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
-    go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(moveButton(x.p), hideButton(x.p), resetButton(x.p))
-  })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : gOn ? "이 모임에 있는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
+  const op = {owner: true, name: owner.name, plan: owner.plan, ...(ownerStat || {})}, oh = habit(op), og = gidOf(op), btn = go => btnOf("기록 보기", go);
+  const cols = el("div", "mCols"); cols.setAttribute("aria-hidden", "true"); cols.append(...["닉네임", "상태", "진도", "마지막 읽은 날"].map(t => el("span", "", t)));
+  const oRow = memRow({id: "owner", name: owner.name, tags: [el("span", "gTag own", "관리자")].concat(groups ? el("span", og ? "gTag" : "gTag no", grpOf(op) || "모임 없음") : []), st: stOf(oh), pct: pctOf(op).pct, last: oh.lastRead,
+    more: () => memMore(op, oh, me.email, [planTag(op)], "", [btn(() => jump({type: "owner"}))])}, "div"); oRow.className = "mBox top";
+  const row = x => memRow({id: x.p.uid, name: cut20(x.p), tags: x.p.hidden ? [el("em", "", "숨김")] : [], st: stOf(x.h), pct: pctOf(x.p).pct, last: x.h.lastRead,
+    more: () => memMore(x.p, x.h, [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "), [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(x.p.shared ? [] : ["새 안내 동의 전"]), ` · 가입 ${joined(x) || "-"}`,
+      [btn(() => openPerson(x.p))].concat(x.h.idle >= 3 ? [cheerButton(x)] : [], moveButton(x.p), hideButton(x.p), resetButton(x.p)))});
+  /* 모임별로 묶음. 인원과 평균 진도는 관리자를 뺀 그 모임 회원 전체로 셈 */
+  const picked = !!(key || gOn || idleOnly), boxes = Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).concat("").map(k => {
+    const rows = list.filter(x => gidOf(x.p) === k); if (!rows.length) return null;
+    const men = all.filter(x => gidOf(x.p) === k), rest = men.filter(x => x.h.idle >= 3).length, avg = (men.reduce((n, x) => n + +pctOf(x.p).pct, 0) / men.length).toFixed(1);
+    return memBox(k || "-", k ? groups[k].name : groups ? "모임 없음" : "회원", [el("span", "", (rows.length < men.length ? `${men.length}명 중 ${rows.length}명` : `${men.length}명`) + (k && k === og ? " (관리자 제외)" : "")), el("span", "", `평균 진도 ${avg}%`), ...(rest ? [el("span", "late", `3일 이상 쉼 ${rest}명`)] : [])], rows.map(row), picked);
+  }).filter(Boolean);
+  if (wl.length) boxes.push(memBox("wait", YEAR > FIRST ? "아직 시작 전" : "참여하기 전", [el("span", "", wl.length < wait.length ? `${wait.length}명 중 ${wl.length}명` : `${wl.length}명`)], wl.map(waitRow), picked));
+  $("aList").replaceChildren(cols, oRow, ...(boxes.length ? boxes : [el("p", "mBox mNo", key ? "찾는 회원이 없습니다." : gOn ? "이 모임에 있는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
 function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i] || [])}` : `1월 1일부터 ${short(END)} 사이의 날짜를 골라 주세요.`; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
@@ -2648,7 +2686,7 @@ $("nForm").onsubmit = e => {
   saveNotice({text, at: stamp()}, "공지를 올렸습니다. 참여자 화면 맨 위에 보입니다.");
 };
 $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveNotice(null, "공지를 내렸습니다."); };
-$("aFind").oninput = $("aSort").onchange = $("aGrp").onchange = () => drawAdmin();
+$("aSort").onchange = () => drawAdmin(); $("aFind").oninput = $("aGrp").onchange = () => { mShutF.clear(); drawAdmin(); };
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서", "모임"]].concat(
   roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, pctOf(p).n, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", planTag(p), grpOf(p)]),
   waiting().map(({uid, a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전", "", "", ""])));
@@ -4110,7 +4148,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290300"; let verAt = 0;
+const BUILD = "202612290400"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
