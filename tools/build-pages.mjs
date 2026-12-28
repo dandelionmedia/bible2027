@@ -48,8 +48,8 @@ function page({url, title, desc, trail, main, data = [], script = ""}) {
 <meta property="og:image" content="${SITE}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/pages.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400..700&display=swap">
+<link rel="stylesheet" href="/pages.css?v=2">
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>

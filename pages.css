@@ -1,5 +1,5 @@
 /* 찬송가, 성경인물 개별 페이지(tools/build-pages.mjs)의 모양. 색은 index.html과 같음 */
-:root{color-scheme:light;--bg:#f3f3ec;--card:#fffffc;--ink:#17231d;--soft:#515c54;--line:#dcddcf;--gt:#1a5341;--gold:#d9a521;--hl:#f6ecd0;--num:#8a6a2c;--serif:"Gowun Batang","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
+:root{color-scheme:light;--bg:#f3f3ec;--card:#fffffc;--ink:#17231d;--soft:#424d45;--line:#dcddcf;--gt:#1a5341;--gold:#d9a521;--hl:#f6ecd0;--num:#8a6a2c;--serif:"Noto Serif KR","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
 [data-theme=dark]{color-scheme:dark;--bg:#0e1310;--card:#19201c;--ink:#eef2ee;--soft:#b3c0b8;--line:#37453d;--gt:#d9b873;--gold:#d9b873;--hl:#4a3f22;--num:#d9b873}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -13,7 +13,7 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav a{display:inline-block;padding:0 12px;line-height:44px;font-weight:700;text-decoration:none}
 nav a[aria-current]{color:#f0dba8;box-shadow:inset 0 -3px #d9b873}
 main{padding-top:14px;padding-bottom:48px}
-.crumb{margin:0;font-size:15px;color:var(--soft)}
+.crumb{margin:0;font-size:16px;color:var(--soft)}
 .crumb a{display:inline-block;padding:8px 0}
 h1{margin:10px 0 14px;font:700 32px/1.4 var(--serif)}
 h1 small{display:block;font:700 17px/1.6 var(--sans);color:var(--num)}
@@ -21,7 +21,7 @@ h2{margin:38px 0 10px;font:700 22px/1.45 var(--serif);scroll-margin-top:16px}
 h2 small{font:500 15px var(--sans);color:var(--soft)}
 p{margin:0 0 10px}
 .lead{font:400 20px/1.6 var(--serif);color:var(--gt)}
-.fine{font-size:15px;color:var(--soft)}
+.fine{font-size:16px;color:var(--soft)}
 main>.fine:last-of-type{margin-top:34px}
 .video{aspect-ratio:16/9;background:#10130f;border-radius:4px;overflow:hidden}
 .video iframe,.play{display:block;width:100%;height:100%;border:0}
@@ -41,7 +41,7 @@ dd{margin:0}
 .pn a{padding:9px 0;font-weight:700}
 .list{list-style:none;margin:0;padding:0;background:var(--card);border-radius:4px}
 .list li+li{border-top:1px solid var(--line)}
-.list a{display:block;padding:11px 18px;font-family:var(--serif);font-size:18px;line-height:1.5;text-decoration:none}
+.list a{display:block;padding:11px 18px;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.5;text-decoration:none}
 .list a:hover{text-decoration:underline}
 .list i{display:inline-block;min-width:58px;font-style:normal;color:var(--num)}
 .list span{margin-left:8px;font:400 15px var(--sans);color:var(--soft)}
@@ -49,8 +49,8 @@ dd{margin:0}
 .jump a{padding:8px 14px;min-width:44px;text-align:center;border:1px solid var(--line);border-radius:4px;background:var(--card);text-decoration:none;font-size:16px;line-height:1.6}
 .vs{list-style:none;margin:16px 0;padding:0}
 .vs li{margin-bottom:12px;padding:16px 20px;background:var(--card);border-radius:4px}
-.vs p{margin:0 0 4px;font:400 18px/1.85 var(--serif)}
-cite{font-style:normal;font-size:15px;color:var(--soft)}
+.vs p{margin:0 0 4px;font:500 19px/1.9 var(--serif)}
+cite{font-style:normal;font-size:16px;color:var(--soft)}
 mark{background:var(--hl);color:inherit;padding:0 1px}
 .ev{margin:0;padding-left:26px}
 .ev li{margin-bottom:8px}
@@ -58,15 +58,15 @@ aside{margin-top:44px;padding:24px 22px;background:#12281f;color:#fff;border-rad
 aside h2{margin:0 0 6px}
 aside .btn{margin-top:8px;background:#d9b873;color:#15170f}
 aside .btn:hover{background:#f0dba8}
-footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:15px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:16px;color:var(--soft)}
 footer a{display:inline-block;margin-right:18px;padding:9px 0}
 footer p{margin:6px 0 0}
 @media(max-width:480px){h1{font-size:28px}dl{grid-template-columns:1fr;gap:0}dd+dt{margin-top:10px}.logo{font-size:18px}nav a{padding:0 9px}}
 /* 전체 분위기는 index.html과 같음: 종이 바탕, 짙은 녹색 가죽, 금박 선 */
 header,aside{background:radial-gradient(120% 170% at 50% 0,#1f4636,#12281f 70%)}
 header{border-bottom:1px solid #b8924a}.logo{color:#e9d3a0;letter-spacing:.08em}
-aside{border-radius:5px;padding:34px 32px;box-shadow:inset 0 0 0 7px #12281f,inset 0 0 0 8px #d9b87366}aside h2{color:#e9d3a0;font-weight:400}
-h1,h2{font-weight:400}h1{font-size:clamp(30px,6vw,40px);letter-spacing:-.01em}h2{font-size:24px}
+aside{border-radius:5px;padding:34px 32px;border-bottom:3px solid #b8924a}aside h2{color:#f4e3b8;font-weight:600}
+h1,h2,.lead{font-weight:600}h1{font-size:clamp(30px,6vw,40px);letter-spacing:-.01em}h2{font-size:24px}
 dl,.list,.vs li,.video{border-radius:5px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px #2a2f1f66}
-.btn{background:linear-gradient(#1f604c,#154435)}.btn:hover{background:#1f604c}
-[data-theme=dark] .btn,aside .btn,aside .btn:hover{background:linear-gradient(#e6cb8f,#cfab61)}
+.btn{background:#17493a}.btn:hover{background:#1f604c}
+[data-theme=dark] .btn,aside .btn,aside .btn:hover{background:#dcb971}
