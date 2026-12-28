@@ -1246,8 +1246,9 @@ const SEQ = {ot: allCh, nt: allCh.slice(part2).concat(allCh.slice(0, part2)), st
   const [code, r] = x.split(" "), [f, t = f] = r.split("-").map(Number), k = books[CODES.indexOf(code)];
   return Array.from({length: t - f + 1}, (_, i) => { const c = k.at + f - 1 + i; storyOf[c] = title; return c; });
 }))};
-/* 사무엘상부터 말라기까지 읽고 창세기~룻기, 신약으로 이어지는 순서. 모임 전용 계획표에서만 씀 */
+/* 모임 계획표에서만 쓰는 순서. "b8" 은 8번 책(0부터 셈)부터 성경 순서로 읽고 끝나면 창세기로 돌아옴. sam 은 처음 배포 때 저장된 글을 읽기 위해 남김 */
 { const sam = books.find(k => k.name === "사무엘상").at; SEQ.sam = [...allCh.slice(sam, part2), ...allCh.slice(0, sam), ...allCh.slice(part2)]; }
+books.forEach((k, b) => { SEQ["b" + b] = allCh.slice(k.at).concat(allCh.slice(0, k.at)); });
 const RANK = Object.fromEntries(Object.entries(SEQ).map(([o, q]) => { const a = []; q.forEach((c, i) => a[c] = i); return [o, a]; }));
 const split = (list, n) => Array.from({length: n}, (_, i) => list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n)));
 /* 계획 글: "ot" 또는 "ot;2027-03-05=nt" (3월 5일부터 남은 장을 신약부터 다시 나눔). 그 전 날짜의 말씀은 바뀌지 않음 */
@@ -1264,22 +1265,22 @@ const nums = set => { const out = []; [...set].sort((a, b) => a - b).forEach(i =
 const restText = list => list.map(({date, set}) => `${date}:${nums(set)}`).join(";");
 /* 나만의 계획: "나눈 기록#계획#계획". 계획 하나 = 시작일~마치는 날~요일(일~토)~순서~책~c~비운 날
    책은 "0-38"(기간으로 나누기) 또는 달마다 "/"로 나눈 12칸. 비운 날은 읽지 않고 지나가 말씀을 새 계획으로 옮긴 날. c 는 달마다 고른 책에 없는 밀린 말씀도 이어서 나눔.
-   c 자리의 g 는 모임 전용 계획표. 맨 뒤 "~8.5" 는 8번 책(0부터 셈)을 5장부터 읽는다는 뜻(없으면 1장부터).
+   c 자리의 g 는 모임 전용 계획표. 맨 뒤 "~8.5" 는 8번 책(0부터 셈)을 5장부터 읽는다는 뜻(없으면 1장부터), "~d0-1" 은 모임에서 이미 읽은 책.
    모임 계획표로 읽는 동안에는 글 끝에 "!전에 쓰던 계획 글"을 붙여 보관했다가, 모임에서 나가면 되돌림 */
-const MINE_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story|sam)~([\d,/-]*)~(c?g?)~([\d,-]*)(?:~(\d+)\.(\d+))?$/;
+const MINE_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story|sam|b\d+)~([\d,/-]*)~(c?g?)~([\d,-]*)(?:~(\d+)\.(\d+))?(?:~d([\d,-]*))?$/;
 const openNums = (t, max) => { const set = new Set(); if (t) t.split(",").forEach(x => { const [f, l = f] = x.split("-").map(Number); for (let i = f; i <= l && i < max; i++) set.add(i); }); return set; };
 function parseMine(t) {
   if (typeof t !== "string" || t.length > 2000 || !t.includes("#")) return null;
   const [main, own = ""] = t.split("!"), [base, ...list] = main.split("#"), steps = [];
   for (const x of list) {
     const m = MINE_RE.exec(x); if (!m) return null;
-    const [, from, to, dow, o, bk, c, off, cb, cn] = m, mon = bk.split("/"), last = steps[steps.length - 1], set = openNums(off, ALL.length);
-    if (!allBy[from] || !allBy[to] || from > to || !dow.includes("1") || (mon.length !== 1 && mon.length !== 12) || (last && last.from >= from) || [...set].some(i => i >= allBy[from].i) || (cb && !(books[cb] && +cn >= 1 && +cn <= books[cb].n))) return null;
-    steps.push({from, to, dow, o, books: mon.length === 1 ? openNums(bk, books.length) : null, mon: mon.length === 12 ? mon.map(y => openNums(y, books.length)) : null, carry: c.includes("c"), by: c.replace("c", ""), cut: cb ? {b: +cb, n: +cn} : null, set});
+    const [, from, to, dow, o, bk, c, off, cb, cn, dn] = m, mon = bk.split("/"), last = steps[steps.length - 1], set = openNums(off, ALL.length);
+    if (!SEQ[o] || !allBy[from] || !allBy[to] || from > to || !dow.includes("1") || (mon.length !== 1 && mon.length !== 12) || (last && last.from >= from) || [...set].some(i => i >= allBy[from].i) || (cb && !(books[cb] && +cn >= 1 && +cn <= books[cb].n))) return null;
+    steps.push({from, to, dow, o, books: mon.length === 1 ? openNums(bk, books.length) : null, mon: mon.length === 12 ? mon.map(y => openNums(y, books.length)) : null, carry: c.includes("c"), by: c.replace("c", ""), cut: cb ? {b: +cb, n: +cn} : null, done: dn === undefined ? null : openNums(dn, books.length), set});
   }
   return {base: restText(parseRest(base)), steps, own};
 }
-const mineText = ({base, steps, own}) => [base, ...steps.map(x => [x.from, x.to, x.dow, x.o, x.mon ? x.mon.map(nums).join("/") : nums(x.books), (x.carry ? "c" : "") + (x.by || ""), nums(x.set), ...(x.cut ? [`${x.cut.b}.${x.cut.n}`] : [])].join("~"))].join("#") + (own && steps[steps.length - 1].by === "g" ? "!" + own : "");
+const mineText = ({base, steps, own}) => [base, ...steps.map(x => [x.from, x.to, x.dow, x.o, x.mon ? x.mon.map(nums).join("/") : nums(x.books), (x.carry ? "c" : "") + (x.by || ""), nums(x.set), ...(x.cut ? [`${x.cut.b}.${x.cut.n}`] : []), ...(x.by === "g" && x.done ? ["d" + nums(x.done)] : [])].join("~"))].join("#") + (own && steps[steps.length - 1].by === "g" ? "!" + own : "");
 const readDays = (x, from = x.from) => ALL.filter(d => d.date >= from && d.date <= x.to && x.dow[new Date(toT(d.date)).getUTCDay()] === "1").map(d => d.i);
 const chsOf = set => [...set].flatMap(b => allCh.slice(books[b].at, books[b].at + books[b].n));
 /* 기간으로 나누는 계획에서 읽을 장. cut 이 있으면 그 책은 cut.n 장부터 */
@@ -1324,9 +1325,10 @@ function buildPlan(p, rest) {
 const lastOrder = p => okPlan(p).split(/[;=]/).pop();
 /* cus: 나만의 계획(없으면 null), goal: 계획한 장 수, finish: 마지막으로 읽는 날. d.off 는 쉬는 날, d.moved 는 말씀을 뒤로 옮긴 날 */
 let plan = "", rest = "", cus = null, nowPlan = [], goal = total, finish = END, live = false;
-/* 모임 전용 계획표에서 빠진 장은 모임에서 이미 읽은 말씀이라 읽은 것으로 셈. prior: 그 장들, priorN: 그중 지금 계획표에 없는 장 수, readAll: 진도의 기준 */
+/* 모임 계획표에 이미 읽은 책(done)과 시작 장 앞의 장은 읽은 것으로 셈. done 이 없는 예전 글은 계획표에서 빠진 장을 모두 읽은 것으로 봄. prior: 그 장들, priorN: 그중 지금 계획표에 없는 장 수, readAll: 진도의 기준 */
 let prior = new Set(), priorN = 0;
-const priorOf = c => { const x = c && c.steps[c.steps.length - 1]; if (!x || x.by !== "g" || !x.books) return new Set(); const on = new Set(chsIn(x)); return new Set(allCh.filter(i => !on.has(i))); }, readAll = () => goal + priorN;
+const doneOf = x => new Set([...chsOf(x.done), ...(x.cut ? allCh.slice(books[x.cut.b].at, books[x.cut.b].at + x.cut.n - 1) : [])]);
+const priorOf = c => { const x = c && c.steps[c.steps.length - 1]; if (!x || x.by !== "g" || !x.books) return new Set(); if (x.done) return doneOf(x); const on = new Set(chsIn(x)); return new Set(allCh.filter(i => !on.has(i))); }, readAll = () => goal + priorN;
 const curOrder = () => cus ? cus.steps[cus.steps.length - 1].o : lastOrder(plan);
 function applyPlan(p, t = "") {
   const c = parseMine(t); p = okPlan(p); t = c ? mineText(c) : restText(parseRest(t)); if (p === plan && t === rest) return; plan = p; rest = t; cus = c;
@@ -1778,7 +1780,7 @@ async function show(v) {
     applyPlan(planOf(v) || "ot", restOf(v)); rec = plainView(v) ? {} : got; loaded = true; if (view.type === "owner") ownerStat = plainView(v) ? stat(ownerRec, buildPlan(owner.plan, owner.rest)) : stat();
     else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days || (t.goal && t.goal !== member.goal)) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); putCard(); } }
     /* 모임에 들어온 뒤 아직 접속하지 않아 예전 계획으로 저장되어 있는 회원도 모임 계획표로 보여 줌 */
-    const g = v.type === "member" && gPlan(v.gid); if (g && !onGPlan(g)) { const from = Object.keys(rec).length ? mineFrom() : START; if (from) applyPlan(plan, addMine({...gStep(g, from), own: ""})); }
+    const g = v.type === "member" && gPlan(v.gid); if (g && !onGPlan(g)) { const from = gFrom(g); if (from) applyPlan(plan, addMine({...gStep(g, from), own: ""})); }
     drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
   } catch (e) {
     if (my === seq) note(e.code === "permission-denied" ? "공개하지 않은 기록입니다." : "기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
@@ -1964,7 +1966,7 @@ function drawMy() {
   const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
   let i = days.filter(d => d.date <= today).length - 1, run = 0; if (i >= 0 && days[i].date === today && !rec[today]) i--; while (i >= 0 && (rec[days[i].date] || days[i].off)) { if (rec[days[i].date]) run++; i--; }
   $("myT").textContent = `${mineNow().name}님의 성경읽기, 담은 구절, 감사를 모았습니다. 감사와 구절은 나만 볼 수 있습니다.`;
-  $("myS").replaceChildren(tile(`${st.days}일`, `읽은 날 (${readN()}일 중)`), tile(`${num(st.ch + priorN)}장`, `읽은 장 (${cus && !prior.size ? "내 계획" : "전체"}의 ${Math.floor((st.ch + priorN) / (readAll() || 1) * 100)}%)`), tile(`${run}일`, "연속 기록"), tile(`${days.filter(d => stateOf(d, today) === "miss").length}일`, "못 읽은 날"));
+  $("myS").replaceChildren(tile(`${st.days}일`, `읽은 날 (${readN()}일 중)`), tile(`${num(st.ch + priorN)}장`, `읽은 장 (${cus && readAll() !== total ? "내 계획" : "전체"}의 ${Math.floor((st.ch + priorN) / (readAll() || 1) * 100)}%)`), tile(`${run}일`, "연속 기록"), tile(`${days.filter(d => stateOf(d, today) === "miss").length}일`, "못 읽은 날"));
   $("myMap").replaceChildren(...[...new Set(days.map(d => d.date.slice(0, 7)))].map(m => { const x = el("button"); x.type = "button"; x.setAttribute("aria-label", `${+m.slice(5)}월 현황 보기`); x.onclick = () => { myK = "mon"; myMon = m; mmsg(""); drawMy(); $("myTab").scrollIntoView({behavior: "smooth"}); }; x.append(el("b", "", +m.slice(5) + "월"), ...days.filter(d => d.date.startsWith(m)).map(d => { const y = stateOf(d, today); return el("i", (rec[d.date] ? "on" : y === "miss" ? "no" : "") + (d.date === today ? " now" : "")); })); return x; }));
   const names = {mon: "월별 현황", read: `기록 ${rDates.length}`, verse: `구절 ${nV}`, thx: `감사 ${tDates.length}`, fav: `영상 ${Object.keys(favs || {}).length}`, grp: "모임"};
   document.querySelectorAll("#myTab button").forEach(b => { b.textContent = names[b.dataset.k]; b.setAttribute("aria-pressed", b.dataset.k === myK); });
@@ -2107,8 +2109,8 @@ function weekRow(h) {
 }
 /* 나만의 계획은 그 계획의 장 수를 기준으로 셈 */
 const pctOf = p => { const own = String(p.log || "").length === ALL.length && +p.goal > 0, all = own ? Math.min(total, +p.goal) : total, n = Math.max(0, Math.min(all, +p.ch || 0));
-  /* 모임 전용 계획표가 있는 모임의 회원은 이미 읽은 말씀을 더해 성경 전체로 셈. ov 는 그 전에 따로 체크해 겹치는 장 */
-  const g = gPlan(gidOf(p)); if (g) { const left = chsIn(gStep(g, START)).length, c = Math.max(0, +p.ch || 0), over = own ? +p.goal - left : 0, ov = over > 0 && over <= c ? over : 0, m = Math.min(total, total - left + c - ov); return {n: m, own: false, all: total, pct: (Math.floor(m / total * 1000) / 10).toFixed(1)}; }
+  /* 모임 계획표가 있는 모임의 회원은 모임에서 이미 읽은 말씀을 더해 셈. ov 는 그 전에 따로 체크해 겹치는 장 */
+  const g = gPlan(gidOf(p)); if (g) { const x = gStep(g), left = chsIn(x).length, all = left + doneOf(x).size, c = Math.max(0, +p.ch || 0), over = own ? +p.goal - left : 0, ov = over > 0 && over <= c ? over : 0, m = Math.min(all, all - left + c - ov); return {n: m, own: all < total, all, pct: (Math.floor(m / all * 1000) / 10).toFixed(1)}; }
   return {n, own, all, pct: (Math.floor(n / all * 1000) / 10).toFixed(1)}; };
 const jump = v => { page = ""; show(v); setTab(v.type === "me" || (admin && v.type === "owner") ? "read" : "status"); scrollTo(0, 0); };
 function personRow(p, o) {
@@ -2164,31 +2166,42 @@ const gidOf = p => { const g = String((p.owner ? owner.group : p.group) || ""); 
 const myGid = () => gidOf(admin ? {owner: true} : member || {}), myOwn = () => Object.entries(groups || {}).filter(([, g]) => me && g.owner === me.uid);
 const gMaker = g => { const p = (people || []).find(x => x.uid === g.owner); return p ? cut20(p) + "님" : me && g.owner === me.uid && member ? member.name + "님" : owner.name; };
 const gMen = gid => [...(gidOf({owner: true}) === gid ? [owner.name] : []), ...(people || []).filter(p => gidOf(p) === gid).map(cut20)];
-/* 모임 전용 계획표: 모임 번호마다 읽을 책과 순서. 모임에 있는 회원에게 저절로 적용됨(기존 '나만의 계획'과 같은 자리에 저장)
-   cut 의 n 은 사무엘상을 시작할 장. 숫자를 바꾸면 회원이 다음에 들어올 때 새 계획으로 다시 나눔 */
-const bookNo = t => books.findIndex(k => k.name === t), GROUP_PLAN = {
-  /* 영원 온가족성경읽기: 창, 출, 민, 신, 수, 삿, 룻, 시, 잠과 신약은 이미 읽음 */
-  moCqAwsEBbQq: {year: 2027, o: "sam", cut: {b: bookNo("사무엘상"), n: 1}, done: ["창세기", "출애굽기", "민수기", "신명기", "여호수아", "사사기", "룻기", "시편", "잠언"], text: "사무엘상부터 말라기까지 이어 읽고, 레위기로 마칩니다. 이미 읽은 구약 9권과 신약은 빠져 있습니다."}
-};
-const gPlan = gid => { const g = GROUP_PLAN[gid]; return g && g.year === YEAR ? g : null; }, lastStep = () => cus ? cus.steps[cus.steps.length - 1] : null;
-const gStep = (g, from) => ({from, to: from > END ? YEAR_END : END, dow: "1111111", o: g.o, books: new Set(books.map((k, b) => b).filter(b => books[b].at < part2 && !g.done.includes(books[b].name))), mon: null, carry: false, by: "g", cut: g.cut.n > 1 ? g.cut : null, set: new Set()});
-const gWords = g => { const x = gStep(g, START); return `${short(x.from)} ~ ${short(x.to)} · ${num(chsIn(x).length)}장 · 하루 ${loads(split(chsIn(x), readDays(x).length))}`; };
+/* 모임 계획표: 모임을 만든 사람이 '모임 설정'에서 정하고, 모임 문서의 plan 에 해마다 하나씩 "|"로 이어 적음.
+   하나 = 시작일~마치는 날~요일~순서~읽을 책~이미 읽은 책(~시작 책.장). "2027" 처럼 해만 있으면 계획을 없앤 것.
+   모임에 있는 회원에게 저절로 적용됨(기존 '나만의 계획'과 같은 자리에 저장). 아래는 아직 화면에서 정하지 않은 모임의 처음 값 */
+const GROUP_PLAN = {moCqAwsEBbQq: "2027-01-01~2027-12-01~1111111~b8~2,8-17,20-38~0-1,3-7,18-19,39-65"}; /* 영원 온가족성경읽기: 창, 출, 민, 신, 수, 삿, 룻, 시, 잠과 신약은 이미 읽음 */
+const GP_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story|b\d+)~([\d,-]+)~([\d,-]*)(?:~(\d+)\.(\d+))?$/, gpMemo = {};
+const gText = g => [g.from, g.to, g.dow, g.o, nums(g.books), nums(g.done), ...(g.cut ? [`${g.cut.b}.${g.cut.n}`] : [])].join("~");
+const gSaved = gid => String(((groups || {})[gid] || {}).plan || ""), gSeg = gid => { const y = String(YEAR), own = gSaved(gid).split("|").find(x => x.startsWith(y)); return own !== undefined ? own : (GROUP_PLAN[gid] || "").startsWith(y) ? GROUP_PLAN[gid] : ""; };
+function gPlan(gid) {
+  const t = gid ? gSeg(gid) : ""; if (!t) return null; if (t in gpMemo) return gpMemo[t];
+  const m = GP_RE.exec(t); let g = null;
+  if (m) { const [, from, to, dow, o, bk, dn, cb, cn] = m, set = openNums(bk, books.length); if (allBy[from] && allBy[to] && from <= to && dow.includes("1") && SEQ[o] && set.size && (!cb || (books[cb] && +cn >= 2 && +cn <= books[cb].n))) g = {from, to, dow, o, books: set, done: openNums(dn, books.length), cut: cb ? {b: +cb, n: +cn} : null}; }
+  return gpMemo[t] = g;
+}
+const lastStep = () => cus ? cus.steps[cus.steps.length - 1] : null, allDays = "1111111";
+const gStep = (g, from = g.from) => { const x = {from, to: from > g.to ? YEAR_END : g.to, dow: g.dow, o: g.o, books: g.books, mon: null, carry: false, by: "g", cut: g.cut, done: g.done, set: new Set()}; if (!readDays(x).length) x.to = YEAR_END; return x; };
+/* 읽은 기록이 없으면 모임과 같은 날짜로, 있으면 오늘부터(모임 시작 전이면 시작일부터) */
+const gFrom = g => { if (!Object.keys(rec).length) return g.from; const from = mineFrom(); return from && from < g.from ? g.from : from; };
+const dowWords = d => d === allDays ? "매일" : [...d].map((c, i) => c === "1" ? DOW[i] : "").join("") + "요일", startWords = x => { const m = /^b(\d+)$/.exec(x.o === "sam" ? "b8" : x.o); return m ? `${books[m[1]].name}${x.cut ? ` ${x.cut.n}장` : ""}부터 ${x.books.size}권` : `${bookWords(x.books)}, ${ORDER_FULL[x.o]}`; };
+const gWords = g => { const x = gStep(g); return `${short(x.from)} ~ ${short(x.to)} · ${dowWords(x.dow)} · ${startWords(x)} · ${num(chsIn(x).length)}장 · 하루 ${loads(split(chsIn(x), readDays(x).length))}${g.done.size ? ` · 이미 읽은 성경 ${g.done.size}권` : ""}`; };
 /* 지금 내 계획이 이 모임 계획표인지(밀린 말씀을 나눈 뒤에도 그대로 인정) */
-const onGPlan = g => { const x = lastStep(), y = gStep(g, START); return !!x && x.by === "g" && !!x.books && x.o === y.o && nums(x.books) === nums(y.books) && JSON.stringify(x.cut) === JSON.stringify(y.cut); };
+const onGPlan = g => { const x = lastStep(); if (!x || x.by !== "g" || !x.books || (!Object.keys(rec).length && cus.steps.length === 1 && x.from !== g.from)) return false; const k = y => [y.to, y.dow, y.o, nums(y.books), y.done ? nums(y.done) : "-", JSON.stringify(y.cut)].join("~"); return x.from >= g.from && k(x) === k(gStep(g, x.from)); };
 /* 모임 계획표가 개인 계획보다 먼저임. 전용 계획표가 있는 모임에 있으면 그 계획으로, 모임에서 나왔으면 보관해 둔 내 계획으로 맞춤.
    읽은 기록이 없으면 모임과 같은 날짜로, 있으면 오늘부터 나눔. go 는 회원이 직접 누른 때(보던 화면을 내 기록으로 바꿈) */
 async function useGPlan(go) {
   const my = me, raw = () => String((admin ? owner.group : (member || {}).group) || ""), gid = raw(); if (!isReader() || YEAR < THIS_YEAR) return;
-  if (gid && (gPlan(gid) || onG())) { await loadGroups(); if (me !== my || !groups || raw() !== gid) return; }
+  /* 모임 목록은 10분 동안 다시 쓰므로, 계획이 바뀌었는지는 내 모임 문서만 새로 읽어 확인 */
+  if (gid) { await loadGroups(); if (me !== my || !groups) return; const x = await fb.f.getDoc(fb.doc("groups", gid)).catch(() => null); if (!x || me !== my || raw() !== gid) return; if (x.exists()) groups[gid] = x.data(); else delete groups[gid]; keepG(); }
   const g = gPlan(gid && myGid()); if (!g && !gBack()) return;
   if (!canEdit()) { if (!go) return; await show({type: admin ? "owner" : "me"}); }
   if (me !== my || raw() !== gid || !canEdit() || !loaded || (g ? onGPlan(g) : !onG())) return;
   let t;
-  if (g) { const from = Object.keys(rec).length ? mineFrom() : START; if (!from) return; t = addMine({...gStep(g, from), own: onG() ? cus.own : rest}); }
+  if (g) { const from = gFrom(g); if (!from) return; t = addMine({...gStep(g, from), own: onG() ? cus.own : rest}); }
   else if ((t = ownBack()) === null) return;
   if (t.length > 2000) return note("계획 글이 너무 길어 계획표를 바꾸지 못했습니다. 운영자에게 알려 주세요.", true);
   try { await saveRest(t); } catch (e) { return note(`계획표를 바꾸지 못했습니다. ${why(e)}`, true); }
-  touchPeople(); if (page === "me") drawOrder(); drawPanel(); note(g ? `'${groups[gid].name}' 모임 전용 계획표를 적용했습니다.` : "전에 쓰던 내 계획표로 돌아왔습니다.");
+  touchPeople(); if (page === "me") drawOrder(); drawPanel(); note(g ? `'${groups[gid].name}' 모임 계획표를 적용했습니다.` : "전에 쓰던 내 계획표로 돌아왔습니다.");
 }
 /* 화면을 열어 둔 사이에 운영자가 모임을 옮겼으면 다시 들어오지 않아도 새 모임과 계획표로 맞춤. 묵상을 적는 중이면 다음번에 함 */
 let grpAt = Date.now();
@@ -2200,6 +2213,70 @@ async function checkGroup() {
   await useGPlan();
 }
 document.addEventListener("visibilitychange", () => checkGroup().catch(() => {})); setInterval(() => checkGroup().catch(() => {}), 3e5);
+/* 모임 설정: 모임을 만든 사람(과 운영자)이 모임 이름과 성경 읽기 계획을 정하고 회원 현황을 봄 */
+async function manageG(gid) {
+  await loadGroups(); if (!groups || !groups[gid]) return alert("모임을 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+  if (!people) await loadPeople(); if (YEAR < THIS_YEAR) return alert("지난 해의 계획은 바꿀 수 없습니다.");
+  const had = gPlan(gid), all = () => new Set(books.map((k, b) => b)), nt = books.findIndex(k => k.at === part2), today = kst(), first = had && had.from < today ? had.from : today > START ? today : START;
+  const x = had ? {...had, books: new Set(had.books), done: new Set(had.done)} : {from: first, to: first > END ? YEAR_END : END, dow: allDays, o: "ot", books: all(), done: new Set(), cut: null};
+  let sb = /^b/.test(x.o) ? +x.o.slice(1) : x.cut ? x.cut.b : 0, sn = x.cut ? x.cut.n : 1, text = "", on1 = !!had, preset = "";
+  const nameL = el("label", "", "모임 이름"), nameI = el("input"); nameI.maxLength = 16; nameI.autocomplete = "off"; nameI.value = groups[gid].name; nameL.append(nameI); nameI.oninput = () => sum();
+  const sect = (h, ...n) => { const d = el("div"); d.append(el("h4", "", h), ...n); return d; }, press = (b, on) => b.setAttribute("aria-pressed", !!on);
+  const date = (t, k) => { const l = el("label", "", t), i = el("input"); i.type = "date"; i.min = START; i.max = YEAR_END; i.value = x[k]; i.onchange = () => { x[k] = allBy[i.value] ? i.value : x[k]; if (x.to < x.from) x[k === "from" ? "to" : "from"] = x[k]; f1.i.value = x.from; f2.i.value = x.to; sum(); }; l.append(i); l.i = i; return l; };
+  const f1 = date("시작하는 날", "from"), f2 = date("마치는 날", "to"), two = el("div", "two"); two.append(f1, f2);
+  /* 책은 '이미 읽음'과 '읽을 책' 중 한쪽에만 들어감 */
+  const picker = (mine, other) => {
+    const d = el("details"), h = el("summary"), all = []; d.append(h);
+    GROUPS.forEach(([g]) => { const row = el("div", "pk"); d.append(el("p", "bkH", g), row); books.forEach((k, b) => { if (k.g !== g) return; const y = btnOf(k.name, () => { if (x[mine].has(b)) x[mine].delete(b); else { x[mine].add(b); x[other].delete(b); } sum(); }); y.b = b; all.push(y); row.append(y); }); });
+    d.draw = () => { h.textContent = `책 고르기 (${x[mine].size ? bookWords(x[mine]) : "없음"})`; all.forEach(y => press(y, x[mine].has(y.b))); }; return d;
+  };
+  const p1 = picker("done", "books"), p2 = picker("books", "done"), ot = b => b < nt, only = (f, k) => new Set([...all()].filter(b => f(b) && !(k && x[k].has(b))));
+  const q1 = el("div", "pk"), q2 = el("div", "pk"), setDone = f => () => { x.done = only(f); x.books = new Set([...x.books].filter(b => !x.done.has(b))); sum(); };
+  q1.append(btnOf("없음", setDone(() => false)), btnOf("구약 전체", setDone(ot)), btnOf("신약 전체", setDone(b => !ot(b))));
+  q2.append(...[["남은 성경 모두", () => true], ["남은 구약", ot], ["남은 신약", b => !ot(b)]].map(([t, f]) => { const b = btnOf(t, () => { x.books = only(f, "done"); sum(); }); b.f = f; return b; }));
+  const ord = el("select"), sBook = el("select"), sCh = el("select"), at = el("div", "two"), opt = (s, v, t) => { const o = el("option", "", t); o.value = v; s.append(o); };
+  ord.setAttribute("aria-label", "읽는 순서"); sBook.setAttribute("aria-label", "시작할 책"); sCh.setAttribute("aria-label", "시작할 장"); opt(ord, "b", "시작할 책을 정해 성경 순서로"); Object.entries(ORDER_FULL).forEach(([k, t]) => opt(ord, k, t)); ord.value = /^b/.test(x.o) ? "b" : x.o;
+  ord.onchange = () => { x.o = ord.value === "b" ? "b" + sb : ord.value; sum(); }; sBook.onchange = () => { sb = +sBook.value; sn = 1; x.o = "b" + sb; sum(); }; sCh.onchange = () => { sn = +sCh.value; sum(); };
+  at.append(sBook, sCh); at.style.marginTop = "8px"; const atN = el("p", "fine");
+  const wd = el("div", "pk wd"), wds = DOW.map((t, i) => { const b = btnOf(t, () => { const a = [...x.dow]; a[i] = a[i] === "1" ? "0" : "1"; x.dow = a.join(""); sum(); }); b.setAttribute("aria-label", t + "요일"); wd.append(b); return b; });
+  const big = el("p", "big"), fine = el("p", "fine"), sumB = el("div", "sumB"), prev = el("ul", "oprev"), msg = el("p", "msg"), row = el("div", "row"); sumB.setAttribute("role", "status"); msg.setAttribute("role", "status"); sumB.append(big, fine);
+  const save = btnOf("설정 저장", put, "main"), drop = btnOf("모임 삭제", async b => { await dropG(gid, b); if (!groups[gid]) $("dlg").close(); }, "danger"); row.append(save, drop);
+  /* 계획 고르기: 자주 쓰는 계획은 한 번에 채우고, 아래에서 고칠 수 있음 */
+  const PRE = [["own", "회원 각자 계획", "모임 계획을 정하지 않습니다. 회원이 저마다 세운 계획대로 읽습니다."], ["ot", "성경 전체, 구약부터", ORDER_TEXT.ot], ["nt", "성경 전체, 신약부터", ORDER_TEXT.nt], ["story", "성경 스토리별", ORDER_TEXT.story], ["newT", "신약만", "마태복음부터 요한계시록까지 읽습니다."], ["oldT", "구약만", "창세기부터 말라기까지 읽습니다."], ["free", "직접 정하기", "이미 읽은 성경, 읽을 성경, 시작할 책과 장, 기간, 요일을 아래에서 정합니다."]];
+  const pre = el("div", "opts"), preB = PRE.map(([k, t, d]) => { const b = el("button", "opt"); b.type = "button"; b.append(el("b", "", t), el("span", "", d)); b.k = k; b.onclick = () => {
+    preset = k; on1 = k !== "own"; if (on1 && k !== "free") { x.done = new Set(); x.books = only(k === "newT" ? b => !ot(b) : k === "oldT" ? ot : () => true); sn = 1; x.o = k === "nt" || k === "story" ? k : "ot"; ord.value = x.o; } sum(); }; pre.append(b); return b; });
+  preset = had ? "free" : "own";
+  function sum() {
+    preB.forEach(b => press(b, b.k === preset)); body.hidden = !on1; const nm = gName(nameI.value), nameNew = nm !== groups[gid].name;
+    [p1, p2].forEach(p => p.draw()); wds.forEach((b, i) => press(b, x.dow[i] === "1")); [...q2.children].forEach(b => press(b, x.books.size && nums(only(b.f, "done")) === nums(x.books)));
+    const l = [...x.books].sort((a, b) => a - b), byB = ord.value === "b"; if (byB && l.length && !x.books.has(sb)) { sb = l[0]; sn = 1; }
+    sBook.replaceChildren(); l.forEach(b => opt(sBook, b, books[b].name)); sBook.value = sb; sCh.replaceChildren(); for (let i = 1; i <= books[sb].n; i++) opt(sCh, i, `${i}${books[sb].name === "시편" ? "편" : "장"}부터`); sCh.value = sn;
+    at.hidden = atN.hidden = !byB; atN.textContent = sn > 1 ? `${books[sb].name} 1~${sn - 1}${books[sb].name === "시편" ? "편" : "장"}은 이미 읽은 것으로 표시합니다.` : "";
+    if (byB) x.o = "b" + sb; x.cut = byB && sn > 1 ? {b: sb, n: sn} : null;
+    text = ""; save.disabled = true; msg.textContent = ""; prev.replaceChildren(); fine.textContent = "";
+    if (!on1) { text = had ? String(YEAR) : ""; save.disabled = !had && !nameNew; return; }
+    if (!l.length) { big.textContent = "읽을 성경을 골라 주세요."; return; } const on = readDays(x); if (!on.length) { big.textContent = "읽을 요일이나 기간을 골라 주세요."; return; }
+    const out = buildMine("ot", {base: "", steps: [{...x, mon: null, carry: false, by: "g", set: new Set()}]}), list = on.map(i => out[i]), days1 = on.filter(i => out[i].length);
+    big.textContent = `${num(list.flat().length)}장을 ${days1.length}일 동안 하루 ${loads(list)}씩 읽습니다.`; fine.textContent = `${korDate(ALL[days1[0]].date)}에 시작해 ${korDate(ALL[days1[days1.length - 1]].date)}에 마칩니다.${x.done.size ? ` 이미 읽은 ${x.done.size}권은 회원의 읽기 현황과 책장에 읽은 것으로 나옵니다.` : ""}`;
+    prev.replaceChildren(...days1.slice(0, 5).map(i => { const li = el("li"); li.append(el("span", "", short(ALL[i].date)), el("b", "", range(out[i]))); return li; }));
+    text = gText(x); if (had && text === gText(had)) text = ""; save.disabled = !text && !nameNew;
+  }
+  async function put() {
+    const t = text, name = gName(nameI.value), bad = m => { msg.className = "msg bad"; msg.textContent = m; }, d = {};
+    if (name.length < 2) return bad("모임 이름을 두 글자 이상 적어 주세요."); if (name !== groups[gid].name) { if (Object.values(groups).some(y => y.name === name)) return bad("이미 있는 모임 이름입니다. 다른 이름을 적어 주세요."); d.name = name; }
+    if (t) { d.plan = gSaved(gid).split("|").filter(y => y && !y.startsWith(String(YEAR))).concat(t).sort().slice(-4).join("|"); if (d.plan.length > 1500) return bad("고른 책이 너무 여러 갈래로 나뉘어 저장할 수 없습니다."); }
+    if (t === String(YEAR) && !confirm("모임 계획을 없애고 회원 각자 계획으로 바꿀까요? 회원은 전에 쓰던 계획으로 돌아가고, 읽은 기록은 그대로 남습니다.")) return;
+    save.disabled = true; msg.className = "msg"; msg.textContent = "저장하는 중입니다.";
+    try { await fb.f.updateDoc(fb.doc("groups", gid), d); } catch (e) { save.disabled = false; return bad(why(e)); }
+    Object.assign(groups[gid], d); $("dlg").close(); gRedo(); if (t && gid === myGid()) await useGPlan(true); const done = "모임 설정을 저장했습니다." + (t ? " 회원에게는 다음에 홈페이지를 볼 때 적용됩니다." : ""); if (page === "adm") amsg(done); else if (page === "my") mmsg(done); else note(done);
+  }
+  /* 회원 현황 */
+  const men = [...(gidOf({owner: true}) === gid ? [{owner: true, name: owner.name, ...(ownerStat || {})}] : []), ...(people || []).filter(p => gidOf(p) === gid)].map(p => ({p, h: habit(p), t: pctOf(p)})), menL = el("ul", "oprev");
+  menL.append(...men.slice(0, 100).map(({p, h, t}) => { const li = el("li"); li.append(el("span", "", p.owner ? owner.name : cut20(p)), el("b", "", `${today >= START ? (h.now ? "오늘 읽음 · " : "오늘 읽기 전 · ") : ""}${Math.max(0, +p.days || 0)}일 · ${num(t.n)}장 (${t.pct}%)`)); return li; }));
+  const body = el("div", "mk"); body.append(sect("기간", two), sect("이미 읽은 성경", el("p", "fine", "모임에서 함께 읽은 책을 고르면, 회원에게 읽은 것으로 나오고 계획에서 빠집니다."), q1, p1), sect("읽을 성경", q2, p2), sect("읽는 순서", ord, at, atN), sect("읽는 요일", wd), sumB, prev, el("p", "fine", "저장하면 모임 회원 모두의 계획표가 바뀝니다. 이미 체크한 기록은 그대로 남고, 기록이 있는 회원은 읽지 않은 말씀만 다시 나눕니다. 회원이 세운 계획은 보관했다가 모임에서 나가면 되돌립니다."));
+  const mk = el("div", "mk"), menD = el("details"), menS = el("summary", "", `회원 현황 (${men.length}명)`); menD.append(menS, men.length ? menL : el("p", "fine", "아직 들어온 회원이 없습니다.")); mk.append(nameL, menD, sect("성경 읽기 계획", pre), body, row, msg);
+  openDlg("모임 설정", mk); sum();
+}
 /* 지금 모임 계획표로 읽는 중인지. gBack 은 다른 사람 기록을 보는 중에도 내 계획으로 셈 */
 const onG = () => (lastStep() || {}).by === "g", gBack = () => { const c = parseMine(mineNow().rest); return !!c && c.steps[c.steps.length - 1].by === "g"; };
 /* 보관한 내 계획. 모임 계획으로 읽은 날이 있으면 그날의 말씀은 그대로 두고, 오늘부터 내 계획의 남은 말씀을 나눔 */
@@ -2236,7 +2313,7 @@ async function moveTo(list, gid) {
   keep(PEOPLE, people);
 }
 const movedMsg = (list, gid) => { const who = list.length === 1 ? `${cut20(list[0])}님을` : `회원 ${list.length}명을`; return gid ? `${who} '${groups[gid].name}' 모임으로 옮겼습니다.` : `${who} 모임에서 뺐습니다.`; };
-const GP_NOTE = "이 모임에는 전용 계획표가 있어, 옮긴 회원의 계획표도 다음에 홈페이지에 들어올 때 바뀝니다.";
+const GP_NOTE = "이 모임에는 함께 읽는 계획표가 있어, 옮긴 회원의 계획표도 다음에 홈페이지에 들어올 때 바뀝니다.";
 /* 회원 한 사람의 모임 바꾸기 */
 function moveButton(p) {
   const name = cut20(p), b = btnOf("모임 옮기기", () => {
@@ -2286,12 +2363,12 @@ function sendInv(gid) {
   openDlg(`'${g.name}' 초대하기`, l, row, msg, el("p", "fine", "이 링크를 받은 사람은 누구나 수락할 수 있으니, 초대할 분에게만 보내 주세요."));
 }
 async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
-const ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))];
+const ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), btnOf("모임 설정", () => manageG(gid))];
 function drawGroup(real, gid, inG, all) {
   $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return; const today = kst(), g = gid && groups[gid];
   $("grpH").textContent = g ? `모임 '${g.name}'` : "구역, 가족, 친구끼리 모임 만들기";
   $("grpT").textContent = !g ? "모임을 만들고 초대 링크를 보내면, 수락한 사람끼리 모아 볼 수 있습니다." : `${gMaker(g)}이 만든 모임입니다. ${inG.length}명이 함께합니다. ${byDate[today] ? `오늘 ${inG.filter(x => x.h.now).length}명이 읽었습니다. ` : ""}모두 합해 ${num(inG.reduce((n, x) => n + pctOf(x.p).n, 0))}장을 읽었습니다.`;
-  $("grpB").replaceChildren(...(!g ? [btnOf("모임 만들기", makeGroup, "main")] : g.owner === me.uid ? [btnOf("초대하기", () => sendInv(gid), "main"), btnOf("모임 관리", () => { myK = "grp"; openMy(); })] : [btnOf("모임에서 나가기", quitG)]));
+  $("grpB").replaceChildren(...(!g ? [btnOf("모임 만들기", makeGroup, "main")] : g.owner === me.uid ? [btnOf("초대하기", () => sendInv(gid), "main"), btnOf("모임 설정", () => { myK = "grp"; openMy(); manageG(gid); })] : [btnOf("모임에서 나가기", quitG)]));
   document.querySelectorAll("#grpS button").forEach(b => { b.setAttribute("aria-pressed", (get("eb-grp") !== "all") === !!b.dataset.g); b.textContent = b.dataset.g ? `우리 모임 ${inG.length}` : `전체 ${all.length}`; });
 }
 document.querySelectorAll("#grpS button").forEach(b => b.onclick = () => { set("eb-grp", b.dataset.g ? "mine" : "all"); drawPeople(); });
@@ -2299,13 +2376,13 @@ document.querySelectorAll("#grpS button").forEach(b => b.onclick = () => { set("
 function gRow(gid, tags, acts) {
   const g = groups[gid], li = el("li"), men = gMen(gid), row = el("div", "row"); li.append(el("b", "", g.name)); tags.forEach(t => li.append(el("em", "", t)));
   li.append(el("p", "fine", `만든 사람 ${gMaker(g)} · ${g.at} · ${men.length}명`)); if (men.length) li.append(el("p", "fine", men.slice(0, 40).join(", ") + (men.length > 40 ? " 외" : "")));
-  const gp = gPlan(gid); if (gp) { li.append(el("p", "fine", `모임 전용 계획표: ${gWords(gp)}. ${gp.text}`)); if (gid === myGid() && loaded && canEdit() && !onGPlan(gp)) acts = [...acts, btnOf("모임 계획표로 읽기", async b => { b.disabled = true; await useGPlan(true); drawMy(); })]; }
+  const gp = gPlan(gid); if (gp) { li.append(el("p", "fine", `모임 계획표: ${gWords(gp)}`)); if (gid === myGid() && loaded && canEdit() && !onGPlan(gp)) acts = [...acts, btnOf("모임 계획표로 읽기", async b => { b.disabled = true; await useGPlan(true); drawMy(); })]; }
   row.append(...acts); li.append(row); return li;
 }
 function drawMyGrp() {
   if (!groups) { $("gT").textContent = "모임을 불러오는 중입니다."; $("gL").replaceChildren(); $("gB").replaceChildren(); return; }
   const now = myGid(), own = myOwn().map(([k]) => k), list = [...new Set([...(now ? [now] : []), ...own])];
-  $("gT").textContent = list.length ? "내가 만든 모임은 초대 링크를 보내고 이름을 바꾸거나 삭제할 수 있습니다. 모임은 한 번에 한 곳에 들어갈 수 있습니다." : "아직 들어간 모임이 없습니다. 모임을 만들어 초대하거나, 받은 초대 링크를 눌러 들어갈 수 있습니다.";
+  $("gT").textContent = list.length ? "내가 만든 모임은 초대 링크를 보내고, 모임 설정에서 이름과 성경 읽기 계획을 정하거나 모임을 삭제할 수 있습니다. 모임은 한 번에 한 곳에 들어갈 수 있습니다." : "아직 들어간 모임이 없습니다. 모임을 만들어 초대하거나, 받은 초대 링크를 눌러 들어갈 수 있습니다.";
   $("gL").replaceChildren(...list.map(k => gRow(k, k === now ? ["지금 내 모임"] : [], [...(own.includes(k) ? ownBtns(k) : []), k === now ? btnOf("모임에서 나가기", quitG) : btnOf("이 모임으로 들어가기", async b => { b.disabled = true; const bad = await saveGroup(k); if (bad) { b.disabled = false; alert(bad); } })])));
   $("gB").replaceChildren(btnOf("모임 만들기", makeGroup, list.length ? "" : "main"));
 }
@@ -2318,7 +2395,7 @@ function drawInv() {
   if (myGid() === invite) { row.append(btnOf("닫기", endInv)); return x.replaceChildren(el("h3", "", `이미 '${g.name}' 모임에 있습니다.`), row); }
   const now = myGid();
   row.append(btnOf("수락", async b => { b.disabled = true; const gid = invite, bad = await saveGroup(gid); if (bad) { b.disabled = false; return alert(bad); } endInv(); mmsg(`'${g.name}' 모임에 들어갔습니다. '함께' 메뉴에서 모임 사람들을 볼 수 있습니다.`); }, "main"), btnOf("거절", () => { endInv(); mmsg("초대를 거절했습니다."); }));
-  x.replaceChildren(el("h3", "", `${gMaker(g)}의 모임 '${g.name}'에 초대받았습니다.`), el("p", "", now ? `수락하면 지금 있는 '${groups[now].name}' 모임에서 나와 이 모임으로 옮깁니다.` : "수락하면 이 모임 사람들과 읽은 현황을 모아 볼 수 있습니다."), ...(gPlan(invite) ? [el("p", "", `이 모임에는 전용 계획표가 있어, 수락하면 내 계획 대신 모임 계획표가 보입니다. ${gWords(gPlan(invite))}. 이미 체크한 기록은 그대로 남고, 내가 세운 계획은 보관했다가 모임에서 나가면 되돌립니다.`)] : []), row);
+  x.replaceChildren(el("h3", "", `${gMaker(g)}의 모임 '${g.name}'에 초대받았습니다.`), el("p", "", now ? `수락하면 지금 있는 '${groups[now].name}' 모임에서 나와 이 모임으로 옮깁니다.` : "수락하면 이 모임 사람들과 읽은 현황을 모아 볼 수 있습니다."), ...(gPlan(invite) ? [el("p", "", `이 모임에는 함께 읽는 계획표가 있어, 수락하면 내 계획 대신 모임 계획표가 보입니다. ${gWords(gPlan(invite))}. 이미 체크한 기록은 그대로 남고, 내가 세운 계획은 보관했다가 모임에서 나가면 되돌립니다.`)] : []), row);
 }
 /* 기능 제안 */
 const IDEA = ["받음", "검토 중", "반영함", "보류"]; let ideas = null;
@@ -2458,7 +2535,7 @@ function drawAdmin() {
   const gOn = gSel.value; if (gOn) list.splice(0, list.length, ...list.filter(x => (gidOf(x.p) || "-") === gOn));
   if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
   list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
-  const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 회원을 넣거나, 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("회원 넣기", () => fillG(k), "main"), btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
+  const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 회원을 넣거나, 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("회원 넣기", () => fillG(k), "main"), btnOf("모임 설정", () => manageG(k)), btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
   const wl = idleOnly || gOn ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
   /* 운영자는 정렬, 검색, 모임별 보기와 상관없이 늘 맨 위 */
   const op = {owner: true, name: owner.name, plan: owner.plan, ...(ownerStat || {})}, oh = habit(op), oRow = personRow(op, {name: owner.name, badge: "관리자", grp: groups ? grpOf(op) || "모임 없음" : "", noGrp: !gidOf(op), tags: [planTag(op)], mail: me.email, more: ` · 마지막 ${oh.lastRead ? short(oh.lastRead) : "없음"}`, on: view.type === "owner" && page !== "adm", go: () => jump({type: "owner"})}); oRow.className = "top";
@@ -2693,7 +2770,7 @@ function drawAll() {
   const got = new Set([...prior, ...done.flatMap(d => d.chs)]), next = days.flatMap(d => d.chs).find(c => !got.has(c));
   books.forEach(k => { k.read = 0; }); got.forEach(c => bookOf[c].read++); countRounds(got);
   $("pct").textContent = (Math.floor(pct * 10) / 10).toFixed(1);
-  $("fCh").textContent = num(ch); $("fDay").textContent = done.length; $("fTotal").textContent = readN(); $("fGoal").textContent = cus && !prior.size ? `내 계획 ${num(goal)}장` : "성경 1,189장";
+  $("fCh").textContent = num(ch); $("fDay").textContent = done.length; $("fTotal").textContent = readN(); $("fGoal").textContent = cus && goal !== total ? `내 계획 ${num(goal)}장` : "성경 1,189장";
   $("fBook").textContent = books.filter(k => k.read === k.n).length; $("fLine").textContent = `${$("fGoal").textContent} 중 ${num(ch)}장, 66권 중 ${$("fBook").textContent}권을 읽었습니다.`;
   $("barFill").style.width = pct + "%";
   $("barPlan").style.left = due / (goal || 1) * 100 + "%";
@@ -2744,7 +2821,7 @@ function drawAll() {
   drawCal();
 }
 /* 모임에서 지금 읽고 있는 책(몇 장까지 읽었는지는 계획표의 시작 장으로만 앎) */
-const nowBook = () => prior.size && lastStep().o === "sam" ? BOOK_OF["사무엘상"] : null;
+const nowBook = () => { const x = lastStep(), m = x && x.by === "g" && /^b(\d+)$/.exec(x.o === "sam" ? "b8" : x.o); return m && prior.size && x.books && x.books.has(+m[1]) ? books[m[1]] : null; };
 /* 회독: 장마다 읽은 횟수를 세어, 가장 적게 읽은 장의 횟수가 회독 수. rounds 는 이전에 읽은 횟수(본인이 적음, 본인만 봄), past 는 지난 해들의 횟수 */
 let rounds = null, past = null, roundAll = 0, roundPart = 0;
 function countRounds(got) {
@@ -3003,7 +3080,7 @@ const DOW = [..."일월화수목금토"];
 const bookWords = set => { const l = [...set].sort((a, b) => a - b), nt = books.findIndex(k => k.at === part2); return !l.length ? "고른 책 없음" : l.length === books.length ? "성경 전체" : l.length === nt && l[nt - 1] === nt - 1 ? "구약 전체" : l.length === books.length - nt && l[0] === nt ? "신약 전체" : l.length > 3 ? `${books[l[0]].name} 외 ${l.length - 1}권` : l.map(b => books[b].name).join(", "); };
 function mineWords() {
   const x = cus.steps[cus.steps.length - 1], n = [...x.dow].filter(c => c === "1").length;
-  return `${short(x.from)} ~ ${short(finish > x.from ? finish : x.from)} · ${n === 7 ? "매일" : [...x.dow].map((c, i) => c === "1" ? DOW[i] : "").join("") + "요일"} · ${x.mon ? "달마다 고른 책" : x.by === "g" && x.o === "sam" ? `사무엘상부터 ${x.books.size}권` : bookWords(x.books)} · 하루 ${loads(nowPlan.slice(allBy[x.from].i))}`;
+  return `${short(x.from)} ~ ${short(finish > x.from ? finish : x.from)} · ${n === 7 ? "매일" : [...x.dow].map((c, i) => c === "1" ? DOW[i] : "").join("") + "요일"} · ${x.mon ? "달마다 고른 책" : x.by === "g" ? startWords(x) : bookWords(x.books)} · 하루 ${loads(nowPlan.slice(allBy[x.from].i))}`;
 }
 async function openMine() {
   if (!canEdit()) await show({type: admin ? "owner" : "me"});
@@ -3047,7 +3124,7 @@ async function openMine() {
   }), pick("모두 비우기", () => { x.mon = x.mon.map(() => new Set()); sum(); }));
   const pane1 = sect("기간", two, per, perM), pane2 = sect("읽을 책", quick, own1), pane3 = sect("달마다 읽을 책", el("p", "fine", "달을 누르고 그 달에 읽을 책을 고릅니다. 같은 책을 여러 달에 고르면 이어서 나누어 읽습니다."), auto, monL);
   const wd = el("div", "pk wd"), wds = DOW.map((t, i) => { const b = pick(t, () => { const a = [...x.dow]; a[i] = a[i] === "1" ? "0" : "1"; x.dow = a.join(""); sum(); }); b.setAttribute("aria-label", t + "요일"); wd.append(b); return b; });
-  const ord = el("select"); ord.setAttribute("aria-label", "읽는 순서"); Object.entries(ORDER_FULL).forEach(([k, t]) => { const o = el("option", "", t); o.value = k; ord.append(o); }); if (x.o === "sam") { const o = el("option", "", "사무엘상부터 (모임 계획표)"); o.value = "sam"; ord.append(o); } ord.value = x.o; ord.onchange = () => { x.o = ord.value; sum(); };
+  const ord = el("select"); ord.setAttribute("aria-label", "읽는 순서"); Object.entries(ORDER_FULL).forEach(([k, t]) => { const o = el("option", "", t); o.value = k; ord.append(o); }); if (!ORDER_FULL[x.o]) x.o = lastOrder(plan); ord.value = x.o; ord.onchange = () => { x.o = ord.value; sum(); };
   const big = el("p", "big"), fine = el("p", "fine"), prev = el("ul", "oprev"), sumB = el("div", "sumB"); sumB.setAttribute("role", "status"); sumB.append(big, fine);
   const save = pick("이 계획으로 읽기", go2, "main"), msg = el("p", "msg"), row = el("div", "row"); save.className = "main"; msg.setAttribute("role", "status"); row.append(save);
   const back = pick("기본 계획으로 돌아가기", toBase); back.hidden = !cus;
@@ -3953,7 +4030,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290051"; let verAt = 0;
+const BUILD = "202612290110"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
