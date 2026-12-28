@@ -1944,6 +1944,17 @@ function drawPeople() {
   drawAmenMe();
   if (page === "adm") drawAdmin();
 }
+/* Firebase 에 로그인한 적이 있는 사람 전체: 운영자에게만 답하는 Apps Script 에서 받음. 주소가 비어 있으면 쓰지 않음 */
+const USERS_URL = "";
+async function loadUsers() {
+  if (!USERS_URL) return;
+  const my = me; let x = {};
+  try { x = await (await fetch(USERS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({t: await my.getIdToken()}), signal: AbortSignal.timeout(3e4)})).json(); } catch {}
+  if (me !== my || !accounts) return;
+  if (!Array.isArray(x.users)) return amsg("로그인한 사람 전체 목록을 불러오지 못해, 저장된 회원만 보입니다. 새로고침해 주세요.", true);
+  x.users.forEach(u => { if (u.uid !== my.uid && !accounts[u.uid]) accounts[u.uid] = {name: u.name, email: u.email, joined: u.at ? toS(u.at + 9 * 36e5) : ""}; });
+  drawAdmin();
+}
 /* 관리자 페이지 */
 $("toAdmin").onclick = async () => {
   page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0);
@@ -1953,7 +1964,7 @@ $("toAdmin").onclick = async () => {
   try {
     const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(500)));
     accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
-    await loadPeople(true); if (!people) throw 0; drawAdmin(); drawIdeaAdm(); await loadIdeas(); drawIdeaAdm();
+    await loadPeople(true); if (!people) throw 0; drawAdmin(); loadUsers(); drawIdeaAdm(); await loadIdeas(); drawIdeaAdm();
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
