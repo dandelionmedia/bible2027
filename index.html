@@ -436,6 +436,7 @@ body:not(.reader) #fLine{display:none}
 #amenMe{margin-top:12px;text-align:center;color:var(--gt);font-weight:700}
 #catch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:16px auto 0;padding:12px 16px;max-width:760px;background:var(--chip);color:var(--chipT);border-radius:4px}
 #catch button{background:none;border-color:currentColor;font-weight:700}
+#jOrderBox select{width:100%}#jOrderBox .fine,#jOrderBox .jNote{display:block;margin-top:8px;font-weight:400}#jOrderBox .jNote{padding:10px 12px;background:var(--pick);border-left:3px solid var(--gold);font-size:15px;line-height:1.6}
 .mk{display:grid;gap:18px}.mk h4{margin:0 0 8px;font:700 16px/1.5 var(--sans)}.mk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mk .two label{min-width:0}.mk .two input{width:100%;min-width:0}.pk{display:flex;flex-wrap:wrap;gap:6px}.pk button{min-height:44px;padding:0 12px;font-size:15px}.pk button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.pk.wd{display:grid;grid-template-columns:repeat(7,1fr)}.pk.wd button{padding:0}.pk.md{display:grid;grid-template-columns:1fr 1fr}.mk details{border-top:1px solid var(--line)}.mk details:last-of-type{border-bottom:1px solid var(--line)}.mk summary{display:flex;padding:12px 2px;cursor:pointer;line-height:1.6}.mk summary b{margin-right:10px}.mk summary span{color:var(--soft);font-size:15px}.mk details>div{padding:0 0 16px}.mk .bkH{margin:12px 0 6px;color:var(--soft);font-size:14px}.mk .sumB{background:var(--pick);border-radius:4px;padding:16px}.mk .sumB .big{margin:0}.mk .sumB .fine{margin:6px 0 0}.mk .perD{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.mk .perD input{width:76px;min-height:44px}
 .mk summary b{display:inline-block;min-width:36px;white-space:nowrap}.mk details:first-of-type{margin-top:10px}.mk .msg:empty{display:none}.mk .perD+.msg{margin:8px 0 0}
 .catchRow{margin-top:14px;align-items:center}.catchRow .main{flex:0 1 auto}
@@ -994,8 +995,10 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
           <label>닉네임
             <input id="nick" maxlength="12" autocomplete="off" placeholder="2~12자">
           </label>
-          <label id="jOrderBox">읽는 순서 (나중에 바꾸거나 나만의 계획을 만들 수 있습니다)
-            <select id="jOrder"><option value="ot">구약에서 신약으로</option><option value="nt">신약에서 구약으로</option><option value="story">성경 스토리별</option></select>
+          <label id="jOrderBox">성경 읽기 계획
+            <select id="jOrder" aria-describedby="jOrderT jOrderN"><option value="ot">구약에서 신약으로</option><option value="nt">신약에서 구약으로</option><option value="story">성경 스토리별</option><option value="mine">나만의 계획 (직접 정하기)</option></select>
+            <span class="fine" id="jOrderT" role="status"></span>
+            <span class="jNote" id="jOrderN">성경 읽기 계획은 로그인 후 '내 정보'에서 언제든 바꿀 수 있습니다.</span>
           </label>
           <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
           <div class="fine" id="agreeBox">
@@ -1650,6 +1653,8 @@ const titleOf = () => { const p = view.type === "owner" ? owner : view.type === 
 $("toMine").onclick = () => { setTab("read"); show({type: admin ? "owner" : "me"}); };
 $("joinX").onclick = () => { bare(); fb.u.signOut(fb.auth); };
 const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
+const drawJOrder = () => { const o = $("jOrder").value; $("jOrderT").textContent = o === "mine" ? "'참여하기'를 누르면 기간, 요일, 읽을 책을 정하는 창이 바로 열립니다. 정하기 전에는 구약에서 신약으로 읽습니다." : `${ORDER_TEXT[o]} 1월 1일부터 12월 1일까지 성경 전체를 읽습니다.`; };
+$("jOrder").onchange = drawJOrder; drawJOrder();
 $("join").onsubmit = async e => {
   e.preventDefault();
   const name = $("nick").value.trim().replace(/\s+/g, " "), pub = $("pub").checked;
@@ -1657,11 +1662,12 @@ $("join").onsubmit = async e => {
   if (taken(name)) return jsay("운영자와 같은 닉네임은 쓸 수 없습니다.", true);
   if (!$("agree").checked) return jsay("동의 항목을 확인해 주세요.", true);
   if (member && !loaded) return jsay("기록을 아직 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.", true);
+  const own1st = !member && $("jOrder").value === "mine";
   $("joinGo").disabled = true; jsay("저장하는 중입니다.");
   try {
     {
       const joined = (member && member.joined) || kst(), old = member || {hidden: false};
-      if (!member) { rec = {}; applyPlan($("jOrder").value); }
+      if (!member) { rec = {}; applyPlan(own1st ? "ot" : $("jOrder").value); }
       const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
       b.set(fb.doc("members", me.uid), m);
       if (!viaOf(me.uid)) b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
@@ -1670,7 +1676,7 @@ $("join").onsubmit = async e => {
       member = m;
     }
     jsay(""); $("agree").checked = false; people = null; forget();
-    await show({type: "me"}); scrollTo(0, 0); loadExtra(); if (invite) openMy();
+    await show({type: "me"}); scrollTo(0, 0); loadExtra(); if (invite) openMy(); if (own1st) openMine();
   } catch { jsay("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
   $("joinGo").disabled = false;
 };
@@ -3345,7 +3351,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281550"; let verAt = 0;
+const BUILD = "202612281605"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
