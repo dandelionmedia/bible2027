@@ -479,6 +479,7 @@ body:not(.reader) #fLine{display:none}
 #news{background:var(--chip);color:var(--chipT);padding:10px 0}.adm #news{display:none}
 #news .wrap{display:flex;align-items:center;gap:12px}#news p{flex:1;min-width:0;white-space:pre-wrap}#news b{flex:none}#news a{color:inherit}
 #news button{flex:none;background:none;border-color:currentColor}
+.gTag{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:2px 10px;margin-left:8px;font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.gTag.no{background:none;color:var(--late);box-shadow:inset 0 0 0 1px currentColor}
 .gPick{list-style:none;margin:0;padding:0;max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.gPick li{padding:10px 12px;border-top:1px solid var(--line)}.gPick li:first-child{border-top:0}.gPick label{display:flex;flex-direction:row;align-items:center;gap:12px;cursor:pointer}.gPick input{width:20px;height:20px;min-height:0;flex:none;margin:0}.gPick span{min-width:0}.gPick small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .aH{font:400 22px/1.4 var(--serif);margin-top:34px}#admin form{margin-top:16px}#admin form label{gap:6px}.act .danger{color:var(--red);border-color:var(--red)}
 /* 아멘, 따라잡기, 구절, 완독 */
@@ -1075,6 +1076,7 @@ body:not(.reader) .onlyR{display:none}
     <div class="tools">
       <input id="aFind" type="search" placeholder="닉네임, 이름, 이메일 찾기" aria-label="회원 찾기">
       <select id="aSort" aria-label="정렬"><option value="joined">최근 가입순</option><option value="run">연속 기록순</option><option value="ch">진도순</option><option value="idle">오래 쉰 순</option></select>
+      <select id="aGrp" aria-label="모임별로 보기"><option value="">모든 모임</option></select>
       <button id="aIdle" type="button" aria-pressed="false">3일 이상 쉰 회원만</button>
       <button id="aCsv">회원 명단 내려받기</button>
       <button id="aAll" type="button">전체 기록 백업</button>
@@ -2103,7 +2105,7 @@ const pctOf = p => { const own = String(p.log || "").length === ALL.length && +p
 const jump = v => { page = ""; show(v); setTab(v.type === "me" || (admin && v.type === "owner") ? "read" : "status"); scrollTo(0, 0); };
 function personRow(p, o) {
   const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, own, all, pct} = pctOf(p);
-  box.append(el("b", "", o.name)); o.tags.forEach(t => box.append(el("em", "", t)));
+  box.append(el("b", "", o.name)); if (o.grp) box.append(el("span", o.noGrp ? "gTag no" : "gTag", o.noGrp ? o.grp : `모임: ${o.grp}`)); o.tags.forEach(t => box.append(el("em", "", t)));
   if (h.full) box.append(el("span", "full", "빠짐없이 읽는 중"));
   if (o.mail) box.append(el("div", "mail", o.mail));
   const w = weekRow(h); if (w) box.append(w);
@@ -2432,16 +2434,20 @@ function drawAdmin() {
   $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, YEAR > FIRST ? "아직 시작 전" : "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
+  /* 모임별로 골라 보기 */
+  const gSel = $("aGrp"), was = gSel.value, inGrp = k => all.filter(x => gidOf(x.p) === k).length, opt = (v, t) => { const o = el("option", "", t); o.value = v; return o; };
+  gSel.replaceChildren(opt("", "모든 모임"), ...Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).map(k => opt(k, `${groups[k].name} (${inGrp(k)}명)`)), opt("-", `모임 없음 (${inGrp("")}명)`)); gSel.value = was; if (gSel.selectedIndex < 0) gSel.value = "";
+  const gOn = gSel.value; if (gOn) list.splice(0, list.length, ...list.filter(x => (gidOf(x.p) || "-") === gOn));
   if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
   list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
   const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 회원을 넣거나, 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("회원 넣기", () => fillG(k), "main"), btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
-  const wl = idleOnly ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
+  const wl = idleOnly || gOn ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
   $("aList").replaceChildren(...wl.map(waitRow), ...(list.length ? list.map(x => personRow(x.p, {
-    name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(grpOf(x.p) ? [`모임 ${grpOf(x.p)}`] : []).concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
+    name: cut20(x.p), grp: groups ? grpOf(x.p) || "모임 없음" : "", noGrp: !gidOf(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
     mail: [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "),
     more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
     go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(moveButton(x.p), hideButton(x.p), resetButton(x.p))
-  })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
+  })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : gOn ? "이 모임에 있는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
 function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i] || [])}` : `1월 1일부터 ${short(END)} 사이의 날짜를 골라 주세요.`; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
@@ -2468,10 +2474,10 @@ $("nForm").onsubmit = e => {
   saveNotice({text, at: stamp()}, "공지를 올렸습니다. 참여자 화면 맨 위에 보입니다.");
 };
 $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveNotice(null, "공지를 내렸습니다."); };
-$("aFind").oninput = $("aSort").onchange = () => drawAdmin();
-$("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서"]].concat(
-  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, pctOf(p).n, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", planTag(p)]),
-  waiting().map(({uid, a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전", "", ""])));
+$("aFind").oninput = $("aSort").onchange = $("aGrp").onchange = () => drawAdmin();
+$("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서", "모임"]].concat(
+  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, pctOf(p).n, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", planTag(p), grpOf(p)]),
+  waiting().map(({uid, a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전", "", "", ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => { x.textContent = bad ? t : ""; x.style.color = ""; }); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
@@ -3926,7 +3932,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290010"; let verAt = 0;
+const BUILD = "202612290020"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
