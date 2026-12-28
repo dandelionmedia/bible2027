@@ -1437,7 +1437,7 @@ function putCard() {
 const recRef = () => view.type === "owner" ? fb.doc("site", "records") : fb.doc("records", view.type === "me" ? me.uid : view.uid);
 const stamp = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ");
 /* log: 1 읽음, 0 안 읽음, 2 나만의 계획에서 쉬는 날 */
-const stat = (rc = rec, pl = nowPlan) => ({log: pl.map((chs, i) => rc[ALL[i].date] ? 1 : pl.moved && !chs.length && !pl.moved.has(i) ? 2 : 0).join(""), days: Object.keys(rc).length, ch: pl.reduce((n, chs, i) => rc[ALL[i].date] ? n + chs.length : n, 0), last: Object.values(rc).reduce((m, r) => r.at > m ? r.at : m, "").slice(0, 10)});
+const stat = (rc = rec, pl = nowPlan) => ({log: pl.map((chs, i) => rc[ALL[i].date] ? 1 : pl.moved && !chs.length && !pl.moved.has(i) ? 2 : 0).join(""), days: Object.keys(rc).length, ch: pl.reduce((n, chs, i) => rc[ALL[i].date] ? n + chs.length : n, 0), last: Object.values(rc).reduce((m, r) => r.at > m ? r.at : m, "").slice(0, 10), ...(pl.length === ALL.length ? {goal: pl.flat().length} : {})}); /* goal: 나만의 계획에서 읽을 전체 장 수 */
 async function load() {
   if (!FIREBASE) { try { return clean(JSON.parse(get(LS) || "[]")); } catch { return {}; } }
   if (view.type === "member") { const v = view; v.rest = await getRest(v.uid); }
@@ -3781,7 +3781,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281800"; let verAt = 0;
+const BUILD = "202612281805"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
