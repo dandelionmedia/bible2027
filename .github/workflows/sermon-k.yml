@@ -1,0 +1,36 @@
+# 설교 TV '김대동 목사' 목록에 새 설교의 성경 본문을 넣음.
+# 매주 월요일과 목요일 아침 7시(한국 시간)에 분당 구미교회 주일예배 게시판을 읽고, 달라졌을 때만 올림.
+name: 김대동 목사 설교 본문
+on:
+  schedule:
+    - cron: "0 22 * * 0,3"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sermon-k.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency: sermon-k
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-sermon-k.mjs
+      - name: 달라졌으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- sermon-k.json; then echo "새 설교가 없습니다."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "김대동 목사 설교 목록 새로 고침" -- sermon-k.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # 이 방식으로 올린 것은 홈페이지에 저절로 반영되지 않아 따로 요청함
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "다음 배포 때 반영됩니다."

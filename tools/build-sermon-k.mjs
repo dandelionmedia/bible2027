@@ -1,6 +1,6 @@
 /* 설교 TV '김대동 목사' 목록(sermon-k.json)을 만드는 도구.
    분당 구미교회 홈페이지의 주일예배 게시판에서 설교 제목, 성경 본문, 날짜, 유튜브 영상 번호를 읽음.
-   새 설교의 본문을 넣을 때 실행:  node tools/build-sermon-k.mjs  (그다음 index.html의 sermon-k.json?v= 번호를 올릴 것)
+   매주 두 번 .github/workflows/sermon-k.yml 이 저절로 실행함. 직접 할 때:  node tools/build-sermon-k.mjs
    본문을 읽는 규칙은 index.html의 것을 그대로 씀 */
 import fs from "node:fs";
 import path from "node:path";
