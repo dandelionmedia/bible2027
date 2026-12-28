@@ -1329,7 +1329,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
               <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
               <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
-              <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 공개된 기록은 구경할 수 있지만, 참여할 수는 없습니다.</li>
+              <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 홈페이지는 둘러볼 수 있지만, 참여할 수는 없습니다.</li>
             </ul>
             <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
           </div>
@@ -2039,12 +2039,12 @@ async function onUser(user) {
     } catch { tell("로그인 정보를 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); }
   }
   if (!user || ((get(PEOPLE) || "").includes('"u":"') && !(get(PEOPLE) || "").includes(`"u":"${user.uid}"`))) forget();
-  const again = !!people; people = null;
+  people = null;
   if (member) loadOwner().catch(() => {});
   mine = amens = thanks = favs = groups = ideas = myHym = notes = rounds = past = null; hyOnly = false; drawHym(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
   await show({type: member ? "me" : "owner"}); if (me === user) useGPlan();
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
-  if (isReader() ? document.body.dataset.tab === "people" || kept(PEOPLE, 6e5) : again) loadPeople();
+  if (!isReader()) { forget(); drawSample(); } else if (document.body.dataset.tab === "people" || kept(PEOPLE, 6e5)) loadPeople();
   if (me === user && isNew()) openJoin();
 }
 function drawPanel() {
@@ -2264,10 +2264,10 @@ const keep = (k, list) => set(k, JSON.stringify({u: me ? me.uid : "", at: Date.n
 const forget = () => { [PEOPLE, "eb-people", "eb-amens", "eb-groups"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); };
 function touchPeople() { if (!people) return; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member, stat()); keep(PEOPLE, people); drawPeople(); }
 const MAX = 1500; let peopleBusy = null;
-function loadPeople(fresh) { return peopleBusy = peopleBusy || loadPeople2(fresh).finally(() => { peopleBusy = null; }); }
+function loadPeople(fresh) { if (!isReader()) { if (!me || ready) drawSample(); return Promise.resolve(); } if ($("plist").dataset.eg) { delete $("plist").dataset.eg; $("plist").replaceChildren(); $("peopleText").textContent = "참여자를 불러오는 중입니다."; } return peopleBusy = peopleBusy || loadPeople2(fresh).finally(() => { peopleBusy = null; }); }
 async function loadPeople2(fresh) {
   if (!fb) return;
-  if (isReader()) await loadGroups(fresh);
+  await loadGroups(fresh);
   const old = !fresh && kept(PEOPLE, 6e5);
   if (old) { if (!ownerStat && !member) await loadOwner().catch(() => {}); people = old; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member); return drawPeople(); }
   const {query, where, limit, getDocs} = fb.f, c = fb.col("members"), my = me;
@@ -2275,7 +2275,7 @@ async function loadPeople2(fresh) {
     const joined = !admin && member && member.shared, list = fb.doc("lists", "people"), own = ownerStat ? null : loadOwner(); if (own) own.catch(() => {});
     let all = admin || joined ? await fb.f.getDoc(list).then(x => (x.exists() && x.data()) || null, () => null) : null;
     if (admin || !joined || !all || !Object.keys(all).length) {
-      const got = await getDocs(admin ? query(c, limit(MAX)) : joined ? query(c, where("shared", "==", true), where("hidden", "==", false), limit(300)) : query(c, where("public", "==", true), where("hidden", "==", false), limit(100)));
+      const got = await getDocs(admin ? query(c, limit(MAX)) : query(c, where("shared", "==", true), where("hidden", "==", false), limit(300)));
       if (admin && (YEAR > FIRST || YEAR < THIS_YEAR)) yearBase = new Set((await getDocs(query(fb.f.collection(fb.db, "members"), limit(MAX)))).docs.map(d => d.id));
       /* 지난 해를 볼 때는 그 뒤에 가입한 회원을 뺌 */
       if (my !== me) return; const was = all; all = Object.fromEntries(got.docs.map(d => [d.id, d.data()]).filter(([, p]) => YEAR >= THIS_YEAR || String(p.joined || "") <= YEAR_END));
@@ -2289,7 +2289,19 @@ async function loadPeople2(fresh) {
       if (x && x.exists()) { member.group = String(x.data().group || ""); drawMy(); } all[me.uid] = cardOf(member); putCard(other);
     }
     people = Object.entries(all).map(([uid, p]) => ({uid, ...p})); keep(PEOPLE, people); drawPeople();
-  } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
+  } catch { if (my === me) $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
+}
+/* 참여하지 않은 방문자에게는 회원 정보를 불러오지 않고, 꾸며 낸 예시만 보여 줌: [이름, 읽는 순서, 최근 7일, 연속, 읽은 날, 장, 전체 장] */
+const SAMPLE = [["예시 회원 1", "구약부터", "1111111", 45, 45, 146, 1189], ["예시 회원 2", "신약부터", "1110111", 3, 38, 124, 1189], ["예시 회원 3", "나만의 계획", "1011011", 2, 21, 63, 260]];
+function drawSample() {
+  drawGroup(false); $("plist").dataset.eg = "1";
+  $("peopleText").textContent = "로그인해서 참여하면 참여자들이 매일 읽고 있는지 서로 볼 수 있습니다. 아래는 이해를 돕는 예시이며, 실제 회원이 아닙니다.";
+  $("plist").replaceChildren(...SAMPLE.map(([name, order, week, run, days, n, all]) => {
+    const li = el("li"), box = el("div"), w = el("div", "wk"), pb = el("div", "pb"), i = el("i"), line = el("div", "fine"), pct = (Math.floor(n / all * 1000) / 10).toFixed(1);
+    w.append(...[..."월화수목금토일"].map((d, k) => el("span", week[k] === "1" ? "y" : "n", d))); w.setAttribute("role", "img"); w.setAttribute("aria-label", `최근 7일 중 ${week.split("1").length - 1}일 읽음`);
+    i.style.width = pct + "%"; pb.append(i); line.append(el("span", "fire", `${run}일 연속`), ` · ${days}일 · ${all < total ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%`);
+    box.append(el("b", "", name), el("em", "", order), w, pb, line); li.append(box); return li;
+  }));
 }
 /* 읽은 날 표시(log)로 연속 기록과 최근 7일 계산 */
 function habit(p) {
@@ -2695,8 +2707,7 @@ function drawPeople() {
   const all = [{owner: true, name: owner.name, ...(ownerStat || {})}, ...list].map(p => ({p, h: habit(p)}));
   all.sort((a, b) => b.h.run - a.h.run || (+b.p.days || 0) - (+a.p.days || 0));
   const today = kst(), done = all.filter(x => x.h.now).length;
-  $("peopleText").textContent = !(admin || (member && member.shared)) ? "로그인해서 참여하면 참여자들이 매일 읽고 있는지 서로 볼 수 있습니다. 지금은 공개한 기록만 보입니다."
-    : byDate[today] ? `오늘 ${all.length}명 중 ${done}명이 읽었습니다. 연속으로 읽은 날이 많은 순서입니다.`
+  $("peopleText").textContent = byDate[today] ? `오늘 ${all.length}명 중 ${done}명이 읽었습니다. 연속으로 읽은 날이 많은 순서입니다.`
     : today < START ? `${all.length}명이 함께합니다. 1월 1일부터 매일 읽은 표시가 나타납니다.` : `${all.length}명이 함께 읽었습니다.`;
   const real = isReader(), g0 = real ? myGid() : "", inG = all.filter(x => g0 && gidOf(x.p) === g0), only = g0 && get("eb-grp") !== "all";
   drawGroup(real, g0, inG, all); if (only) $("peopleText").textContent = `모임 '${groups[g0].name}'만 보고 있습니다. 연속으로 읽은 날이 많은 순서입니다.`;
@@ -4498,7 +4509,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291330"; let verAt = 0;
+const BUILD = "202612291400"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
