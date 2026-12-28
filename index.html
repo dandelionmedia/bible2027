@@ -186,8 +186,6 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
 footer{color:var(--soft);font-size:15px}
 .dayhead .sub{font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex}
-nav a{flex:1;min-height:48px;display:grid;place-items:center;color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
 section{scroll-margin-top:48px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
 .stats div{background:var(--card);padding:14px 16px;color:var(--soft);font-size:15px}
@@ -271,8 +269,7 @@ details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;f
 }
 .backup{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;color:var(--soft);font-size:15px}
 @media(max-width:799px){
- nav{top:64px}
- nav a{min-height:44px;font-size:15px}
+ nav{top:var(--topH,64px)}
  section{scroll-margin-top:0}
  header{padding:26px 0 28px}.score{margin-top:16px}
 }
@@ -368,7 +365,7 @@ main h2,.range,.stats b,.list .r{font-weight:400}
 #signout{background:none;border:1px solid #d9b873;color:#e9d3a0}#signout:hover{background:#d9b873;color:#15170f}
 #top .startM{max-width:1240px;margin:0 auto;padding:0 18px 12px;color:#ffb9ae}#top .startM:empty{display:none}
 header{padding-top:28px}#joinD #agreeBox ul{max-height:168px;overflow-y:auto;margin:0;padding:10px 12px 10px 28px;border:1px solid var(--line);border-radius:3px}#aStats>:first-child{grid-column:1/-1}@media(min-width:800px){#aStats{grid-template-columns:repeat(5,1fr)}#aStats>:first-child{grid-column:auto}}.jWarn{border-left:3px solid var(--gold);padding:4px 0 4px 14px;font-weight:700}#joinC{white-space:nowrap;flex:none}.inNote{font-size:14px;line-height:1.6;margin-top:12px}.inNote a{color:inherit}
-@media(min-width:800px){nav{top:65px}section{scroll-margin-top:114px}}
+@media(min-width:800px){nav{top:var(--topH,65px)}section{scroll-margin-top:114px}}
 @media(max-width:799px){section{scroll-margin-top:110px}}
 /* 오늘의 말씀 */
 .read{background:var(--card);border-radius:4px;margin-top:16px;padding:20px}
@@ -457,7 +454,7 @@ header{padding-top:28px}#joinD #agreeBox ul{max-height:168px;overflow-y:auto;mar
 .reader:not(.adm) .bar{grid-column:1/-1;grid-row:2;margin-top:16px;height:12px}.reader:not(.adm) .pace{grid-column:1/-1;grid-row:3;font-size:17px;font-weight:700;margin-top:14px}
 .reader:not(.adm) .facts{display:none}
 @media(min-width:800px){.reader:not(.adm) header{padding:32px 0 34px}.reader .whose{font-size:28px}.reader:not(.adm) .pct{font-size:64px}.reader:not(.adm) .bar{height:14px;margin-top:20px}.reader:not(.adm) .bar span{top:-6px;height:26px}.reader:not(.adm) .pace{font-size:19px;grid-column:1;margin-top:18px}.reader:not(.adm) .facts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px;grid-column:2;grid-row:3;font-size:17px;margin-top:18px}}
-nav a:focus-visible{outline-offset:-3px}
+nav a:focus-visible,nav button:focus-visible{outline-offset:-3px}
 .reader #rH,.reader #rSub{display:none}
 .reader #read{padding-top:22px}.reader #read>.dayhead{background:none}
 body:not(.reader) #fLine{display:none}
@@ -539,15 +536,25 @@ body:not(.reader) #fLine{display:none}
 #fOne .vv{flex:1 0 100%;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:4px 0 8px}#fOne .vv p{font:400 18px/1.85 var(--serif);margin:0}#fOne .vv .fine{font:400 14px/1.6 var(--sans);margin-top:4px}#fOne .vv .row{margin-top:4px;gap:18px}#fOne .vv .row a,#fOne .vv .row button{border:0;background:none;padding:0;min-height:40px;display:inline-grid;place-items:center;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.vv mark,#dlg mark{background:var(--hl);color:inherit;padding:0 1px}#dlg .chap{list-style:none;margin:0;padding:0;font:400 18px/1.85 var(--serif)}#dlg .chap li{padding:3px 6px}#dlg .chap li.on{background:var(--pick);box-shadow:inset 3px 0 0 var(--gold)}#dlg .chap sup{color:var(--num);margin-right:6px;font-family:var(--sans);font-size:12px}#fig>.sy{margin-top:26px;font-size:14px}#fig>.sy a{color:inherit}
 .fNote a{display:inline-block;margin-left:10px;color:inherit;font-weight:700;text-underline-offset:4px;padding:8px 2px}#idaL .row .main{white-space:nowrap}#idea .pbox{margin-top:16px}@media(max-width:560px){.fNote a{display:block;margin:0;padding:6px}}
 #hyFind{width:100%;min-height:50px;margin-top:16px;font-size:18px}#hyTools{margin-top:10px}#hyTools select{max-width:100%}#hyTools button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}#hyMsg{margin:14px 0 0}#hyL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}#hyL:empty{display:none}#hyL li{border-bottom:1px solid var(--line)}#hyL li:last-child{border-bottom:0}#hyL .hb{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-align:left;border:0;background:none;padding:13px 18px;border-radius:0}#hyL .hb:hover{background:var(--pick)}#hyL .hb i{font:400 22px/1.3 var(--serif);color:var(--num)}#hyL .hb b{font:400 20px/1.45 var(--serif)}#hyL .hb span{font-size:14px;color:var(--soft);white-space:nowrap}#hyL .hp{padding:4px 18px 20px;max-width:760px;margin:0 auto}#hyL .hp .video{margin:0;width:100%;border-radius:4px}#hyL .hp .row{margin-top:8px;gap:0 20px}#hyL .hp .row a,#hyL .hp .row button{min-height:44px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}#hyL .hp button.fv[aria-pressed=true]{font-weight:700;color:var(--gt)}#hymn>.sy{margin-top:26px;font-size:14px}#hymn>.sy a{color:inherit}
-@media(min-width:900px){#hyL{display:grid;grid-template-columns:1fr 1fr}#hyL li.op{grid-column:1/-1}}@media(max-width:480px){#hyL .hb{grid-template-columns:46px minmax(0,1fr)}#hyL .hb span{grid-column:2}nav .wrap{gap:0!important;padding:5px 4px!important}}
+@media(min-width:900px){#hyL{display:grid;grid-template-columns:1fr 1fr}#hyL li.op{grid-column:1/-1}}@media(max-width:480px){#hyL .hb{grid-template-columns:46px minmax(0,1fr)}#hyL .hb span{grid-column:2}}
 .ideas{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.ideas:empty{display:none}.ideas li{background:var(--card);border-radius:4px;padding:18px 20px}.ideas b{font-size:18px}.ideas em{font-style:normal;font-size:14px;font-weight:700;color:var(--gt);margin-left:10px}.ideas .fine{margin:2px 0 0}.ideas .x{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;line-height:1.75}.ideas .re{border-left:3px solid var(--gold);padding-left:12px}.ideas .row{margin-top:12px;gap:8px}.ideas .row button,.ideas select{min-height:44px}#gB{margin-top:14px}
 #inv{background:#12281f;color:#fff;border-radius:4px;padding:22px 20px;margin-top:16px}#inv h3{font:400 24px/1.45 var(--serif);color:#f0dba8}#inv p{margin:6px 0 0}#inv .row{margin-top:16px;gap:10px}#inv button{min-height:50px;padding:0 26px;font-weight:700;background:none;color:#fff;border-color:#9db3aa}#inv button.main{background:#d9b873;color:#15170f;border-color:#d9b873}#tMy.dot{position:relative}#tMy.dot::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#d9a521}
 #favL{display:grid;gap:30px 24px;margin-top:16px}#favL article,#ccV article,#tvNewL article,#hyNewL article{min-width:0}@media(min-width:620px){#favL{grid-template-columns:1fr 1fr}}@media(min-width:960px){#favL{grid-template-columns:repeat(3,1fr)}}
 #sermL .row button.fv[aria-pressed=true],#tvL .row button.fv[aria-pressed=true],#tvNewL .row button.fv[aria-pressed=true],#favL .row button.fv[aria-pressed=true]{font-weight:700;color:var(--gt)}
 @media(max-width:799px){#myTab{display:grid!important;grid-template-columns:repeat(3,1fr)}}
-nav{background:#fff;border-bottom:2px solid #12281f;box-shadow:0 3px 10px #0000000f}nav .wrap{gap:6px;padding-top:7px;padding-bottom:7px}nav a{font-size:19px;letter-spacing:-.01em;border-radius:4px;color:#171a15}nav a:hover{background:#e6ece8}
-nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{background:#26312b;border-bottom-color:#d9b873}[data-theme=dark] nav a{color:#fff}[data-theme=dark] nav a:hover{background:#37453d}[data-theme=dark] nav a[aria-current]{background:#d9b873;color:#15170f}
-@media(max-width:799px){nav .wrap{gap:2px;padding:5px 6px}nav a{font-size:16.5px;letter-spacing:-.03em;min-height:42px}section{scroll-margin-top:122px}}@media(max-width:345px){nav a{font-size:15px}#myTab{gap:4px}#myTab button{font-size:14px;padding:0 2px}}@media(min-width:800px){section{scroll-margin-top:134px}}
+nav{background:#fff;border-bottom:2px solid #12281f;box-shadow:0 3px 10px #0000000f}
+[data-theme=dark] nav{background:#26312b;border-bottom-color:#d9b873}
+/* 메뉴 두 줄: 위는 큰 묶음(#navG), 아래는 고른 묶음의 세부 메뉴(#navS) */
+#navG{display:flex;gap:6px;padding-top:7px;padding-bottom:7px}
+#navG button{flex:1 1 auto;min-height:46px;padding:0 8px;border:0;border-radius:4px;background:none;color:#171a15;font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+#navG button:hover{background:#e6ece8}#navG button[aria-current]{background:#12281f;color:#fff}
+#navS{background:#e6ece8;border-top:1px solid #cfd8d2}#navS .wrap{display:flex;justify-content:center;gap:8px;padding-top:5px;padding-bottom:5px}#navS .wrap[hidden]{display:none}
+#navS a{display:grid;place-items:center;min-height:40px;padding:0 20px;border-radius:20px;color:#2c3b33;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}#navS a[hidden]{display:none}
+#navS a:hover{background:#d3ddd7}#navS a[aria-current]{background:#fff;color:#12281f;box-shadow:inset 0 0 0 2px #12281f}
+body:not(.reader) .onlyR{display:none}
+[data-theme=dark] #navG button{color:#fff}[data-theme=dark] #navG button:hover{background:#37453d}[data-theme=dark] #navG button[aria-current]{background:#d9b873;color:#15170f}
+[data-theme=dark] #navS{background:#1a231e;border-top-color:#3d4b43}[data-theme=dark] #navS a{color:#dfe6e1}[data-theme=dark] #navS a:hover{background:#37453d}[data-theme=dark] #navS a[aria-current]{background:none;color:#f0d9a4;box-shadow:inset 0 0 0 2px #d9b873}
+@media(max-width:799px){#navG{gap:2px;padding:4px 6px}#navG button{min-height:44px;padding:0 4px;font-size:16.5px;letter-spacing:-.03em}#navS .wrap{gap:4px;padding:3px 6px}#navS a{min-height:38px;padding:0 13px;font-size:15.5px;letter-spacing:-.02em}section{scroll-margin-top:calc(var(--topH,64px) + 106px)}}@media(max-width:345px){#navG button{font-size:14.5px;padding:0 2px}#navS a{font-size:14.5px;padding:0 9px}#myTab{gap:4px}#myTab button{font-size:14px;padding:0 2px}}@media(min-width:800px){section{scroll-margin-top:calc(var(--topH,65px) + 125px)}}
 .rgoB{border:0;background:none;padding:0;min-height:0;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-decoration-thickness:1px;text-underline-offset:5px;padding:4px 0}.rgoB::after{content:"›";margin-left:8px;color:var(--gt);display:inline-block}.rgoB:hover{color:var(--gt)}
 .tip{background:#d9b873;color:#15170f;padding:10px 0;position:relative;z-index:8}.tip .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tip p{flex:1 1 180px;font-weight:700;line-height:1.5}.tip button{background:#15170f;color:#fff;border-color:#15170f;font-weight:700}
 #newday{background:var(--chip);color:var(--chipT);padding:10px 0}#newday .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#newday p{flex:1 1 160px}#newday button{background:none;border-color:currentColor;font-weight:700}.adm #newday{display:none}
@@ -572,7 +579,6 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
 #ttsBox ul{margin:0 0 8px;padding-left:20px;font-size:15px}#ttsBox li{margin-bottom:8px}
 @media(max-width:560px){.fDark{padding:8px 0 12px}.fTop{gap:10px;min-height:40px}.fTop img{width:104px}.fTop a{font-size:12.5px}.fDark .wrap{gap:0 8px}.fBr summary{font-size:11px;letter-spacing:.06em;gap:6px;min-height:40px}.fTx{font-size:12px;line-height:1.6;padding:7px 0 0;margin-top:0;letter-spacing:-.02em}.fTx .cp{padding-right:58px}.fTx p+p{margin-top:3px}.fNote{padding-top:12px;padding-bottom:12px;font-size:12.5px;letter-spacing:-.03em}.fTx span::before{display:none}.fTx span,.fTx b{margin-right:5px;white-space:nowrap}.fTop a{white-space:nowrap}.fBr summary{white-space:nowrap}}
 @media(max-width:345px){.fTop{gap:6px}.fTop img{width:84px}.fTop a{font-size:11.5px}.fBr summary{font-size:10px;letter-spacing:0;gap:4px}}
-@media(max-width:799px){nav .wrap{flex-wrap:wrap;gap:3px 2px}nav a{flex:1 0 19%;min-height:40px}.reader nav a{flex-basis:15.500%}section{scroll-margin-top:166px}}
 /* 설교노트 */
 #snForm{gap:14px}#snForm .panel{gap:14px}#snForm label{min-width:0}.snTwo{display:grid;gap:14px}#snForm select{width:100%;min-height:48px}#snText,#snPray{line-height:1.8;font-size:17px;field-sizing:content}#snText{min-height:300px}#snPray{min-height:110px}#snGo{min-height:54px}
 #snPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#snRefs:empty{display:none}.snR{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 18px}.snR:last-child{margin-bottom:0}.snR .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.snR .h button{flex:none;white-space:nowrap}.snR b{font:400 20px/1.5 var(--serif)}.snR ol{list-style:none;margin:6px 0 0;padding:0;font:400 17px/1.85 var(--serif)}#snForm .snR ol{max-height:260px;overflow:auto}.snR li{display:grid;grid-template-columns:1.9em 1fr}.snR li span{color:var(--num);font:500 14px/2.2 var(--sans)}
@@ -622,14 +628,14 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <p class="menuT">누구나 무료로 쓸 수 있습니다. '바로 보기'가 있는 곳은 로그인하지 않아도 열립니다.</p>
     <ul class="menu">
       <li><b>말씀</b><span>그날 읽을 본문을 보고, 소리로 듣고, 읽음을 체크합니다.</span><em>로그인 후</em></li>
-      <li><b>현황, 책장, 달력</b><span>얼마나 읽었는지 진도와 책장, 날짜별 달력으로 봅니다.</span><button type="button" data-go="status">바로 보기</button></li>
+      <li><b>읽기 기록</b><span>얼마나 읽었는지 진도와 책장, 날짜별 달력으로 봅니다.</span><button type="button" data-go="status">바로 보기</button></li>
       <li><b>함께</b><span>참여자끼리 읽은 날을 보며 격려하고, 가족이나 구역 모임을 만들어 링크로 초대합니다.</span><button type="button" data-go="people">바로 보기</button></li>
-      <li><b>TV</b><span>성경별, 날짜별로 설교를 찾고, 테마별에서 옥한흠 목사 명설교를 모아 봅니다.</span><em>로그인 후</em></li>
+      <li><b>설교 TV</b><span>성경별, 날짜별로 설교를 찾고, 테마별에서 옥한흠 목사 명설교를 모아 봅니다.</span><em>로그인 후</em></li>
       <li><b>설교노트</b><span>예배에서 들은 설교의 제목과 성경구절, 내용을 적어 둡니다. 나만 볼 수 있습니다.</span><em>로그인 후</em></li>
       <li><b>성경인물</b><span>2,990명을 이름으로 찾고, 가족과 나오는 구절을 봅니다. 12제자는 더 자세히 볼 수 있습니다.</span><button type="button" data-go="fig">바로 보기</button></li>
-      <li><b>찬송</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다. 심방, 결혼, 장례 같은 상황별로도 찾습니다.</span><button type="button" data-go="hymn">바로 보기</button></li>
+      <li><b>찬송가</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다. 심방, 결혼, 장례 같은 상황별로도 찾습니다.</span><button type="button" data-go="hymn">바로 보기</button></li>
       <li><b>CCM</b><span>우리나라와 외국의 찬양팀, 가수별로 유튜브 영상을 봅니다.</span><button type="button" data-go="ccm">바로 보기</button></li>
-      <li><b>기독교</b><span>우리나라 교단이 어떻게 다른지 비교하고, 총회가 결의한 이단의 특징을 봅니다.</span><button type="button" data-go="church">바로 보기</button></li>
+      <li><b>교단과 이단</b><span>우리나라 교단이 어떻게 다른지 비교하고, 총회가 결의한 이단의 특징을 봅니다.</span><button type="button" data-go="church">바로 보기</button></li>
       <li><b>마이페이지</b><span>내 기록과 묵상, 감사, 담은 구절, 즐겨찾기한 설교와 찬송이 모입니다.</span><em>로그인 후</em></li>
     </ul>
     <h2 class="h2b">이렇게 읽습니다</h2>
@@ -702,7 +708,16 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <p class="pace" id="pace"></p>
 </div></header>
 
-<nav aria-label="바로가기"><div class="wrap"><a href="#read" id="navR" hidden>말씀</a><a href="#today" id="navT">오늘</a><a href="#status">현황</a><a href="#books">책장</a><a href="#cal">달력</a><a href="#people" id="navP">함께</a><a href="#tv" id="navTV" hidden aria-label="EVERYDAY BIBLE TV">TV</a><a href="#sermon" id="navN" hidden aria-label="설교노트">노트</a><a href="#fig" id="navF" aria-label="성경인물">인물</a><a href="#hymn" id="navH" aria-label="찬송가">찬송</a><a href="#ccm" id="navC">CCM</a><a href="#church" id="navX">기독교</a></div></nav>
+<nav aria-label="메뉴">
+  <div class="wrap" id="navG"><button type="button" data-g="word">말씀</button><button type="button" data-g="log">읽기 기록</button><button type="button" data-g="with">함께</button><button type="button" data-g="song"><span class="onlyR">설교·</span>찬양</button><button type="button" data-g="know">알아보기</button></div>
+  <div id="navS">
+    <div class="wrap" data-g="word"><a href="#read" id="navR" hidden>오늘의 말씀</a><a href="#today" id="navT">오늘의 말씀</a><a href="#sermon" id="navN" hidden>설교노트</a></div>
+    <div class="wrap" data-g="log" hidden><a href="#status">읽기 현황</a><a href="#books">66권 책장</a><a href="#cal">날짜별 달력</a></div>
+    <div class="wrap" data-g="with" hidden><a href="#people" id="navP">참여자와 모임</a></div>
+    <div class="wrap" data-g="song" hidden><a href="#tv" id="navTV" hidden>설교 TV</a><a href="#hymn" id="navH">찬송가</a><a href="#ccm" id="navC">CCM</a></div>
+    <div class="wrap" data-g="know" hidden><a href="#fig" id="navF">성경인물</a><a href="#church" id="navX">교단과 이단</a></div>
+  </div>
+</nav>
 
 <div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
@@ -2946,7 +2961,7 @@ $("csv").onclick = () => {
 /* 아래 메뉴에서 지금 보는 곳 표시 */
 if ("IntersectionObserver" in window) {
   const map = {today: "today", read: "read", status: "status", daily: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.body.classList.contains("reader")) markNav(map[e.target.id]); }), {rootMargin: "-45% 0px -54% 0px"});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.body.classList.contains("reader")) markNav(map[e.target.id]); }), {rootMargin: "-30% 0px -69% 0px"});
   Object.keys(map).forEach(k => io.observe($(k)));
 }
 const shownBook = () => { const l = books.filter(x => x.g.startsWith(part)); return pick || l.find(x => x.read < x.n) || l[l.length - 1]; };
@@ -3023,9 +3038,22 @@ function loadBook(code) {
   return texts[code] || (texts[code] = fetch(`krv/${code}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete texts[code]; throw e; }));
 }
 const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", sermon: "sermon", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
-function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+function markNav(k) {
+  const now = [...document.querySelectorAll("#navS a")].find(a => a.hash === "#" + k); if (!now) return;
+  document.querySelectorAll("#navS a").forEach(a => a === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  showGroup(now.parentNode.dataset.g);
+}
+function showGroup(g) {
+  document.querySelectorAll("#navS .wrap").forEach(x => { x.hidden = x.dataset.g !== g; });
+  document.querySelectorAll("#navG button").forEach(b => b.dataset.g === g ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+}
+/* 큰 묶음을 누르면 그 묶음의 첫 메뉴가 열림 */
+document.querySelectorAll("#navG button").forEach(b => b.onclick = () => { const a = document.querySelector(`#navS [data-g=${b.dataset.g}] a:not([hidden])`); if (a) { showGroup(b.dataset.g); a.click(); } });
+showGroup("word");
+/* 맨 위 줄에 안내 글이 떠서 높아져도 메뉴를 가리지 않게 */
+if ("ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--topH", Math.floor($("top").getBoundingClientRect().height) + "px")).observe($("top"));
 function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "sermon") snHash(); if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
-document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) { if (a.hash === "#church" && !chD) { loadCh(); if (chBusy) chBusy.then(() => requestAnimationFrame(() => $("church").scrollIntoView())).catch(() => {}); } return; } e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); if (was) drawPanel(); } else { figHash(); ccHash(); } });
 /* 설교노트: notes 문서 하나가 노트 하나. 쓴 사람만 읽고 고칠 수 있음.
    refs 는 "JHN.3.16.18"(책.장.시작 절.끝 절, 0.0 은 장 전체)만 저장하고 본문은 krv 폴더에서 보여 줌.
@@ -3610,7 +3638,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281705"; let verAt = 0;
+const BUILD = "202612281715"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
