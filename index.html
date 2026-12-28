@@ -445,6 +445,7 @@ body:not(.reader) #fLine{display:none}
 #aNav i{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:var(--late);color:var(--inv);font:700 13px/22px var(--sans);text-align:center}
 #ap-home .stats{margin-top:0}.stats small{display:block;font-size:15px;line-height:1.5}
 #aDash{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}.dK{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.dC{min-width:0;background:var(--card);border-radius:4px;padding:20px 18px}.dC .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.dC h3{font:600 20px/1.4 var(--serif)}.dC .top button{flex:none;min-height:40px;padding:0 14px;font-size:16px}
+#aOn{margin-bottom:16px}#aOn .onN{display:flex;flex-wrap:wrap;gap:4px 28px;margin:4px 0 0;color:var(--soft)}#aOn .onN b{margin-left:8px;font:600 26px/1.4 var(--serif);color:var(--ink)}#aOn .onH{margin-top:14px;font:700 16px/1.5 var(--sans);color:var(--soft)}#aOn .dE{padding-bottom:0}#aOn>.fine{margin-top:12px}@media(min-width:800px){#aOn .dL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}}
 .dL{list-style:none;margin:8px 0 0;padding:0}.dL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.dL div{min-width:0;overflow-wrap:anywhere}.dL b{display:block}.dL span{display:block;font-size:16px;color:var(--soft)}.dL button{flex:none;min-height:40px;padding:0 14px;font-size:16px}.dE{margin-top:8px;padding:14px 0 4px;border-top:1px solid var(--line);color:var(--soft)}
 .dV{color:var(--soft);font-size:15px}.dP{position:relative;height:170px;margin:26px 0 0 34px}.dP>span{position:absolute;left:0;right:0;height:1px;background:var(--line)}.dP>span i{position:absolute;right:calc(100% + 8px);top:-10px;font:400 13px/20px var(--sans);color:var(--soft);white-space:nowrap}
 .dB{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}#aDash .dB button{position:relative;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none}.dB button:hover,.dB button:focus-visible{background:var(--pick)!important}
@@ -1300,6 +1301,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     <div id="aNav" role="navigation" aria-label="관리자 메뉴"></div>
     <div id="aBody">
     <div id="ap-home">
+    <div class="dC" id="aOn"></div>
     <div class="stats" id="aStats"></div>
     <div id="aDash"></div>
     </div>
@@ -1381,10 +1383,10 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
           <label class="check"><input type="checkbox" id="pub"><span>다른 참여자에게 내 묵상도 보여 주기 (선택)<br><span class="fine">선택하면 참여한 회원이 내 묵상까지 볼 수 있습니다. 로그인하지 않은 방문자에게는 보이지 않습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트</li>
+              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트, 접속 중인지와 보고 있는 메뉴 이름</li>
               <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
               <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
-              <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
+              <li>운영자는 관리를 위해 이름, 이메일, 읽기 기록과 지금 접속 중인지를 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
               <li>운영자는 다른 참여자에게 피해를 주는 회원을 탈퇴시킬 수 있습니다. 이때 기록은 모두 삭제되고, 다시 가입하지 못하도록 닉네임, 이메일, 식별 번호, 탈퇴한 날만 보관합니다.</li>
               <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 홈페이지는 둘러볼 수 있지만, 참여할 수는 없습니다.</li>
@@ -2193,7 +2195,7 @@ $("leave").onclick = async () => {
     const sent = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "amens"), fb.f.where("from", "==", me.uid), fb.f.limit(280))); sent.docs.forEach(d => b.delete(d.ref));
     const cheers = await fb.f.getDocs(fb.f.collection(fb.db, "amendays")); cheers.docs.forEach(d => { if (d.data()[me.uid] !== undefined) b.set(d.ref, {[me.uid]: fb.f.deleteField()}, {merge: true}); }); await b.commit();
   } catch { return psay("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
-  set("eb-acc", ""); let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
+  if (onLast) onLeave(); onTouch = 0; set("eb-acc", ""); let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
   try { await fb.u.deleteUser(me); }
   catch { text = "내 기록을 모두 삭제했습니다. 로그인 정보까지 지우려면 운영자에게 요청해 주세요."; await fb.u.signOut(fb.auth); }
   alert(text);
@@ -2845,14 +2847,14 @@ function drawATabs() {
     if (b.dataset.k !== "idea") continue; if (i) i.remove(); if (n) { const x = el("i", "", n); x.setAttribute("aria-label", `새 제안 ${n}건`); b.append(x); }
   }
 }
-function goATab(k) { aTab = k; drawATabs(); if (k === "home") drawDash(); scrollTo(0, 0); }
+function goATab(k) { aTab = k; drawATabs(); if (k === "home") { drawDash(); onCheck(); } scrollTo(0, 0); }
 /* 회원 메뉴를 골라 보기와 함께 열기 */
 function goMem(gid, idle) { $("aFind").value = ""; idleOnly = !!idle; $("aIdle").setAttribute("aria-pressed", idleOnly); $("aGrp").value = gid; mShutF.clear(); drawAdmin(); goATab("mem"); }
 /* 현황 화면. 회원 목록을 그릴 때 이미 읽어 둔 자료(people, accounts, groups, ideas, notice)만 씀 */
 function dCard(title, btn, ...body) { const c = el("div", "dC"), t = el("div", "top"); t.append(el("h3", "", title), ...(btn ? [btn] : [])); c.append(t, ...body); return c; }
 function dList(rows, none) { if (!rows.length) return el("p", "dE", none); const ul = el("ul", "dL"); ul.append(...rows.map(([b, t, act]) => { const li = el("li"), d = el("div"); d.append(el("b", "", b), el("span", "", t)); li.append(d, ...(act ? [act] : [])); return li; })); return ul; }
 function drawDash() {
-  if (page !== "adm" || !accounts || !people) return; drawATabs();
+  if (page !== "adm" || !accounts || !people) return; drawATabs(); drawOn();
   const all = roster(), wait = waiting(), today = kst(), soon = today < START, idle = all.filter(x => x.h.idle >= 3).sort((a, b) => b.h.idle - a.h.idle), now = all.filter(x => x.h.now).length;
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length, rate = n => soon ? "1월 1일부터 셉니다" : all.length ? `참여 회원의 ${Math.round(n / all.length * 100)}%` : "";
   const tile = (n, t, s) => { const x = el("div"); x.append(t, el("b", "", `${num(n)}명`), el("small", "", s)); return x; };
@@ -2886,12 +2888,63 @@ function drawDash() {
   const c6 = dCard("지금 보이는 공지", btnOf(notice ? "공지 바꾸기" : "공지 올리기", () => goATab("site")), dList(notice ? [[notice.text, notice.at ? `${notice.at} 올림` : ""]] : [], "올린 공지가 없습니다."));
   $("aDash").replaceChildren(c1, c2, ...[[c3, c5], [c4, c6]].map(x => { const k = el("div", "dK"); k.append(...x); return k; }));
 }
+/* 실시간 접속 현황. 화면을 보고 있는 동안 online 문서 하나에 메뉴 이름과 시각만 적고, 화면을 떠나면 지움. 읽는 것은 보안규칙에서 운영자만 가능
+   회원: 문서 이름이 회원 번호. 방문자: 화면을 열 때마다 새로 만드는 임의 번호라 누구인지 알 수 없음. 운영자는 적지 않음
+   ON_FROM 전에는 회원도 임의 번호로 적고 회원인지 여부(m)만 남겨 인원수만 보임. 개인정보처리방침의 시행일과 같아야 함
+   무료 사용량(하루 쓰기 2만 건)을 아끼려고 3분마다, 메뉴를 옮기면 30초 간격으로만 적고, 한 시간 동안 만지지 않은 화면은 세지 않음 */
+const ON_FROM = "2027-01-05", ON_BEAT = 18e4, ON_GAP = 3e4, ON_LIVE = 24e4, ON_IDLE = 36e5;
+const ON_MENU = {intro: "첫 페이지", read: "오늘의 말씀", bible: "성경", sermon: "설교노트", status: "읽기 현황", books: "66권 책장", cal: "날짜별 달력", people: "참여자와 모임", tv: "설교 TV", hymn: "찬송가", ccm: "CCM", fig: "성경인물", find: "성경 검색", church: "교단과 이단", column: "AI시대 신앙생활", my: "마이페이지", me: "내 정보", idea: "기능 제안"};
+let onGuest = "", onLast = null, onTouch = Date.now(), onList = null, onAt = 0, onOff = 0, onBusy = false, onBad = false;
+function onWhere() {
+  const nav = document.querySelector("#navS a[aria-current]"), k = page || document.body.dataset.tab || visPage() || (scrollY > 500 && nav ? TABS[nav.hash.slice(1)] : "");
+  return ON_MENU[k] ? k : "intro";
+}
+function onLeave() { if (!onLast) return; const id = onLast.id; onLast = null; fb.f.deleteDoc(fb.root("online", id)).catch(() => {}); }
+function onBeat() {
+  if (document.hidden || !fb || (me ? !ready : !known && get("eb-in") === "1")) return;
+  if (admin || Date.now() - onTouch > ON_IDLE) return onLeave();
+  const mem = isReader(), named = mem && kst() >= ON_FROM, k = onWhere(), now = Date.now();
+  if (!named && !onGuest) onGuest = "_" + Array.from(crypto.getRandomValues(new Uint8Array(16)), x => (x % 36).toString(36)).join("");
+  const id = named ? me.uid : onGuest, mark = id + k + mem;
+  if (onLast && onLast.id !== id) onLeave();
+  if (onLast && now - onLast.t < (onLast.mark === mark ? ON_BEAT : ON_GAP)) return;
+  onLast = {id, mark, t: now}; fb.f.setDoc(fb.root("online", id), {k, at: fb.f.serverTimestamp(), ...(named ? {} : {m: mem})}).catch(() => {});
+}
+setInterval(() => { onBeat(); onCheck(); }, 1e4);
+["pointerdown", "keydown", "scroll"].forEach(x => addEventListener(x, () => { onTouch = Date.now(); }, {passive: true}));
+document.addEventListener("visibilitychange", () => { if (document.hidden) onLeave(); else { onTouch = Date.now(); onCheck(); } });
+addEventListener("pagehide", onLeave);
+/* 관리자 화면: '현황'을 보고 있을 때만 1분마다 새로 읽음 */
+const onCheck = () => { if (page === "adm" && aTab === "home" && !document.hidden && Date.now() - onAt > 58e3) loadOn(); };
+async function loadOn(first) {
+  if (onBusy || !admin) return; onBusy = true; onAt = Date.now(); const my = me, {f} = fb, col = f.collection(fb.db, "online"), ago = ms => f.Timestamp.fromMillis(Date.now() + onOff - ms);
+  try {
+    /* 관리자 기기의 시계가 틀려도 맞게 세도록 홈페이지 서버의 시각에 맞춤 */
+    if (first) try { const d = Date.parse((await fetch("version.txt?t=" + Date.now(), {method: "HEAD", cache: "no-store"})).headers.get("date")); if (d) onOff = d - Date.now(); } catch {}
+    const got = await f.getDocs(f.query(col, f.where("at", ">", ago(ON_LIVE)), f.orderBy("at", "desc"), f.limit(300)));
+    if (me !== my) return; onList = got.docs.map(d => ({id: d.id, ...d.data()})); onBad = false;
+    /* 인터넷이 끊겨 지우지 못하고 남은 접속 기록 정리 */
+    if (first) f.getDocs(f.query(col, f.where("at", "<", ago(6e5)), f.limit(200))).then(x => { if (x.empty) return; const b = f.writeBatch(fb.db); x.docs.forEach(d => b.delete(d.ref)); return b.commit(); }).catch(() => {});
+  } catch { if (me === my) onBad = true; } finally { onBusy = false; }
+  if (me === my) drawOn();
+}
+function drawOn() {
+  if (page !== "adm") return; const again = btnOf("새로 고침", b => { b.disabled = true; loadOn(); }), top = el("div", "top"); top.append(el("h3", "", "지금 접속 중"), again);
+  if (onBad || !onList) return $("aOn").replaceChildren(top, el("p", "dE", onBad ? "접속 현황을 불러오지 못했습니다. '새로 고침'을 눌러 주세요." : "접속 현황을 불러오는 중입니다."));
+  const by = Object.fromEntries((people || []).map(p => [p.uid, p])), guest = onList.filter(x => x.id[0] === "_"), named = onList.filter(x => x.id[0] !== "_"), some = guest.filter(x => x.m === true), vis = guest.filter(x => x.m !== true), menu = x => ON_MENU[x.k] || "첫 페이지";
+  const sum = l => { const c = {}; l.forEach(x => { c[menu(x)] = (c[menu(x)] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([t, n]) => [t, `${num(n)}명`]); };
+  const n = el("p", "onN"), cnt = (t, v) => { const s = el("span", "", t); s.append(el("b", "", `${num(v)}명`)); return s; }; n.append(cnt("회원", named.length + some.length), cnt("방문자", vis.length));
+  const part = (t, rows) => rows.length ? [el("p", "onH", t), dList(rows)] : [];
+  $("aOn").replaceChildren(top, n, ...part("접속 중인 회원", named.map(x => [by[x.id] ? cut20(by[x.id]) : "회원", [menu(x), by[x.id] && grpOf(by[x.id])].filter(Boolean).join(" · ")])), ...part("회원이 보고 있는 메뉴", sum(some)), ...part("방문자가 보고 있는 메뉴", sum(vis)),
+    ...(onList.length ? [] : [el("p", "dE", "지금 접속한 사람이 없습니다.")]),
+    el("p", "fine", `${new Date(onAt).toLocaleTimeString("ko-KR", {hour: "numeric", minute: "2-digit"})} 기준입니다. 1분마다 바뀌고, 관리자는 세지 않습니다. 떠난 사람이 최대 4분 동안 남아 보일 수 있습니다.${kst() < ON_FROM ? ` 회원 이름은 ${korDate(ON_FROM)}부터 보입니다.` : ""}`));
+}
 /* 관리자 페이지 */
 $("toAdmin").onclick = async () => {
   page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0); gaSay("");
   if (page !== "adm") return;
   const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid(); amsg("");
-  drawATabs(); $("aText").textContent = "회원 정보를 불러오는 중입니다.";
+  drawATabs(); $("aText").textContent = "회원 정보를 불러오는 중입니다."; loadOn(true);
   try {
     const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(MAX)));
     accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
@@ -4798,7 +4851,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291820"; let verAt = 0;
+const BUILD = "202612291830"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
