@@ -445,10 +445,10 @@ body:not(.reader) #fLine{display:none}
 #aNav i{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:var(--late);color:var(--inv);font:700 13px/22px var(--sans);text-align:center}
 #ap-home .stats{margin-top:0}.stats small{display:block;font-size:15px;line-height:1.5}
 #aDash{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}.dK{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.dC{min-width:0;background:var(--card);border-radius:4px;padding:20px 18px}.dC .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.dC h3{font:600 20px/1.4 var(--serif)}.dC .top button{flex:none;min-height:40px;padding:0 14px;font-size:16px}
-#aOn{margin-bottom:16px}#aOn .onN{display:flex;flex-wrap:wrap;gap:4px 28px;margin:4px 0 0;color:var(--soft)}#aOn .onN b{margin-left:8px;font:600 26px/1.4 var(--serif);color:var(--ink)}#aOn .onH{margin-top:14px;font:700 16px/1.5 var(--sans);color:var(--soft)}#aOn .dE{padding-bottom:0}#aOn>.fine{margin-top:12px}@media(min-width:800px){#aOn .dL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}}
+#aOn,#aVis{margin-bottom:16px}#ap-home #aVis .stats{grid-template-columns:minmax(0,1fr);margin:8px 0 16px}@media(min-width:620px){#ap-home #aVis .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}#aVis>.fine{margin-top:12px}#aOn .onN{display:flex;flex-wrap:wrap;gap:4px 28px;margin:4px 0 0;color:var(--soft)}#aOn .onN b{margin-left:8px;font:600 26px/1.4 var(--serif);color:var(--ink)}#aOn .onH{margin-top:14px;font:700 16px/1.5 var(--sans);color:var(--soft)}#aOn .dE{padding-bottom:0}#aOn>.fine{margin-top:12px}@media(min-width:800px){#aOn .dL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}}
 .dL{list-style:none;margin:8px 0 0;padding:0}.dL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.dL div{min-width:0;overflow-wrap:anywhere}.dL b{display:block}.dL span{display:block;font-size:16px;color:var(--soft)}.dL button{flex:none;min-height:40px;padding:0 14px;font-size:16px}.dE{margin-top:8px;padding:14px 0 4px;border-top:1px solid var(--line);color:var(--soft)}
 .dV{color:var(--soft);font-size:15px}.dP{position:relative;height:170px;margin:26px 0 0 34px}.dP>span{position:absolute;left:0;right:0;height:1px;background:var(--line)}.dP>span i{position:absolute;right:calc(100% + 8px);top:-10px;font:400 13px/20px var(--sans);color:var(--soft);white-space:nowrap}
-.dB{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}#aDash .dB button{position:relative;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none}.dB button:hover,.dB button:focus-visible{background:var(--pick)!important}
+.dB{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}#aDash .dB button,#aVis .dB button{position:relative;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none}.dB button:hover,.dB button:focus-visible{background:var(--pick)!important}
 .dB u{position:absolute;left:50%;bottom:0;width:min(24px,62%);transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--green)}[data-theme=dark] .dB u{background:#3d9a7f}.dB b{position:absolute;left:-9px;right:-9px;white-space:nowrap;font:700 14px/20px var(--sans);text-align:center}
 .dX span{display:flex;justify-content:center}.dX{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));margin:6px 0 0 34px;font-size:13px;line-height:1.4;color:var(--soft);text-align:center;white-space:nowrap}.dX .t{color:var(--ink);font-weight:700}@media(max-width:560px){.dX span:not(.k){visibility:hidden}}
 .dC details{margin-top:8px}.dC details summary{font-size:16px}.dC table{width:100%;border-collapse:collapse;font-size:16px}.dC th,.dC td{padding:6px 0;border-top:1px solid var(--line);text-align:left}.dC td{text-align:right}
@@ -1403,6 +1403,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     <div id="aBody">
     <div id="ap-home">
     <div class="dC" id="aOn"></div>
+    <div class="dC" id="aVis"></div>
     <div class="stats" id="aStats"></div>
     <div id="aDash"></div>
     </div>
@@ -2986,8 +2987,22 @@ function goMem(gid, idle) { $("aFind").value = ""; idleOnly = !!idle; $("aIdle")
 /* 현황 화면. 회원 목록을 그릴 때 이미 읽어 둔 자료(people, accounts, groups, ideas, notice)만 씀 */
 function dCard(title, btn, ...body) { const c = el("div", "dC"), t = el("div", "top"); t.append(el("h3", "", title), ...(btn ? [btn] : [])); c.append(t, ...body); return c; }
 function dList(rows, none) { if (!rows.length) return el("p", "dE", none); const ul = el("ul", "dL"); ul.append(...rows.map(([b, t, act]) => { const li = el("li"), d = el("div"); d.append(el("b", "", b), el("span", "", t)); li.append(d, ...(act ? [act] : [])); return li; })); return ul; }
+/* 14일 막대그래프. days = [{d: {date}, on: 셀 수 있는 날인지, n}] */
+const wdOf = d => "일월화수목금토"[new Date(toT(d.date)).getUTCDay()];
+function dBars(days, say) {
+  const past = days.filter(x => x.on), most = Math.max(...past.map(x => x.n)), top = [2, 4, 10, 20, 40, 100, 200, 400, 1000, 2000, 4000, 10000, 20000].find(v => v >= most) || most, last = past[past.length - 1], peak = past.find(x => x.n === most);
+  const read = el("p", "dV", say(last)), plot = el("div", "dP"), bars = el("div", "dB"), axis = el("div", "dX"), more = el("details"), tb = el("table");
+  [0, top / 2, top].forEach(v => { const g = el("span"); g.style.bottom = v / top * 100 + "%"; g.append(el("i", "", num(v))); plot.append(g); });
+  bars.append(...days.map(x => {
+    if (!x.on) return el("div"); const b = el("button"), u = el("u"); b.type = "button"; b.setAttribute("aria-label", say(x)); u.style.height = x.n / top * 100 + "%"; b.append(u);
+    if (x.n && (x === last || x === peak)) { const v = el("b", "", num(x.n)); v.style.bottom = `calc(${x.n / top * 100}% + 2px)`; b.append(v); }
+    b.onpointerenter = b.onfocus = b.onclick = () => { read.textContent = say(x); }; b.onpointerleave = b.onblur = () => { read.textContent = say(last); }; return b;
+  })); plot.append(bars); axis.setAttribute("aria-hidden", "true");
+  const lastAt = days.indexOf(last), step = i => (lastAt - i) % 4 === 0; axis.append(...days.map((x, i) => el("span", (step(i) ? "k" : "") + (x === last ? " t" : ""), `${+x.d.date.slice(5, 7)}/${+x.d.date.slice(8)}`)));
+  tb.append(...past.slice().reverse().map(x => { const r = el("tr"), h = el("th", "", `${short(x.d.date)} (${wdOf(x.d)})`); h.scope = "row"; r.append(h, el("td", "", `${num(x.n)}명`)); return r; })); more.append(el("summary", "", "표로 보기"), tb); return [read, plot, axis, more];
+}
 function drawDash() {
-  if (page !== "adm" || !accounts || !people) return; drawATabs(); drawOn();
+  if (page !== "adm" || !accounts || !people) return; drawATabs(); drawOn(); drawVis();
   const all = roster(), wait = waiting(), today = kst(), soon = today < START, idle = all.filter(x => x.h.idle >= 3).sort((a, b) => b.h.idle - a.h.idle), now = all.filter(x => x.h.now).length;
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length, rate = n => soon ? "1월 1일부터 셉니다" : all.length ? `참여 회원의 ${Math.round(n / all.length * 100)}%` : "";
   const tile = (n, t, s) => { const x = el("div"); x.append(t, el("b", "", `${num(n)}명`), el("small", "", s)); return x; };
@@ -2995,18 +3010,7 @@ function drawDash() {
   /* 날마다 읽은 인원: 14일 */
   const end = ALL.filter(d => d.date <= today).length - 1, from = Math.max(0, end - 13), days = ALL.slice(from, from + 14).map(d => ({d, on: d.i <= end, n: all.filter(x => x.h.log[d.i] === "1").length})), past = days.filter(x => x.on), chart = [];
   if (!past.length) chart.push(el("p", "dE", `성경 읽기는 ${korDate(START)}에 시작합니다. ${Math.round((toT(START) - toT(today)) / DAY)}일 남았습니다. 시작하면 날마다 몇 명이 읽었는지 여기에 막대로 나타납니다.`));
-  else {
-    const most = Math.max(...past.map(x => x.n)), top = [2, 4, 10, 20, 40, 100, 200, 400, 1000, 2000].find(v => v >= most), wd = d => "일월화수목금토"[new Date(toT(d.date)).getUTCDay()], say = x => `${short(x.d.date)} ${wd(x.d)}요일, ${num(x.n)}명이 읽었습니다.`, last = past[past.length - 1], peak = past.find(x => x.n === most);
-    const read = el("p", "dV", say(last)), plot = el("div", "dP"), bars = el("div", "dB"), axis = el("div", "dX"), more = el("details"), tb = el("table");
-    [0, top / 2, top].forEach(v => { const g = el("span"); g.style.bottom = v / top * 100 + "%"; g.append(el("i", "", num(v))); plot.append(g); });
-    bars.append(...days.map(x => {
-      if (!x.on) return el("div"); const b = el("button"), u = el("u"); b.type = "button"; b.setAttribute("aria-label", say(x)); u.style.height = x.n / top * 100 + "%"; b.append(u);
-      if (x.n && (x === last || x === peak)) { const v = el("b", "", num(x.n)); v.style.bottom = `calc(${x.n / top * 100}% + 2px)`; b.append(v); }
-      b.onpointerenter = b.onfocus = b.onclick = () => { read.textContent = say(x); }; b.onpointerleave = b.onblur = () => { read.textContent = say(last); }; return b;
-    })); plot.append(bars); axis.setAttribute("aria-hidden", "true");
-    const lastAt = days.indexOf(last), step = i => (lastAt - i) % 4 === 0; axis.append(...days.map((x, i) => el("span", (step(i) ? "k" : "") + (x === last ? " t" : ""), `${+x.d.date.slice(5, 7)}/${+x.d.date.slice(8)}`)));
-    tb.append(...past.slice().reverse().map(x => { const r = el("tr"), h = el("th", "", `${short(x.d.date)} (${wd(x.d)})`); h.scope = "row"; r.append(h, el("td", "", `${num(x.n)}명`)); return r; })); more.append(el("summary", "", "표로 보기"), tb); chart.push(read, plot, axis, more);
-  }
+  else chart.push(...dBars(days, x => `${short(x.d.date)} ${wdOf(x.d)}요일, ${num(x.n)}명이 읽었습니다.`));
   const c1 = dCard("날마다 읽은 회원", null, ...chart); c1.classList.add("w");
   /* 모임별 현황 */
   const gs = Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).concat("").map(k => [k, all.filter(x => gidOf(x.p) === k)]).filter(([k, m]) => k || m.length), gHead = el("div", "dGh"); gHead.setAttribute("aria-hidden", "true"); gHead.append(...["모임", "인원", "오늘 읽음", "3일 이상 쉼", "평균 진도"].map(t => el("span", "", t)));
@@ -3035,7 +3039,7 @@ function onWhere() {
 function onLeave() { if (!onLast) return; const id = onLast.id; onLast = null; fb.f.deleteDoc(fb.root("online", id)).catch(() => {}); }
 function onBeat() {
   if (document.hidden || !fb || (me ? !ready : !known && get("eb-in") === "1")) return;
-  if (admin || Date.now() - onTouch > ON_IDLE) return onLeave();
+  if (admin) set("eb-own", "1"); if (admin || ROBOT || Date.now() - onTouch > ON_IDLE) return onLeave(); countVisit();
   const mem = isReader(), named = mem && kst() >= ON_FROM, k = onWhere(), now = Date.now();
   if (!named && !onGuest) onGuest = "_" + Array.from(crypto.getRandomValues(new Uint8Array(16)), x => (x % 36).toString(36)).join("");
   const id = named ? me.uid : onGuest, mark = id + k + mem;
@@ -3047,10 +3051,36 @@ setInterval(() => { onBeat(); onCheck(); }, 1e4);
 ["pointerdown", "keydown", "scroll"].forEach(x => addEventListener(x, () => { onTouch = Date.now(); }, {passive: true}));
 document.addEventListener("visibilitychange", () => { if (document.hidden) onLeave(); else { onTouch = Date.now(); onCheck(); } });
 addEventListener("pagehide", onLeave);
+/* 방문자 수: visits/연도 문서 하나에 날짜마다 숫자만 더함. d0105: {g 방문자, m 회원, n 처음 온 기기}. 누가 왔는지는 저장하지 않음
+   같은 기기는 하루 한 번만 세도록 센 날짜를 이 기기에 적어 둠(eb-vd). 운영자가 로그인한 적이 있는 기기(eb-own)와 검색 로봇은 세지 않음
+   보안규칙이 2초에 한 번, 1씩만 더하게 하므로 다른 사람과 겹치면 다음 차례에 다시 함 */
+const ROBOT = navigator.webdriver === true || /bot\b|crawl|spider|slurp|yeti|daumoa|headless|lighthouse|facebookexternalhit|scrap/i.test(navigator.userAgent);
+let vBusy = false, vTry = 0, vYears = null, vBad = false;
+async function countVisit() {
+  const d = kst(), was = get("eb-vd"); if (vBusy || vTry > 8 || was === d || get("eb-own") || !set("eb-vd", was || "")) return;
+  vBusy = true; const mem = isReader(), add = fb.f.increment;
+  try { await fb.f.setDoc(fb.root("visits", d.slice(0, 4)), {["d" + d.slice(5, 7) + d.slice(8)]: {g: add(mem ? 0 : 1), m: add(mem ? 1 : 0), n: add(was ? 0 : 1)}, at: fb.f.serverTimestamp()}, {merge: true}); set("eb-vd", d); } catch { vTry++; }
+  vBusy = false;
+}
+async function loadVis() {
+  const my = me; try { const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "visits"), fb.f.limit(50))); if (me !== my) return; vYears = got.docs.map(x => [x.id, x.data()]); vBad = false; } catch { if (me === my) vBad = true; }
+  if (me === my) drawVis();
+}
+function drawVis() {
+  if (page !== "adm") return; const top = el("div", "top"); top.append(el("h3", "", "방문자 수"));
+  if (vBad || !vYears) return $("aVis").replaceChildren(top, el("p", "dE", vBad ? "방문자 수를 불러오지 못했습니다. 위의 '새로 고침'을 눌러 주세요." : "방문자 수를 불러오는 중입니다."));
+  const by = {}; vYears.forEach(([y, x]) => Object.entries(x).forEach(([k, v]) => { if (/^d\d{4}$/.test(k)) by[`${y}-${k.slice(1, 3)}-${k.slice(3)}`] = {g: +v.g || 0, m: +v.m || 0, n: +v.n || 0}; }));
+  const from = Object.keys(by).sort()[0], today = kst(), of = d => by[d] || {g: 0, m: 0, n: 0}, sum = k => Object.values(by).reduce((s, x) => s + x[k], 0), split = (m, g) => `회원 ${num(m)}명 · 방문자 ${num(g)}명`;
+  if (!from) return $("aVis").replaceChildren(top, el("p", "dE", "아직 센 방문이 없습니다. 이제부터 오는 사람을 셉니다."));
+  const tile = (t, n, s) => { const x = el("div"); x.append(t, el("b", "", `${num(n)}명`), el("small", "", s)); return x; }, st = el("div", "stats"), t = of(today), m = sum("m"), g = sum("g");
+  st.append(tile("오늘 방문자", t.m + t.g, split(t.m, t.g)), tile("지금까지 방문한 사람", sum("n"), "여러 날 와도 한 번만 셈"), tile("날마다 방문자를 더한 수", m + g, split(m, g)));
+  const days = Array.from({length: 14}, (_, i) => { const date = toS(toT(today) - (13 - i) * DAY); return {d: {date}, on: date >= from, n: of(date).m + of(date).g}; });
+  $("aVis").replaceChildren(top, st, ...dBars(days, x => `${short(x.d.date)} ${wdOf(x.d)}요일 ${num(x.n)}명 (${split(of(x.d.date).m, of(x.d.date).g)})`), el("p", "fine", `${from.slice(0, 4)}년 ${short(from)}부터 센 숫자입니다. 그 전의 방문은 기록이 없어 알 수 없습니다. 기기를 기준으로 세므로 한 사람이 휴대폰과 컴퓨터로 오면 2명이 됩니다. 관리자와 검색 로봇은 세지 않습니다.`));
+}
 /* 관리자 화면: '현황'을 보고 있을 때만 1분마다 새로 읽음 */
 const onCheck = () => { if (page === "adm" && aTab === "home" && !document.hidden && Date.now() - onAt > 58e3) loadOn(); };
 async function loadOn(first) {
-  if (onBusy || !admin) return; onBusy = true; onAt = Date.now(); const my = me, {f} = fb, col = f.collection(fb.db, "online"), ago = ms => f.Timestamp.fromMillis(Date.now() + onOff - ms);
+  if (onBusy || !admin) return; onBusy = true; onAt = Date.now(); loadVis(); const my = me, {f} = fb, col = f.collection(fb.db, "online"), ago = ms => f.Timestamp.fromMillis(Date.now() + onOff - ms);
   try {
     /* 관리자 기기의 시계가 틀려도 맞게 세도록 홈페이지 서버의 시각에 맞춤 */
     if (first) try { const d = Date.parse((await fetch("version.txt?t=" + Date.now(), {method: "HEAD", cache: "no-store"})).headers.get("date")); if (d) onOff = d - Date.now(); } catch {}
@@ -5124,7 +5154,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291960"; let verAt = 0;
+const BUILD = "202612291970"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
