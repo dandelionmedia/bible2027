@@ -550,7 +550,11 @@ nav{background:#fff;border-bottom:2px solid #12281f;box-shadow:0 3px 10px #00000
 #snForm{gap:14px}#snForm .panel{gap:14px}#snForm label{min-width:0}.snTwo{display:grid;gap:14px}#snForm select{width:100%;min-height:48px}#snText,#snPray{line-height:1.8;font-size:17px;field-sizing:content}#snText{min-height:300px}#snPray{min-height:110px}#snGo{min-height:54px}
 #snPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#snFindB{margin:10px 0 16px}#snRefs:empty{display:none}.snR{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 18px}.snR:last-child{margin-bottom:0}.snR .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.snR .h button{flex:none;white-space:nowrap}.snR b{font:600 20px/1.5 var(--serif)}.snR ol{list-style:none;margin:6px 0 0;padding:0;font:500 17px/1.85 var(--serif)}#snForm .snR ol{max-height:260px;overflow:auto}.snR li{display:grid;grid-template-columns:1.9em 1fr}.snR li span{color:var(--num);font:500 14px/2.2 var(--sans)}
 /* 성경 검색: 메뉴 화면과 설교노트의 찾기 창이 같은 모양을 씀 */
-.bf form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}.bf input{min-width:0;min-height:50px;font-size:18px}.bf form button{min-width:76px;font-weight:700}.bfW{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bfW button{min-height:42px;padding:0 16px;border-radius:21px}.bfW[hidden],.bf .tools[hidden]{display:none}.bf .fine{margin-top:12px}
+.bfQ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}.bf input{min-width:0;min-height:50px;font-size:18px}.bfQ button{min-width:76px;font-weight:700}.bfW{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bfW button{min-height:42px;padding:0 16px;border-radius:21px}.bf .fine{margin-top:16px}.bf .fine:empty{display:none}
+.bfP{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px}.bfP[hidden]{display:none}.bfP span{font-size:16px;color:var(--soft)}.bfP button,.bfC button.x{border:0;background:none;padding:0;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.bfP .x{color:var(--soft)}
+.bfF{margin-top:14px;border-top:1px solid var(--line)}.bfO{border-bottom:1px solid var(--line)}.bfO>summary{flex-wrap:wrap;gap:0 12px;min-height:52px;font-size:17px;list-style:none}.bfO>summary::-webkit-details-marker{display:none}.bfO>summary::before{content:"";width:8px;height:8px;margin:0 4px 0 3px;border:solid var(--num);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}.bfO[open]>summary::before{transform:rotate(45deg)}.bfO>summary span{font-weight:500;font-size:16px;color:var(--num)}.bfO>div{padding:0 0 20px}
+.bfH{margin:14px 0 8px;font-size:16px;font-weight:700;color:var(--soft)}.bfH+.bfW,.bfH+.bfC{margin-top:0}.bfM{display:flex;flex-wrap:wrap;gap:8px}.bf [aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onT)}.bfT{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px;margin:18px 0 0}.bfT label{display:grid;gap:8px;min-width:0;margin:0;font-size:16px;font-weight:700;color:var(--soft)}.bfT :is(select,input){width:100%;min-width:0;min-height:50px;margin:0;font-size:17px;font-weight:400}.bfO>div>button{margin-top:16px}
+.bfX{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bfX:empty{display:none}.bfC{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bfC button:not(.x){min-height:42px;padding:0 13px;font-size:16px}.bfC i{margin-left:7px;font-style:normal;font-size:14.5px;opacity:.75}.bfC+.bfC{padding-top:10px;border-top:1px solid var(--line)}.bfB:not(:empty){margin-bottom:18px}
 .bfL{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border-radius:4px}.bfL:empty{display:none}.bfL li{padding:16px 18px 8px}.bfL li+li{border-top:1px solid var(--line)}.bfL b{font-weight:700;font-size:16px;color:var(--num)}.bfL p{margin:4px 0 0;font:500 19px/1.8 var(--serif)}.bfL mark{background:var(--hl);color:inherit;padding:0 1px}.bfL .row{margin-top:4px;gap:4px 18px}.bfL .row button{border:0;background:none;padding:0;min-height:42px;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.bfL .row button:disabled{text-decoration:none;opacity:.7}
 /* 성경: 맨 위 찾기 칸(.bibTop). 차례, 장과 절 고르기, 읽기는 맨 끝의 '성경책' 묶음 */
 #bible{--gl:#e9d3a0}#bibB{overflow-anchor:none;min-height:100vh;scroll-margin-top:calc(var(--topH,65px) + 125px)}
@@ -3725,7 +3729,7 @@ showGroup("word");
 if ("ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--topH", Math.floor($("top").getBoundingClientRect().height) + "px")).observe($("top"));
 function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "sermon") snHash(); if (k === "bible") bibHash(); if (k === "find") findTab(); if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept(PEOPLE, 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) { if (a.hash === "#church" && !chD) { loadCh(); if (chBusy) chBusy.then(() => requestAnimationFrame(() => $("church").scrollIntoView())).catch(() => {}); } return; } e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
-addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); hymHash(); if (was) drawPanel(); } else { figHash(); ccHash(); hymHash(); } });
+addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); hymHash(); if (was) drawPanel(); if (h[0] === "find" && findY) { const y = findY; findY = 0; setTimeout(() => scrollTo(0, y), 60); } } else { figHash(); ccHash(); hymHash(); } });
 /* 설교노트: notes 문서 하나가 노트 하나. 쓴 사람만 읽고 고칠 수 있음.
    refs 는 "JHN.3.16.18"(책.장.시작 절.끝 절, 0.0 은 장 전체)만 저장하고 본문은 krv 폴더에서 보여 줌.
    저장하기 전에 쓰던 글은 이 기기에 남겨 두어, 화면이 닫혀도 이어 쓸 수 있음 */
@@ -3865,40 +3869,80 @@ function placeOf(q, any) {
   const m = /^([가-힣]+(?:[123]서)?)(\d+)(?:[장편:](?:(\d+)절?(?:[-~](\d+)절?)?)?)?$/.exec(bibText(q)); if (!m) return null;
   const k = bookNo(m[1]); return k >= 0 && (any || +m[2] >= 1 && +m[2] <= books[k].n) ? {k, c: +m[2], v: +m[3] || 0, w: +m[4] > +m[3] ? +m[4] : 0} : null;
 }
-/* acts(절, 낱말) 는 절마다 붙일 단추, wide 는 자리 바로 열기를 쓰는 넓은 화면 */
+/* 주제별 추천 단어. 개역한글에 나오는 말만 넣음 */
+const BF_TOP = ["사랑", "믿음", "소망", "은혜", "감사", "기도", "위로", "평안", "지혜", "용서"];
+const BF_THEME = [["하나님의 성품", "거룩 공의 긍휼 인자 자비 전능 영광 영원"], ["예수님과 구원", "구원 복음 십자가 부활 영생 회개 천국 목자"], ["힘들고 지칠 때", "평강 쉬게 담대 두려워 피난처 염려 근심 눈물 환난 고난"], ["신앙생활", "말씀 순종 간구 찬송 경배 예배 금식 섬기는 성령 세례"], ["마음과 성품", "겸손 온유 인내 절제 정직 충성 성실 기쁨 화평"], ["가정과 이웃", "부모 자녀 아내 남편 형제 이웃 친구 과부 나그네"], ["일과 재물", "축복 재물 가난한 구제 십일조 게으른"]];
+/* 최근 찾은 단어: 이 기기에만, 회원마다 따로 6개까지 */
+function bfPast() { try { const x = JSON.parse(get("eb-find")); return x && me && x.u === me.uid && Array.isArray(x.l) ? x.l.filter(q => typeof q === "string").slice(0, 6) : []; } catch { return []; } }
+const bfKeep = l => { if (me) set("eb-find", JSON.stringify({u: me.uid, l: l.slice(0, 6)})); };
+/* acts(절, 낱말) 는 절마다 붙일 단추, wide 는 자리 바로 열기를 쓰는 넓은 화면.
+   범위(at)와 고른 책(sel)은 "" 전체, "구약", GROUPS 의 갈래 이름, 책 부호 가운데 하나 */
 function finder(box, acts, wide) {
-  const f = el("form"), i = el("input"), go = el("button", "main", "찾기"), words = el("div", "bfW"), tools = el("div", "tools"), pick = el("select"), msg = el("p", "fine"), ul = el("ul", "bfL"), more = btnOf("", () => { n += 50; draw(); }, "more");
-  let hits = [], ws = [], n = 50, no = 0; box.classList.add("bf"); f.setAttribute("role", "search"); i.type = "search"; i.maxLength = 40; i.autocomplete = "off"; i.enterKeyHint = "search"; i.placeholder = "예: 사랑, 수고하고 무거운"; i.setAttribute("aria-label", "성경에서 찾을 단어"); pick.setAttribute("aria-label", "찾을 범위 고르기"); msg.setAttribute("role", "status"); tools.hidden = more.hidden = true;
-  const parts = v => { const b = books[v.k]; return ["", b.g.slice(0, 2), CODES[v.k]]; };
+  const f = el("form"), i = el("input"), go = el("button", "main", "찾기"), past = el("div", "bfP"), words = el("div", "bfW"), msg = el("p", "fine"), fix = el("div", "bfX"), by = el("div", "bfB"), ul = el("ul", "bfL"), more = btnOf("", () => { n += 50; draw(); }, "more");
+  const opt = el("details", "bfO"), optS = el("summary", "", "조건 정해서 찾기"), optB = el("div"), at = el("select"), no = el("input"), clear = btnOf("조건 지우기", () => { mode = "all"; at.value = no.value = ""; again(); }), theme = el("details", "bfO"), themeB = el("div");
+  let hits = [], ws = [], n = 50, turn = 0, mode = "all", sel = "", every = false; const bar = {};
+  box.classList.add("bf"); f.setAttribute("role", "search"); msg.setAttribute("role", "status"); more.hidden = true;
+  i.type = "search"; i.maxLength = 40; i.autocomplete = no.autocomplete = "off"; i.enterKeyHint = no.enterKeyHint = "search"; i.placeholder = "예: 사랑, 수고하고 무거운"; i.setAttribute("aria-label", "성경에서 찾을 단어"); no.maxLength = 40; no.placeholder = "예: 세상";
+  const parts = v => { const b = books[v.k]; return ["", b.g.slice(0, 2), b.g, CODES[v.k]]; }, name = k => k === "" ? "성경 전체" : CODES.includes(k) ? books[CODES.indexOf(k)].name : k.length > 2 ? k.slice(5) : k;
+  const split = q => [...new Set(q.replace(/[^가-힣a-z\d~ ]/gi, " ").split(" ").filter(Boolean))], tell = (t, ...b) => { msg.textContent = t; fix.replaceChildren(...b); };
+  const wipe = () => { hits = []; ws = []; n = 50; sel = ""; every = false; more.hidden = true; [fix, by, ul].forEach(x => x.replaceChildren()); };
+  /* 접어 두어도 정한 조건이 보이게 */
+  const show = () => {
+    const l = [at.value && name(at.value), mode === "any" ? "하나라도 들어간 절" : mode === "line" && "적은 그대로", no.value.trim() && `'${no.value.trim()}' 빼기`].filter(Boolean);
+    optS.replaceChildren("조건 정해서 찾기", ...(l.length ? [el("span", "", l.join(", "))] : [])); clear.hidden = !l.length; Object.entries(bar).forEach(([k, b]) => b.setAttribute("aria-pressed", k === mode));
+  };
+  const again = () => { show(); if (i.value.trim() && (ws.length || msg.textContent)) run(true); };
+  const drawPast = () => { const l = bfPast(); past.hidden = !l.length; past.replaceChildren(el("span", "", "최근 찾은 단어"), ...l.map(q => btnOf(q, () => { i.value = q; run(); })), btnOf("모두 지우기", () => { bfKeep([]); drawPast(); i.focus(); }, "x")); };
+  /* 책별 개수: 처음에는 많이 나오는 책 여덟 권, 펼치면 갈래별로 모두 */
+  const drawBy = () => {
+    by.replaceChildren(); const cnt = {}; hits.forEach(v => parts(v).forEach(k => { cnt[k] = (cnt[k] || 0) + 1; })); const list = CODES.filter(k => cnt[k]); if (list.length < 2) return;
+    const chip = k => { const b = btnOf(k ? name(k) : "전체", () => { sel = sel === k ? "" : k; n = 50; every = false; draw(); near(); }); b.append(el("i", "", num(cnt[k]))); b.setAttribute("aria-pressed", k === sel); b.setAttribute("aria-label", `${name(k)} ${num(cnt[k])}절만 보기`); return b; }, line = (...x) => { const d = el("div", "bfC"); d.append(...x); return d; };
+    const flip = t => { const b = btnOf(t, () => { every = !every; drawBy(); }, "x"); b.setAttribute("aria-expanded", every); return b; };
+    by.append(line(...["", "구약", "신약", ...(sel.length > 3 && !every ? [sel] : [])].filter(k => cnt[k]).map(chip)));
+    if (list.length <= 8) return by.append(line(...list.map(chip)));
+    if (!every) { const top = [...list].sort((a, b) => cnt[b] - cnt[a]).slice(0, 8); if (sel.length === 3 && !top.includes(sel)) top[7] = sel; return by.append(el("p", "bfH", "많이 나오는 책"), line(...top.map(chip), flip(`${list.length}권 모두 보기`))); }
+    GROUPS.forEach(([g]) => { if (cnt[g]) by.append(line(chip(g), ...list.filter(k => books[CODES.indexOf(k)].g === g).map(chip))); }); by.append(line(flip("접기")));
+  };
+  const near = () => { const y = msg.getBoundingClientRect(); if (y.top < 150 || y.bottom > innerHeight * .6) msg.scrollIntoView({block: "center", behavior: "smooth"}); };
   const draw = () => {
-    const list = hits.filter(v => parts(v).includes(pick.value)); if (hits.length) msg.textContent = `'${ws.join(" ")}' 찾기 결과 ${num(list.length)}절${ws.length > 1 ? ". 적은 단어가 모두 들어 있는 절입니다." : ""}`;
-    const re = ws.length ? new RegExp(`(${[...ws].sort((a, b) => b.length - a.length).map(wordRe).join("|")})`) : null;
+    drawBy(); const list = sel ? hits.filter(v => parts(v).includes(sel)) : hits, re = new RegExp(`(${[...ws].sort((a, b) => b.length - a.length).map(wordRe).join("|")})`);
     ul.replaceChildren(...list.slice(0, n).map(v => { const li = el("li"), p = el("p"), row = el("div", "row"); v.t.split(re).forEach((x, j) => { if (x) p.append(j % 2 ? el("mark", "", x) : x); }); row.append(...acts(v, ws)); li.append(el("b", "", snRef(verseRef(v))), p, row); return li; }));
     more.hidden = list.length <= n; more.textContent = `구절 더 보기 (${num(list.length - n)}절)`;
+    tell(`'${i.dataset.q}' 찾기 결과 ${sel ? `${num(hits.length)}절 가운데 ${name(sel)} ${num(list.length)}절` : `${num(hits.length)}절`}${ws.length > 1 ? mode === "any" ? ". 적은 단어가 하나라도 들어 있는 절입니다." : ". 적은 단어가 모두 들어 있는 절입니다." : ""}`);
   };
-  const run = async () => {
-    const q = i.value.trim().replace(/\s+/g, " "), my = ++no; hits = []; ws = []; n = 50; tools.hidden = more.hidden = true; ul.replaceChildren(); if (!q) { msg.textContent = "찾을 단어를 적어 주세요."; return; }
-    const at = wide && placeOf(q); if (at) { msg.textContent = `${books[at.k].name} ${at.c}${books[at.k].name === "시편" ? "편" : "장"}을 열었습니다.`; return chapDlg(at.k, at.c, at.v, [], at.w); }
-    if (!bible) msg.textContent = "성경 본문을 불러오는 중입니다. 처음 한 번만 조금 걸립니다."; go.disabled = true;
-    let all; try { all = await loadBible(); } catch { if (my === no) msg.textContent = "성경 본문을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 찾아 주세요."; return; } finally { go.disabled = false; } if (my !== no) return;
-    ws = [...new Set(q.replace(/[^가-힣a-z\d~ ]/gi, " ").split(" ").filter(Boolean))]; if (!ws.length) { msg.textContent = "한글로 단어를 적어 주세요."; return; } const res = ws.map(w => new RegExp(wordRe(w))); hits = all.filter(v => res.every(r => r.test(v.t)));
-    if (!hits.length) { msg.textContent = `'${q}' 단어가 있는 절이 없습니다. 더 짧은 단어로 찾아 보세요. 개역개정과 표현이 다를 수 있습니다.`; return; }
-    const cnt = {}; hits.forEach(v => parts(v).forEach(k => { cnt[k] = (cnt[k] || 0) + 1; })); const name = k => k === "" ? "성경 전체" : books[CODES.indexOf(k)] ? books[CODES.indexOf(k)].name : k + " 전체";
-    pick.replaceChildren(...["", "구약", "신약", ...CODES].filter(k => cnt[k]).map(k => { const o = el("option", "", `${name(k)} (${num(cnt[k])}절)`); o.value = k; return o; })); pick.value = ""; tools.hidden = false; draw(); if (tools.getBoundingClientRect().bottom > innerHeight * .75) tools.scrollIntoView({block: "center", behavior: "smooth"});
+  const run = async stay => {
+    const q = i.value.trim().replace(/\s+/g, " "), my = ++turn; wipe(); show(); if (!q) return tell("찾을 단어를 적어 주세요.");
+    const pl = wide && placeOf(q); if (pl) { tell(`${books[pl.k].name} ${pl.c}${books[pl.k].name === "시편" ? "편" : "장"}을 열었습니다.`); return chapDlg(pl.k, pl.c, pl.v, [], pl.w); }
+    const l = split(q), out = split(no.value); if (!l.length) return tell("한글로 단어를 적어 주세요.");
+    if (!bible) tell("성경 본문을 불러오는 중입니다. 처음 한 번만 조금 걸립니다."); go.disabled = true;
+    let all; try { all = await loadBible(); } catch { if (my === turn) tell("성경 본문을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 찾아 주세요."); return; } finally { go.disabled = false; } if (my !== turn) return;
+    ws = mode === "line" ? [l.join("")] : l; i.dataset.q = q; const res = ws.map(w => new RegExp(wordRe(w))), bad = out.map(w => new RegExp(wordRe(w)));
+    hits = all.filter(v => (!at.value || parts(v).includes(at.value)) && (mode === "any" ? res.some(r => r.test(v.t)) : res.every(r => r.test(v.t))) && !bad.some(r => r.test(v.t)));
+    if (!hits.length) {
+      return tell(`'${q}' ${mode === "line" ? "글이 그대로 이어지는" : "단어가 있는"} 절이 ${at.value || out.length ? "이 조건에는 " : ""}없습니다. 더 짧은 단어로 찾아 보세요. 개역개정과 표현이 다를 수 있습니다.`,
+        ...(l.length > 1 && mode !== "any" ? [btnOf("하나라도 들어간 절 찾기", () => { mode = "any"; run(); })] : []), ...(at.value ? [btnOf("성경 전체에서 찾기", () => { at.value = ""; run(); })] : []), ...(out.length ? [btnOf("빼는 단어 없이 찾기", () => { no.value = ""; run(); })] : []));
+    }
+    bfKeep([q, ...bfPast().filter(x => x !== q)]); drawPast(); draw(); if (!stay) near();
   };
-  f.onsubmit = e => { e.preventDefault(); i.blur(); run(); }; pick.onchange = () => { n = 50; draw(); };
-  words.append(...["사랑", "믿음", "소망", "은혜", "감사", "기도", "위로", "평안", "지혜", "용서"].map(w => btnOf(w, () => { i.value = w; run(); }))); words.setAttribute("role", "group"); words.setAttribute("aria-label", "자주 찾는 단어");
-  f.append(i, go); tools.append(pick); box.replaceChildren(f, words, tools, msg, ul, more); return i;
+  const put = (t, node) => { const l = el("label", "", t); l.append(node); return l; }, item = (v, t) => { const o = el("option", "", t); o.value = v; return o; }, chips = l => { const d = el("div", "bfW"); d.append(...l.map(w => btnOf(w, () => { i.value = w; theme.open = false; run(); }))); return d; };
+  at.append(item("", "성경 전체"), item("구약", "구약 39권"), item("신약", "신약 27권")); { const g = el("optgroup"); g.label = "갈래"; g.append(...GROUPS.map(([x]) => item(x, `${x.slice(0, 2)} ${x.slice(5)}`))); at.append(g); }
+  GROUPS.forEach(([x]) => { const g = el("optgroup"); g.label = x.slice(5); g.append(...books.map((b, k) => [b, k]).filter(([b]) => b.g === x).map(([b, k]) => item(CODES[k], b.name))); at.append(g); });
+  const seg = el("div", "bfM"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "여러 단어를 적었을 때"); [["all", "모두 들어간 절"], ["any", "하나라도 들어간 절"], ["line", "적은 그대로"]].forEach(([k, t]) => { seg.append(bar[k] = btnOf(t, () => { mode = k; again(); })); });
+  const two = el("div", "bfT"); two.append(put("찾을 범위", at), put("이 단어가 있으면 빼기", no)); optB.append(el("p", "bfH", "여러 단어를 적었을 때"), seg, two, clear); opt.append(optS, optB);
+  themeB.append(...BF_THEME.flatMap(([t, l]) => [el("p", "bfH", t), chips(l.split(" "))])); theme.append(el("summary", "", "주제별 단어 보기"), themeB);
+  f.onsubmit = e => { e.preventDefault(); i.blur(); no.blur(); run(); }; at.onchange = no.onchange = again;
+  words.append(...chips(BF_TOP).children); words.setAttribute("role", "group"); words.setAttribute("aria-label", "자주 찾는 단어");
+  const line = el("div", "bfQ"), fold = el("div", "bfF"); line.append(i, go); fold.append(opt, theme); f.append(line, past, words, fold); box.replaceChildren(f, msg, fix, by, ul, more); show(); drawPast(); return i;
 }
-let findMe = null, findI = null;
+let findMe = null, findI = null, findY = 0;
 function findTab() {
   if (findMe === me && $("findB").firstChild) return; findMe = me;
   findI = finder($("findB"), (v, ws) => {
     const id = `${CODES[v.k]}_${v.c}_${v.n}`, r = snRef(verseRef(v)), had = () => !!(mine && mine[id]);
     const kt = () => had() ? "담은 구절 빼기" : "마음에 담기", keep = !mine ? null : btnOf(kt(), async b => { b.disabled = true; const bad = await saveVerse({id, r: `${chName({k: books[v.k], c: v.c - 1})} ${v.n}절`, t: v.t}, !had()); b.disabled = false; b.textContent = bad || kt(); });
-    return [btnOf("앞뒤 말씀 보기", () => chapDlg(v.k, v.c, parseInt(v.n), ws)), ...(keep ? [keep] : []),
+    return [btnOf("성경에서 이어 읽기", () => { findY = scrollY; page = ""; const [, , a, b] = verseRef(v).split("."); history.pushState(null, "", `#bible-${CODES[v.k]}-${v.c}-${a}${b === a ? "" : "-" + b}`); setTab("bible"); }), btnOf("앞뒤 말씀 보기", () => chapDlg(v.k, v.c, parseInt(v.n), ws)), ...(keep ? [keep] : []),
       btnOf("복사", async b => { try { await navigator.clipboard.writeText(`${v.t} (${r}, 개역한글)`); b.textContent = "복사했습니다"; } catch { b.textContent = "복사하지 못했습니다"; } setTimeout(() => { b.textContent = "복사"; }, 2000); }),
-      btnOf("설교노트에 넣기", () => { snPut = verseRef(v); page = ""; history.pushState(null, "", "#sermon-new"); setTab("sermon"); })];
+      btnOf("설교노트에 넣기", () => { findY = scrollY; snPut = verseRef(v); page = ""; history.pushState(null, "", "#sermon-new"); setTab("sermon"); })];
   }, true);
 }
 /* 성경: #bible 은 66권, #bible-JHN 은 장 고르기, #bible-JHN-3-v 는 절 고르기, #bible-JHN-3-16-18 은 3장을 열고 16~18절을 표시.
@@ -4526,7 +4570,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291630"; let verAt = 0;
+const BUILD = "202612291640"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
