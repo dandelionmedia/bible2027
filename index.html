@@ -477,6 +477,7 @@ body:not(.reader) #fLine{display:none}
 #news{background:var(--chip);color:var(--chipT);padding:10px 0}.adm #news{display:none}
 #news .wrap{display:flex;align-items:center;gap:12px}#news p{flex:1;min-width:0;white-space:pre-wrap}#news b{flex:none}#news a{color:inherit}
 #news button{flex:none;background:none;border-color:currentColor}
+.gPick{list-style:none;margin:0;padding:0;max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.gPick li{padding:10px 12px;border-top:1px solid var(--line)}.gPick li:first-child{border-top:0}.gPick label{display:flex;flex-direction:row;align-items:center;gap:12px;cursor:pointer}.gPick input{width:20px;height:20px;min-height:0;flex:none;margin:0}.gPick span{min-width:0}.gPick small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .aH{font:400 22px/1.4 var(--serif);margin-top:34px}#admin form{margin-top:16px}#admin form label{gap:6px}.act .danger{color:var(--red);border-color:var(--red)}
 /* 아멘, 따라잡기, 구절, 완독 */
 #amenMe{margin-top:12px;text-align:center;color:var(--gt);font-weight:700}
@@ -1078,6 +1079,7 @@ body:not(.reader) .onlyR{display:none}
     <ul class="people" id="aList"></ul>
     <h3 class="aH">모임 관리</h3>
     <p class="sub" id="gaT"></p>
+    <p class="msg" id="gaM" role="status"></p>
     <ul class="ideas" id="gaL"></ul>
     <h3 class="aH" id="idaH">기능 제안</h3>
     <p class="sub" id="idaT" role="status"></p>
@@ -1430,10 +1432,11 @@ async function carry(uid, b, m) {
    원본은 members 이고, 회원은 자기 칸만 고칠 수 있음. 명단 저장이 실패해도 읽기 기록 저장에는 영향이 없음 */
 const CARD = ["name", "title", "plan", "group", "public", "shared", "hidden", "joined", "days", "ch", "last", "log", "goal"];
 const cardOf = m => Object.fromEntries(CARD.filter(k => m[k] !== undefined).map(k => [k, m[k]])), sameCard = (a, b) => !!a && !!b && CARD.every(k => a[k] === b[k]);
-let cardT = 0;
-function putCard() {
-  clearTimeout(cardT); const my = me;
-  cardT = setTimeout(() => { if (!fb || me !== my || admin || !member || member.shared !== true || member.hidden) return; fb.f.setDoc(fb.doc("lists", "people"), {[me.uid]: cardOf(member)}, {merge: true}).catch(() => {}); }, 200);
+let cardT = 0, cardG = false;
+/* 모임은 운영자도 바꿀 수 있어, 방금 확인했거나 본인이 바꾼 때(g)만 적음. 열어 둔 화면의 옛 모임으로 되돌리지 않기 위함 */
+function putCard(g) {
+  clearTimeout(cardT); const my = me; cardG = cardG || g === true;
+  cardT = setTimeout(() => { if (!fb || me !== my || admin || !member || member.shared !== true || member.hidden) return; const c = cardOf(member); if (!cardG) delete c.group; cardG = false; fb.f.setDoc(fb.doc("lists", "people"), {[me.uid]: c}, {merge: true}).catch(() => {}); }, 200);
 }
 const recRef = () => view.type === "owner" ? fb.doc("site", "records") : fb.doc("records", view.type === "me" ? me.uid : view.uid);
 const stamp = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ");
@@ -1798,7 +1801,7 @@ async function onUser(user) {
       try { await fb.f.getDoc(fb.doc("admin", "check")); admin = true; }
       catch (e) { if (e.code !== "permission-denied") throw e; }
       if (!admin) { const [m, t] = await Promise.all([fb.f.getDoc(fb.doc("members", user.uid)), getRest(user.uid)]); if (m.exists()) member = {...m.data(), rest: t};
-        if (YEAR > FIRST) { const b = await fb.f.getDoc(fb.root("members", user.uid)); if (me !== user) return; member = b.exists() ? {...await carry(user.uid, b.data(), m.exists() ? m.data() : null), rest: t} : null; if (me === user) putCard(); } }
+        if (YEAR > FIRST) { const b = await fb.f.getDoc(fb.root("members", user.uid)); if (me !== user) return; member = b.exists() ? {...await carry(user.uid, b.data(), m.exists() ? m.data() : null), rest: t} : null; if (me === user) putCard(true); } }
       if (me !== user) return;
       ready = true; tell("");
       if (!admin && !member) accBusy = keepAccount(user);
@@ -1855,12 +1858,12 @@ $("join").onsubmit = async e => {
     {
       const joined = (member && member.joined) || kst(), old = member || {hidden: false};
       if (!member) { rec = {}; applyPlan(own1st ? "ot" : $("jOrder").value); }
-      const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
+      const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...(old.group ? {group: old.group} : {}), ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
       const put = w => { if (YEAR > FIRST) w.set(fb.root("members", me.uid), member ? {...selfOf(m), shared: true} : {...m, plan: lastOf(m.plan), days: 0, ch: 0, last: "", log: "0".repeat(BASE)}, {merge: true}); w.set(fb.doc("members", me.uid), m); return w; }; put(b);
       if (!viaOf(me.uid)) b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
       /* 계정이 이미 저장돼 있어 다시 쓰지 못하면 회원 정보만 저장 */
       try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await put(fb.f.writeBatch(fb.db)).commit(); }
-      member = m; putCard();
+      member = m; putCard(true);
     }
     jsay(""); $("agree").checked = false; people = null; forget();
     await show({type: "me"}); scrollTo(0, 0); loadExtra(); if (invite) openMy(); if (own1st) openMine();
@@ -2047,7 +2050,11 @@ async function loadPeople2(fresh) {
       if (admin && got.docs.length < MAX) { const now = Object.fromEntries(Object.entries(all).filter(([, p]) => p.shared === true && !p.hidden).map(([k, p]) => [k, cardOf(p)])), ks = Object.keys(now); if (!was || ks.length !== Object.keys(was).length || ks.some(k => !sameCard(now[k], was[k]))) fb.f.setDoc(list, now).catch(() => {}); }
     }
     await own; if (my !== me) return;
-    if (joined && !member.hidden && !sameCard(all[me.uid], member)) { all[me.uid] = cardOf(member); putCard(); }
+    if (joined && !member.hidden && !sameCard(all[me.uid], member)) {
+      /* 모임이 다르면 운영자가 옮겼을 수 있으니 원본을 다시 읽음 */
+      const other = String((all[me.uid] || {}).group || "") !== String(member.group || ""), x = other ? await fb.f.getDoc(fb.root("members", me.uid)) : null; if (my !== me) return;
+      if (x && x.exists()) { member.group = String(x.data().group || ""); drawMy(); } all[me.uid] = cardOf(member); putCard(other);
+    }
     people = Object.entries(all).map(([uid, p]) => ({uid, ...p})); keep(PEOPLE, people); drawPeople();
   } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
 }
@@ -2137,8 +2144,44 @@ const keepG = () => keep("eb-groups", Object.entries(groups)), gRedo = () => { k
 async function saveGroup(g) {
   try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await saveMine({group: g}); }
   catch (e) { return why(e); }
-  if (admin) owner.group = g; else { member.group = g; putCard(); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); return "";
+  if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); return "";
 }
+/* 운영자가 회원을 모임으로 옮김. gid 가 비어 있으면 모임에서 뺌. 모임은 모든 해에 똑같이 적용 */
+async function moveTo(list, gid) {
+  for (let i = 0; i < list.length; i += 50) {
+    const part = list.slice(i, i + 50), w = fb.f.writeBatch(fb.db);
+    for (const y of [...new Set([FIRST, ...laterYears()])]) {
+      const at = (...q) => fb.f.doc(fb.db, ...inY(y, q)), cards = {};
+      (await Promise.all(part.map(p => fb.f.getDoc(at("members", p.uid))))).forEach((x, k) => { if (!x.exists()) return; const m = x.data(), uid = part[k].uid; w.set(at("members", uid), {group: gid}, {merge: true}); if (m.shared === true && !m.hidden) cards[uid] = {...cardOf(m), group: gid}; });
+      if (Object.keys(cards).length) w.set(at("lists", "people"), cards, {merge: true});
+    }
+    await w.commit(); part.forEach(p => { p.group = gid; });
+  }
+  keep(PEOPLE, people);
+}
+const movedMsg = (list, gid) => { const who = list.length === 1 ? `${cut20(list[0])}님을` : `회원 ${list.length}명을`; return gid ? `${who} '${groups[gid].name}' 모임으로 옮겼습니다.` : `${who} 모임에서 뺐습니다.`; };
+/* 회원 한 사람의 모임 바꾸기 */
+function moveButton(p) {
+  const name = cut20(p), b = btnOf("모임 옮기기", () => {
+    if (!groups) return alert("모임을 아직 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요."); const ks = Object.keys(groups).sort((x, y) => groups[x].name.localeCompare(groups[y].name, "ko")), now = gidOf(p); if (!ks.length) return alert("아직 만든 모임이 없습니다. 모임을 먼저 만들어 주세요.");
+    const f = el("form", "panel"), l = el("label", "", "옮길 모임"), s = el("select"), ok = el("button", "main", "옮기기"), msg = el("p", "msg"), add = (v, t) => { const o = el("option", "", t); o.value = v; s.append(o); };
+    add("", "모임 없음"); ks.forEach(k => add(k, groups[k].name)); s.value = now; const same = () => { ok.disabled = s.value === now; ok.textContent = s.value || !now ? "옮기기" : "모임에서 빼기"; }; s.onchange = same; same(); l.append(s); f.append(l, ok, msg);
+    f.onsubmit = async e => { e.preventDefault(); const gid = s.value; ok.disabled = s.disabled = true; msg.className = "msg"; msg.textContent = "옮기는 중입니다."; try { await moveTo([p], gid); } catch (x) { s.disabled = false; same(); msg.className = "msg bad"; msg.textContent = why(x); return; } $("dlg").close(); drawPeople(); amsg(movedMsg([p], gid)); };
+    openDlg(`${name}님의 모임 옮기기`, el("p", "", now ? `지금은 '${groups[now].name}' 모임에 있습니다.` : "지금은 들어간 모임이 없습니다."), f, el("p", "fine", "읽은 기록은 그대로 남습니다. 회원에게는 다음에 홈페이지를 열 때 바뀐 모임이 보입니다.")); s.focus();
+  }); b.setAttribute("aria-label", `${name} 모임 옮기기`); return b;
+}
+/* 모임 하나에 회원 여럿을 한 번에 옮기기 */
+function fillG(gid) {
+  const all = (people || []).filter(p => gidOf(p) !== gid).sort((a, b) => cut20(a).localeCompare(cut20(b), "ko")), pick = new Set(), f = el("form", "panel"), q = el("input"), ul = el("ul", "gPick"), ok = el("button", "main"), msg = el("p", "msg"), info = p => (accounts || {})[p.uid] || {};
+  if (!all.length) return openDlg(`'${groups[gid].name}'에 회원 넣기`, el("p", "", "옮길 회원이 없습니다. 참여한 회원이 모두 이 모임에 있습니다."));
+  const count = () => { ok.disabled = !pick.size; ok.textContent = pick.size ? `${pick.size}명 옮기기` : "회원을 골라 주세요"; };
+  const draw = () => { const key = q.value.trim().toLowerCase(), list = all.filter(p => !key || [p.name, info(p).name, info(p).email].some(v => String(v || "").toLowerCase().includes(key)));
+    ul.replaceChildren(...(list.length ? list.map(p => { const li = el("li"), l = el("label"), c = el("input"), t = el("span"); c.type = "checkbox"; c.checked = pick.has(p.uid); c.onchange = () => { pick[c.checked ? "add" : "delete"](p.uid); count(); }; t.append(el("b", "", cut20(p)), el("small", "", [grpOf(p) ? `지금 모임 ${grpOf(p)}` : "모임 없음", info(p).name, info(p).email].filter(Boolean).join(" · "))); l.append(c, t); li.append(l); return li; }) : [el("li", "", "찾는 회원이 없습니다.")])); };
+  q.type = "search"; q.placeholder = "닉네임, 이름, 이메일 찾기"; q.setAttribute("aria-label", "옮길 회원 찾기"); q.oninput = draw; q.onkeydown = e => { if (e.key === "Enter") e.preventDefault(); }; f.append(q, ul, ok, msg); count(); draw();
+  f.onsubmit = async e => { e.preventDefault(); const list = all.filter(p => pick.has(p.uid)); if (!list.length) return; const lock = v => f.querySelectorAll("input,button").forEach(x => { x.disabled = v; }); lock(true); msg.className = "msg"; msg.textContent = "옮기는 중입니다."; try { await moveTo(list, gid); } catch (x) { lock(false); drawPeople(); msg.className = "msg bad"; msg.textContent = why(x); return; } $("dlg").close(); drawPeople(); gaSay(movedMsg(list, gid)); };
+  openDlg(`'${groups[gid].name}'에 회원 넣기`, el("p", "fine", "다른 모임에 있던 회원은 그 모임에서 나와 이 모임으로 옮깁니다. 읽은 기록은 그대로 남습니다. '참여하기'를 마치지 않은 사람은 옮길 수 없습니다."), f);
+}
+const gaSay = t => { $("gaM").textContent = t; };
 const gName = t => t.trim().replace(/\s+/g, " ");
 function nameDlg(title, go, was, save, extra) {
   const f = el("form", "panel"), l = el("label", "", "모임 이름"), i = el("input"), ok = el("button", "main", go), msg = el("p", "msg"); i.maxLength = 16; i.autocomplete = "off"; i.value = was; i.placeholder = "예: 수지 3구역, 우리 가족"; l.append(i); f.append(l, ok, msg);
@@ -2269,7 +2312,7 @@ async function loadUsers() {
 }
 /* 관리자 페이지 */
 $("toAdmin").onclick = async () => {
-  page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0);
+  page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0); gaSay("");
   if (page !== "adm") return;
   const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid(); amsg("");
   $("aText").textContent = "회원 정보를 불러오는 중입니다.";
@@ -2332,13 +2375,13 @@ function drawAdmin() {
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
   if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
   list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
-  const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
+  const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 회원을 넣거나, 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("회원 넣기", () => fillG(k), "main"), btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
   const wl = idleOnly ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
   $("aList").replaceChildren(...wl.map(waitRow), ...(list.length ? list.map(x => personRow(x.p, {
     name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(grpOf(x.p) ? [`모임 ${grpOf(x.p)}`] : []).concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
     mail: [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "),
     more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
-    go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(hideButton(x.p), resetButton(x.p))
+    go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(moveButton(x.p), hideButton(x.p), resetButton(x.p))
   })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
