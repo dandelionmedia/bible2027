@@ -2385,8 +2385,8 @@ function sendInv(gid) {
   openDlg(`'${g.name}' 초대하기`, l, row, msg, el("p", "fine", "이 링크를 받은 사람은 누구나 수락할 수 있으니, 초대할 분에게만 보내 주세요."));
 }
 async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
-/* 모임 설정: 모임 문서의 plan 저장을 허용하는 보안규칙을 게시한 뒤에 true 로 바꿈 */
-const G_SET = false, ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(gid))] : [btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))])];
+/* 모임 설정: 모임 문서의 plan 저장을 허용하는 보안규칙을 2026-12-28에 게시함 */
+const G_SET = true, ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(gid))] : [btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))])];
 function drawGroup(real, gid, inG, all) {
   $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return; const today = kst(), g = gid && groups[gid];
   $("grpH").textContent = g ? `모임 '${g.name}'` : "구역, 가족, 친구끼리 모임 만들기";
@@ -4056,7 +4056,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290131"; let verAt = 0;
+const BUILD = "202612290150"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
