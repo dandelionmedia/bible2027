@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency: sermon-k
 jobs:
   update:
@@ -33,4 +34,5 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           # 이 방식으로 올린 것은 홈페이지에 저절로 반영되지 않아 따로 요청함
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "다음 배포 때 반영됩니다."
+          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type)" = workflow ]; then gh workflow run deploy.yml --ref main || echo "다음 배포 때 반영됩니다."
+          else gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "다음 배포 때 반영됩니다."; fi

@@ -1,0 +1,50 @@
+# 올릴 때마다 tools/check.mjs로 검사함. 저장소 설정 Pages의 Source가 'GitHub Actions'이면 검사를 통과한 것만 홈페이지에 반영함.
+# Source가 'Deploy from a branch'인 동안에는 검사 결과만 알려 주고, 반영은 GitHub가 따로 함.
+name: 검사하고 배포
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      type: ${{ steps.src.outputs.type }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check.mjs
+      - id: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type)
+          echo "Pages 방식: $t"
+          echo "type=$t" >> "$GITHUB_OUTPUT"
+      - if: steps.src.outputs.type == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    needs: check
+    if: needs.check.outputs.type == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

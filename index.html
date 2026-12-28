@@ -17,6 +17,25 @@
   paintTheme();
 })();
 </script>
+<script>
+/* 화면이 멈췄을 때: 아래 큰 스크립트가 끝까지 돌지 못하면(ebOk가 없으면) 안내를 띄우고, 고친 버전이 나오면 저절로 다시 엶. 큰 스크립트와 따로 두어야 함 */
+addEventListener("DOMContentLoaded", () => {
+  if (window.ebOk) return;
+  const mine = (/^const BUILD = "(\d+)"/m.exec([...document.scripts].map(x => x.textContent).join("\n")) || [])[1];
+  const again = async () => { try { await fetch(location.pathname, {cache: "reload"}); } catch {} location.reload(); };
+  const box = document.createElement("div"), p = document.createElement("p"), b = document.createElement("button");
+  box.setAttribute("role", "alert"); box.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:16px;background:#d9b873;color:#15170f;font-size:17px;line-height:1.5";
+  p.style.margin = 0; p.textContent = "화면을 제대로 열지 못했습니다. 고쳐지면 저절로 다시 열립니다."; b.type = "button"; b.textContent = "다시 열기"; b.style.cssText = "min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#15170f;color:#fff;font:inherit;font-weight:700"; b.onclick = again;
+  box.append(p, b); document.body.append(box);
+  const look = async () => {
+    try {
+      const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (!/^\d{12}$/.test(v) || v === mine) return;
+      if (sessionStorage.getItem("eb-fix") === v) return; sessionStorage.setItem("eb-fix", v); again();
+    } catch {}
+  };
+  look(); setInterval(look, 3e4); document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
+});
+</script>
 <link rel="canonical" href="https://everydaybible.net/">
 <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="cover-192.png?v=3">
@@ -4719,7 +4738,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291780"; let verAt = 0;
+const BUILD = "202612291790"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
@@ -4780,7 +4799,7 @@ const t0 = kst();
 sel = t0 < START ? START : t0 > END ? END : t0;
 fMonth = calM = sel.slice(0, 7); live = true;
 drawAll(); drawDay();
-drawPanel(); drawIntro(); face();
+drawPanel(); drawIntro(); face(); window.ebOk = true;
 (async () => {
   if (!FIREBASE) { rec = await load(); $("people").hidden = $("navP").hidden = true; drawAll(); drawDay(); note("시험 모드입니다. 지금 등록하는 기록은 이 기기의 브라우저에만 저장됩니다. 구글 로그인을 연결하면 모든 기기에서 보입니다."); return; }
   note("기록을 불러오는 중입니다.");
