@@ -1274,6 +1274,15 @@ async function connect() {
   auth.languageCode = "ko";
   fb = {u, f, auth, db, doc: (...p) => f.doc(db, ...p)};
 }
+/* 함께 읽는 사람들 명단: 회원마다 문서를 따로 읽으면 무료 사용량이 금방 차서, lists/people 문서 하나에 모아 한 번에 읽음.
+   원본은 members 이고, 회원은 자기 칸만 고칠 수 있음. 명단 저장이 실패해도 읽기 기록 저장에는 영향이 없음 */
+const CARD = ["name", "title", "plan", "group", "public", "shared", "hidden", "joined", "days", "ch", "last", "log"];
+const cardOf = m => Object.fromEntries(CARD.filter(k => m[k] !== undefined).map(k => [k, m[k]])), sameCard = (a, b) => !!a && !!b && CARD.every(k => a[k] === b[k]);
+let cardT = 0;
+function putCard() {
+  clearTimeout(cardT); const my = me;
+  cardT = setTimeout(() => { if (!fb || me !== my || admin || !member || member.shared !== true || member.hidden) return; fb.f.setDoc(fb.doc("lists", "people"), {[me.uid]: cardOf(member)}, {merge: true}).catch(() => {}); }, 200);
+}
 const recRef = () => view.type === "owner" ? fb.doc("site", "records") : fb.doc("records", view.type === "me" ? me.uid : view.uid);
 const stamp = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ");
 /* log: 1 읽음, 0 안 읽음, 2 나만의 계획에서 쉬는 날 */
@@ -1564,7 +1573,7 @@ async function show(v) {
     const got = await load();
     if (my !== seq) return;
     applyPlan(planOf(v) || "ot", restOf(v)); rec = got; loaded = true; if (view.type === "owner") ownerStat = stat();
-    else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); } }
+    else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); putCard(); } }
     drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
   } catch (e) {
     if (my === seq) note(e.code === "permission-denied" ? "공개하지 않은 기록입니다." : "기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
@@ -1586,7 +1595,7 @@ async function store(date, r) {
     throw new Error(e.code === "permission-denied" ? "저장 권한이 없습니다. 로그아웃한 뒤 다시 로그인해 주세요." : "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.");
   }
   if (view.type === "owner") { ownerStat = stat(); ownerRec = clean(asList()); }
-  else { Object.assign(member, stat()); const p = people && people.find(x => x.uid === me.uid); if (p) Object.assign(p, stat()); }
+  else { Object.assign(member, stat()); putCard(); const p = people && people.find(x => x.uid === me.uid); if (p) Object.assign(p, stat()); }
   if (people) drawPeople();
 }
 /* 로그인 상태가 바뀔 때 */
@@ -1673,7 +1682,7 @@ $("join").onsubmit = async e => {
       if (!viaOf(me.uid)) b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
       /* 계정이 이미 저장돼 있어 다시 쓰지 못하면 회원 정보만 저장 */
       try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await fb.f.setDoc(fb.doc("members", me.uid), m); }
-      member = m;
+      member = m; putCard();
     }
     jsay(""); $("agree").checked = false; people = null; forget();
     await show({type: "me"}); scrollTo(0, 0); loadExtra(); if (invite) openMy(); if (own1st) openMine();
@@ -1694,9 +1703,10 @@ $("leave").onclick = async () => {
   if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
   try {
     const b = fb.f.writeBatch(fb.db);
-    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("members", me.uid)); b.delete(fb.doc("rests", me.uid)); b.delete(fb.doc("mine", me.uid));
+    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("members", me.uid)); b.delete(fb.doc("rests", me.uid)); b.delete(fb.doc("mine", me.uid)); clearTimeout(cardT); b.set(fb.doc("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true});
     const [gs, ids] = await Promise.all(["groups", "ideas"].map(c => fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, c), fb.f.where(c === "groups" ? "owner" : "uid", "==", me.uid), fb.f.limit(100))))); [...gs.docs, ...ids.docs].forEach(d => b.delete(d.ref));
-    const sent = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "amens"), fb.f.where("from", "==", me.uid), fb.f.limit(280))); sent.docs.forEach(d => b.delete(d.ref)); await b.commit();
+    const sent = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "amens"), fb.f.where("from", "==", me.uid), fb.f.limit(280))); sent.docs.forEach(d => b.delete(d.ref));
+    const cheers = await fb.f.getDocs(fb.f.collection(fb.db, "amendays")); cheers.docs.forEach(d => { if (d.data()[me.uid] !== undefined) b.set(d.ref, {[me.uid]: fb.f.deleteField()}, {merge: true}); }); await b.commit();
   } catch { return psay("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
   set("eb-acc", ""); let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
   try { await fb.u.deleteUser(me); }
@@ -1790,7 +1800,7 @@ $("pForm").onsubmit = async e => {
   if (taken(d.name) || taken(d.title)) return psay("운영자와 혼동되는 이름이나 제목은 쓸 수 없습니다.", true);
   if (!admin) d.public = $("pPub").checked;
   $("pSave").disabled = true; psay("저장하는 중입니다.");
-  try { await saveMine(d); Object.assign(mineNow(), d); drawPanel(); drawTitle(); psay("저장했습니다."); touchPeople(); }
+  try { await saveMine(d); Object.assign(mineNow(), d); putCard(); drawPanel(); drawTitle(); psay("저장했습니다."); touchPeople(); }
   catch (x) { psay(why(x), true); }
   $("pSave").disabled = false;
 };
@@ -1823,7 +1833,7 @@ $("oSave").onclick = async () => {
   applyPlan(nx.plan, rest);
   try { await saveMine(admin ? {plan} : {plan, ...stat()}); }
   catch (x) { applyPlan(old, rest); drawOrder(); return osay(why(x), true); }
-  mineNow().plan = plan; if (admin) ownerStat = stat(); else Object.assign(member, stat());
+  mineNow().plan = plan; if (admin) ownerStat = stat(); else { Object.assign(member, stat()); putCard(); }
   partSet = false; pick = null; rDay = ""; $("rBody").dataset.key = ""; drawAll(); drawDay(); drawOrder(); touchPeople();
   osay(`바꿨습니다. ${short(nx.from)}에 읽을 말씀은 ${range(byDate[nx.from].chs)}입니다.`);
 };
@@ -1832,7 +1842,7 @@ $("oSave").onclick = async () => {
 const keep = (k, list) => set(k, JSON.stringify({u: me ? me.uid : "", at: Date.now(), list})), kept = (k, ms) => { try { const x = JSON.parse(get(k)); return x && x.u === (me ? me.uid : "") && Date.now() - x.at < ms && Date.now() >= x.at && Array.isArray(x.list) ? x.list : null; } catch { return null; } };
 const forget = () => { ["eb-people", "eb-amens", "eb-groups"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); };
 function touchPeople() { if (!people) return; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member, stat()); keep("eb-people", people); drawPeople(); }
-let peopleBusy = null;
+const MAX = 1500; let peopleBusy = null;
 function loadPeople(fresh) { return peopleBusy = peopleBusy || loadPeople2(fresh).finally(() => { peopleBusy = null; }); }
 async function loadPeople2(fresh) {
   if (!fb) return;
@@ -1841,12 +1851,17 @@ async function loadPeople2(fresh) {
   if (old) { if (!ownerStat && !member) await loadOwner().catch(() => {}); people = old; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member); return drawPeople(); }
   const {query, where, limit, getDocs} = fb.f, c = fb.f.collection(fb.db, "members"), my = me;
   try {
-    const q = admin ? query(c, limit(500))
-      : member && member.shared ? query(c, where("shared", "==", true), where("hidden", "==", false), limit(300))
-      : query(c, where("public", "==", true), where("hidden", "==", false), limit(100));
-    const [got] = await Promise.all([getDocs(q), ownerStat ? null : loadOwner()]);
-    if (my !== me) return;
-    people = got.docs.map(d => ({uid: d.id, ...d.data()})); keep("eb-people", people); drawPeople();
+    const joined = !admin && member && member.shared, list = fb.doc("lists", "people"), own = ownerStat ? null : loadOwner(); if (own) own.catch(() => {});
+    let all = admin || joined ? await fb.f.getDoc(list).then(x => (x.exists() && x.data()) || null, () => null) : null;
+    if (admin || !joined || !all || !Object.keys(all).length) {
+      const got = await getDocs(admin ? query(c, limit(MAX)) : joined ? query(c, where("shared", "==", true), where("hidden", "==", false), limit(300)) : query(c, where("public", "==", true), where("hidden", "==", false), limit(100)));
+      if (my !== me) return; const was = all; all = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
+      /* 운영자가 열 때마다 원본과 견주어 명단을 바로잡음 */
+      if (admin && got.docs.length < MAX) { const now = Object.fromEntries(Object.entries(all).filter(([, p]) => p.shared === true && !p.hidden).map(([k, p]) => [k, cardOf(p)])), ks = Object.keys(now); if (!was || ks.length !== Object.keys(was).length || ks.some(k => !sameCard(now[k], was[k]))) fb.f.setDoc(list, now).catch(() => {}); }
+    }
+    await own; if (my !== me) return;
+    if (joined && !member.hidden && !sameCard(all[me.uid], member)) { all[me.uid] = cardOf(member); putCard(); }
+    people = Object.entries(all).map(([uid, p]) => ({uid, ...p})); keep("eb-people", people); drawPeople();
   } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
 }
 /* 읽은 날 표시(log)로 연속 기록과 최근 7일 계산 */
@@ -1895,7 +1910,7 @@ function hideButton(p) {
   b.onclick = async () => {
     if (!p.hidden && !confirm(`${cut20(p)}님을 다른 참여자와 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
     b.disabled = true;
-    try { await fb.f.setDoc(fb.doc("members", p.uid), {hidden: !p.hidden}, {merge: true}); p.hidden = !p.hidden; drawPeople(); }
+    try { const w = fb.f.writeBatch(fb.db), hidden = !p.hidden; w.set(fb.doc("members", p.uid), {hidden}, {merge: true}); w.set(fb.doc("lists", "people"), {[p.uid]: hidden || p.shared !== true ? fb.f.deleteField() : {...cardOf(p), hidden}}, {merge: true}); await w.commit(); p.hidden = hidden; drawPeople(); }
     catch { b.disabled = false; alert("바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
   };
   return b;
@@ -1909,7 +1924,7 @@ function resetButton(p) {
     openDlg("읽기 기록 초기화", el("p", "big", `${name}님의 읽은 기록 ${Math.max(0, +p.days || 0)}일을 모두 지울까요?`), el("p", "", "읽음 체크, 묵상, 밀린 말씀 나누기, 나만의 계획이 지워지고 되돌릴 수 없습니다."), el("p", "fine", "가입, 닉네임, 읽는 순서, 담은 구절은 그대로 남습니다."), keep, row, msg);
     yes.onclick = async () => {
       yes.disabled = true; msg.textContent = "초기화하는 중입니다."; const zero = {days: 0, ch: 0, last: "", log: "0".repeat(BASE)}, w = fb.f.writeBatch(fb.db);
-      w.delete(fb.doc("records", p.uid)); w.delete(fb.doc("rests", p.uid)); w.set(fb.doc("members", p.uid), zero, {merge: true});
+      w.delete(fb.doc("records", p.uid)); w.delete(fb.doc("rests", p.uid)); w.set(fb.doc("members", p.uid), zero, {merge: true}); if (!p.hidden && p.shared === true) w.set(fb.doc("lists", "people"), {[p.uid]: {...cardOf(p), ...zero}}, {merge: true});
       try { await w.commit(); Object.assign(p, zero); drawPeople(); $("dlg").close(); $("aText").textContent = `${name}님의 읽기 기록을 초기화했습니다.`; }
       catch (e) { yes.disabled = false; msg.className = "msg bad"; msg.textContent = why(e); }
     };
@@ -1931,7 +1946,7 @@ const keepG = () => keep("eb-groups", Object.entries(groups)), gRedo = () => { k
 async function saveGroup(g) {
   try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await fb.f.setDoc(fb.doc("members", me.uid), {group: g}, {merge: true}); }
   catch (e) { return why(e); }
-  if (admin) owner.group = g; else member.group = g; if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); return "";
+  if (admin) owner.group = g; else { member.group = g; putCard(); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); return "";
 }
 const gName = t => t.trim().replace(/\s+/g, " ");
 function nameDlg(title, go, was, save, extra) {
@@ -2068,7 +2083,7 @@ $("toAdmin").onclick = async () => {
   const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid(); amsg("");
   $("aText").textContent = "회원 정보를 불러오는 중입니다.";
   try {
-    const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(500)));
+    const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(MAX)));
     accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
     await loadPeople(true); if (!people) throw 0; drawAdmin(); loadUsers(); drawIdeaAdm(); await loadIdeas(); drawIdeaAdm();
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
@@ -2520,10 +2535,11 @@ async function saveThx(date, text) {
 $("thxGo").onclick = async () => { const date = sel; $("thxGo").disabled = true; say("저장하는 중입니다."); const bad = await saveThx(date, $("thx").value.trim()); $("thxGo").disabled = false; if (date === sel) say(bad || (thanks[date] ? "감사 내용을 저장했습니다. 마이페이지에서 모아 볼 수 있습니다." : "감사 내용을 지웠습니다."), !!bad); };
 $("qThx").onclick = () => { $("form").scrollIntoView({behavior: "smooth", block: "center"}); $(rec[sel] && rec[sel].memo ? "thx" : "memo").focus({preventScroll: true}); };
 const yday = () => toS(toT(kst()) - DAY);
+/* 아멘: 하루에 문서 하나(amendays/날짜). 칸 이름은 누른 사람(운영자는 owner), 값은 받은 사람들을 쉼표로 이은 글 */
 async function loadAmens(ms) {
-  const my = me, {query, where, limit, getDocs} = fb.f, old = kept("eb-amens", ms);
+  const my = me, old = kept("eb-amens", ms);
   if (old) { amens = old.filter(x => x.date >= yday()); return; }
-  try { const x = await getDocs(query(fb.f.collection(fb.db, "amens"), where("date", ">=", yday()), limit(600))); if (my !== me) return; amens = x.docs.map(d => d.data()); keep("eb-amens", amens); if (people) drawPeople(); else drawAmenMe(); } catch {}
+  try { const got = await Promise.all([yday(), kst()].map(async date => { const x = await fb.f.getDoc(fb.doc("amendays", date)); return Object.entries((x.exists() && x.data()) || {}).map(([k, v]) => ({date, from: k === "owner" && admin ? my.uid : k, own: k === "owner", to: String(v).split(",").filter(Boolean)})); })); if (my !== me) return; amens = got.flat(); keep("eb-amens", amens); if (people) drawPeople(); else drawAmenMe(); } catch {}
 }
 async function loadExtra() {
   const my = me, {getDoc} = fb.f;
@@ -2543,7 +2559,7 @@ function amenButton(id, name) {
     const date = kst(), old = amens.find(x => x.date === date && x.from === me.uid), to = old ? old.to.filter(x => x !== id) : [];
     if (!on) to.push(id); if (to.length > 300) return;
     const d = {date, from: me.uid, own: admin, to}; b.disabled = true;
-    try { await fb.f.setDoc(fb.doc("amens", `${date}_${me.uid}`), d); amens = amens.filter(x => x !== old).concat(d); keep("eb-amens", amens); drawPeople(); const again = [...document.querySelectorAll("#plist .amen")].find(x => x.getAttribute("aria-label").startsWith(name + "님에게")); if (again) again.focus({preventScroll: true}); }
+    try { await fb.f.setDoc(fb.doc("amendays", date), {[admin ? "owner" : me.uid]: to.length ? to.join(",") : fb.f.deleteField()}, {merge: true}); amens = amens.filter(x => x !== old).concat(d); keep("eb-amens", amens); drawPeople(); const again = [...document.querySelectorAll("#plist .amen")].find(x => x.getAttribute("aria-label").startsWith(name + "님에게")); if (again) again.focus({preventScroll: true}); }
     catch { b.disabled = false; alert("아멘을 보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
   };
   return b;
@@ -2595,7 +2611,7 @@ async function saveRest(t) {
   if (admin) b.set(fb.doc("site", "records"), {items: {rest: rest || fb.f.deleteField()}}, {merge: true});
   else { b.set(fb.doc("rests", me.uid), {rest}); b.set(fb.doc("members", me.uid), stat(), {merge: true}); }
   try { await b.commit(); } catch (e) { applyPlan(plan, old); throw e; }
-  mineNow().rest = rest; if (admin) ownerStat = stat(); else Object.assign(member, stat());
+  mineNow().rest = rest; if (admin) ownerStat = stat(); else { Object.assign(member, stat()); putCard(); }
   partSet = false; pick = null; rDay = ""; $("rBody").dataset.key = ""; drawAll(); drawDay(); if (people) drawPeople();
 }
 document.querySelectorAll(".catchGo").forEach(x => x.onclick = () => {
@@ -2969,24 +2985,20 @@ const chDl = rows => { const d = el("dl"); rows.forEach(([t, v, w]) => { if (!v 
 const chRow = (n, s, fill) => { const li = el("li"), d = el("details"), m = el("summary"); m.append(el("b", "", n), el("span", "", s)); d.append(m); d.addEventListener("toggle", () => { if (d.open && d.children.length < 2) { const b = el("div", "chB"); fill(b); d.append(b); } }); li.append(d); return li; };
 const chTable = (head, rows, cls) => { const w = el("div", "chT " + (cls || "")), t = el("table"), h = el("tr"); head.forEach(x => { const c = el("th", "", x); c.scope = "col"; h.append(c); }); const th = el("thead"), tb = el("tbody"); th.append(h); rows.forEach(r => { const tr = el("tr"); r.forEach((c, i) => { const x = el(i ? "td" : "th"); if (i) x.dataset.l = head[i]; else x.scope = "row"; x.append(c); tr.append(x); }); tb.append(tr); }); t.append(th, tb); w.append(t); if (cls) { w.tabIndex = 0; w.setAttribute("role", "region"); w.setAttribute("aria-label", "교단별 결의 표"); } return w; };
 const chGroup = (list, key, make) => { const out = []; [...new Set(list.map(x => x[0]))].forEach(g => { const u = el("ul", "chL"); list.filter(x => x[0] === g).forEach(x => u.append(make(x))); out.push(el("h3", "", g), u); }); return out; };
-const chWho = f => { const li = el("li"), l = el("div", "lvs"); f[1].forEach(r => { const c = /이단 (집단과 다르|옹호)|이단성 없/.test(r) ? "n" : /이단(?!성)/.test(r) ? "i" : /이단성|사이비/.test(r) ? "" : "n"; l.append(el("span", "lv " + c, r)); }); li.append(el("b", "", f[0]), l); return li; };
-const chFull = all => { const G = [["ㄱ", "가"], ["ㄴ부터 ㅁ까지", "나"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ, ㅊ", "자"], ["ㅋ부터 ㅎ까지, 영문", "카"]], at = n => { const c = n.replace(/^『/, ""); if (/^[A-Z]/.test(c)) return 6; let k = 0; G.forEach((g, i) => { if (c.localeCompare(g[1], "ko") >= 0) k = i; }); return k; }, u = el("ul", "chL");
-  G.forEach((g, i) => { const x = all.filter(f => at(f[0]) === i); u.append(chRow(g[0], `${x.length}건`, b => { const o = el("ul", "chW"); x.forEach(f => o.append(chWho(f))); b.append(o); })); });
-  const p = el("p", "fine", "월간 「현대종교」가 모은 교단 결의를 대표자와 단체 이름의 가나다순으로 간추리고, 2026년 총회 결의를 보도에서 더했습니다. 이단부터 주의까지 단계가 섞여 있으니 결의 내용을 함께 보십시오. 같은 결의를 여러 해 되풀이한 것은 줄여 적었으니 정확한 내용은 원문에서 확인하십시오. "); p.append(chLink("", "")); const a = p.lastChild; a.href = "http://www.hdjongkyo.co.kr/m/sub/sub_page07.html"; a.textContent = "현대종교에서 원문 보기"; a.style.color = "inherit"; return [el("h3", "", `교단 결의 전체 목록 (${all.length}건)`), p, u]; };
 const chNote = (t, ...p) => { const b = el("div", "chN"); if (t) b.append(el("h3", "", t)); p.forEach(x => { if (Array.isArray(x)) { const u = el("ul"); x.forEach(i => u.append(el("li", "", i))); b.append(u); } else b.append(el("p", "", x)); }); return b; };
 const chDen = d => chRow(d[1], d[3], b => { b.append(chDl([["흔히 부르는 이름", d[2]], ["어떻게 다른가", d[4], 1], ["교인과 교회", d[6]], ["여성 목사 안수", d[5]], ["널리 알려진 교회", d[7].join(", "), 1]]), chLink(d[8], "공식 홈페이지", "go")); });
 const chCult = c => chRow(c[1], c[4], b => { const l = el("div", "lvs"); c[7].forEach(r => { const x = chLv(r); x.textContent = `${r[0]} ${r[1]} ${x.textContent}`.replace("  ", " "); l.append(x); }); b.append(chDl([["다른 이름", c[2]], ["시작", c[3]], ["특징", c[5], 1], ["이렇게 만납니다", c[6], 1], ["총회 결의", l, 1], ["함께 알아 둘 점", c[8], 1]])); });
 function loadCh() {
   if (chD) return drawCh(); $("chMsg").textContent = "불러오는 중입니다.";
-  chBusy = chBusy || fetch("church.json?v=2").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
+  chBusy = chBusy || fetch("church.json?v=3").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
 }
 function drawCh() {
   if (!chD) return; const q = bare2($("chFind").value.trim()), key = chV + q; if (key === chShown) return; chShown = key; const B = $("chBox"), X = chD;
   document.querySelectorAll("#chTab button").forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.v === chV)); $("chMsg").textContent = "";
   if (q) {
-    const hit = x => bare2(x.flat(3).join(" ")).includes(q), a = X.den.filter(x => hit([x[1], x[2], x[7], x[0]])), c = X.cult.filter(x => hit([x[1], x[2], x[3]])), f = X.full.filter(x => hit([x[0]])), out = [];
+    const hit = x => bare2(x.flat(3).join(" ")).includes(q), a = X.den.filter(x => hit([x[1], x[2], x[7], x[0]])), c = X.cult.filter(x => hit([x[1], x[2], x[3]])), out = [];
     if (a.length) { const u = el("ul", "chL"); a.forEach(x => u.append(chDen(x))); out.push(el("h3", "", "교단"), u); } if (c.length) { const u = el("ul", "chL"); c.forEach(x => u.append(chCult(x))); out.push(el("h3", "", "이단 결의 단체와 주의 단체"), u); }
-    if (f.length) { const u = el("ul", "chW box"); f.forEach(x => u.append(chWho(x))); out.push(el("h3", "", "교단 결의 목록"), u); } B.replaceChildren(...out); $("chMsg").textContent = a.length + c.length + f.length ? `교단 ${a.length}곳, 단체 설명 ${c.length}건, 결의 목록 ${f.length}건을 찾았습니다.` : "이 목록에는 없습니다. 목록에 없다고 해서 이단이라거나 안전하다는 뜻은 아닙니다."; return;
+    B.replaceChildren(...out); $("chMsg").textContent = a.length + c.length ? `교단 ${a.length}곳, 단체 설명 ${c.length}건을 찾았습니다.` : "이 목록에는 없습니다. 목록에 없다고 해서 이단이라거나 안전하다는 뜻은 아닙니다."; return;
   }
   if (chV === "d") {
     const o = el("div", "chO"); X.more.forEach(([n, h]) => o.append(h ? chLink(h, n) : el("span", "", n)));
@@ -3001,7 +3013,7 @@ function drawCh() {
       chNote("성경으로 구별하기", ["예수님이 하나님이시며 사람으로 오셨음을 믿는가 (요한일서 4:1~3)", "사람을 재림주, 보혜사, 하나님으로 높이지 않는가 (마태복음 24:23~26)", "예수님을 믿는 믿음 말고 다른 조건을 구원에 덧붙이지 않는가 (갈라디아서 1:6~9)", "성경 말고 다른 책이나 계시를 더하지 않는가 (요한계시록 22:18~19)", "교회 이름을 숨기거나, 가족과 목회자에게 말하지 말라고 하지 않는가 (고린도후서 4:2)"]),
       el("h3", "", "교단별 결의 한눈에 보기"), el("p", "fine", "표를 옆으로 밀면 더 볼 수 있습니다. 빈칸은 이 자료에서 결의를 확인하지 못했다는 뜻입니다."), chTable(["단체", ...cols, "그 밖"], X.cult.map(c => { const w = el("div"); c[7].filter(r => !cols.includes(r[0])).forEach(r => { w.append(chLv(r), el("small", "", r[0] + " " + r[1])); }); return [c[1], ...cols.map(n => one(c, n)), w]; }), "mx"),
       el("p", "fine", "'이단'은 이단으로 결의한 것, '이단성'은 이단의 요소가 있다고 본 것, '참여 금지'와 '주의'는 그보다 낮은 단계입니다."), ...chGroup(X.cult, 0, chCult),
-      ...chFull(X.full), chNote("도움이 필요하면", "혼자 따지거나 가족을 다그치기보다 다니는 교회의 목회자와 이단 상담 기관에 먼저 상의하십시오. 감금이나 폭행처럼 위험한 일이 있으면 112에 신고하십시오."));
+      chNote("도움이 필요하면", "혼자 따지거나 가족을 다그치기보다 다니는 교회의 목회자와 이단 상담 기관에 먼저 상의하십시오. 감금이나 폭행처럼 위험한 일이 있으면 112에 신고하십시오."));
   }
 }
 document.querySelectorAll("#chTab button").forEach(b => b.onclick = () => { chV = b.dataset.v; $("chFind").value = ""; drawCh(); }); $("chFind").oninput = drawCh;
@@ -3351,7 +3363,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281606"; let verAt = 0;
+const BUILD = "202612281610"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
