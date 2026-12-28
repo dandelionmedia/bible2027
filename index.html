@@ -1396,7 +1396,7 @@ async function connect() {
 }
 /* 함께 읽는 사람들 명단: 회원마다 문서를 따로 읽으면 무료 사용량이 금방 차서, lists/people 문서 하나에 모아 한 번에 읽음.
    원본은 members 이고, 회원은 자기 칸만 고칠 수 있음. 명단 저장이 실패해도 읽기 기록 저장에는 영향이 없음 */
-const CARD = ["name", "title", "plan", "group", "public", "shared", "hidden", "joined", "days", "ch", "last", "log"];
+const CARD = ["name", "title", "plan", "group", "public", "shared", "hidden", "joined", "days", "ch", "last", "log", "goal"];
 const cardOf = m => Object.fromEntries(CARD.filter(k => m[k] !== undefined).map(k => [k, m[k]])), sameCard = (a, b) => !!a && !!b && CARD.every(k => a[k] === b[k]);
 let cardT = 0;
 function putCard() {
@@ -1708,7 +1708,7 @@ async function show(v) {
     const got = await load();
     if (my !== seq) return;
     applyPlan(planOf(v) || "ot", restOf(v)); rec = got; loaded = true; if (view.type === "owner") ownerStat = stat();
-    else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); putCard(); } }
+    else if (view.type === "me" && member.shared) { const t = stat(); if (t.log !== member.log || t.ch !== member.ch || t.days !== member.days || (t.goal && t.goal !== member.goal)) { Object.assign(member, t); fb.f.setDoc(fb.doc("members", me.uid), t, {merge: true}).catch(() => {}); putCard(); } }
     drawAll(); drawDay(); drawPanel(); if (people) drawPeople(); note("");
   } catch (e) {
     if (my === seq) note(e.code === "permission-denied" ? "공개하지 않은 기록입니다." : "기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true);
@@ -2021,17 +2021,18 @@ function weekRow(h) {
   box.setAttribute("aria-label", "최근 7일: " + list.map(d => `${short(d.date)} ${{1: "읽음", 2: "쉬는 날"}[h.log[d.i]] || "안 읽음"}`).join(", "));
   return box;
 }
-const pctOf = p => { const n = Math.max(0, Math.min(total, +p.ch || 0)); return {n, pct: (n / total * 100).toFixed(1)}; };
+/* 나만의 계획은 그 계획의 장 수를 기준으로 셈 */
+const pctOf = p => { const own = String(p.log || "").length === ALL.length && +p.goal > 0, all = own ? Math.min(total, +p.goal) : total, n = Math.max(0, Math.min(all, +p.ch || 0)); return {n, own, all, pct: (Math.floor(n / all * 1000) / 10).toFixed(1)}; };
 const jump = v => { page = ""; show(v); setTab(v.type === "me" || (admin && v.type === "owner") ? "read" : "status"); scrollTo(0, 0); };
 function personRow(p, o) {
-  const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, pct} = pctOf(p);
+  const li = el("li"), box = el("div"), act = el("div", "act"), v = el("button", "", o.on ? "보는 중" : "기록 보기"), h = habit(p), {n, own, all, pct} = pctOf(p);
   box.append(el("b", "", o.name)); o.tags.forEach(t => box.append(el("em", "", t)));
   if (h.full) box.append(el("span", "full", "빠짐없이 읽는 중"));
   if (o.mail) box.append(el("div", "mail", o.mail));
   const w = weekRow(h); if (w) box.append(w);
   const pb = el("div", "pb"), i = el("i"); i.style.width = pct + "%"; pb.append(i); box.append(pb);
   const line = el("div", "fine"); if (h.run) line.append(el("span", "fire", `${h.run}일 연속`), " · ");
-  line.append(`${Math.max(0, +p.days || 0)}일 · ${num(n)}장 · ${pct}%${o.more || ""}`); box.append(line);
+  line.append(`${Math.max(0, +p.days || 0)}일 · ${own ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%${o.more || ""}`); box.append(line);
   v.disabled = !!o.on; v.setAttribute("aria-label", `${o.name} ${v.textContent}`); v.onclick = o.go; act.append(v);
   if (o.extra) act.append(...o.extra); if (o.amen) { const x = amenButton(o.amen, o.name); if (x) act.prepend(x); }
   li.append(box, act); return li;
@@ -2752,7 +2753,7 @@ function drawCatch(missed, ch) {
   const edit = FIREBASE && canEdit() && loaded, c = edit && missed.length > 1 ? catchUp() : null, last = parseRest(rest).pop();
   $("catch").hidden = !c; if (c) $("catchT").textContent = `밀린 말씀이 ${c.late.length}일, ${c.ch}장 있습니다.`;
   $("undoBox").hidden = !edit || !last || Object.keys(rec).some(d => d >= last.date); if (last) $("undoT").textContent = `${short(last.date)}부터 밀린 ${last.set.size}일을 나누었습니다.`;
-  $("certBox").hidden = !edit || ch !== total;
+  $("certBox").hidden = !edit || !allDone();
 }
 async function saveRest(t) {
   const old = rest, b = fb.f.writeBatch(fb.db); applyPlan(plan, t);
@@ -2934,21 +2935,31 @@ function bookDone(ks, fresh) {
     g.fillStyle = "#f3f1ea"; g.font = `400 50px ${SERIF}`; g.fillText(`${n}${unit}을 모두 읽었습니다`, w / 2, 625); g.font = `700 44px ${SERIF}`; g.fillText(`${who} 님`, w / 2, 735); g.fillStyle = "#d8d3c4"; g.font = `400 30px ${SANS}`; g.fillText(`${kdate(date)} · 66권 중 ${full}권 완독`, w / 2, 795); brandLine(g, w, 925, "#e9d3a0", "#d8d3c4", "everydaybible.net");
   }, () => names + who + "을모두읽었습니다완독중", `${who} 님, ${names} ${n}${unit} 완독`);
 }
+/* 성경 전체 또는 나만의 계획을 모두 읽었는지 */
+const allDone = () => books.every(k => k.read === k.n) || (!!cus && goal > 0 && books.reduce((n, k) => n + k.read, 0) === goal);
+/* 증서 제목과 읽은 범위 */
+function certWords() {
+  if (books.every(k => k.read === k.n)) return ["완독 증서", "개역한글 성경 66권 1,189장을"];
+  const set = new Set(books.map((k, b) => b).filter(b => books[b].read)), l = [...set], w = bookWords(set), one = /^([구신]약) 전체$/.exec(w);
+  if (l.some(b => books[b].read !== books[b].n)) return ["완독 증서", `자신이 세운 계획대로 개역한글 성경 ${num(goal)}장을`];
+  if (one) return [`${one[1]} 완독 증서`, `개역한글 ${one[1]}성경 ${l.length}권 ${num(goal)}장을`];
+  return ["완독 증서", `자신이 세운 계획대로 개역한글 ${w} ${num(goal)}${w === "시편" ? "편" : "장"}을`];
+}
 function certificate(sample) {
-  const date = sample ? END : lastRead(() => true), box = el("label", "", "증서에 넣을 이름"), inp = el("input"); inp.maxLength = 20; inp.value = sample ? "홍길동" : mineNow().name; box.append(inp);
-  const body = `위 사람은 2027 매일 성경읽기에 참여하여 개역한글 성경 66권 1,189장을 모두 읽었기에 이 증서를 드립니다.`;
-  let t = 0; const draw = cardDlg(sample ? "완독 증서 미리보기" : "완독 증서", "성경_완독_증서", 1240, 1754, (g, w, h) => {
+  const [title, words] = sample ? ["완독 증서", "개역한글 성경 66권 1,189장을"] : certWords(), date = sample ? END : lastRead(() => true), box = el("label", "", "증서에 넣을 이름"), inp = el("input"); inp.maxLength = 20; inp.value = sample ? "홍길동" : mineNow().name; box.append(inp);
+  const body = `위 사람은 2027 매일 성경읽기에 참여하여 ${words} 모두 읽었기에 이 증서를 드립니다.`;
+  let t = 0; const draw = cardDlg(sample ? "완독 증서 미리보기" : title, "성경_완독_증서", 1240, 1754, (g, w, h) => {
     leather(g, w, h, "#fffdf6", "#f3ecd9", "#a9823c"); g.lineWidth = 10; g.strokeStyle = "#12281f"; g.strokeRect(22, 22, w - 44, h - 44);
     g.strokeStyle = "#a9823c"; g.lineWidth = 6; g.beginPath(); g.moveTo(620, 170); g.lineTo(620, 300); g.moveTo(577, 212); g.lineTo(663, 212); g.stroke();
-    g.textAlign = "center"; g.fillStyle = "#12281f"; g.font = `700 124px ${SERIF}`; g.fillText("완독 증서", w / 2, 500);
+    g.textAlign = "center"; g.fillStyle = "#12281f"; g.font = `700 124px ${SERIF}`; g.fillText(title, w / 2, 500);
     const {z} = fit(g, (inp.value.trim() || " ") + " 님", 900, 120, 84, 40, 1, "700"); g.font = `700 ${z}px ${SERIF}`; g.fillText((inp.value.trim() || " ") + " 님", w / 2, 720); g.fillStyle = "#a9823c"; g.fillRect(320, 762, 600, 2);
     g.fillStyle = "#1d241f"; g.font = `400 50px ${SERIF}`; wrapText(g, body, 880).forEach((x, i) => g.fillText(x, w / 2, 900 + i * 92));
     g.font = `400 42px ${SERIF}`; g.fillText(kdate(date), w / 2, 1370); g.fillStyle = "#12281f"; g.font = `400 52px ${MARC}`; if ("letterSpacing" in g) g.letterSpacing = "7px"; g.fillText("EVERYDAY BIBLE", w / 2, 1500); if ("letterSpacing" in g) g.letterSpacing = "0px"; g.font = `400 36px ${SERIF}`; g.fillText(`운영자 ${owner.name}`, w / 2, 1566);
     if (sample) { g.save(); g.translate(w / 2, h / 2); g.rotate(-.5); g.globalAlpha = .13; g.fillStyle = "#a51d29"; g.font = `700 420px ${SERIF}`; g.fillText("견본", 0, 140); g.restore(); }
-  }, () => body + inp.value + owner.name + "완독증서운영자견본", "성경 66권 완독 증서", box);
+  }, () => body + inp.value + owner.name + title + "운영자견본", title, box);
   inp.oninput = () => { clearTimeout(t); t = setTimeout(draw, 250); };
 }
-function cheer(done) { if (!canEdit() || !FIREBASE) return; if (books.every(k => k.read === k.n)) certificate(); else if (done.length) bookDone(done, true); }
+function cheer(done, was) { if (!canEdit() || !FIREBASE) return; if (!was && allDone()) certificate(); else if (done.length) bookDone(done, true); }
 $("certGo").onclick = () => certificate(); $("certTry").onclick = () => certificate(true);
 $("bookCard").onclick = () => { const k = shownBook(); if (k.read === k.n) bookDone([k]); };
 
@@ -3025,9 +3036,9 @@ function note(t, err) { $("note").hidden = !t; $("note").className = "note" + (e
 $("prev").onclick = () => go(days[byDate[sel].i - 1].date);
 $("next").onclick = () => go(days[byDate[sel].i + 1].date);
 async function submit(r, okText) {
-  const date = sel, was = new Set(books.filter(k => k.read === k.n)); if (!byDate[date].chs.length) return;
+  const date = sel, was = new Set(books.filter(k => k.read === k.n)), end = allDone(); if (!byDate[date].chs.length) return;
   $("save").disabled = $("del").disabled = true; say("저장하는 중입니다.");
-  try { await store(date, r); drawAll(); if (sel === date) { drawDay(); } say(okText); if (r) cheer(books.filter(k => k.read === k.n && !was.has(k))); }
+  try { await store(date, r); drawAll(); if (sel === date) { drawDay(); } say(okText); if (r) cheer(books.filter(k => k.read === k.n && !was.has(k)), end); }
   catch (e) { say(e.message, true); }
   $("save").disabled = $("del").disabled = false;
 }
@@ -3049,6 +3060,8 @@ function loadBook(code) {
 }
 const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", sermon: "sermon", find: "find", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
 function markNav(k) {
+  /* 마이페이지, 내 정보, 관리자 페이지에서는 어떤 메뉴도 고른 것으로 보이지 않게 */
+  if (!k) return document.querySelectorAll("#navS a, #navG button").forEach(x => x.removeAttribute("aria-current"));
   const now = [...document.querySelectorAll("#navS a")].find(a => a.hash === "#" + k); if (!now) return;
   document.querySelectorAll("#navS a").forEach(a => a === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   showGroup(now.parentNode.dataset.g);
@@ -3330,10 +3343,10 @@ const chTable = (head, rows, cls) => { const w = el("div", "chT " + (cls || ""))
 const chGroup = (list, key, make) => { const out = []; [...new Set(list.map(x => x[0]))].forEach(g => { const u = el("ul", "chL"); list.filter(x => x[0] === g).forEach(x => u.append(make(x))); out.push(el("h3", "", g), u); }); return out; };
 const chNote = (t, ...p) => { const b = el("div", "chN"); if (t) b.append(el("h3", "", t)); p.forEach(x => { if (Array.isArray(x)) { const u = el("ul"); x.forEach(i => u.append(el("li", "", i))); b.append(u); } else b.append(el("p", "", x)); }); return b; };
 const chDen = d => chRow(d[1], d[3], b => { b.append(chDl([["흔히 부르는 이름", d[2]], ["어떻게 다른가", d[4], 1], ["교인과 교회", d[6]], ["여성 목사 안수", d[5]], ["널리 알려진 교회", d[7].join(", "), 1]]), chLink(d[8], "공식 홈페이지", "go")); });
-const chCult = c => chRow(c[1], c[4], b => { const l = el("div", "lvs"); c[7].forEach(r => { const x = chLv(r); x.textContent = `${r[0]} ${r[1]} ${x.textContent}`.replace("  ", " "); l.append(x); }); b.append(chDl([["다른 이름", c[2]], ["시작", c[3]], ["특징", c[5], 1], ["이렇게 만납니다", c[6], 1], ["총회 결의", l, 1], ["함께 알아 둘 점", c[8], 1]])); });
+const chCult = c => chRow(c[1], c[4], b => { const l = el("div", "lvs"); c[7].forEach(r => { const x = chLv(r); x.textContent = `${r[0]} ${r[1]} ${x.textContent}`.replace("  ", " "); l.append(x); }); b.append(chDl([["다른 이름", c[2]], ["시작", c[3]], ["특징", c[5], 1], ["이렇게 만납니다", c[6], 1], ["총회 결의", l, 1], ["함께 알아 둘 점", c[8], 1]])); if (c[9] && c[9].length) b.append(chLink(c[9][1].replace("https://", ""), c[9][0], "go")); });
 function loadCh() {
   if (chD) return drawCh(); $("chMsg").textContent = "불러오는 중입니다.";
-  chBusy = chBusy || fetch("church.json?v=3").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 언론 보도와 교단 발표를 함께 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
+  chBusy = chBusy || fetch("church.json?v=4").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; $("chSrc").hidden = false; const s = $("chSrc"); s.append("2026년 12월 28일에 확인한 내용입니다. 자료: "); x.src.forEach((y, i) => { if (i) s.append(", "); const a = el("a", "", y[0]); a.href = y[1]; a.target = "_blank"; a.rel = "noopener"; s.append(a); }); s.append(". 통합 총회의 결의는 총회가 공개한 표로 확인했고, 다른 교단의 결의는 교단 신문과 언론에 실린 목록을 견주어 정리했습니다. 틀린 곳이 있으면 "); const m = el("a", "", "기능 제안"); m.href = "mailto:kyseong3@gmail.com?subject=" + encodeURIComponent("기독교 메뉴 바로잡기"); m.textContent = "메일"; s.append(m, "로 알려 주세요. 확인해서 고치겠습니다."); drawCh(); }).catch(() => { chBusy = null; $("chMsg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."; });
 }
 function drawCh() {
   if (!chD) return; const q = bare2($("chFind").value.trim()), key = chV + q; if (key === chShown) return; chShown = key; const B = $("chBox"), X = chD;
@@ -3712,7 +3725,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281730"; let verAt = 0;
+const BUILD = "202612281745"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
