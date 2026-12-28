@@ -466,6 +466,8 @@ body:not(.reader) #fLine{display:none}
 /* 맨 아래 운영자 정보 */
 .fNote{padding-top:20px;padding-bottom:18px;text-align:center}
 .fDark{background:#12281f;color:#b9c7be;padding:16px 0 18px}[data-theme=dark] .fDark{background:#10130f;color:#adb3a8;border-top:1px solid #d9b87333}
+#dock{--db:0px;position:fixed;right:0;bottom:var(--db);z-index:7;width:min(100%,420px);background:#10130f;color:#f3f1ea;border-top:1px solid #d9b87355;box-shadow:0 -4px 20px #0006}#dock[hidden]{display:none}#dockV{aspect-ratio:16/9;background:#000}#dockV iframe{display:block;width:100%;height:100%;border:0}#dock .dk{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px}#dockT{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#dock .dk div{display:flex;gap:4px;flex:none}#dock button{min-height:40px;padding:0 10px;font-size:14px;background:#232a25;color:#f3f1ea;border:1px solid #ffffff33}#dock.sm{display:flex}#dock.sm[hidden]{display:none}#dock.sm #dockV{width:200px;flex:none;align-self:center}#dock.sm .dk{flex:1;min-width:0;flex-direction:column;align-items:stretch;justify-content:center;padding:4px 6px}#dock.sm #dockT{flex:none;-webkit-line-clamp:1}#dock.sm .dk div{justify-content:space-between}#dock.sm button{padding:0 6px;font-size:13px;flex:1}
+.reader:not(.adm)[data-tab=read] #dock{--db:calc(52px + env(safe-area-inset-bottom))}body.docked{padding-bottom:300px}body.docked.dockSm{padding-bottom:130px}body.docked #goTop{display:none}
 #goTop{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:3px;background:#12281f;color:#fff;border:1px solid #ffffff55;font:700 12px/1 var(--sans);letter-spacing:.04em;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#goTop::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(3px) rotate(45deg)}#goTop.on{opacity:1;visibility:visible}[data-theme=dark] #goTop{background:#d9b873;color:#15170f;border-color:#d9b873}
 .reader:not(.adm)[data-tab=read] #goTop{bottom:calc(64px + env(safe-area-inset-bottom))}.intro #goTop,.adm #goTop{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:800px){#goTop,.intro #goTop,.adm #goTop{right:28px;bottom:28px;width:56px;height:56px;font-size:13px}.reader:not(.adm)[data-tab=read] #goTop{bottom:100px}}@media(min-width:1200px){.reader:not(.adm)[data-tab=read] #goTop{bottom:28px}}#goTop#goTop.end{bottom:12px}@media print{#goTop{display:none}}
@@ -988,6 +990,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   </section>
 </main>
 <button type="button" id="goTop" aria-label="맨 위로 이동">TOP</button>
+<div id="dock" role="region" aria-label="재생 중인 영상" hidden><div id="dockV"></div><div class="dk"><p id="dockT" role="status"></p><div><button type="button" id="dockP">새 창</button><button type="button" id="dockS">작게</button><button type="button" id="dockX">닫기</button></div></div></div>
 <dialog id="joinD" aria-labelledby="joinT">
         <form id="join" class="panel" hidden>
           <div class="dHead"><h3 id="joinT"></h3><button type="button" id="joinC">나중에</button></div>
@@ -1401,7 +1404,27 @@ async function sermNeed(lot) {
   try { const d = await yt("videos", {part: "snippet,status,contentDetails", id: need.map(x => x.id).join(","), fields: "items(id,snippet(title,channelTitle,thumbnails/medium/url,thumbnails/standard/url),status(embeddable,privacyStatus),contentDetails/duration)"}); need.forEach(x => sermInfo[x.id] = null); d.items.forEach(v => sermInfo[v.id] = v); }
   catch { need.forEach(x => { if (!(x.id in sermInfo)) sermInfo[x.id] = undefined; }); }
 }
-const stopVids = () => document.querySelectorAll("#sermL iframe,#tvL iframe,#favL iframe,#hyL iframe,#ccV iframe,#ccPick iframe,#tvNewL iframe,#hyNewL iframe").forEach(f => { if (f.back) f.back(); });
+/* TV, CCM, 찬송 영상: 컴퓨터는 따로 뜨는 창(play.html)이라 홈페이지를 닫아도 이어지고, 휴대폰이나 창이 막힌 때는 화면 아래 재생창(#dock)이라 메뉴를 옮겨도 이어짐 */
+const YTE = "https://www.youtube-nocookie.com", vidCh = "BroadcastChannel" in window ? new BroadcastChannel("eb-video") : null; let dockV = null, dockAt = 0;
+const dockSay = o => { const f = $("dockV").firstChild; if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify(o), YTE); };
+const dockPause = () => dockSay({event: "command", func: "pauseVideo", args: []}), pauseVids = () => { dockPause(); if (vidCh) vidCh.postMessage("pause"); };
+if (vidCh) vidCh.onmessage = dockPause;
+function dockEnd() { dockV = null; $("dockV").replaceChildren(); $("dock").hidden = true; document.body.classList.remove("docked"); }
+function popVid(id, title, at) {
+  const w = Math.min(720, screen.availWidth), h = Math.min(Math.round(w * 9 / 16) + 64, screen.availHeight);
+  let p = null; try { p = open(`play.html?v=${id}&s=${Math.floor(at)}&t=${encodeURIComponent(title.slice(0, 120))}`, "ebVideo", `popup,width=${w},height=${h},left=${Math.max(0, (screen.availLeft || 0) + screen.availWidth - w - 24)},top=${Math.max(0, (screen.availTop || 0) + screen.availHeight - h - 60)}`); } catch {}
+  if (p) p.focus(); return !!p;
+}
+function playOut(url, title) {
+  hush(true); if ($("lead").querySelector("iframe")) drawLead(true); const id = ytId(url);
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && popVid(id, title, 0)) return dockEnd();
+  if (vidCh) vidCh.postMessage("pause"); dockV = {id, title}; dockAt = 0; const f = el("iframe"); f.title = title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.onload = () => dockSay({event: "listening", id: 1}); f.src = `${YTE}/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  $("dockT").textContent = title; $("dockV").replaceChildren(f); $("dock").hidden = false; document.body.classList.add("docked");
+}
+addEventListener("message", e => { const f = $("dockV").firstChild; if (!f || e.origin !== YTE || e.source !== f.contentWindow) return; try { const t = JSON.parse(e.data).info.currentTime; if (t >= 0) dockAt = t; } catch {} });
+$("dockX").onclick = dockEnd; $("dockP").onclick = () => { if (dockV && popVid(dockV.id, dockV.title, dockAt)) dockEnd(); else $("dockT").textContent = "브라우저가 새 창을 막았습니다. 팝업을 허용한 뒤 다시 눌러 주세요."; };
+$("dockS").onclick = () => { const on = $("dock").classList.toggle("sm"); document.body.classList.toggle("dockSm", on); $("dockS").textContent = on ? "크게" : "작게"; };
 /* EVERYDAY BIBLE TV: 성경 책과 장으로 모아 보기 */
 let tvP = "", tvG = "", tvK = null, tvC = "", tvKey = "", tvSeq = 0;
 const tvIn = (x, k) => x.r.find(([a, , b]) => b >= k.at && a < k.at + k.n), tvAt = (x, k) => { const y = tvIn(x, k); return [Math.max(y[0], k.at), y[0] < k.at ? 0 : y[1]]; };
@@ -1453,7 +1476,7 @@ function drawTvDay(pool) {
   const list = inY.filter(x => x.d.slice(2, 4) === tvMn).sort((a, b) => b.d.localeCompare(a.d)); $("tvH").textContent = `20${tvYr}년 ${+tvMn}월에 올라온 설교 ${list.length}편`;
   const key = ["d", tvP, tvYr, tvMn, admin].join() + list.length; if (key === tvKey) return; tvKey = key; const no = ++tvSeq; $("tvL").replaceChildren(); $("tvM").hidden = true; tvMore(list, 0, no, {c: -1});
 }
-document.querySelectorAll("#tvBy button").forEach(b => b.onclick = () => { stopVids(); tvD = b.dataset.b === "d"; tvTm = b.dataset.b === "t"; if (!tvTm && tvKey.startsWith("t,")) tvKey = ""; drawTV(); });
+document.querySelectorAll("#tvBy button").forEach(b => b.onclick = () => { tvD = b.dataset.b === "d"; tvTm = b.dataset.b === "t"; if (!tvTm && tvKey.startsWith("t,")) tvKey = ""; drawTV(); });
 async function tvMore(list, i, no, last) {
   $("tvM").disabled = true; $("tvMsg").textContent = "설교를 불러오는 중입니다.";
   const lot = list.slice(i, i + 12); await sermNeed(lot); if (no !== tvSeq) return; $("tvMsg").textContent = "";
@@ -1480,7 +1503,7 @@ function sermCard(x, v) {
   const can = !v || v.status.embeddable, w = el("div", "video"), b = el(can ? "button" : "a", "play"), th = v && (v.snippet.thumbnails.standard || v.snippet.thumbnails.medium);
   if (th) { const im = el("img"); im.src = th.url; im.alt = ""; im.loading = "lazy"; b.append(im); }
   b.setAttribute("aria-label", title + (can ? " 보기" : " 유튜브에서 보기"));
-  if (can) { b.type = "button"; b.onclick = () => { hush(true); stopVids(); playIn(w, url, title); w.firstChild.back = () => w.replaceChildren(b); }; } else { b.href = url; b.target = "_blank"; b.rel = "noopener"; }
+  if (can) { b.type = "button"; b.onclick = () => playOut(url, title); } else { b.href = url; b.target = "_blank"; b.rel = "noopener"; }
   w.append(b); const row = el("div", "row"), a = el("a", "", "유튜브에서 보기"); a.href = url; a.target = "_blank"; a.rel = "noopener"; row.append(a);
   if (isReader()) { const f = el("button", "fv"); f.type = "button"; f.dataset.fav = x.id; f.onclick = async () => { f.disabled = true; const bad = await saveFav(x, !(favs || {})[x.id]); f.disabled = false; if (bad) alert(bad); }; favFace(f, title); row.prepend(f); }
   if (admin && x.r.length) { const h = el("button", "", "이 설교 빼기"); h.type = "button"; h.onclick = async () => { if (!confirm("이 설교를 모든 날짜에서 뺄까요?")) return; h.disabled = true; try { await saveSerm(x.id, ""); } catch (e) { h.disabled = false; alert(why(e)); } }; row.append(h); }
@@ -1550,7 +1573,7 @@ function drawLead(force) {
   box.replaceChildren(...(list.length ? [el("h3", "", `${owner.name}과 함께 읽기`)] : []), ...list.map(i => {
     const url = ownVid(ALL[i].date), text = range(ownWhere.list[i]), v = el("div", "video"), b = el("button", "play"), card = el("div", "card" + (text.length > 14 ? " long" : ""));
     card.append(el("span", "", "낭독 영상"), el("strong", "", text)); b.append(card); b.type = "button"; b.setAttribute("aria-label", `${owner.name} 낭독 영상, ${text} 보기`);
-    b.onclick = () => { hush(true); playIn(v, url, `${text} 낭독 영상`); }; v.append(b); return v;
+    b.onclick = () => { hush(true); pauseVids(); playIn(v, url, `${text} 낭독 영상`); }; v.append(b); return v;
   }));
 }
 function playIn(v, url, title) {
@@ -1637,7 +1660,7 @@ async function onUser(user) {
   if (me === user && isNew()) openJoin();
 }
 function drawPanel() {
-  drawTop(); if (page) stopVids();
+  drawTop();
   const edit = canEdit(), joining = isNew() && !(member && view.type !== "me");
   $("form").hidden = !edit;
   $("join").hidden = $("joinBar").hidden = !joining; if (!joining && $("joinD").open) $("joinD").close();
@@ -2845,7 +2868,7 @@ function drawVideo(url) {
   $("dLink").href = tall ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id;
   const b = el("button", "play");
   b.append(card); b.setAttribute("aria-label", `${korDate(sel)} ${text} 영상 보기`);
-  b.onclick = () => { hush(true); playIn(v, url, `${short(sel)} 성경읽기 영상`); };
+  b.onclick = () => { hush(true); pauseVids(); playIn(v, url, `${short(sel)} 성경읽기 영상`); };
   v.append(b);
 }
 const label = () => { $("save").textContent = rec[sel] ? "수정 저장" : "읽음 체크"; };
@@ -2901,7 +2924,7 @@ function loadBook(code) {
 }
 const TABS = {read: "read", today: "read", saved: "read", status: "status", daily: "status", missBox: "status", books: "books", cal: "cal", people: "people", tv: "tv", fig: "fig", hymn: "hymn", ccm: "ccm", church: "church", idea: "read"};
 function markNav(k) { document.querySelectorAll("nav a").forEach(a => a.hash === "#" + k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
-function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) stopVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) return; e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); if (was) drawPanel(); } else { figHash(); ccHash(); } });
 /* 성경인물: people.json 을 열 때 한 번만 받음. 한 줄 = [이름, 영어, 여성, 시대, 지파, 다른 이름, 한 줄 소개, 설명, [부모, 형제, 배우자, 자녀], 구절, 지파 이름, 주요] */
@@ -3039,12 +3062,12 @@ async function saveHym(n, on) {
 }
 function hymBox(n) {
   const [t, id] = hyms[n - 1], name = `새찬송가 ${n}장 ${t}`, url = "https://www.youtube.com/watch?v=" + id, box = el("div", "hp"), w = el("div", "video"), row = el("div", "row"), a = el("a", "", "노래로 듣기 (유튜브)");
-  playIn(w, url, name + " 반주"); a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name); a.target = "_blank"; a.rel = "noopener"; w.firstChild.back = () => { hyOpen = 0; drawHym(); };
+  const pb = btnOf("", () => playOut(url, name + " 반주"), "play"), im = el("img"); im.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; im.alt = ""; pb.append(im); pb.setAttribute("aria-label", name + " 반주 듣기"); w.append(pb); a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name); a.target = "_blank"; a.rel = "noopener";
   if (isReader()) { const f = btnOf("", async b => { b.disabled = true; const bad = await saveHym(n, !(myHym || {})[n]); b.disabled = false; if (bad) return alert(bad); face2(); mineB(); }, "fv"), face2 = () => { const on = !!(myHym || {})[n]; f.textContent = on ? "★ 내 찬송에 담김" : "☆ 내 찬송에 담기"; f.setAttribute("aria-pressed", on); }; face2(); row.append(f); }
   const sc = el("a", "", "악보 보기 (네이버)"); sc.href = "https://search.naver.com/search.naver?where=image&query=" + encodeURIComponent(`새찬송가 ${n}장 ${t} 악보`); sc.target = "_blank"; sc.rel = "noopener"; const yv = el("a", "", "반주 영상 유튜브에서 열기"); yv.href = url; yv.target = "_blank"; yv.rel = "noopener"; row.append(sc, a, yv); const sl = sit >= 0 ? hymList() : null, at = sl ? sl.indexOf(n) : -1, pv = sl ? sl[at - 1] : n - 1, nx = sl ? sl[at + 1] : n < 645 && n + 1; if (pv) row.append(btnOf(sl ? "이전 찬송" : "이전 장", () => openHym(pv))); if (nx) row.append(btnOf(sl ? "다음 찬송" : "다음 장", () => openHym(nx))); row.append(btnOf("접기", () => { hyOpen = 0; drawHym(); })); box.append(w, row); return box;
 }
 function openHym(n) {
-  hush(true); stopVids(); hyOpen = n; if (sit >= 0 && !hymList().includes(n)) sit = -1; if (!hymList().slice(0, hyN).includes(n)) { hyOnly = false; $("hyFind").value = ""; const [a, b] = $("hySub").value.split("-").map(Number); if (n < a || n > b) $("hySub").value = "1-645"; hyN = Math.max(hyN, hymList().indexOf(n) + 20); }
+  playOut("https://www.youtube.com/watch?v=" + hyms[n - 1][1], `새찬송가 ${n}장 ${hyms[n - 1][0]} 반주`); hyOpen = n; if (sit >= 0 && !hymList().includes(n)) sit = -1; if (!hymList().slice(0, hyN).includes(n)) { hyOnly = false; $("hyFind").value = ""; const [a, b] = $("hySub").value.split("-").map(Number); if (n < a || n > b) $("hySub").value = "1-645"; hyN = Math.max(hyN, hymList().indexOf(n) + 20); }
   drawHym(); const x = document.querySelector("#hyL .op"); if (x) { x.querySelector(".hb").focus({preventScroll: true}); const y = x.getBoundingClientRect().top; if (y < 130 || y > innerHeight * .5) scrollBy(0, y - 140); }
 }
 function hymList() {
@@ -3061,7 +3084,7 @@ function drawHym() {
   list.slice(0, hyN).forEach(n => { if (keepIt && n === hyOpen) { keepIt.past = true; return; } const li = el("li"), b = btnOf("", () => hyOpen === n ? (hyOpen = 0, drawHym()) : openHym(n), "hb"); li.dataset.n = n; b.append(el("i", "", n), el("b", "", hyms[n - 1][0]), el("span", "", hyTag(n))); b.setAttribute("aria-expanded", n === hyOpen); b.setAttribute("aria-label", `${n}장 ${hyms[n - 1][0]}`); li.append(b); if (n === hyOpen) { li.className = "op"; li.append(hymBox(n)); } if (keepIt && !keepIt.past) keepIt.before(li); else $("hyL").append(li); }); if (keepIt) keepIt.past = false;
   $("hyM").hidden = left < 1; $("hyM").textContent = `찬송 더 보기 (${num(left)}장)`;
 }
-const hyRe = () => { stopVids(); hyN = 40; hyOpen = 0; drawHym(); };
+const hyRe = () => { hyN = 40; hyOpen = 0; drawHym(); };
 $("hyFind").oninput = () => { sit = -1; hyms ? hyRe() : loadHym(); }; $("hySub").onchange = () => { sit = -1; hyRe(); }; $("hyM").onclick = () => { hyN += 80; drawHym(); }; $("hyMine").onclick = () => { sit = -1; hyOnly = !hyOnly; hyRe(); };
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); loadHym(); drawHyNew(); } }, {rootMargin: "600px"}); io.observe($("hymn")); } else loadHym();
 /* CCM: 한 줄 = [이름, 팀 g 또는 가수 s, 유튜브 채널 또는 영상 목록, 채널 주소, 소개]. 채널은 인기 영상(UULP)과 최신 영상(UULF) 목록을 그때그때 받음 */
@@ -3077,10 +3100,10 @@ function drawCc() {
 /* 외국 맨 위에 보여 줄 영상: 줄의 여섯째 칸 */
 let ccPk = "";
 async function ccPick() {
-  const on = ccK === "w" && !$("ccFind").value.trim(), ids = CCM.filter(c => c[5]).map(c => c[5]); if (!on) { stopVids(); $("ccPick").hidden = true; return; } $("ccPick").hidden = !ccPk; if (ccPk) return;
+  const on = ccK === "w" && !$("ccFind").value.trim(), ids = CCM.filter(c => c[5]).map(c => c[5]); if (!on) { $("ccPick").hidden = true; return; } $("ccPick").hidden = !ccPk; if (ccPk) return;
   await sermNeed(ids.map(id => ({id}))); const ok = ids.filter(x => sermInfo[x]); ids.forEach(x => { if (sermInfo[x] === undefined) delete sermInfo[x]; }); if (!ok.length || ccPk) return; ccPk = ids.join(); $("ccPick").replaceChildren(el("h3", "", "추천 영상"), ...ok.map(id => ccCard(id, "", sermInfo[id]))); $("ccPick").hidden = ccK !== "w";
 }
-function ccBack() { stopVids(); ccSeq++; ccNow = null; $("ccOne").hidden = true; $("ccOne").replaceChildren(); $("ccList").hidden = false; }
+function ccBack() { ccSeq++; ccNow = null; $("ccOne").hidden = true; $("ccOne").replaceChildren(); $("ccList").hidden = false; }
 function ccHash() {
   const m = /^#ccm(?:-(.+))?$/.exec(location.hash); if (!m) { if (ccNow) ccBack(); return; } let c = null; try { c = m[1] && CCM.find(x => x[0] === decodeURIComponent(m[1])); } catch {}
   if (c) { if (ccNow !== c) ccOpen(c); $("ccm").scrollIntoView(); } else { const was = ccNow; ccBack(); drawCc(); if (was) scrollTo(0, ccY); }
@@ -3098,16 +3121,16 @@ async function ccPage(c, page) {
 function ccCard(id, d, v) {
   const box = el("article"), url = "https://www.youtube.com/watch?v=" + id, title = v.snippet.title, can = v.status.embeddable, w = el("div", "video"), b = el(can ? "button" : "a", "play"), th = v.snippet.thumbnails.standard || v.snippet.thumbnails.medium;
   if (th) { const im = el("img"); im.src = th.url; im.alt = ""; im.loading = "lazy"; b.append(im); } b.setAttribute("aria-label", title + (can ? " 보기" : " 유튜브에서 보기"));
-  if (can) { b.type = "button"; b.onclick = () => { hush(true); stopVids(); playIn(w, url, title); w.firstChild.back = () => w.replaceChildren(b); }; } else { b.href = url; b.target = "_blank"; b.rel = "noopener"; }
+  if (can) { b.type = "button"; b.onclick = () => playOut(url, title); } else { b.href = url; b.target = "_blank"; b.rel = "noopener"; }
   w.append(b); const row = el("div", "row"), a = el("a", "", "유튜브에서 보기"); a.href = url; a.target = "_blank"; a.rel = "noopener"; row.append(a);
   box.append(w, el("p", "st", title), el("p", "sm", [v.snippet.channelTitle, lenOf(v.contentDetails.duration), d && `${dayText(d)} 올림`].filter(Boolean).join(" · ")), row); return box;
 }
 function ccOpen(c) {
-  stopVids(); ccNow = c; ccNew = false; $("ccList").hidden = true; const chan = c[2].startsWith("UC") && c[2].length === 24, p = el("p", "sub", c[4] + " "), a = el("a", "", chan ? "유튜브 채널 열기" : "유튜브에서 더 찾기");
+  ccNow = c; ccNew = false; $("ccList").hidden = true; const chan = c[2].startsWith("UC") && c[2].length === 24, p = el("p", "sub", c[4] + " "), a = el("a", "", chan ? "유튜브 채널 열기" : "유튜브에서 더 찾기");
   a.href = chan ? "https://www.youtube.com/channel/" + c[2] : "https://www.youtube.com/results?search_query=" + encodeURIComponent(c[0] + " 찬양"); a.target = "_blank"; a.rel = "noopener"; p.append(a);
   const by = el("div"), v = el("div"), msg = el("p", "fine"), more = btnOf("", null, "more"); by.id = "ccBy"; v.id = "ccV"; msg.setAttribute("role", "status"); more.hidden = true;
   const run = async (page, first) => {
-    const no = first ? ++ccSeq : ccSeq; if (first) { stopVids(); v.replaceChildren(); more.hidden = true; [...by.children].forEach((b, i) => b.setAttribute("aria-pressed", !!i === ccNew)); } more.disabled = true; msg.textContent = "영상을 불러오는 중입니다.";
+    const no = first ? ++ccSeq : ccSeq; if (first) { v.replaceChildren(); more.hidden = true; [...by.children].forEach((b, i) => b.setAttribute("aria-pressed", !!i === ccNew)); } more.disabled = true; msg.textContent = "영상을 불러오는 중입니다.";
     try {
       const d = await ccPage(c, page); await sermNeed(d.l.map(([id]) => ({id}))); if (no !== ccSeq) return;
       if (d.l.length && d.l.every(([id]) => sermInfo[id] === undefined)) { d.l.forEach(([id]) => delete sermInfo[id]); throw 0; }
@@ -3224,7 +3247,7 @@ async function stayAwake() { try { const w = await navigator.wakeLock.request("s
 /* 숫자를 한자어로: 1장 → 일장, 17장 → 십칠장, 119편 → 백십구편, 요한1서 → 요한일서 */
 const sino = t => t.replace(/\d+/g, m => { const D = "영일이삼사오육칠팔구", U = ["", "십", "백", "천"]; if (m.length > 4) return m; if (+m === 0) return "영"; return [...String(+m)].map((c, i, a) => { const u = U[a.length - 1 - i]; return c === "0" ? "" : (c === "1" && u ? "" : D[c]) + u; }).join(""); });
 function talk(from) {
-  if ($("lead").querySelector("iframe")) drawLead(true); stopVids();
+  if ($("lead").querySelector("iframe")) drawLead(true); pauseVids();
   hush(true); const no = turnNo, chs = chapsOf(byDate[sel]); talking = true; at = from; tmsg(""); keys(); stayAwake();
   const pick = chosen();
   const say1 = (list, then) => {
@@ -3363,7 +3386,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281610"; let verAt = 0;
+const BUILD = "202612281620"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
