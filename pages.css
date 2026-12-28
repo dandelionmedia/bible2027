@@ -1,6 +1,6 @@
 /* 찬송가, 성경인물 개별 페이지(tools/build-pages.mjs)의 모양. 색은 index.html과 같음 */
-:root{color-scheme:light;--bg:#edf2ef;--card:#fff;--ink:#142b25;--soft:#4b615a;--line:#c9d6d0;--gt:#1c5b49;--gold:#d9a521;--hl:#f6ecd0;--num:#8a6a2c;--serif:"Gowun Batang","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
-[data-theme=dark]{color-scheme:dark;--bg:#10130f;--card:#1b211d;--ink:#eef2ee;--soft:#b3c0b8;--line:#37453d;--gt:#d9b873;--gold:#d9b873;--hl:#4a3f22;--num:#d9b873}
+:root{color-scheme:light;--bg:#f3f3ec;--card:#fffffc;--ink:#17231d;--soft:#515c54;--line:#dcddcf;--gt:#1a5341;--gold:#d9a521;--hl:#f6ecd0;--num:#8a6a2c;--serif:"Gowun Batang","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
+[data-theme=dark]{color-scheme:dark;--bg:#0e1310;--card:#19201c;--ink:#eef2ee;--soft:#b3c0b8;--line:#37453d;--gt:#d9b873;--gold:#d9b873;--hl:#4a3f22;--num:#d9b873}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
@@ -62,3 +62,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:15px;color
 footer a{display:inline-block;margin-right:18px;padding:9px 0}
 footer p{margin:6px 0 0}
 @media(max-width:480px){h1{font-size:28px}dl{grid-template-columns:1fr;gap:0}dd+dt{margin-top:10px}.logo{font-size:18px}nav a{padding:0 9px}}
+/* 전체 분위기는 index.html과 같음: 종이 바탕, 짙은 녹색 가죽, 금박 선 */
+header,aside{background:radial-gradient(120% 170% at 50% 0,#1f4636,#12281f 70%)}
+header{border-bottom:1px solid #b8924a}.logo{color:#e9d3a0;letter-spacing:.08em}
+aside{border-radius:5px;padding:34px 32px;box-shadow:inset 0 0 0 7px #12281f,inset 0 0 0 8px #d9b87366}aside h2{color:#e9d3a0;font-weight:400}
+h1,h2{font-weight:400}h1{font-size:clamp(30px,6vw,40px);letter-spacing:-.01em}h2{font-size:24px}
+dl,.list,.vs li,.video{border-radius:5px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px #2a2f1f66}
+.btn{background:linear-gradient(#1f604c,#154435)}.btn:hover{background:#1f604c}
+[data-theme=dark] .btn,aside .btn,aside .btn:hover{background:linear-gradient(#e6cb8f,#cfab61)}
