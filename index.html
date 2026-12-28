@@ -1945,7 +1945,7 @@ function drawPeople() {
   if (page === "adm") drawAdmin();
 }
 /* Firebase 에 로그인한 적이 있는 사람 전체: 운영자에게만 답하는 Apps Script 에서 받음. 주소가 비어 있으면 쓰지 않음 */
-const USERS_URL = "";
+const USERS_URL = "https://script.google.com/macros/s/AKfycbyzTYBpwuXNe4WWyGm2MjolUtzNVlVfiVsFejihUVO1Swkjoj2Gg_L4_6erLgZESDW0/exec";
 async function loadUsers() {
   if (!USERS_URL) return;
   const my = me; let x = {};
@@ -3052,7 +3052,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281330"; let verAt = 0;
+const BUILD = "202612281342"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
