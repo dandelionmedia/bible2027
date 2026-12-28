@@ -4676,7 +4676,7 @@ function chFoot(id, first, src) { // 화면 맨 아래 확인 날짜, 참고 자
 }
 function loadCh() {
   if (chD) { drawCh(); drawHr(); return; } chSay("불러오는 중입니다.");
-  chBusy = chBusy || fetch("church.json?v=6").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; const k = y => /kult-archive/.test(y[1]); chFoot("chSrc", "자료 확인: 2026년 12월 28일. 문장 뒤의 번호를 누르면 출처가 열립니다.", x.src.filter(y => !k(y))); chFoot("hrSrc", "자료 확인: 2026년 12월 28일. 문장 뒤의 번호를 누르면 출처가 열립니다.", x.src.filter(k)); drawCh(); drawHr(); }).catch(() => { chBusy = null; chSay("불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."); });
+  chBusy = chBusy || fetch("church.json?v=7").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { chD = x; const k = y => /kult-archive/.test(y[1]); chFoot("chSrc", "자료 확인: 2026년 12월 28일. 문장 뒤의 번호를 누르면 출처가 열립니다.", x.src.filter(y => !k(y))); chFoot("hrSrc", "자료 확인: 2026년 12월 28일. 문장 뒤의 번호를 누르면 출처가 열립니다.", x.src.filter(k)); drawCh(); drawHr(); }).catch(() => { chBusy = null; chSay("불러오지 못했습니다. 인터넷 연결을 확인하고 메뉴를 다시 눌러 주세요."); });
 }
 function drawCh() {
   if (!chD) return; const q = bare2($("chFind").value.trim()), key = chV + q; if (key === chShown) return; chShown = key; const B = $("chBox"), X = chD;
@@ -5186,7 +5186,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291990"; let verAt = 0;
+const BUILD = "202612292000"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
