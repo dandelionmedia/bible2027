@@ -4340,7 +4340,7 @@ let figMore = null; const loadMore = () => figMore ? Promise.resolve() : fetch("
 const figPara = t => { const l = t.split(/(?<=[다까요오]\.) /), o = []; for (let i = 0; i < l.length; i += 3) o.push(l.slice(i, i + 3)); if (o.length > 1 && o[o.length - 1].length < 2) o[o.length - 2].push(...o.pop()); return o.map(x => x.join(" ")); };
 function moreBox(d, names) {
   const out = el("div", "apo1"), ol = el("ol"); d.e.forEach(([k, c, v, w, t]) => { const li = el("li"), r = `${books[k].name} ${c}:${v}${w > v ? "~" + w : ""}`, b = btnOf(r, () => chapDlg(k, c, v, names, w)); b.setAttribute("aria-label", `${t}, ${r} 본문 보기`); li.append(el("span", "", t), b); ol.append(li); });
-  out.append(el("h4", "", "성경에 나오는 중요한 장면"), el("p", "fine", "성경 구절을 누르면 본문이 열립니다."), ol, ...(d.l ? [el("h4", "", "전승과 해석"), el("p", "fine", "성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다."), el("p", "bio", d.l)] : []), el("h4", "", "우리에게 주는 가르침"), el("p", "bio", d.g)); return out;
+  out.append(el("h4", "", "성경에 나오는 중요한 장면"), el("p", "fine", "성경 구절을 누르면 본문이 열립니다."), ol, ...(d.l ? [el("h4", "", "전승과 해석"), el("p", "fine", "성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다."), el("p", "bio", d.l)] : []), ...(d.g ? [el("h4", "", "우리에게 주는 가르침"), el("p", "bio", d.g)] : [])); return out;
 }
 function drawOne(i) {
   const p = figs[i], one = el("div", "one"), h = el("h3", "", figName(i)), names = [p[0], ...p[5]], dl = el("dl"), refs = p.r, line = (t, l) => { if (!l.length) return; const d = el("dd"); d.append(...l); dl.append(el("dt", "", t), d); };
@@ -4859,7 +4859,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291850"; let verAt = 0;
+const BUILD = "202612291860"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];

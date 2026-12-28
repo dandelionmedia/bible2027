@@ -135,7 +135,7 @@ ${a.s.map(([t, x]) => `<h2>${esc(t)}</h2><p>${esc(x)}</p>`).join("\n")}
 <h2>마지막과 교회 전승</h2><p>${esc(a.l)}</p><h2>우리에게 주는 가르침</h2><p>${esc(a.g)}</p>` : "";
   const d = more[i], ref = e => `<a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a>`;
   const tale = d ? `<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${d.e.map(e => `<li>${esc(e[4])} <cite>${ref(e)}</cite></li>`).join("")}</ol>
-${d.l ? `<h2>전승과 해석</h2><p>${esc(d.l)}</p><p class="fine">성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다.</p>` : ""}<h2>우리에게 주는 가르침</h2><p>${esc(d.g)}</p>` : "";
+${d.l ? `<h2>전승과 해석</h2><p>${esc(d.l)}</p><p class="fine">성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다.</p>` : ""}${d.g ? `<h2>우리에게 주는 가르침</h2><p>${esc(d.g)}</p>` : ""}` : "";
   page({
     url: `/person/${i}/`, title: `${title} - EVERYDAY BIBLE`,
     desc: `성경인물 ${name}${en ? `(${en})` : ""}. ${bio} 가족과 시대, 성경에 나오는 ${num(r.length)}구절을 찾아볼 수 있습니다.`,
