@@ -1,5 +1,5 @@
 /* 찬송가(/hymn/장/)와 성경인물(/person/번호/) 개별 주소, 그리고 sitemap.xml을 만드는 도구.
-   hymn.json, people.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
+   hymn.json, people.json, roles.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
    만들어지는 hymn/, person/ 폴더는 직접 고치지 말 것(다시 만들면 지워짐). 모양은 pages.css */
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +15,7 @@ const ERA = grab(/^const ERA = (\[[^\]]*\])/m, "ERA"), CODES = grab(/^const CODE
 const BOOKS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS").flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
 if (BOOKS.length !== 66 || CODES.length !== 66) throw new Error("성경 66권 목록이 맞지 않습니다.");
 
-const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json");
+const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json"), roles = json("roles.json");
 const krv = CODES.map(c => json(`krv/${c}.json`));
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -121,15 +121,16 @@ ids.forEach(i => {
   const p = people[i], [name, en, , era, tribe, alias, label, bio, fam] = p, r = refs[i], names = [name, ...alias], cnt = new Map(); r.forEach(x => cnt.set(x[0], (cnt.get(x[0]) || 0) + 1));
   let title = `성경인물 ${name}${label ? `, ${label}` : ""}`; if (titles[title]) title += ` (${BOOKS[r[0][0]]} ${r[0][1]}${unit(r[0][0])})`; if (titles[title]) title += ` ${en} ${i}`; titles[title] = 1;
   const all = r.length <= 12, seen = new Set(), show = all ? r : r.filter(x => !seen.has(x[0]) && seen.add(x[0])).slice(0, 12);
-  const verses = show.map(([k, c, v, al]) => { const y = (krv[k][c - 1] || []).find(([n]) => inVerse(n, v)); if (!y) { missing.push(`${name} ${BOOKS[k]} ${c}:${v}`); return ""; } return `<li><p>${mark(y[1], names)}</p><cite>${BOOKS[k]} ${c}${unit(k)} ${v}절${al ? " (이 번역에는 다른 표기나 다른 말로 나옵니다)" : ""}</cite></li>`; }).join("");
+  const verses = show.map(([k, c, v, al]) => { const y = (krv[k][c - 1] || []).find(([n]) => inVerse(n, v)); if (!y) { missing.push(`${name} ${BOOKS[k]} ${c}:${v}`); return ""; } return `<li><p>${mark(y[1], names)}</p><cite><a href="/#bible-${CODES[k]}-${c}-${v}">${BOOKS[k]} ${c}${unit(k)} ${v}절</a>${al ? " (이 번역에는 다른 표기나 다른 말로 나옵니다)" : ""}</cite></li>`; }).join("");
   const who = l => l.filter(n => people[n]).map(n => `<a href="${pHref(n)}">${esc(people[n][0])}</a>`).join(", "), rows = [];
   if (en) rows.push(["영어 이름", esc(en)]); if (alias.length && !apos.some(x => x.id === i)) rows.push(["다른 이름", esc(alias.join(", "))]); if (era >= 0) rows.push(["시대", ERA[era]]); if (tribe) rows.push(["지파, 민족", esc(tribe)]);
+  const rs = roles.filter(x => x.g.some(g => g[1].includes(i))); if (rs.length) rows.push(["역할", rs.map(x => `<a href="/#fig-${x.k}">${esc(x.t)}</a>`).join(", ")]);
   ["부모", "형제자매", "배우자", "자녀"].forEach((t, n) => { const w = who(fam[n]); if (w) rows.push([t, w]); });
   const a = apos.find(x => x.id === i), same = byName[name].filter(n => n !== i);
   const rg = ([k, c, v, w]) => `${BOOKS[k]} ${c}:${v}${w > v ? "~" + w : ""}`;
   const apo = a ? `<h2>${esc(a.t)}</h2>\n<dl>${a.i.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>
 ${a.s.map(([t, x]) => `<h2>${esc(t)}</h2><p>${esc(x)}</p>`).join("\n")}
-<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${a.e.map(e => `<li>${esc(e[4])} <cite>${rg(e)}</cite></li>`).join("")}</ol>
+<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${a.e.map(e => `<li>${esc(e[4])} <cite><a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a></cite></li>`).join("")}</ol>
 <h2>마지막과 교회 전승</h2><p>${esc(a.l)}</p><h2>우리에게 주는 가르침</h2><p>${esc(a.g)}</p>` : "";
   page({
     url: `/person/${i}/`, title: `${title} - EVERYDAY BIBLE`,
@@ -158,6 +159,7 @@ page({
   main: `<h1>성경인물 사전</h1>
 <p>주요 인물과 성경에 세 구절 이상 나오는 인물 ${num(ids.length)}명을 가나다순으로 모았습니다. 이름이 나오는 ${num(people.length)}명 전체는 <a href="/#fig">성경인물 찾기</a>에 있습니다.</p>
 <h2>예수님의 열두 제자</h2><ul class="list">${apos.map(a => `<li><a href="${pHref(a.id)}">${esc(a.n)} <span>${esc(a.t)}</span></a></li>`).join("")}</ul>
+<h2>역할로 찾기</h2><p class="jump">${roles.map(r => `<a href="/#fig-${r.k}">${esc(r.t)}</a>`).join("")}</p>
 <h2>첫소리로 찾기</h2><p class="jump">${keys.map((k, n) => `<a href="#k${n}">${k}</a>`).join("")}</p>
 ${keys.map((k, n) => `<h2 id="k${n}">${k}</h2>\n<ul class="list">${groups[k].map(i => `<li><a href="/person/${i}/">${esc(people[i][0])}${people[i][6] ? ` <span>${esc(people[i][6])}</span>` : ""}</a></li>`).join("")}</ul>`).join("\n")}
 ${PSRC}`
