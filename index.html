@@ -1290,7 +1290,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
       <article><div><h4>성경인물</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="fig">성경인물 열기</button></div><div><p>성경에 이름이 나오는 2,990명을 찾아봅니다.</p><ul><li>이름, 초성, 역할, 시대, 성경 책으로 찾습니다.</li><li>주요 인물 570명은 이야기와 중요한 장면을 자세히 읽을 수 있습니다.</li><li>가족의 이름을 누르면 그 사람으로 이어집니다.</li></ul></div></article>
       <article><div><h4>성경 검색</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="find" data-lock="1">성경 검색 열기</button></div><div><p>기억나는 단어로 성경 구절을 찾는 곳입니다.</p><ul><li>단어를 적으면 그 말이 나오는 구절이 모두 나옵니다.</li><li>'조건 정해서 찾기'로 구약이나 신약 같은 범위를 정할 수 있습니다.</li><li>찾은 구절은 마음에 담거나 설교노트에 바로 넣습니다.</li></ul></div></article>
       <article><div><h4>교단과 이단</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="church">교단과 이단 열기</button></div><div><p>교단마다 무엇이 다른지, 이단으로 결의된 단체는 어디인지 살펴봅니다.</p><ul><li>'한눈에 비교'에서 교단의 차이를 표로 봅니다.</li><li>교단이나 단체 이름을 적어 찾을 수도 있습니다.</li></ul></div></article>
-      <article><div><h4>AI시대 신앙생활</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="column">AI시대 신앙생활 열기</button></div><div><p>AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 읽습니다.</p><ul><li>카테고리를 고르거나 낱말로 찾아 관심 있는 글부터 읽을 수 있습니다.</li><li>글마다 성경 말씀과 '오늘 해 볼 일'이 하나씩 있습니다.</li><li>AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다.</li></ul></div></article>
+      <article><div><h4>AI시대 신앙생활</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="column">AI시대 신앙생활 열기</button></div><div><p>AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 읽습니다.</p><ul><li>카테고리를 고르거나 낱말로 찾아 관심 있는 글부터 읽을 수 있습니다.</li><li>글마다 성경 말씀과 '오늘 해 볼 일'이 하나씩 있고, 글자 크기는 가−, 가+로 바꿉니다.</li><li>AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다.</li></ul></div></article>
     </div>
     <div class="gdG" id="gd-mine">
       <h3 class="gdH">내 메뉴</h3><p class="sub">로그인하면 화면 맨 위에 나오는 단추와, 화면 맨 아래에 있는 메뉴입니다.</p>
@@ -5009,7 +5009,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291910"; let verAt = 0;
+const BUILD = "202612291920"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
