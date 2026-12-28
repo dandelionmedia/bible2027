@@ -444,7 +444,20 @@ body:not(.reader) #fLine{display:none}
 .va{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px;font:500 16px/1.5 var(--sans)}.va button{flex:1 1 auto}.va p{flex-basis:100%;font-size:15px;color:var(--red)}.va p:empty{display:none}
 #savedL li{grid-template-columns:1fr}#savedL .q{font:400 18px/1.8 var(--serif)}#savedL .ref{font-size:15px;font-weight:700;color:var(--gt)}#savedL .act{margin-top:8px;display:flex;gap:8px}
 #bookCard{margin-top:10px;font-weight:700}
-#dlg,#joinD{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop,#joinD::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}.ways3{display:grid;gap:10px;margin:6px 0 16px}.ways3 button{min-height:52px;width:100%;font-weight:700;border-radius:6px;border:1px solid #747775;background:#fff;color:#1f1f1f}.ways3 .kakao{background:#fee500;border-color:#fee500;color:#191919}.ways3 .naver{background:#03a94d;border-color:#03a94d;color:#fff}.ways3 .mail{background:var(--card);color:var(--ink);border-color:var(--edge)}.mailF{display:grid;gap:12px;margin-top:6px}.mailF .main{min-height:52px}.mailF .msg{margin:0}.mailMore{display:flex;flex-wrap:wrap;gap:0 18px}#dlg .asis,#joinD .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
+#dlg,#joinD{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop,#joinD::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}/* 회원가입 및 로그인 창 */
+#dlg.auth{width:min(94vw,430px);padding:0;border:1px solid #d9b87366;border-radius:16px;box-shadow:0 30px 80px #0009}
+#dlg.auth .dHead{display:block;position:relative;padding:32px 24px 24px;text-align:center;background:radial-gradient(130% 150% at 50% 0,#1f4a3b,#12281f 62%,#0d1d16);border-bottom:1px solid #d9b873}
+#dlg.auth .dHead h3{font-size:25px;color:#f6f1e3;outline:0}#dlg.auth .dHead h3::before{content:"EVERYDAY BIBLE";display:block;margin-bottom:10px;font:400 13px/1 "Marcellus",var(--serif);letter-spacing:.24em;text-indent:.24em;color:#e0c384}
+#dlg.auth #dlgX{position:absolute;top:10px;right:10px;width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:none;color:#e9d3a0;font-size:0}#dlg.auth #dlgX::before{content:"";display:block;width:16px;height:16px;margin:auto;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transform:rotate(45deg)}#dlg.auth #dlgX:hover{background:#ffffff1a}
+#dlg.auth #dlgB{padding:22px 24px 26px}#dlg.auth .lede{text-wrap:balance;margin:0 0 18px;text-align:center;line-height:1.65;color:var(--soft)}#dlg.auth .fine{font-size:14px;line-height:1.65}#dlg.auth .fine a{color:inherit}
+.ways3{display:grid;gap:10px}.ways3 button{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;padding:0 52px;font-size:16.5px;font-weight:700;border-radius:10px;border:1px solid #d5d8d4;background:#fff;color:#1f1f1f;transition:transform .15s,box-shadow .15s}.ways3 button:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0002}.ways3 svg{position:absolute;left:18px;top:50%;width:22px;height:22px;margin-top:-11px}
+.ways3 .kakao{background:#fee500;border-color:#fee500;color:#191919}.ways3 .naver{background:#03c75a;border-color:#03c75a;color:#fff}.ways3 .mail{background:#12281f;border-color:#12281f;color:#f3e3bd}[data-theme=dark] .ways3 .mail{border-color:#d9b87399}
+.orL{display:flex;align-items:center;gap:14px;margin:6px 0;font-size:14px;color:var(--soft)}.orL::before,.orL::after{content:"";flex:1;height:1px;background:var(--line)}.authN{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.mTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:20px;border:1px solid var(--line);border-radius:12px}.mTabs button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:700}.mTabs [aria-pressed=true]{background:#12281f;color:#f3e3bd}
+.mailF{display:grid;gap:14px}.mailF input:not([type=checkbox]){min-height:52px;border-radius:10px}.mailF .main,#dlg.auth .row button{min-height:52px;border-radius:10px}.mailF .msg{margin:0}.mailF .msg:empty{display:none}.mailMore{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:6px 0 4px}#dlg.auth .asis{padding-left:2px;padding-right:2px}
+@media(prefers-reduced-motion:reduce){.ways3 button{transition:none}.ways3 button:hover{transform:none}}
+@media(max-width:559px){#top #tIn{padding:4px 12px;font-size:13.5px;line-height:1.35}#tIn span{display:block}}
+#dlg .asis,#joinD .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
 .dHead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dHead h3{font:400 22px/1.4 var(--serif)}
 #dlgB{display:grid;gap:14px;margin-top:14px}#dlgB img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}#dlgB .row>button{flex:1}#dlgB .big{font:400 21px/1.6 var(--serif)}
 /* 맨 아래 운영자 정보 */
@@ -527,7 +540,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <button id="tMy" hidden>마이페이지</button>
   <button id="toAdmin" hidden><span class="lg">관리자 페이지</span><span class="sm">관리자</span></button>
   <button id="signout" hidden>로그아웃</button>
-  <button class="startB" id="tIn" disabled>로그인</button>
+  <button class="startB" id="tIn" disabled>회원가입 <span>및 로그인</span></button>
 </div><p class="startM" role="status"></p></div>
 
 <div id="inapp" class="tip" hidden><div class="wrap"><p id="inappT"></p><button type="button" id="inappGo"></button></div></div>
@@ -537,8 +550,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <div class="wrap copy">
       <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
       <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
-      <div class="go"><button class="gold startB" disabled>로그인하고 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
-      <p class="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+      <div class="go"><button class="gold startB" disabled>회원가입 및 로그인</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">가입하거나 로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
   <div class="plan"><div class="wrap">
@@ -609,8 +622,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <div class="wrap">
       <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
       <p>시편 119편 105절</p>
-      <div class="go"><button class="gold startB" disabled>로그인하고 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
-      <p class="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+      <div class="go"><button class="gold startB" disabled>회원가입 및 로그인</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">가입하거나 로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
 </div>
@@ -656,8 +669,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
         <div id="login" hidden>
           <h3>함께 읽기</h3>
           <p class="sub" id="loginText"></p>
-          <button id="signin" class="g" disabled>로그인하기</button>
-          <p class="inNote" id="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+          <button id="signin" class="g" disabled>회원가입 및 로그인</button>
+          <p class="inNote" id="inNote">가입하거나 로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
           <p class="msg" id="loginMsg" role="status"></p>
         </div>
         <div id="joinBar" class="panel" hidden>
@@ -846,7 +859,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <section id="idea" hidden>
     <div class="ptop"><h2>기능 제안</h2><button type="button" id="idBack">기록으로 돌아가기</button></div>
     <p class="sub">이런 기능이 있으면 좋겠다는 생각이나 불편한 점을 적어 주세요. 운영자가 직접 읽습니다.</p>
-    <div class="pbox panel" id="idIn" hidden><p>로그인하고 참여하면 제안을 보낼 수 있습니다.</p><div class="row"><button type="button" class="main" id="idLogin">로그인하기</button></div></div>
+    <div class="pbox panel" id="idIn" hidden><p>로그인하고 참여하면 제안을 보낼 수 있습니다.</p><div class="row"><button type="button" class="main" id="idLogin">회원가입 및 로그인</button></div></div>
     <form class="pbox panel" id="idForm" hidden>
       <label>제목<input id="idT" maxlength="60" autocomplete="off" placeholder="예: 읽을 시간을 알려 주는 기능"></label>
       <label>내용<textarea id="idX" rows="6" maxlength="1500" placeholder="어떤 점이 불편했고, 어떻게 바뀌면 좋을지 적어 주세요."></textarea></label>
@@ -1539,7 +1552,7 @@ function drawPanel() {
   $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; $("my").hidden = page !== "my"; drawIdea(); $("tMe").classList.toggle("on", page === "me"); $("tMy").classList.toggle("on", page === "my"); drawMy(); document.body.classList.toggle("adm", !!page); document.body.classList.toggle("pg", page === "my" || page === "me" || page === "idea"); markNav(page ? "" : document.body.dataset.tab || "");
   $("login").hidden = edit || joining;
   $("signin").hidden = $("inNote").hidden = !!me;
-  $("loginText").textContent = !me ? "로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
+  $("loginText").textContent = !me ? "회원가입하고 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
     : !ready ? "로그인 정보를 확인하는 중입니다." : `지금 보는 기록: ${titleOf()}${view.brief ? " (묵상은 본인만 볼 수 있습니다)" : ""}`;
   $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !edit;
   $("whoText").textContent = admin ? `${me.email} (운영자)` : member ? `${member.name}님` : "";
@@ -2098,20 +2111,29 @@ function openOut() {
 }
 $("inappT").textContent = `${APP} 안에서 열려 있습니다. ${WAYS.length > 1 ? "구글 로그인은 " : ""}${IOS ? "사파리" : "크롬"}에서 열어야 ${WAYS.length > 1 ? "" : "로그인이 "}잘 됩니다.`; $("inappGo").textContent = "여는 방법"; $("inappGo").onclick = openOut;
 document.querySelectorAll(".ways").forEach(x => x.textContent = WAYS.join(", ") + (WAYS.length > 1 ? " 중 한" : ""));
+/* 회원가입 및 로그인 창: 같은 #dlg 를 쓰되 머리 부분을 브랜드 색으로 꾸밈 */
+function authDlg(title, ...nodes) { openDlg(title, ...nodes); $("dlg").classList.add("auth"); $("dlgH").tabIndex = -1; $("dlgH").focus(); }
+const LOGO = {
+  kakao: '<path fill="#191919" d="M12 3C6.500 3 2 6.500 2 10.800c0 2.800 1.900 5.200 4.700 6.600l-1 3.600c-.1.400.300.700.600.500l4.300-2.800c.500 0 .900.100 1.400.100 5.500 0 10-3.500 10-7.900S17.500 3 12 3z"/>',
+  naver: '<path fill="#fff" d="M15.300 12.700 8.500 3H3v18h5.700v-9.700L15.500 21H21V3h-5.700z"/>',
+  goog: '<path fill="#4285F4" d="M22.560 12.250c0-.78-.07-1.530-.2-2.250H12v4.260h5.920a5.060 5.060 0 0 1-2.200 3.320v2.770h3.570c2.080-1.920 3.270-4.740 3.270-8.100z"/><path fill="#34A853" d="M12 23c2.970 0 5.460-.98 7.280-2.660l-3.570-2.770c-.98.66-2.230 1.060-3.710 1.060-2.860 0-5.290-1.930-6.160-4.530H2.180v2.840A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.840 14.090a6.600 6.600 0 0 1 0-4.180V7.070H2.180a11 11 0 0 0 0 9.860z"/><path fill="#EA4335" d="M12 5.380c1.620 0 3.060.56 4.210 1.640l3.150-3.150A11 11 0 0 0 2.180 7.070l3.660 2.840C6.710 7.310 9.140 5.380 12 5.380z"/>',
+  mail: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/></g>'
+};
 function signIn() {
   tell(""); if (mailU) return mailWait();
-  const box = el("div", "ways3"), add = (c, t, f) => { const b = el("button", c, t); b.type = "button"; b.onclick = f; box.append(b); };
-  Object.entries(APPS).forEach(([p, a]) => a.id && add(p, `${a.name}로 로그인`, () => goApp(p)));
-  add("goog", "Google로 로그인", () => { if (!APP) $("dlg").close(); google(); });
-  add("mail", "이메일로 로그인 · 가입", () => mailForm());
-  openDlg("로그인 방법 고르기", box, el("p", "fine", "이미 참여하고 있다면 처음 가입한 방법으로 로그인해 주세요. 다른 방법으로 로그인하면 새 회원이 되어 전에 읽은 기록이 보이지 않습니다."));
+  const box = el("div", "ways3"), add = (c, t, f) => { const b = el("button", c); b.type = "button"; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${LOGO[c]}</svg>`; b.append(el("span", "", t)); b.onclick = f; box.append(b); };
+  Object.entries(APPS).forEach(([p, a]) => a.id && add(p, `${a.name}로 시작하기`, () => goApp(p)));
+  add("goog", "Google로 시작하기", () => { if (!APP) $("dlg").close(); google(); });
+  box.append(el("div", "orL", "또는")); add("mail", "이메일로 시작하기", () => mailForm(get("eb-mail") !== "1"));
+  const note = el("p", "fine authN", "이미 회원이라면 처음 가입한 방법을 골라 주세요. 다른 방법을 고르면 새 회원이 되어 전에 읽은 기록이 보이지 않습니다."), law = el("p", "fine", "이름(별명)과 이메일은 운영자의 회원 목록에 저장되며, 만 14세 이상만 이용할 수 있습니다. "), a = el("a", "", "개인정보처리방침"); a.href = "privacy.html"; a.target = "_blank"; law.append(a);
+  authDlg("회원가입 및 로그인", el("p", "lede", "처음이면 회원가입이, 이미 회원이면 로그인이 됩니다."), box, note, law);
 }
 /* 이메일과 비밀번호로 가입·로그인 (비밀번호는 Firebase 가 암호화해 보관). 메일로 보낸 확인 링크를 눌러야 로그인이 끝남 */
 let mailU = null; /* 가입했지만 아직 메일 확인 전인 계정 */
 const unproved = u => !!u && !u.emailVerified && u.providerData.some(x => x.providerId === "password");
 const MAIL_ERR = {
-  "auth/email-already-in-use": "이미 가입된 이메일입니다. 아래 '이미 가입했어요'를 눌러 로그인해 주세요. 구글로 가입하셨다면 Google로 로그인해 주세요.",
-  "auth/invalid-credential": "이메일이나 비밀번호가 맞지 않습니다. 처음이라면 아래 '처음이에요'를 눌러 가입해 주세요.",
+  "auth/email-already-in-use": "이미 가입된 이메일입니다. 위의 '로그인'을 눌러 로그인해 주세요. 구글로 가입하셨다면 Google로 로그인해 주세요.",
+  "auth/invalid-credential": "이메일이나 비밀번호가 맞지 않습니다. 처음이라면 위의 '회원가입'을 눌러 가입해 주세요.",
   "auth/invalid-email": "이메일 주소를 다시 확인해 주세요.",
   "auth/weak-password": "비밀번호가 너무 쉽습니다. 8자 이상으로 다시 정해 주세요.",
   "auth/too-many-requests": "여러 번 시도해 잠시 막혔습니다. 몇 분 뒤에 다시 해 주세요.",
@@ -2123,10 +2145,11 @@ const sendProof = u => fb.u.sendEmailVerification(u, {url: LINK});
 function mailForm(join, was = "") {
   const f = el("form", "mailF"), field = (t, type, ac) => { const l = el("label", "", t), i = el("input"); i.type = type; i.autocomplete = ac; i.required = true; l.append(i); return [l, i]; };
   const [ml, mail] = field("이메일 주소", "email", "username"), [pl, pw] = field(join ? "비밀번호 (8자 이상)" : "비밀번호", "password", join ? "new-password" : "current-password");
-  const see = el("label", "check"), box = el("input"), msg = el("p", "msg"), go = el("button", "main", join ? "가입하고 확인 메일 받기" : "로그인"), other = el("button", "asis", join ? "이미 가입했어요. 로그인하기" : "처음이에요. 이메일로 가입하기"), lost = el("button", "asis", "비밀번호를 잊었어요");
+  const see = el("label", "check"), box = el("input"), msg = el("p", "msg"), go = el("button", "main", join ? "회원가입하고 확인 메일 받기" : "로그인"), back = el("button", "asis", "다른 방법 고르기"), tabs = el("div", "mTabs"), lost = el("button", "asis", "비밀번호를 잊었어요");
   mail.value = was; mail.inputMode = "email"; if (join) pw.minLength = 8; box.type = "checkbox"; box.onchange = () => { pw.type = box.checked ? "text" : "password"; }; see.append(box, el("span", "", "비밀번호 보기"));
-  msg.setAttribute("role", "status"); other.type = lost.type = "button"; const say = (t, bad) => { msg.textContent = t; msg.className = "msg" + (bad ? " bad" : ""); };
-  other.onclick = () => mailForm(!join, mail.value.trim());
+  msg.setAttribute("role", "status"); back.type = lost.type = "button"; const say = (t, bad) => { msg.textContent = t; msg.className = "msg" + (bad ? " bad" : ""); };
+  [["회원가입", true], ["로그인", false]].forEach(([t, v]) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", v === join); b.onclick = () => { if (v !== join) mailForm(v, mail.value.trim()); }; tabs.append(b); });
+  back.onclick = () => signIn();
   lost.onclick = async () => {
     if (!mail.value.trim() || !mail.checkValidity()) { say("위에 가입한 이메일 주소를 먼저 적어 주세요.", true); return mail.focus(); }
     lost.disabled = true; say("메일을 보내는 중입니다.");
@@ -2137,14 +2160,14 @@ function mailForm(join, was = "") {
     e.preventDefault(); if (go.disabled) return; go.disabled = true; say("확인하는 중입니다.");
     try {
       const u = (await fb.u[join ? "createUserWithEmailAndPassword" : "signInWithEmailAndPassword"](fb.auth, mail.value.trim(), pw.value)).user;
-      if (!unproved(u)) return $("dlg").close();
+      set("eb-mail", "1"); if (!unproved(u)) return $("dlg").close();
       mailU = u; let bad = ""; if (join) try { await sendProof(u); } catch (x) { bad = mailErr(x); }
       mailWait(bad);
     } catch (x) { say(mailErr(x), true); go.disabled = false; }
   };
   f.append(ml, pl, see, go, msg);
-  const more = el("div", "mailMore"); more.append(other); if (!join) more.append(lost);
-  openDlg(join ? "이메일로 가입하기" : "이메일로 로그인", f, more, el("p", "fine", join ? "네이버, 다음, 회사 메일 등 메일을 받을 수 있는 주소면 됩니다. 그 메일의 비밀번호가 아니라, 이 홈페이지에서 쓸 비밀번호를 새로 정해 주세요. 이메일 주소는 운영자의 회원 목록에 저장됩니다." : "이 홈페이지에 가입할 때 정한 비밀번호를 적어 주세요."));
+  const more = el("div", "mailMore"); more.append(back); if (!join) more.append(lost);
+  authDlg(join ? "이메일로 회원가입" : "이메일로 로그인", tabs, f, more, el("p", "fine", join ? "네이버, 다음, 회사 메일 등 메일을 받을 수 있는 주소면 됩니다. 그 메일의 비밀번호가 아니라, 이 홈페이지에서 쓸 비밀번호를 새로 정해 주세요. 이메일 주소는 운영자의 회원 목록에 저장됩니다." : "이 홈페이지에 가입할 때 정한 비밀번호를 적어 주세요."));
   (was ? pw : mail).focus();
 }
 function mailWait(bad) {
@@ -2153,7 +2176,7 @@ function mailWait(bad) {
   ok.onclick = async () => { ok.disabled = true; say("확인하는 중입니다."); try { if (!await proved()) say("아직 확인되지 않았습니다. 메일에 있는 링크를 누른 뒤 다시 눌러 주세요.", true); } catch (e) { say(mailErr(e), true); } ok.disabled = false; };
   re.onclick = async () => { re.disabled = true; try { await sendProof(mailU); say("다시 보냈습니다. 가장 나중에 온 메일의 링크를 눌러 주세요."); } catch (e) { say(mailErr(e), true); } setTimeout(() => { re.disabled = false; }, 3e4); };
   other.onclick = async () => { mailU = null; await fb.u.signOut(fb.auth); signIn(); };
-  row.append(ok, re); openDlg("메일함을 확인해 주세요", el("p", "big", `${mailU.email} 주소로 확인 메일을 보냈습니다. 메일에 있는 링크를 누르면 가입이 끝납니다.`), el("p", "", "몇 분 안에 안 보이면 스팸함도 확인해 주세요. 주소를 잘못 적었다면 아래 '다른 방법으로 로그인하기'를 눌러 다시 가입해 주세요."), row, msg, other);
+  row.append(ok, re); authDlg("메일함을 확인해 주세요", el("p", "big", `${mailU.email} 주소로 확인 메일을 보냈습니다. 메일에 있는 링크를 누르면 가입이 끝납니다.`), el("p", "", "몇 분 안에 안 보이면 스팸함도 확인해 주세요. 주소를 잘못 적었다면 아래 '다른 방법으로 로그인하기'를 눌러 다시 가입해 주세요."), row, msg, other);
 }
 /* 메일의 링크를 눌렀는지 확인하고, 눌렀으면 로그인을 마침 */
 async function proved() {
@@ -2174,7 +2197,7 @@ async function backFromApp() {
   const [s, at] = (get("eb-oauth") || "").split("|"), p = s.split(".")[0], a = APPS[p]; set("eb-oauth", "");
   if (BACK.error) return tell(BACK.error === "access_denied" ? "로그인을 취소했습니다. 다시 하려면 로그인 버튼을 눌러 주세요." : "로그인하지 못했습니다. 잠시 후 다시 눌러 주세요.", true);
   if (!a || s !== BACK.state || !(Date.now() - at < 9e5)) return tell("로그인을 시작한 화면과 달라 확인하지 못했습니다. 이 화면에서 로그인 버튼을 다시 눌러 주세요.", true);
-  openDlg(`${a.name} 계정을 확인하는 중입니다`, el("p", "", "몇 초 걸릴 수 있습니다. 이 화면을 그대로 두세요."));
+  authDlg(`${a.name} 계정을 확인하는 중입니다`, el("p", "", "몇 초 걸릴 수 있습니다. 이 화면을 그대로 두세요."));
   try {
     const x = await (await fetch(USERS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({login: p, code: BACK.code, state: s}), signal: AbortSignal.timeout(4e4)})).json();
     if (!x.token) throw 0;
@@ -2499,7 +2522,7 @@ $("undoGo").onclick = async () => {
 };
 /* 그림 카드 */
 let dlgUrl = "", dlgNo = 0;
-function openDlg(title, ...nodes) { dlgNo++; $("dlgH").textContent = title; $("dlgB").replaceChildren(...nodes); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; }
+function openDlg(title, ...nodes) { dlgNo++; $("dlg").classList.remove("auth"); $("dlgH").textContent = title; $("dlgB").replaceChildren(...nodes); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; }
 $("dlgX").onclick = () => $("dlg").close();
 $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("dlg").onclose = () => { dlgNo++; $("dlgB").replaceChildren(); if (dlgUrl) URL.revokeObjectURL(dlgUrl); dlgUrl = ""; };
@@ -3153,7 +3176,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281445"; let verAt = 0;
+const BUILD = "202612281500"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
