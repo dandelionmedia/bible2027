@@ -121,28 +121,46 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
 .miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .miss button{border-color:var(--late)}
 
-.shelf{margin-top:18px}
-.shelf h3{font:700 16px/1.4 var(--sans);margin:18px 0 6px;color:var(--soft)}
-.books{--row:222px;display:flex;flex-wrap:wrap;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 6px #3a2416,inset 0 10px 24px #0009;
- background:repeating-linear-gradient(to bottom,#1d120b 0,#2a1a10 208px,#8a5a34 208px,#6b4224 213px,#3a2416 222px)}
-.slot{height:var(--row);padding:0 1px 14px;display:flex;align-items:flex-end}
-.book{position:relative;min-height:0;padding:0;border:0;border-radius:4px 4px 1px 1px;overflow:hidden;color:#f0cf7a;
- background:linear-gradient(90deg,#0009 0,#0003 14%,#fff3 34%,#fff1 48%,#0003 78%,#000a 100%),var(--c);box-shadow:0 0 0 1px #0006,2px 0 5px #0007;transition:transform .15s}
-.book::before{content:"";position:absolute;inset:0;pointer-events:none;
+/* 책장: wood.webp = 호두나무 결, leather.webp = 가죽 결. --s 책 두께, --c 가죽 색, --l 제목 라벨 색, --p 읽은 비율 */
+.shelf{--gilt:linear-gradient(90deg,#8d6627,#f7e2a6 36%,#d2a550 62%,#7d5820);position:relative;margin:26px 0 14px;padding:0 10px 12px;display:flex;flex-wrap:wrap;gap:0 12px;border-radius:3px;
+ background:linear-gradient(90deg,#0008,#0000 14px calc(100% - 14px),#0008),url(wood.webp) #4a2b18;box-shadow:0 22px 40px -18px #1a0e06b3,0 3px 8px #0004}
+.shelf::before,.shelf::after{content:"";flex:0 0 calc(100% + 32px);margin:0 -16px;border-radius:3px;
+ background:linear-gradient(#fff5 0 1px,#fff2 1px,#0000 30%,#0006 58%,#ffffff1f 62%,#0000 76%,#000b),url(wood.webp) 0 60px #5a361f;box-shadow:0 5px 9px -2px #000a}
+.shelf::before{height:24px}
+.shelf::after{height:20px;margin-top:12px;margin-bottom:-12px;box-shadow:0 -3px 6px -2px #0009}
+.shelf>div{flex:1 1 auto;max-width:100%}
+.shelf h3{position:relative;width:fit-content;margin:13px auto 11px;padding:5px 28px;border-radius:3px;font:700 15px/1.4 var(--serif);letter-spacing:.04em;color:#2b1a06;text-shadow:0 1px 0 #fff6;
+ background:radial-gradient(circle at 12px 50%,#5b3f12 0 1.6px,#fff3b8 2px 2.6px,#0000 3px),radial-gradient(circle at calc(100% - 12px) 50%,#5b3f12 0 1.6px,#fff3b8 2px 2.6px,#0000 3px),linear-gradient(100deg,#b98d3f,#f3dc9c 32%,#d3a853 58%,#ecd08a 80%,#b0823a);box-shadow:inset 0 0 0 1px #7d5820,inset 0 1px 1px 1px #fff7,0 2px 5px #000a}
+.books{--row:258px;--gilt:linear-gradient(90deg,#8d6627,#f7e2a6 36%,#d2a550 62%,#7d5820);display:flex;flex-wrap:wrap;padding:0 9px;border-radius:2px;overflow:hidden;
  background:
-  linear-gradient(#d9ae4e,#d9ae4e) 0 9px/100% 1px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 12px/100% 2px no-repeat,
-  linear-gradient(#0008,#fff3 40%,#0009) 0 32px/100% 5px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 39px/100% 1px no-repeat,
-  linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 31px)/100% 1px no-repeat,linear-gradient(#0008,#fff3 40%,#0009) 0 calc(100% - 24px)/100% 5px no-repeat,
-  linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 9px)/100% 2px no-repeat,linear-gradient(#d9ae4e,#d9ae4e) 0 calc(100% - 6px)/100% 1px no-repeat}
-.book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#120c08a6;pointer-events:none}
-.book.done::after{display:none}
-.book .cr{position:absolute;left:0;right:0;top:15px;z-index:1;height:14px;background:linear-gradient(#f0cf7a,#f0cf7a) 50% 0/2px 13px no-repeat,linear-gradient(#f0cf7a,#f0cf7a) 50% 4px/8px 2px no-repeat}
-.book .nm{position:absolute;inset:42px 0 34px;z-index:1;display:grid;place-items:center;writing-mode:vertical-rl;font:700 14px/1 var(--serif);letter-spacing:.06em;text-shadow:0 1px 1px #000c;white-space:nowrap}
-.book:not(.done):not(.ing) .nm,.book:not(.done):not(.ing) .cr{opacity:.78}
-.book.done{box-shadow:0 0 0 1px #d9ae4e,2px 0 6px #0008}
-.book[aria-pressed=true]{transform:translateY(-7px);box-shadow:0 0 0 2px #ffe08a,0 8px 14px #000a}
+  linear-gradient(#0000 calc(100% - 14px),#f0c58c88 calc(100% - 14px) calc(100% - 13px),#ffffff14 calc(100% - 13px),#0007) 0 0/100% var(--row),
+  linear-gradient(#000c,#0000 46px calc(100% - 44px),#0009 calc(100% - 14px),#0000 calc(100% - 14px)) 0 0/100% var(--row),
+  radial-gradient(75% 62% at 50% 34%,#ffc98038,#0000) 0 0/100% var(--row),
+  linear-gradient(#180d06b8 calc(100% - 14px),#0000 calc(100% - 14px)) 0 0/100% var(--row),url(wood.webp) #4a2b18;
+ box-shadow:0 0 0 1px #1a0d05,0 0 0 2px #c08a5033}
+.books::after{content:none}
+.slot{--w:calc(33px + var(--s)*1.6px);flex:1 1 auto;width:var(--w);max-width:calc(var(--w)*1.36);height:var(--row);padding:0 1px 13px;display:flex;align-items:flex-end}
+.book{position:relative;width:100%;height:calc(200px + var(--s)*2.7px);min-height:0;padding:0;border:0;border-radius:46% 46% 2px 2px/6px 6px 2px 2px;overflow:hidden;color:#f6e0a8;
+ background:linear-gradient(90deg,#000b 0,#0005 12%,#ffffff2e 33%,#ffffff12 48%,#0003 72%,#000b 100%),url(leather.webp),var(--c);box-shadow:0 0 0 1px #0007,2px 1px 6px #0009;transition:transform .2s,box-shadow .2s}
+.book::before{content:"";position:absolute;inset:0;pointer-events:none;--b:linear-gradient(#ffffff59,#ffffff1f 35%,#0006 75%,#0009);
+ background:var(--gilt) 0 7px/100% 1px,var(--gilt) 0 10px/100% 2px,
+  var(--gilt) 0 36px/100% 1px,var(--b) 0 38px/100% 6px,var(--gilt) 0 45px/100% 1px,
+  var(--gilt) 0 calc(100% - 37px)/100% 1px,var(--b) 0 calc(100% - 30px)/100% 6px,var(--gilt) 0 calc(100% - 28px)/100% 1px,
+  var(--gilt) 0 calc(100% - 8px)/100% 2px,var(--gilt) 0 calc(100% - 5px)/100% 1px;background-repeat:no-repeat}
+.book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#140c0780;pointer-events:none}
+.book .cr{position:absolute;inset:0;z-index:1;pointer-events:none;filter:drop-shadow(0 1px 0 #0009);
+ background:linear-gradient(#f8e4ac,#d2a550) 50% 16px/2px 16px,linear-gradient(#f0d592,#f0d592) 50% 21px/9px 2px,radial-gradient(circle,#f3dc9c 1.5px,#0000 2px) 50% calc(100% - 16px)/21px 5px;background-repeat:no-repeat}
+.book .nm{position:absolute;inset:49px 3px 41px;z-index:1;height:fit-content;min-height:72px;margin:auto 0;padding:6px 0;display:grid;place-items:center;writing-mode:vertical-rl;border-radius:1px;font:700 14.5px/1 var(--serif);letter-spacing:.01em;text-shadow:0 1px 1px #000d;white-space:nowrap;
+ background:linear-gradient(90deg,#0009,#ffffff1c 36%,#0000 60%,#0008),var(--l);box-shadow:inset 0 0 0 1px #d2a550b3,inset 0 0 0 2px #0006,inset 0 0 0 3px #d2a55066}
+.book:not(.done):not(.ing) .nm{color:#e6cd93}.book:not(.done):not(.ing) .cr{opacity:.8}
+.book.done{box-shadow:0 0 0 1.5px #f0cf7a,0 0 12px #ffcf7066,2px 1px 6px #0009}
+.book.done::after{inset:0;background:linear-gradient(90deg,#0000 16%,#fff3c829 34%,#0000 54%);box-shadow:inset 0 0 0 1px #f0cf7a99;border-radius:inherit}
+.book[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 0 0 2px #ffe08a,0 10px 16px #000c}
 .book:focus-visible{outline-offset:-3px}
-@media(min-width:800px){.shelf{display:flex;flex-wrap:wrap;gap:0 20px}.shelf>div{max-width:100%}.books{padding:0 14px}}
+@media(min-width:800px){.shelf .books{justify-content:center}}
+@media(hover:hover){button.book:not([aria-pressed=true]):hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.book{transition:none}}
+@media(max-width:799px){.shelf{padding:0 7px 12px}.shelf::before,.shelf::after{flex-basis:calc(100% + 24px);margin-left:-12px;margin-right:-12px}.shelf>div{flex-basis:100%}.books{padding:0 6px}}
 .bookinfo{background:var(--card);border-radius:10px;padding:14px 16px;margin-top:16px}
 
 .months{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
@@ -1104,7 +1122,7 @@ const GROUPS = [
  ["신약 · 바울서신","로마서 롬 16,고린도전서 고전 16,고린도후서 고후 13,갈라디아서 갈 6,에베소서 엡 6,빌립보서 빌 4,골로새서 골 4,데살로니가전서 살전 5,데살로니가후서 살후 3,디모데전서 딤전 6,디모데후서 딤후 4,디도서 딛 3,빌레몬서 몬 1"],
  ["신약 · 일반서신과 예언서","히브리서 히 13,야고보서 약 5,베드로전서 벧전 5,베드로후서 벧후 3,요한1서 요일 5,요한2서 요이 1,요한3서 요삼 1,유다서 유 1,요한계시록 계 22"]
 ];
-const LEATHER = ["#6a1f24", "#1f4a38", "#23386b", "#5a3519", "#7a1a2c", "#1b4a5c", "#3a3340"];
+const LEATHER = ["#82232b", "#1f5a42", "#27427f", "#74441f", "#8c1f35", "#1d586e", "#4d3f5c"], LABEL = ["#1f2a22", "#3d1416", "#3a1218", "#17251f", "#1b2338", "#3a1a14", "#1d2a26"];
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const num = n => n.toLocaleString("ko-KR");
@@ -2427,7 +2445,7 @@ function drawIntro() {
   $("iCard").append(el("span", "", `2027년 ${korDate(sel)}`), el("strong", "", text)); if (text.length > 14) $("iCard").classList.add("long");
   $("iShelf").append(...books.slice(0, 7).map((k, i) => {
     const b = el("div", "book" + (i < 3 ? " done" : i === 3 ? " ing" : "")), slot = el("div", "slot");
-    b.style.height = 158 + Math.sqrt(k.n) * 3 + "px"; b.style.width = 31 + Math.sqrt(k.n) * 1.5 + "px";
+    slot.style.setProperty("--s", Math.sqrt(k.n)); b.style.setProperty("--l", LABEL[i < 5 ? 0 : 1]);
     b.style.setProperty("--c", LEATHER[i < 5 ? 0 : 1]); b.style.setProperty("--p", i === 3 ? "40%" : "0%");
     b.append(el("span", "cr"), el("span", "nm", k.name)); slot.append(b); return slot;
   }));
@@ -2473,11 +2491,11 @@ function drawAll() {
   if (!partSet) part = bookOf[next ?? 0].g.slice(0, 2);
   document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === part));
   $("shelf").replaceChildren(...GROUPS.filter(([g]) => g.startsWith(part)).map(([g]) => {
-    const box = el("div"), row = el("div", "books");
+    const box = el("div"), row = el("div", "books"); box.style.flexGrow = books.filter(k => k.g === g).length;
     books.filter(k => k.g === g).forEach(k => {
       const b = el("button", "book" + (k.read === k.n ? " done" : k.read ? " ing" : "")), slot = el("div", "slot");
-      b.style.height = 158 + Math.sqrt(k.n) * 3 + "px"; b.style.width = 31 + Math.sqrt(k.n) * 1.5 + "px";
-      b.style.setProperty("--c", LEATHER[GROUPS.findIndex(x => x[0] === k.g)]);
+      const gi = GROUPS.findIndex(x => x[0] === k.g);
+      slot.style.setProperty("--s", Math.sqrt(k.n)); b.style.setProperty("--c", LEATHER[gi]); b.style.setProperty("--l", LABEL[gi]);
       b.style.setProperty("--p", k.read / k.n * 100 + "%");
       b.append(el("span", "cr"), el("span", "nm", k.name));
       b.setAttribute("aria-label", `${k.name} ${k.n}장 중 ${k.read}장 읽음`);
