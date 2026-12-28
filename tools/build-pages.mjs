@@ -165,7 +165,7 @@ ${keys.map((k, n) => `<h2 id="k${n}">${k}</h2>\n<ul class="list">${groups[k].map
 ${PSRC}`
 });
 
-/* ---------- AI시대신앙생활 칼럼 ----------
+/* ---------- AI시대 신앙생활 칼럼 ----------
    columns.json 가운데 여는 날(d)이 된 것만 만듦. 번호는 순서이고 홈페이지의 #column-번호와 같음 */
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), kDay = d => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
 const cols = json("columns.json").map((x, i) => ({...x, n: i + 1})).filter(x => x.d <= today), last = cols[cols.length - 1];
@@ -175,8 +175,8 @@ cols.forEach((x, i) => {
   const [b, c, v, w = v] = x.v.split(" "), k = CODES.indexOf(b), verse = krv[k][c - 1].filter(([n]) => parseInt(n) >= +v && parseInt(n) <= +w).map(y => y[1]).join(" "), name = `${BOOKS[k]} ${c}:${v}${w !== v ? "~" + w : ""}`;
   if (!verse) missing.push(`칼럼 ${x.n} ${name}`);
   page({
-    url: `/column/${x.n}/`, title: `${x.t} | AI시대신앙생활 - EVERYDAY BIBLE`, desc: `${x.s} ${name} 말씀과 함께 읽는 AI시대신앙생활 칼럼입니다.`,
-    trail: [["처음", "/"], ["AI시대신앙생활", "/column/"], [x.t, `/column/${x.n}/`]],
+    url: `/column/${x.n}/`, title: `${x.t} | AI시대 신앙생활 - EVERYDAY BIBLE`, desc: `${x.s} ${name} 말씀과 함께 읽는 AI시대 신앙생활 칼럼입니다.`,
+    trail: [["처음", "/"], ["AI시대 신앙생활", "/column/"], [x.t, `/column/${x.n}/`]],
     data: [{"@type": "Article", headline: x.t, description: x.s, datePublished: x.d, inLanguage: "ko", articleSection: x.k, image: `${SITE}/og.jpg`, url: `${SITE}/column/${x.n}/`, author: {"@type": "Organization", name: "EVERYDAY BIBLE", url: SITE}}],
     main: `<h1><small>${kDay(x.d)} · ${esc(x.k)}</small>${esc(x.t)}</h1>
 <p class="lead">${esc(x.s)}</p>
@@ -189,10 +189,10 @@ ${CSRC}`
   });
 });
 if (last) page({
-  url: "/column/", title: "AI시대신앙생활 | AI 시대를 사는 그리스도인을 위한 칼럼 - EVERYDAY BIBLE",
+  url: "/column/", title: "AI시대 신앙생활 | AI 시대를 사는 그리스도인을 위한 칼럼 - EVERYDAY BIBLE",
   desc: "딥페이크와 가짜뉴스 분별, AI와 기도, 설교, 자녀 교육, 일터까지 AI 시대를 사는 기독교인이 알아야 할 이야기를 성경 말씀과 함께 짧은 칼럼으로 전합니다.",
-  trail: [["처음", "/"], ["AI시대신앙생활", "/column/"]],
-  main: `<h1>AI시대신앙생활</h1>
+  trail: [["처음", "/"], ["AI시대 신앙생활", "/column/"]],
+  main: `<h1>AI시대 신앙생활</h1>
 <p>AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p>
 ${[...new Set(cols.map(x => x.k))].map(k => `<h2>${esc(k)}</h2>\n<ul class="list">${cols.filter(x => x.k === k).reverse().map(x => `<li>${cLink(x)}</li>`).join("")}</ul>`).join("\n")}
 ${CSRC}`

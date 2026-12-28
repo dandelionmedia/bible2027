@@ -586,12 +586,12 @@ body{overflow-x:clip}
 .pl,.band,.bibTop,.tvh{--side:calc(50vw - 50%);margin-inline:calc(var(--side)*-1);padding:52px max(18px,var(--side)) 50px;border-radius:0;background:linear-gradient(#17392dbf,#12281fb8),url(leather.webp) 0 0/88px,var(--plate);color:#f6f3ea;text-align:center;border-bottom:3px solid #b8924a;box-shadow:none}
 [data-theme=dark] :is(.pl,.band,.bibTop,.tvh){background:linear-gradient(#17392dbf,#12281fb8),url(leather.webp) 0 0/88px,var(--plate);box-shadow:none;border-bottom-color:#8d6f38}
 main>section:has(>.pl,>div>.pl,>.band:not(:empty)),#bible,#tv,#column{padding-top:0!important}body:not(.reader) main>section:has(>.pl){margin-top:64px}.vb[data-v=bible]:not(.adm) main>section:not(#bible),.vb[data-v=tv]:not(.adm) main>section:not(#tv),.vb[data-v=column]:not(.adm) main>section:not(#column){display:none}
-/* AI시대신앙생활 칼럼 */
+/* AI시대 신앙생활 칼럼 */
 #coOne{max-width:42em;margin:0 auto}#coOne .coD{margin:0;font-size:16px;font-weight:700;color:var(--soft)}#coOne h3{margin:8px 0 0;font:600 clamp(28px,4.4vw,40px)/1.4 var(--serif);letter-spacing:-.02em;text-wrap:balance}#coOne .coS{margin:12px 0 0;font:500 20px/1.65 var(--serif);color:var(--soft)}
 #coOne blockquote{margin:28px 0;padding:22px 24px;background:var(--card);border-left:3px solid #b8924a;border-radius:4px}#coOne blockquote p{margin:0;font:500 20px/1.85 var(--serif)}#coOne blockquote a{display:inline-block;margin-top:8px;padding:8px 0;font-size:16px;font-weight:700;color:inherit;text-underline-offset:4px}
 #coOne .coP{margin:0 0 20px;font-size:18.5px;line-height:1.9}#coOne .coQ{margin:32px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:4px;background:var(--card)}.coQ b{font:600 21px/1.4 var(--serif)}.coQ p{margin:6px 0 0;font-size:18px;line-height:1.75}#coOne .fine{margin:18px 0 0}#coOne .fine a{color:inherit}
 .coN{display:grid;gap:10px;margin-top:30px}.coN a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit;text-decoration:none;line-height:1.5}.coN small{display:block;font-size:15px;color:var(--soft)}.coN a:hover,#coL a:hover{background:var(--pick)}@media(min-width:620px){.coN{grid-template-columns:1fr 1fr}.coN .nx{grid-column:2;text-align:right}}
-#coAll{margin-top:64px}#coAll h3{margin:0 0 12px;font:600 28px/1.4 var(--serif)}#coK{display:flex;flex-wrap:wrap;gap:8px}#coK button{min-height:44px}#coK button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on)}
+#coAll{margin-top:64px;scroll-margin-top:calc(var(--topH,64px) + 110px)}#column .pl .row{justify-content:center;margin-top:20px}#coAll h3{margin:0 0 12px;font:600 28px/1.4 var(--serif)}#coK{display:flex;flex-wrap:wrap;gap:8px}#coK button{min-height:44px}#coK button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on)}
 #coL{list-style:none;margin:16px 0 0;padding:0;background:var(--card);border-radius:4px}#coL li+li{border-top:1px solid var(--line)}#coL a{display:grid;gap:2px;padding:16px 18px;color:inherit;text-decoration:none}#coL b{font:600 21px/1.45 var(--serif)}#coL span,#coL small{font-size:16px;line-height:1.6;color:var(--soft)}#coL a[aria-current]{box-shadow:inset 3px 0 #b8924a}#column>.sy{margin-top:26px;font-size:15px}
 @media(max-width:430px){#navS .wrap{gap:2px;flex-wrap:wrap}#navS .wrap[data-g=know]{gap:0}#navS [data-g=know] a{padding:0 6px;font-size:14.5px}}
 .pl,.tvh,.bibTop{margin-bottom:34px}.bibTop:not([hidden])+#bibB{margin-top:0}
@@ -841,7 +841,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
       <li><button type="button" data-go="hymn"><b>찬송가</b><span>새찬송가 645장을 반주 영상과 함께 부릅니다.</span></button></li>
       <li><button type="button" data-go="ccm"><b>CCM</b><span>찬양팀과 가수별로 유튜브 영상을 봅니다.</span></button></li>
       <li><button type="button" data-go="church"><b>교단과 이단</b><span>교단의 차이와 이단의 특징을 살펴봅니다.</span></button></li>
-      <li><button type="button" data-go="column"><b>AI시대신앙생활</b><span>AI 시대를 사는 그리스도인을 위한 칼럼을 읽습니다.</span></button></li>
+      <li><button type="button" data-go="column"><b>AI시대 신앙생활</b><span>AI 시대를 사는 그리스도인을 위한 칼럼을 읽습니다.</span></button></li>
     </ul>
   </div></div>
   <div class="join"><div class="wrap">
@@ -903,7 +903,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     <div class="wrap" data-g="log" hidden><a href="#status">읽기 현황</a><a href="#books">66권 책장</a><a href="#cal">날짜별 달력</a></div>
     <div class="wrap" data-g="with" hidden><a href="#people" id="navP">참여자와 모임</a></div>
     <div class="wrap" data-g="song" hidden><a href="#tv" id="navTV" hidden>설교 TV</a><a href="#hymn" id="navH">찬송가</a><a href="#ccm" id="navC">CCM</a></div>
-    <div class="wrap" data-g="know" hidden><a href="#fig" id="navF">성경인물</a><a href="#find" id="navB" hidden>성경 검색</a><a href="#church" id="navX">교단과 이단</a><a href="#column" id="navCo" hidden>AI시대신앙생활</a></div>
+    <div class="wrap" data-g="know" hidden><a href="#fig" id="navF">성경인물</a><a href="#find" id="navB" hidden>성경 검색</a><a href="#church" id="navX">교단과 이단</a><a href="#column" id="navCo" hidden>AI시대 신앙생활</a></div>
   </div>
 </nav>
 
@@ -1188,11 +1188,11 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
   </section>
 
   <section id="column" hidden>
-    <div class="pl"><h2>AI시대신앙생활</h2>
-    <p class="sub">AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p></div>
+    <div class="pl"><h2>AI시대 신앙생활</h2>
+    <p class="sub">AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p><div class="row"><button type="button" id="coGo" hidden>카테고리별로 보기</button></div></div>
     <p class="fine" id="coMsg" role="status"></p>
     <article id="coOne"></article>
-    <div id="coAll" hidden><h3>칼럼 모두 보기</h3><div id="coK" role="group" aria-label="주제 고르기"></div><ul id="coL"></ul><button type="button" class="more" id="coM" hidden></button></div>
+    <div id="coAll" hidden><h3>칼럼 모두 보기</h3><div id="coK" role="group" aria-label="카테고리 고르기"></div><ul id="coL"></ul><button type="button" class="more" id="coM" hidden></button></div>
     <p class="fine sy">이 칼럼은 AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다. 교단마다 생각이 다른 문제는 다니는 교회와 의논해 주세요. 성경 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료).</p>
   </section>
 
@@ -4442,7 +4442,7 @@ function drawQuick() {
 /* 방문자의 성경과 설교 TV, 칼럼: 로그인 전이나 참여하기 전에도 열어 봄. 담기, 즐겨찾기, 설교노트, 단어 검색은 참여자만.
    방문자 화면은 모든 메뉴가 한 줄로 이어지므로, 이 메뉴를 열었을 때만 다른 메뉴를 감추고(body.vb) 그 메뉴만 보여 줌.
    로그인 확인이 끝나기 전에는 열지 않음 */
-/* AI시대신앙생활: columns.json = [{d 여는 날, k 주제, t 제목, s 한 줄, v 성경(책 장 시작 절 끝 절), p 본문, q 오늘 해 볼 일, r 출처}].
+/* AI시대 신앙생활: columns.json = [{d 여는 날, k 카테고리, t 제목, s 한 줄, v 성경(책 장 시작 절 끝 절), p 본문, q 오늘 해 볼 일, r 출처}].
    칼럼 번호는 순서(1부터)이고 주소 #column-번호 와 /column/번호/ 에 쓰이므로 중간에 끼워 넣지 말고 끝에 더함. d 가 오늘(한국 날짜)보다 뒤인 칼럼은 보이지 않음 */
 let cols = null, colK = "", colN = 10, colNo = 0;
 const colOpen = () => cols.filter(x => x.d <= kst()), colRef = x => { const [b, c, v, w] = x.v.split(" "); return {b, k: CODES.indexOf(b), c: +c, v: +v, w: +(w || v)}; };
@@ -4467,11 +4467,12 @@ function drawCol(x, list) {
   $("coOne").replaceChildren(el("p", "coD", `${korDate(x.d)} · ${x.k}${at === list.length - 1 ? " · 새 칼럼" : ""}`), el("h3", "", x.t), el("p", "coS", x.s), q, ...x.p.map(y => el("p", "coP", y)), todo, ...out, nav);
 }
 function drawCols() {
-  const all = colOpen().reverse(), list = all.filter(x => !colK || x.k === colK), left = list.length - colN; $("coAll").hidden = all.length < 2;
-  $("coK").replaceChildren(...["", ...new Set(all.map(x => x.k))].map(k => { const b = btnOf(k || "전체", () => { colK = k; colN = 10; drawCols(); }); b.setAttribute("aria-pressed", k === colK); return b; }));
+  const all = colOpen().reverse(), list = all.filter(x => !colK || x.k === colK), left = list.length - colN; $("coAll").hidden = $("coGo").hidden = all.length < 2;
+  $("coK").replaceChildren(...["", ...new Set(colOpen().map(x => x.k))].map(k => { const b = btnOf(`${k || "전체"} ${k ? all.filter(x => x.k === k).length : all.length}`, () => { colK = k; colN = 10; drawCols(); }); b.setAttribute("aria-pressed", k === colK); return b; }));
   $("coL").replaceChildren(...list.slice(0, colN).map(x => { const li = el("li"), a = colLink(x); if (x.n === colNo) a.setAttribute("aria-current", "true"); a.append(el("small", "", `${korDate(x.d)} · ${x.k}`), el("b", "", x.t), el("span", "", x.s)); li.append(a); return li; }));
   $("coM").hidden = left < 1; $("coM").textContent = `칼럼 더 보기 (${left}편)`;
 }
+$("coGo").onclick = () => $("coAll").scrollIntoView();
 $("coM").onclick = () => { colN += 10; drawCols(); };
 const visPage = () => { const m = !isReader() && (me ? ready : !known) && /^#(bible|tv|column)(-|$)/.exec(location.hash); return m ? m[1] : ""; };
 function visBib(moved) {
@@ -4718,7 +4719,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291760"; let verAt = 0;
+const BUILD = "202612291780"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];

@@ -1,0 +1,39 @@
+# AI시대 신앙생활: 그날 열린 칼럼의 개별 주소(/column/번호/)와 sitemap.xml을 만듦.
+# 홈페이지 안의 칼럼은 columns.json의 날짜에 맞춰 저절로 보이므로, 이 작업이 늦거나 실패해도 글은 열림.
+# 매일 0시 7분(한국 시간)에 실행하고, 달라졌을 때만 올림.
+name: AI시대 신앙생활 칼럼
+on:
+  schedule:
+    - cron: "7 15 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/column.yml", "columns.json"]
+permissions:
+  contents: write
+  pages: write
+concurrency: column
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-pages.mjs
+      - name: 달라졌으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add column sitemap.xml
+          if git diff --cached --quiet; then echo "새 칼럼이 없습니다."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "오늘의 칼럼 주소 만들기"
+          git checkout -- .
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # 이 방식으로 올린 것은 홈페이지에 저절로 반영되지 않아 따로 요청함
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "다음 배포 때 반영됩니다."
