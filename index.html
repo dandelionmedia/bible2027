@@ -3809,6 +3809,7 @@ function cardDlg(title, file, w, h, paint, words, alt, ...top) {
   openDlg(title, ...top, img, row, msg); const no = dlgNo;
   const pic = () => new File([blob], file + ".png", {type: "image/png"});
   send.hidden = !(navigator.canShare && navigator.share);
+  if (send.hidden) msg.textContent = "'이미지 저장'을 누르세요. 단추가 안 되면 그림을 길게 눌러 저장할 수 있습니다.";
   send.onclick = async () => { try { if (navigator.canShare({files: [pic()]})) await navigator.share({files: [pic()]}); else throw 0; } catch (e) { if (!e || e.name !== "AbortError") msg.textContent = "이 화면에서는 바로 공유할 수 없습니다. '이미지 저장'을 누르거나 그림을 길게 눌러 저장해 주세요."; } };
   save.onclick = () => { const a = el("a"); a.href = dlgUrl; a.download = file + ".png"; document.body.append(a); a.click(); a.remove(); msg.textContent = "저장했습니다. 사진이나 내려받은 파일에서 확인해 주세요."; };
   const draw = async () => {
@@ -5114,7 +5115,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291940"; let verAt = 0;
+const BUILD = "202612291950"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
