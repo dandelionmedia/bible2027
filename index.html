@@ -1315,6 +1315,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     </div>
     <p class="msg" id="aMsg" role="status"></p>
     <div id="aList"></div>
+    <div id="aOut" hidden><h3 class="aH" style="margin-top:32px">탈퇴시킨 회원</h3><p class="sub">다시 가입할 수 없게 막아 둔 사람입니다. '다시 가입 허용'을 누르면 새로 가입할 수 있고, 지운 기록은 돌아오지 않습니다.</p><ul class="ideas" id="aOutL"></ul></div>
     </div>
     <div id="ap-grp" hidden>
     <h3 class="aH">모임 관리</h3>
@@ -1385,6 +1386,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
               <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
               <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
+              <li>운영자는 다른 참여자에게 피해를 주는 회원을 탈퇴시킬 수 있습니다. 이때 기록은 모두 삭제되고, 다시 가입하지 못하도록 닉네임, 이메일, 식별 번호, 탈퇴한 날만 보관합니다.</li>
               <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 홈페이지는 둘러볼 수 있지만, 참여할 수는 없습니다.</li>
             </ul>
             <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
@@ -1683,7 +1685,7 @@ const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
 const OWNER = "친절한유성쌤";
 let fb = null, admin = false, me = null, member = null, ready = false;
-let view = {type: "owner"}, seq = 0, people = null, ownerStat = null, page = "", owner = {name: OWNER, title: "", plan: "ot", rest: ""}, accounts = null, loaded = false;
+let view = {type: "owner"}, seq = 0, people = null, ownerStat = null, page = "", bans = {}, owner = {name: OWNER, title: "", plan: "ot", rest: ""}, accounts = null, loaded = false;
 const isNew = () => !!me && ready && !admin && !(member && member.shared === true);
 const canEdit = () => !FIREBASE || (view.type === "owner" ? admin : view.type === "me" && !!member && member.shared === true);
 async function connect() {
@@ -2075,13 +2077,21 @@ async function keepAccount(user) {
   catch { const [id, day] = (get(key) || "").split("|"); if (id === user.uid && day) { if (me === user) accDay = day; return; } }
   try { const joined = kst(); await fb.f.setDoc(ref, {email: user.email, name: String(user.displayName || "").slice(0, 100), joined}); set(key, user.uid + "|" + joined); if (me === user) accDay = joined; } catch {}
 }
+/* 운영자가 강제탈퇴시킨 사람인지: 회원 번호와 이메일로 확인. 가입을 막는 것은 보안규칙이 하고, 여기서는 까닭을 알려 줌 */
+const OUT_MSG = "운영자가 탈퇴 처리한 계정이라 이용할 수 없습니다. 잘못된 것 같으면 운영자에게 문의해 주세요.";
+async function isOut(user) {
+  try {
+    const mail = String(user.email || (await user.getIdTokenResult()).claims.mail || "").toLowerCase();
+    return (await Promise.all([user.uid, ...(mail ? ["mail:" + mail] : [])].map(k => fb.f.getDoc(fb.doc("bans", k))))).some(x => x.exists());
+  } catch { return false; }
+}
 let accBusy = null;
 function openJoin() { if ($("join").hidden || $("joinD").open) return; $("joinD").showModal(); $("joinD").scrollTop = 0; }
 $("joinOpen").onclick = openJoin; $("joinC").onclick = () => $("joinD").close();
 async function onUser(user) {
   const from = document.body.classList.contains("intro");
   known = false; set("eb-in", user ? "1" : "0");
-  me = user; accDay = ""; accBusy = null; admin = false; member = null; ready = false; page = ""; accounts = null; face(); $("nick").value = ""; $("pub").checked = $("agree").checked = false;
+  me = user; accDay = ""; accBusy = null; admin = false; member = null; ready = false; page = ""; accounts = null; bans = {}; face(); $("nick").value = ""; $("pub").checked = $("agree").checked = false;
   if (user) {
     drawPanel();
     try {
@@ -2089,6 +2099,8 @@ async function onUser(user) {
       catch (e) { if (e.code !== "permission-denied") throw e; }
       if (!admin) { const [m, t] = await Promise.all([fb.f.getDoc(fb.doc("members", user.uid)), getRest(user.uid)]); if (m.exists()) member = {...m.data(), rest: t};
         if (YEAR > FIRST) { const b = await fb.f.getDoc(fb.root("members", user.uid)); if (me !== user) return; member = b.exists() ? {...await carry(user.uid, b.data(), m.exists() ? m.data() : null), rest: t} : null; if (me === user) putCard(true); } }
+      if (me !== user) return;
+      if (!admin && !member && await isOut(user)) { if (me !== user) return; await fb.u.signOut(fb.auth); tell(OUT_MSG, true); openDlg("탈퇴 처리된 계정입니다", el("p", "big", OUT_MSG)); return; }
       if (me !== user) return;
       ready = true; tell("");
       if (!admin && !member) accBusy = keepAccount(user);
@@ -2432,6 +2444,41 @@ function resetButton(p) {
   };
   return b;
 }
+/* 회원 강제탈퇴 (운영자): 기록 삭제와 로그인 막기는 운영자를 확인한 Apps Script(USERS_URL)가 함 */
+async function askOut(body) {
+  let x = {}; try { x = await (await fetch(USERS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({t: await me.getIdToken(), ...body}), signal: AbortSignal.timeout(12e4)})).json(); } catch {}
+  return x.ok === true ? "" : x.error === "owner" ? "운영자는 탈퇴시킬 수 없습니다." : x.error === "left" ? "기록 삭제가 아직 끝나지 않았습니다. '이어서 지우기'를 먼저 눌러 주세요." : x.error === "none" ? "이미 없는 회원입니다. 새로고침해 주세요." : "끝났는지 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 다시 눌러도 괜찮습니다.";
+}
+const loadBans = async () => { const x = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "bans"), fb.f.limit(MAX))); bans = Object.fromEntries(x.docs.filter(d => !d.id.startsWith("mail:")).map(d => [d.id, d.data()])); };
+/* 탈퇴시킨 뒤 화면의 회원, 계정, 모임을 다시 맞춤 */
+async function afterOut(uid) {
+  await loadBans().catch(() => {}); if (!bans[uid]) return;
+  if (accounts) delete accounts[uid]; if (people) { people = people.filter(p => p.uid !== uid); keep(PEOPLE, people); } if (view.uid === uid) show({type: "owner"});
+  await loadGroups(true); if (people) drawPeople();
+}
+function outButton(uid, name, p) {
+  const b = btnOf("강제탈퇴", () => {
+    const l = el("label", "check"), c = el("input"), row = el("div", "row"), msg = el("p", "msg"), save = btnOf("먼저 읽기 기록 백업하기", async () => { save.disabled = true; msg.className = "msg"; msg.textContent = "기록을 모으는 중입니다."; try { const rows = await backupOf([p]); saveCsv(`${name.replace(/[\\/:*?"<>|]/g, "")}_성경읽기기록_${kst()}.csv`, rows); msg.textContent = `기록 ${rows.length - 1}건을 내려받았습니다.`; } catch { msg.className = "msg bad"; msg.textContent = "내려받지 못했습니다. 다시 눌러 주세요."; } save.disabled = false; });
+    const own = Object.values(groups || {}).filter(g => g.owner === uid), yes = btnOf("강제탈퇴시키기", async () => {
+      yes.disabled = c.disabled = save.disabled = true; msg.className = "msg"; msg.textContent = "탈퇴시키는 중입니다. 20초쯤 걸릴 수 있으니 이 창을 닫지 마세요."; const bad = await askOut({out: uid}); await afterOut(uid);
+      if (bad) { yes.disabled = c.disabled = save.disabled = false; msg.className = "msg bad"; msg.textContent = bad; return; }
+      $("dlg").close(); amsg(`${name}님을 탈퇴시키고 기록을 모두 지웠습니다. 다시 가입하게 하려면 아래 '탈퇴시킨 회원'에서 허용해 주세요.`);
+    }, "danger"); yes.disabled = true; c.type = "checkbox"; c.onchange = () => { yes.disabled = !c.checked; }; l.append(c, el("span", "", "기록이 모두 지워지고 되돌릴 수 없다는 것을 확인했습니다."));
+    row.append(btnOf("그만두기", () => $("dlg").close()), yes);
+    openDlg("회원 강제탈퇴", el("p", "big", `${name}님을 홈페이지에서 탈퇴시킬까요?`), el("p", "", p ? `읽은 기록 ${Math.max(0, +p.days || 0)}일, 묵상, 감사 내용, 담은 구절, 설교노트, 누른 아멘, 보낸 제안이 모두 지워집니다.` : "저장된 이름과 이메일이 지워집니다."), el("p", "", "탈퇴한 뒤에는 로그인할 수 없고 같은 계정이나 같은 이메일로 다시 가입할 수 없습니다. 나중에 관리자 페이지에서 풀어 줄 수 있습니다."),
+      ...(own.length ? [el("p", "", `이 회원이 만든 모임: ${own.map(g => g.name).join(", ")}. 다른 회원이 있는 모임은 남기고 관리자가 이어받으며, 빈 모임은 지웁니다.`)] : []), el("p", "fine", "회원에게 알림이 따로 가지는 않습니다."), ...(p ? [save] : []), l, row, msg);
+  }, "danger"); b.setAttribute("aria-label", `${name} 강제탈퇴`); return b;
+}
+function drawBans() {
+  const list = Object.entries(bans).sort(([, a], [, b]) => String(b.at).localeCompare(String(a.at))); $("aOut").hidden = !list.length;
+  $("aOutL").replaceChildren(...list.map(([uid, x]) => {
+    const li = el("li"), name = String(x.name || "이름 없음").slice(0, 100), act = el("div", "row"), msg = el("p", "msg"), run = (b, body, wait, done) => { b.disabled = true; msg.className = "msg"; msg.textContent = wait; askOut(body).then(async bad => { await afterOut(uid); if (!bad) await loadBans().catch(() => {}); if (bad) { b.disabled = false; msg.className = "msg bad"; msg.textContent = bad; } else { amsg(done); drawBans(); } }); };
+    li.append(el("b", "", name), el("div", "fine", [viaOf(uid), x.mail, `탈퇴 ${x.at || "-"}`].filter(Boolean).join(" · ")));
+    if (x.left) { li.append(el("p", "", "기록 삭제가 중간에 멈췄습니다.")); act.append(btnOf("이어서 지우기", b => run(b, {out: uid}, "남은 기록을 지우는 중입니다.", `${name}님의 기록을 모두 지웠습니다.`), "danger")); }
+    else act.append(btnOf("다시 가입 허용", b => { if (confirm(`${name}님이 다시 가입할 수 있게 할까요? 지운 기록은 돌아오지 않습니다.`)) run(b, {back: uid}, "허용하는 중입니다.", `${name}님이 이제 다시 가입할 수 있습니다.`); }));
+    li.append(act, msg); return li;
+  }));
+}
 /* 모임: 회원이 만들고, 만든 사람이 보낸 초대 링크를 받은 회원이 수락하면 들어감. 회원 문서의 group 에는 모임 번호(gid)가 들어 있음 */
 let groups = null, gBusy = null;
 /* 모임을 만든 사람이 내보낸 회원은 모임 문서의 out 에 적음. 회원 문서는 본인이 다음에 들어올 때 스스로 고침(useGPlan) */
@@ -2509,7 +2556,7 @@ let grpAt = Date.now();
 async function checkGroup() {
   if (document.hidden || !fb || admin || !isReader() || !loaded || YEAR < THIS_YEAR || Date.now() - grpAt < 6e4) return;
   if (canEdit() && sel && $("memo").value.trim() !== ((rec[sel] || {}).memo || "")) return;
-  grpAt = Date.now(); const my = me, x = await fb.f.getDoc(fb.root("members", my.uid)); if (me !== my || !member || !x.exists()) return;
+  grpAt = Date.now(); const my = me, x = await fb.f.getDoc(fb.root("members", my.uid)); if (me !== my || !member) return; if (!x.exists()) { view = {type: "owner"}; return onUser(my); } /* 운영자가 탈퇴시킨 경우 */
   const g = String(x.data().group || ""); if (g !== String(member.group || "")) { member.group = g; await loadGroups(true); if (me !== my) return; touchPeople(); drawMy(); }
   await useGPlan();
 }
@@ -2848,12 +2895,12 @@ $("toAdmin").onclick = async () => {
   try {
     const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(MAX)));
     accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
-    await loadPeople(true); if (!people) throw 0; drawAdmin(); loadUsers(); drawIdeaAdm(); await loadIdeas(); drawIdeaAdm();
+    await loadBans().catch(() => {}); await loadPeople(true); if (!people) throw 0; drawAdmin(); loadUsers(); drawIdeaAdm(); await loadIdeas(); drawIdeaAdm();
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
 /* 로그인만 하고 '참여하기'를 마치지 않은 사람 */
-const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid) && !(YEAR < THIS_YEAR && yearBase && yearBase.has(uid))).map(([uid, a]) => ({uid, a})); };
+const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid) && !bans[uid] && !(YEAR < THIS_YEAR && yearBase && yearBase.has(uid))).map(([uid, a]) => ({uid, a})); };
 const inBase = uid => YEAR > FIRST && !!yearBase && yearBase.has(uid);
 /* 관리자 회원 목록 한 줄. x = {id, name, tags, st: [모양, 글], pct, last, more: 펼쳤을 때 만들 내용} */
 const mOpen = new Set(), mShut = new Set(), mShutF = new Set();
@@ -2872,8 +2919,9 @@ function memMore(p, h, mail, tags, tail, acts) {
   if (h.run) line.append(el("span", "fire", `${h.run}일 연속`), " · "); line.append(`${Math.max(0, +p.days || 0)}일 · ${own ? `계획 ${num(all)}장 중 ` : ""}${num(n)}장 · ${pct}%${tail}`);
   return [el("div", "mail", mail), el("div", "fine", tags.concat(h.full ? ["빠짐없이 읽는 중"] : []).join(" · ")), weekRow(h), line, act];
 }
+const actBox = (...b) => { const d = el("div", "act"); d.append(...b); return d; };
 const waitRow = ({uid, a}) => memRow({id: uid, name: String(a.name || "이름 없음").slice(0, 100), tags: [], st: ["wait", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전"], more: () => [
-  el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · ${inBase(uid) ? `회원이지만 ${YEAR}년 화면에 아직 들어오지 않았습니다.` : "아직 닉네임을 정하지 않아 읽기 기록이 없습니다."}`)]});
+  el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · ${inBase(uid) ? `회원이지만 ${YEAR}년 화면에 아직 들어오지 않았습니다.` : "아직 닉네임을 정하지 않아 읽기 기록이 없습니다."}`), actBox(outButton(uid, String(a.name || a.email || "이름 없음").slice(0, 100)))]});
 /* 접고 펼치는 묶음. 찾거나 골라 볼 때는 모두 펼쳐서 보여 주고, 접은 상태도 따로 기억 */
 function memBox(id, name, info, rows, picked) {
   const box = el("div", "mBox"), h = el("button", "mHd"), ul = el("ul"), shut = picked ? mShutF : mShut; h.append(el("b", "", name), ...info); ul.append(...rows);
@@ -2917,7 +2965,7 @@ function drawAdmin() {
   if (document.activeElement !== $("nText")) drawNotice(); drawSermAdm();
   const all = roster(), wait = waiting(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
   $("aText").textContent = usersBad || "로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
-  drawDash();
+  drawDash(); drawBans();
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
   /* 모임별로 골라 보기 */
@@ -2935,7 +2983,7 @@ function drawAdmin() {
     more: () => memMore(op, oh, me.email, [planTag(op)], "", [btn(() => jump({type: "owner"}))])}, "div"); oRow.className = "mBox top";
   const row = x => memRow({id: x.p.uid, name: cut20(x.p), tags: x.p.hidden ? [el("em", "", "숨김")] : [], st: stOf(x.h), pct: pctOf(x.p).pct, last: x.h.lastRead,
     more: () => memMore(x.p, x.h, [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "), [x.p.public ? "묵상까지 공개" : "묵상 비공개", planTag(x.p)].concat(x.p.shared ? [] : ["새 안내 동의 전"]), ` · 가입 ${joined(x) || "-"}`,
-      [btn(() => openPerson(x.p))].concat(x.h.idle >= 3 ? [cheerButton(x)] : [], moveButton(x.p), hideButton(x.p), resetButton(x.p)))});
+      [btn(() => openPerson(x.p))].concat(x.h.idle >= 3 ? [cheerButton(x)] : [], moveButton(x.p), hideButton(x.p), resetButton(x.p), outButton(x.p.uid, cut20(x.p), x.p)))});
   /* 모임별로 묶음. 인원과 평균 진도는 관리자를 뺀 그 모임 회원 전체로 셈 */
   const picked = !!(key || gOn || idleOnly), boxes = Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).concat("").map(k => {
     const rows = list.filter(x => gidOf(x.p) === k); if (!rows.length) return null;
@@ -4750,7 +4798,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291810"; let verAt = 0;
+const BUILD = "202612291820"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
