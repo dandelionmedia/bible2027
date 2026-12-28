@@ -409,7 +409,7 @@ header{padding-top:28px}#joinD #agreeBox ul{max-height:168px;overflow-y:auto;mar
 .pacc{border-top:1px solid var(--line);padding-top:16px}
 .opts{display:grid;gap:8px}.opt{display:grid;gap:2px;text-align:left;padding:14px 16px;height:auto}.opt b{font-size:17px}.opt span{color:var(--soft);font-size:15px;white-space:normal}
 .opt[aria-pressed=true]{border-color:#a9823c;box-shadow:inset 0 0 0 1px #a9823c;background:var(--pick)}
-.owhen{font-weight:700}.oprev{list-style:none;margin:0;padding:0}.oprev li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.oprev span{color:var(--soft)}.oprev b{font:400 17px/1.6 var(--serif)}
+.owhen{font-weight:700}.oprev{list-style:none;margin:0;padding:0}.oprev li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.oprev span{color:var(--soft)}.oprev b{font:400 17px/1.6 var(--serif)}.oprev.men li{grid-template-columns:1fr auto;align-items:center}.oprev.men span{grid-column:1;color:inherit;font-weight:700}.oprev.men b{grid-column:1;font-size:15px;color:var(--soft)}.oprev.men button{grid-column:2;grid-row:1/span 2;min-height:40px;padding:6px 14px}
 .parts li{grid-template-columns:1fr auto}.parts span{font-size:15px}
 @media(min-width:800px){.pgrid{grid-template-columns:1fr 1.15fr;gap:20px}.pbox{padding:28px}}
 #tMe,#tMy{background:none;border:1px solid #6f7567;color:#f3f1ea}#tMe:hover,#tMy:hover{border-color:#d9b873}#top #tMe.on,#top #tMy.on{background:#d9b873;border-color:#d9b873;color:#15170f}
@@ -493,7 +493,7 @@ body:not(.reader) #fLine{display:none}
 #catch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:16px auto 0;padding:12px 16px;max-width:760px;background:var(--chip);color:var(--chipT);border-radius:4px}
 #catch button{background:none;border-color:currentColor;font-weight:700}
 #jOrderBox select{width:100%}#jOrderBox .fine,#jOrderBox .jNote{display:block;margin-top:8px;font-weight:400}#jOrderBox .jNote{padding:10px 12px;background:var(--pick);border-left:3px solid var(--gold);font-size:15px;line-height:1.6}
-.mk{display:grid;gap:18px}.mk h4{margin:0 0 8px;font:700 16px/1.5 var(--sans)}.mk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mk .two label{min-width:0}.mk .two input{width:100%;min-width:0}.pk{display:flex;flex-wrap:wrap;gap:6px}.pk button{min-height:44px;padding:0 12px;font-size:15px}.pk button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.pk.wd{display:grid;grid-template-columns:repeat(7,1fr)}.pk.wd button{padding:0}.pk.md{display:grid;grid-template-columns:1fr 1fr}.mk details{border-top:1px solid var(--line)}.mk details:last-of-type{border-bottom:1px solid var(--line)}.mk summary{display:flex;padding:12px 2px;cursor:pointer;line-height:1.6}.mk summary b{margin-right:10px}.mk summary span{color:var(--soft);font-size:15px}.mk details>div{padding:0 0 16px}.mk .bkH{margin:12px 0 6px;color:var(--soft);font-size:14px}.mk .sumB{background:var(--pick);border-radius:4px;padding:16px}.mk .sumB .big{margin:0}.mk .sumB .fine{margin:6px 0 0}.mk .perD{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.mk .perD input{width:76px;min-height:44px}
+.mk{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.mk select{max-width:100%;min-width:0}.mk h4{margin:0 0 8px;font:700 16px/1.5 var(--sans)}.mk .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mk .two label{min-width:0}.mk .two input{width:100%;min-width:0}.pk{display:flex;flex-wrap:wrap;gap:6px}.pk button{min-height:44px;padding:0 12px;font-size:15px}.pk button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.pk.wd{display:grid;grid-template-columns:repeat(7,1fr)}.pk.wd button{padding:0}.pk.md{display:grid;grid-template-columns:1fr 1fr}.mk details{border-top:1px solid var(--line)}.mk details:last-of-type{border-bottom:1px solid var(--line)}.mk summary{display:flex;padding:12px 2px;cursor:pointer;line-height:1.6}.mk summary b{margin-right:10px}.mk summary span{color:var(--soft);font-size:15px}.mk details>div{padding:0 0 16px}.mk .bkH{margin:12px 0 6px;color:var(--soft);font-size:14px}.mk .sumB{background:var(--pick);border-radius:4px;padding:16px}.mk .sumB .big{margin:0}.mk .sumB .fine{margin:6px 0 0}.mk .perD{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.mk .perD input{width:76px;min-height:44px}
 .mk summary b{display:inline-block;min-width:36px;white-space:nowrap}.mk details:first-of-type{margin-top:10px}.mk .msg:empty{display:none}.mk .perD+.msg{margin:8px 0 0}
 .catchRow{margin-top:14px;align-items:center}.catchRow .main{flex:0 1 auto}
 .reader.freed .read,.reader.freed #today,.reader.freed #lead{display:none}
@@ -1542,7 +1542,7 @@ const sermRefs = (p, t, who) => (p === "o" ? !/오정현|성경공부 강의/.te
 /* 분당 구미교회는 유튜브 제목에 성경 본문을 적지 않는 영상이 많아, 교회 홈페이지 주일예배 게시판의 본문을 sermon-k.json에 모아 둠. 본문을 모르는 영상은 날짜별에만 나옴 */
 const sermOk = (p, r) => !!r && (r.length > 0 || p === "k");
 let sermK = [], sermKT = {}, sermKBusy = null;
-const loadSermK = () => sermKBusy = sermKBusy || fetch("sermon-k.json?v=1").then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { sermK = x.map(y => y[0]); sermKT = Object.fromEntries(x.map(([e, t]) => [e.slice(0, 11), t])); sermRaw = null; setSerm({...sermD, at: sermAt, own: sermOwn}); drawSerm(); drawTV(); }).catch(() => { sermKBusy = null; });
+const loadSermK = () => sermKBusy = sermKBusy || fetch("sermon-k.json?d=" + kst()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { sermK = x.map(y => y[0]); sermKT = Object.fromEntries(x.map(([e, t]) => [e.slice(0, 11), t])); sermRaw = null; setSerm({...sermD, at: sermAt, own: sermOwn}); drawSerm(); drawTV(); }).catch(() => { sermKBusy = null; });
 let sermFresh = [], sermD = {}, tvNewKey = "";
 async function freshSerm() {
   loadSermK(); if (!sermAt) return; let got; try { got = await dayGet("eb-new3", async () => (await Promise.all(SERM_CH.map(async ([ch, p, n]) => (await chNew(ch)).map(x => [x, sermRefs(p, x.t, n.slice(0, 3))]).filter(([x, r]) => sermOk(p, r)).map(([x, r]) => packS(x.id, p, r, x.d))))).flat()); } catch { return; }
@@ -2189,7 +2189,9 @@ function resetButton(p) {
 }
 /* 모임: 회원이 만들고, 만든 사람이 보낸 초대 링크를 받은 회원이 수락하면 들어감. 회원 문서의 group 에는 모임 번호(gid)가 들어 있음 */
 let groups = null, gBusy = null;
-const gidOf = p => { const g = String((p.owner ? owner.group : p.group) || ""); return groups && groups[g] ? g : ""; }, grpOf = p => { const g = gidOf(p); return g ? groups[g].name : ""; };
+/* 모임을 만든 사람이 내보낸 회원은 모임 문서의 out 에 적음. 회원 문서는 본인이 다음에 들어올 때 스스로 고침(useGPlan) */
+const outOf = gid => { const l = ((groups || {})[gid] || {}).out; return Array.isArray(l) ? l.map(String) : []; }, uidOf = p => p.uid || (p === member && me ? me.uid : "");
+const gidOf = p => { const g = String((p.owner ? owner.group : p.group) || ""); return groups && groups[g] && (p.owner || !outOf(g).includes(uidOf(p))) ? g : ""; }, grpOf = p => { const g = gidOf(p); return g ? groups[g].name : ""; };
 const myGid = () => gidOf(admin ? {owner: true} : member || {}), myOwn = () => Object.entries(groups || {}).filter(([, g]) => me && g.owner === me.uid);
 const gMaker = g => { const p = (people || []).find(x => x.uid === g.owner); return p ? cut20(p) + "님" : me && g.owner === me.uid && member ? member.name + "님" : owner.name; };
 const gMen = gid => [...(gidOf({owner: true}) === gid ? [owner.name] : []), ...(people || []).filter(p => gidOf(p) === gid).map(cut20)];
@@ -2228,7 +2230,8 @@ const onGPlan = g => { const x = lastStep(); if (!x || x.by !== "g" || !x.books 
 async function useGPlan(go) {
   const my = me, raw = () => String((admin ? owner.group : (member || {}).group) || ""), gid = raw(); if (!isReader() || YEAR < THIS_YEAR) return;
   /* 모임 목록은 10분 동안 다시 쓰므로, 계획이 바뀌었는지는 내 모임 문서만 새로 읽어 확인 */
-  if (gid) { await loadGroups(); if (me !== my || !groups) return; const x = await fb.f.getDoc(fb.doc("groups", gid)).catch(() => null); if (!x || me !== my || raw() !== gid) return; if (x.exists()) groups[gid] = x.data(); else delete groups[gid]; keepG(); }
+  if (gid) { await loadGroups(); if (me !== my || !groups) return; const x = await fb.f.getDoc(fb.doc("groups", gid)).catch(() => null); if (!x || me !== my || raw() !== gid) return; if (x.exists()) groups[gid] = x.data(); else delete groups[gid]; keepG();
+    if (!admin && outOf(gid).includes(me.uid)) { const name = groups[gid].name; await saveMine({group: ""}); if (me !== my) return; member.group = ""; putCard(true); touchPeople(); drawMy(); await useGPlan(go); return note(`모임을 만든 분이 '${name}' 모임에서 나오게 했습니다. 읽은 기록은 그대로 남아 있습니다.`); } }
   const g = gPlan(gid && myGid()); if (!g && !gBack()) return;
   if (!canEdit()) { if (!go) return; await show({type: admin ? "owner" : "me"}); }
   if (me !== my || raw() !== gid || !canEdit() || !loaded || (g ? onGPlan(g) : !onG())) return g && askRead(gid);
@@ -2329,10 +2332,19 @@ async function manageG(gid) {
     Object.assign(groups[gid], d); $("dlg").close(); gRedo(); if (t && gid === myGid()) await useGPlan(true); const done = "모임 설정을 저장했습니다." + (t ? " 회원에게는 다음에 홈페이지를 볼 때 적용됩니다." : ""); if (page === "adm") amsg(done); else if (page === "my") mmsg(done); else note(done);
   }
   /* 회원 현황 */
-  const men = [...(gidOf({owner: true}) === gid ? [{owner: true, name: owner.name, ...(ownerStat || {})}] : []), ...(people || []).filter(p => gidOf(p) === gid)].map(p => ({p, h: habit(p), t: pctOf(p)})), menL = el("ul", "oprev");
-  menL.append(...men.slice(0, 100).map(({p, h, t}) => { const li = el("li"); li.append(el("span", "", p.owner ? owner.name : cut20(p)), el("b", "", `${today >= START ? (h.now ? "오늘 읽음 · " : "오늘 읽기 전 · ") : ""}${Math.max(0, +p.days || 0)}일 · ${num(t.n)}장 (${t.pct}%)`)); return li; }));
+  const menD = el("details"), menS = el("summary"), menL = el("ul", "oprev men"), outT = el("p", "fine"), outL = el("ul", "oprev men"), menM = el("p", "msg"); menM.setAttribute("role", "status"); menD.append(menS, menL, outT, outL, menM);
+  const setOut = async (out, text, b) => { b.disabled = true; menM.className = "msg"; menM.textContent = "저장하는 중입니다."; try { await fb.f.updateDoc(fb.doc("groups", gid), {out}); } catch (e) { b.disabled = false; menM.className = "msg bad"; menM.textContent = why(e); return; } groups[gid].out = out; gRedo(); drawMen(); menM.textContent = text; };
+  function drawMen() {
+    const men = [...(gidOf({owner: true}) === gid ? [{owner: true, name: owner.name, ...(ownerStat || {})}] : []), ...(people || []).filter(p => gidOf(p) === gid)].map(p => ({p, h: habit(p), t: pctOf(p)})), out = outOf(gid), gone = (people || []).filter(p => out.includes(p.uid));
+    menS.textContent = `회원 현황 (${men.length}명)`;
+    menL.replaceChildren(...(men.length ? men.slice(0, 100).map(({p, h, t}) => { const li = el("li"), name = p.owner ? owner.name : cut20(p); li.append(el("span", "", name), el("b", "", `${today >= START ? (h.now ? "오늘 읽음 · " : "오늘 읽기 전 · ") : ""}${Math.max(0, +p.days || 0)}일 · ${num(t.n)}장 (${t.pct}%)`));
+      if (!p.owner && p.uid !== me.uid && p.uid !== groups[gid].owner) { const b = btnOf("내보내기", () => { if (out.length >= 300) return alert("내보낸 회원이 너무 많습니다. 운영자에게 알려 주세요."); if (confirm(`${name}님을 '${groups[gid].name}' 모임에서 내보낼까요?\n\n읽은 기록은 그대로 남고${gPlan(gid) ? ", 계획표는 전에 쓰던 자기 계획으로 돌아갑니다" : " 모임에서만 빠집니다"}. 초대 링크로도 다시 들어올 수 없습니다. 나중에 다시 허용할 수 있습니다.`)) setOut([...outOf(gid), p.uid], `${name}님을 내보냈습니다.`, b); }); b.setAttribute("aria-label", `${name} 내보내기`); li.append(b); } return li; }) : [el("li", "", "아직 들어온 회원이 없습니다.")]));
+    outT.textContent = gone.length ? "내보낸 회원입니다. 다시 허용하면 초대 링크로 들어올 수 있습니다." : ""; outT.hidden = outL.hidden = !gone.length;
+    outL.replaceChildren(...gone.map(p => { const li = el("li"), b = btnOf("다시 허용", () => setOut(outOf(gid).filter(u => u !== p.uid), `${cut20(p)}님이 다시 들어올 수 있습니다.`, b)); b.setAttribute("aria-label", `${cut20(p)} 다시 허용`); li.append(el("span", "", cut20(p)), b); return li; }));
+  }
+  drawMen();
   const body = el("div", "mk"); body.append(sect("기간", two), sect("이미 읽은 성경", el("p", "fine", "모임에서 함께 읽은 책을 고르면, 회원에게 읽은 것으로 나오고 계획에서 빠집니다."), q1, p1), sect("읽을 성경", q2, p2), sect("읽는 순서", ord, at, atN), sect("하루 분량", perB, reS, reN), sect("읽는 요일", wd), sumB, prev, el("p", "fine", "저장하면 모임 회원 모두의 계획표가 바뀝니다. 이미 체크한 기록은 그대로 남고, 기록이 있는 회원은 읽지 않은 말씀만 다시 나눕니다. 회원이 세운 계획은 보관했다가 모임에서 나가면 되돌립니다."));
-  const mk = el("div", "mk"), menD = el("details"), menS = el("summary", "", `회원 현황 (${men.length}명)`); menD.append(menS, men.length ? menL : el("p", "fine", "아직 들어온 회원이 없습니다.")); mk.append(nameL, menD, sect("성경 읽기 계획", pre), body, row, msg);
+  const mk = el("div", "mk"); mk.append(nameL, menD, sect("성경 읽기 계획", pre), body, row, msg);
   openDlg("모임 설정", mk); sum();
 }
 /* 지금 모임 계획표로 읽는 중인지. gBack 은 다른 사람 기록을 보는 중에도 내 계획으로 셈 */
@@ -2353,6 +2365,7 @@ function loadGroups(fresh) {
 }
 const keepG = () => keep("eb-groups", Object.entries(groups)), gRedo = () => { keepG(); if (people) drawPeople(); else if (page === "adm") drawAdmin(); drawMy(); };
 async function saveGroup(g) {
+  if (g && !admin && outOf(g).includes(me.uid)) return "모임을 만든 분이 내보낸 모임이라 들어갈 수 없습니다. 다시 들어가려면 만든 분에게 부탁해 주세요.";
   try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await saveMine({group: g}); }
   catch (e) { return why(e); }
   if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); useGPlan(true); return "";
@@ -2368,6 +2381,8 @@ async function moveTo(list, gid) {
     }
     await w.commit(); part.forEach(p => { p.group = gid; });
   }
+  /* 전에 내보낸 회원을 다시 넣으면 내보낸 명단에서 뺌 */
+  if (gid && list.some(p => outOf(gid).includes(p.uid))) { const out = outOf(gid).filter(u => !list.some(p => p.uid === u)); await fb.f.updateDoc(fb.doc("groups", gid), {out}); groups[gid].out = out; keepG(); }
   keep(PEOPLE, people);
 }
 const movedMsg = (list, gid) => { const who = list.length === 1 ? `${cut20(list[0])}님을` : `회원 ${list.length}명을`; return gid ? `${who} '${groups[gid].name}' 모임으로 옮겼습니다.` : `${who} 모임에서 뺐습니다.`; };
@@ -4095,7 +4110,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290240"; let verAt = 0;
+const BUILD = "202612290300"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
