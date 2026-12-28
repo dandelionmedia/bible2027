@@ -1252,21 +1252,22 @@ const nums = set => { const out = []; [...set].sort((a, b) => a - b).forEach(i =
 const restText = list => list.map(({date, set}) => `${date}:${nums(set)}`).join(";");
 /* 나만의 계획: "나눈 기록#계획#계획". 계획 하나 = 시작일~마치는 날~요일(일~토)~순서~책~c~비운 날
    책은 "0-38"(기간으로 나누기) 또는 달마다 "/"로 나눈 12칸. 비운 날은 읽지 않고 지나가 말씀을 새 계획으로 옮긴 날. c 는 달마다 고른 책에 없는 밀린 말씀도 이어서 나눔.
-   c 자리의 g 는 모임 전용 계획표, h 는 모임 계획표 대신 직접 정한 계획. 맨 뒤 "~8.5" 는 8번 책(0부터 셈)을 5장부터 읽는다는 뜻(없으면 1장부터) */
-const MINE_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story|sam)~([\d,/-]*)~(c?[gh]?)~([\d,-]*)(?:~(\d+)\.(\d+))?$/;
+   c 자리의 g 는 모임 전용 계획표. 맨 뒤 "~8.5" 는 8번 책(0부터 셈)을 5장부터 읽는다는 뜻(없으면 1장부터).
+   모임 계획표로 읽는 동안에는 글 끝에 "!전에 쓰던 계획 글"을 붙여 보관했다가, 모임에서 나가면 되돌림 */
+const MINE_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story|sam)~([\d,/-]*)~(c?g?)~([\d,-]*)(?:~(\d+)\.(\d+))?$/;
 const openNums = (t, max) => { const set = new Set(); if (t) t.split(",").forEach(x => { const [f, l = f] = x.split("-").map(Number); for (let i = f; i <= l && i < max; i++) set.add(i); }); return set; };
 function parseMine(t) {
   if (typeof t !== "string" || t.length > 2000 || !t.includes("#")) return null;
-  const [base, ...list] = t.split("#"), steps = [];
+  const [main, own = ""] = t.split("!"), [base, ...list] = main.split("#"), steps = [];
   for (const x of list) {
     const m = MINE_RE.exec(x); if (!m) return null;
     const [, from, to, dow, o, bk, c, off, cb, cn] = m, mon = bk.split("/"), last = steps[steps.length - 1], set = openNums(off, ALL.length);
     if (!allBy[from] || !allBy[to] || from > to || !dow.includes("1") || (mon.length !== 1 && mon.length !== 12) || (last && last.from >= from) || [...set].some(i => i >= allBy[from].i) || (cb && !(books[cb] && +cn >= 1 && +cn <= books[cb].n))) return null;
     steps.push({from, to, dow, o, books: mon.length === 1 ? openNums(bk, books.length) : null, mon: mon.length === 12 ? mon.map(y => openNums(y, books.length)) : null, carry: c.includes("c"), by: c.replace("c", ""), cut: cb ? {b: +cb, n: +cn} : null, set});
   }
-  return {base: restText(parseRest(base)), steps};
+  return {base: restText(parseRest(base)), steps, own};
 }
-const mineText = ({base, steps}) => [base, ...steps.map(x => [x.from, x.to, x.dow, x.o, x.mon ? x.mon.map(nums).join("/") : nums(x.books), (x.carry ? "c" : "") + (x.by || ""), nums(x.set), ...(x.cut ? [`${x.cut.b}.${x.cut.n}`] : [])].join("~"))].join("#");
+const mineText = ({base, steps, own}) => [base, ...steps.map(x => [x.from, x.to, x.dow, x.o, x.mon ? x.mon.map(nums).join("/") : nums(x.books), (x.carry ? "c" : "") + (x.by || ""), nums(x.set), ...(x.cut ? [`${x.cut.b}.${x.cut.n}`] : [])].join("~"))].join("#") + (own && steps[steps.length - 1].by === "g" ? "!" + own : "");
 const readDays = (x, from = x.from) => ALL.filter(d => d.date >= from && d.date <= x.to && x.dow[new Date(toT(d.date)).getUTCDay()] === "1").map(d => d.i);
 const chsOf = set => [...set].flatMap(b => allCh.slice(books[b].at, books[b].at + books[b].n));
 /* 기간으로 나누는 계획에서 읽을 장. cut 이 있으면 그 책은 cut.n 장부터 */
@@ -1323,7 +1324,7 @@ function applyPlan(p, t = "") {
   goal = n; finish = c ? (days.filter(d => d.chs.length).pop() || days[N - 1]).date : END;
   if (live) { rDay = ""; $("rBody").dataset.key = ""; }
 }
-const isMine = t => !!parseMine(t), planTag = p => (p.owner ? isMine(owner.rest) : String(p.log || "").length === ALL.length) ? "나만의 계획" : ORDER_NAME[lastOrder((p.owner ? owner.plan : p.plan) || "ot")];
+const isMine = t => !!parseMine(t), planTag = p => (p.owner ? isMine(owner.rest) : String(p.log || "").length === ALL.length) ? (gPlan(gidOf(p)) ? "모임 계획" : "나만의 계획") : ORDER_NAME[lastOrder((p.owner ? owner.plan : p.plan) || "ot")];
 const freeOf = d => d.off ? "쉬는 날" : "남은 날에 나눈 날", rangeOf = d => d.chs.length ? range(d.chs) : freeOf(d);
 applyPlan("ot");
 /* 순서를 바꿀 때: 이미 체크한 마지막 날 다음(또는 오늘)부터 새 순서 */
@@ -1372,7 +1373,7 @@ function mineFrom() {
 /* 계획 x 를 지금 계획 뒤에 이어 붙인 글. 시작일 전에 읽지 않은 날은 비우고 그 말씀을 새 계획에서 나눔 */
 function addMine(x) {
   const steps = cus ? cus.steps.filter(y => y.from < x.from) : [], base = x.from === START ? "" : cus ? cus.base : rest, i = allBy[x.from].i, was = steps.length ? buildMine(plan, {base, steps}) : buildPlan(plan, base);
-  return mineText({base, steps: steps.concat({...x, set: new Set(ALL.slice(0, i).filter(d => !rec[d.date] && (was[d.i] || []).length).map(d => d.i))})});
+  return mineText({base, own: x.by === "g" ? x.own !== undefined ? x.own : cus && cus.own : "", steps: steps.concat({...x, set: new Set(ALL.slice(0, i).filter(d => !rec[d.date] && (was[d.i] || []).length).map(d => d.i))})});
 }
 function catchMine(today) {
   const x = cus.steps[cus.steps.length - 1], from = mineFrom(), late = days.filter(d => d.date < today && !rec[d.date] && d.chs.length);
@@ -2001,7 +2002,7 @@ $("pForm").onsubmit = async e => {
 };
 function drawOrder() {
   ["oList", "oWhen", "oPrev", "oStory", "oSave"].forEach(k => { $(k).hidden = !!cus; }); $("oMineT").textContent = cus ? mineWords() : "기간, 요일, 읽을 책을 직접 정하고 싶다면 나만의 계획을 만들어 보세요. 12월 31일까지 쓸 수 있습니다.";
-  $("oMine").textContent = cus ? "나만의 계획 바꾸기" : "나만의 계획 만들기"; $("oH").textContent = cus ? (lastStep().by === "g" ? "모임 전용 계획" : "나만의 계획") : "읽는 순서"; if (cus) return;
+  $("oMine").textContent = cus && onG() ? "모임 계획 안내" : cus ? "나만의 계획 바꾸기" : "나만의 계획 만들기"; $("oH").textContent = cus ? (lastStep().by === "g" ? "모임 전용 계획" : "나만의 계획") : "읽는 순서"; if (cus) return;
   const now = lastOrder(plan), nx = nextPlan(oPick);
   $("oList").replaceChildren(...Object.keys(ORDER_FULL).map(o => {
     const b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", o === oPick);
@@ -2153,16 +2154,31 @@ const gStep = (g, from) => ({from, to: from > END ? YEAR_END : END, dow: "111111
 const gWords = g => { const x = gStep(g, START); return `${short(x.from)} ~ ${short(x.to)} · ${num(chsIn(x).length)}장 · 하루 ${loads(split(chsIn(x), readDays(x).length))}`; };
 /* 지금 내 계획이 이 모임 계획표인지(밀린 말씀을 나눈 뒤에도 그대로 인정) */
 const onGPlan = g => { const x = lastStep(), y = gStep(g, START); return !!x && x.by === "g" && !!x.books && x.o === y.o && nums(x.books) === nums(y.books) && JSON.stringify(x.cut) === JSON.stringify(y.cut); };
-/* 모임 계획표 적용. force 가 아니면 직접 정한 계획(h)은 그대로 둠. 읽은 기록이 없으면 모임과 같은 날짜로, 있으면 오늘부터 나눔 */
-async function useGPlan(force) {
-  const my = me, gid = String((admin ? owner.group : (member || {}).group) || ""), g = gPlan(gid); if (!g || !isReader()) return;
-  await loadGroups(); if (me !== my || myGid() !== gid) return;
-  if (!canEdit()) { if (!force) return; await show({type: admin ? "owner" : "me"}); }
-  if (me !== my || !canEdit() || !loaded || onGPlan(g) || (!force && (lastStep() || {}).by === "h")) return;
-  const from = Object.keys(rec).length ? mineFrom() : START; if (!from) return;
-  const t = addMine(gStep(g, from)); if (t.length > 2000) return note("계획을 너무 여러 번 바꿔 모임 계획표를 적용하지 못했습니다.", true);
-  try { await saveRest(t); } catch (e) { return note(`모임 계획표를 적용하지 못했습니다. ${why(e)}`, true); }
-  touchPeople(); if (page === "me") drawOrder(); drawPanel(); note(`'${groups[gid].name}' 모임 전용 계획표를 적용했습니다.`);
+/* 모임 계획표가 개인 계획보다 먼저임. 전용 계획표가 있는 모임에 있으면 그 계획으로, 모임에서 나왔으면 보관해 둔 내 계획으로 맞춤.
+   읽은 기록이 없으면 모임과 같은 날짜로, 있으면 오늘부터 나눔. go 는 회원이 직접 누른 때(보던 화면을 내 기록으로 바꿈) */
+async function useGPlan(go) {
+  const my = me, raw = () => String((admin ? owner.group : (member || {}).group) || ""), gid = raw(); if (!isReader() || YEAR < THIS_YEAR) return;
+  if (gid && (gPlan(gid) || onG())) { await loadGroups(); if (me !== my || !groups || raw() !== gid) return; }
+  const g = gPlan(gid && myGid()); if (!g && !gBack()) return;
+  if (!canEdit()) { if (!go) return; await show({type: admin ? "owner" : "me"}); }
+  if (me !== my || raw() !== gid || !canEdit() || !loaded || (g ? onGPlan(g) : !onG())) return;
+  let t;
+  if (g) { const from = Object.keys(rec).length ? mineFrom() : START; if (!from) return; t = addMine({...gStep(g, from), own: onG() ? cus.own : rest}); }
+  else if ((t = ownBack()) === null) return;
+  if (t.length > 2000) return note("계획 글이 너무 길어 계획표를 바꾸지 못했습니다. 운영자에게 알려 주세요.", true);
+  try { await saveRest(t); } catch (e) { return note(`계획표를 바꾸지 못했습니다. ${why(e)}`, true); }
+  touchPeople(); if (page === "me") drawOrder(); drawPanel(); note(g ? `'${groups[gid].name}' 모임 전용 계획표를 적용했습니다.` : "전에 쓰던 내 계획표로 돌아왔습니다.");
+}
+/* 지금 모임 계획표로 읽는 중인지. gBack 은 다른 사람 기록을 보는 중에도 내 계획으로 셈 */
+const onG = () => (lastStep() || {}).by === "g", gBack = () => { const c = parseMine(mineNow().rest); return !!c && c.steps[c.steps.length - 1].by === "g"; };
+/* 보관한 내 계획. 모임 계획으로 읽은 날이 있으면 그날의 말씀은 그대로 두고, 오늘부터 내 계획의 남은 말씀을 나눔 */
+function ownBack() {
+  const own = cus.own, since = cus.steps.find(x => x.by === "g").from; if (!Object.keys(rec).some(d => d >= since)) return own;
+  const from = mineFrom(), c = parseMine(own); if (!from) return null;
+  if (!c) return addMine({from, to: from > END ? YEAR_END : END, dow: "1111111", o: lastOrder(plan), books: new Set(books.map((k, b) => b)), mon: null, carry: false, set: new Set()});
+  const x = {...c.steps[c.steps.length - 1], from}; if (x.to < from || !readDays(x).length) x.to = YEAR_END;
+  if (x.mon) { const m = +from.slice(5, 7) - 1; x.mon = x.mon.map((b, i) => i === m ? new Set(x.mon.slice(0, m + 1).flatMap(y => [...y])) : b); x.carry = false; } /* 지난달에 못 읽은 책은 이번 달에 이어서 */
+  return addMine(x);
 }
 const btnOf = (t, f, c) => { const b = el("button", c || "", t); b.type = "button"; b.onclick = () => f(b); return b; };
 function loadGroups(fresh) {
@@ -2173,7 +2189,7 @@ const keepG = () => keep("eb-groups", Object.entries(groups)), gRedo = () => { k
 async function saveGroup(g) {
   try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await saveMine({group: g}); }
   catch (e) { return why(e); }
-  if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); if (g) useGPlan(true); return "";
+  if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); useGPlan(true); return "";
 }
 /* 운영자가 회원을 모임으로 옮김. gid 가 비어 있으면 모임에서 뺌. 모임은 모든 해에 똑같이 적용 */
 async function moveTo(list, gid) {
@@ -2229,7 +2245,7 @@ const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(n => "AB
 const renameG = gid => nameDlg("모임 이름 바꾸기", "이름 바꾸기", groups[gid].name, async name => { try { await fb.f.updateDoc(fb.doc("groups", gid), {name}); } catch (e) { return why(e); } groups[gid].name = name; gRedo(); return ""; });
 async function dropG(gid, b) {
   if (!confirm(`'${groups[gid].name}' 모임을 삭제할까요? 모임에 있던 회원의 읽은 기록은 그대로 남습니다.`)) return; b.disabled = true;
-  try { await fb.f.deleteDoc(fb.doc("groups", gid)); } catch (e) { b.disabled = false; return alert(why(e)); } delete groups[gid]; gRedo();
+  try { await fb.f.deleteDoc(fb.doc("groups", gid)); } catch (e) { b.disabled = false; return alert(why(e)); } delete groups[gid]; gRedo(); useGPlan(true);
 }
 function sendInv(gid) {
   const g = groups[gid], link = `${HERE}?join=${gid}`, name = admin ? owner.name : member.name, t = el("textarea"), l = el("label", "", "보낼 초대 글"), msg = el("p", "msg"); t.rows = 6; t.value = `${name}님이 EVERYDAY BIBLE 모임 '${g.name}'에 초대합니다. 함께 성경을 읽어요.\n아래 링크를 누르고 로그인한 뒤, 마이페이지에서 '수락'을 눌러 주세요.\n${link}`; l.append(t);
@@ -2238,7 +2254,7 @@ function sendInv(gid) {
   if (navigator.share) row.append(btnOf("카카오톡 등으로 보내기", () => navigator.share({text: t.value}).catch(() => {})));
   openDlg(`'${g.name}' 초대하기`, l, row, msg, el("p", "fine", "이 링크를 받은 사람은 누구나 수락할 수 있으니, 초대할 분에게만 보내 주세요."));
 }
-async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록${gPlan(myGid()) ? "과 지금 계획표" : ""}은 그대로 남습니다.`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
+async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
 const ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))];
 function drawGroup(real, gid, inG, all) {
   $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return; const today = kst(), g = gid && groups[gid];
@@ -2271,7 +2287,7 @@ function drawInv() {
   if (myGid() === invite) { row.append(btnOf("닫기", endInv)); return x.replaceChildren(el("h3", "", `이미 '${g.name}' 모임에 있습니다.`), row); }
   const now = myGid();
   row.append(btnOf("수락", async b => { b.disabled = true; const gid = invite, bad = await saveGroup(gid); if (bad) { b.disabled = false; return alert(bad); } endInv(); mmsg(`'${g.name}' 모임에 들어갔습니다. '함께' 메뉴에서 모임 사람들을 볼 수 있습니다.`); }, "main"), btnOf("거절", () => { endInv(); mmsg("초대를 거절했습니다."); }));
-  x.replaceChildren(el("h3", "", `${gMaker(g)}의 모임 '${g.name}'에 초대받았습니다.`), el("p", "", now ? `수락하면 지금 있는 '${groups[now].name}' 모임에서 나와 이 모임으로 옮깁니다.` : "수락하면 이 모임 사람들과 읽은 현황을 모아 볼 수 있습니다."), ...(gPlan(invite) ? [el("p", "", `이 모임에는 전용 계획표가 있어, 수락하면 내 계획표가 바뀝니다. ${gWords(gPlan(invite))}. 이미 체크한 기록은 그대로 남습니다.`)] : []), row);
+  x.replaceChildren(el("h3", "", `${gMaker(g)}의 모임 '${g.name}'에 초대받았습니다.`), el("p", "", now ? `수락하면 지금 있는 '${groups[now].name}' 모임에서 나와 이 모임으로 옮깁니다.` : "수락하면 이 모임 사람들과 읽은 현황을 모아 볼 수 있습니다."), ...(gPlan(invite) ? [el("p", "", `이 모임에는 전용 계획표가 있어, 수락하면 내 계획 대신 모임 계획표가 보입니다. ${gWords(gPlan(invite))}. 이미 체크한 기록은 그대로 남고, 내가 세운 계획은 보관했다가 모임에서 나가면 되돌립니다.`)] : []), row);
 }
 /* 기능 제안 */
 const IDEA = ["받음", "검토 중", "반영함", "보류"]; let ideas = null;
@@ -2919,6 +2935,7 @@ function mineWords() {
 async function openMine() {
   if (!canEdit()) await show({type: admin ? "owner" : "me"});
   if (!canEdit() || !loaded) return;
+  if (onG() && gPlan(myGid())) return openDlg("모임 전용 계획으로 읽는 중", el("p", "big", `'${groups[myGid()].name}' 모임의 계획표로 읽고 있습니다.`), el("p", "", gWords(gPlan(myGid()))), el("p", "fine", "모임에 있는 동안에는 모임에서 정한 계획이 먼저 보입니다. 전에 쓰던 내 계획은 보관되어 있고, 모임에서 나가면 다시 그 계획으로 읽습니다."));
   const first = mineFrom(); if (!first) return note(`${YEAR}년이 끝나 새 계획을 만들 수 없습니다.`, true);
   const was = cus && cus.steps[cus.steps.length - 1], everyB = () => new Set(books.map((k, i) => i)), nt = books.findIndex(k => k.at === part2);
   const x = {from: was && was.from > first ? was.from : first, to: was && !was.mon && was.to >= first ? was.to : YEAR_END, dow: was ? was.dow : "1111111", o: curOrder(), cut: was ? was.cut : null, books: was && was.books ? new Set(was.books) : everyB(), mon: was && was.mon ? was.mon.map(s => new Set(s)) : Array.from({length: 12}, () => new Set())};
@@ -2961,9 +2978,8 @@ async function openMine() {
   const big = el("p", "big"), fine = el("p", "fine"), prev = el("ul", "oprev"), sumB = el("div", "sumB"); sumB.setAttribute("role", "status"); sumB.append(big, fine);
   const save = pick("이 계획으로 읽기", go2, "main"), msg = el("p", "msg"), row = el("div", "row"); save.className = "main"; msg.setAttribute("role", "status"); row.append(save);
   const back = pick("기본 계획으로 돌아가기", toBase); back.hidden = !cus;
-  /* 모임 계획표가 있는 모임에서 직접 고친 계획은 h 를 붙여 다시 덮어쓰지 않게 함 */
-  const by = gPlan(myGid() || String((admin ? owner.group : member.group) || "")) ? "h" : "", cutOf = () => !byMon && x.cut && x.books.has(x.cut.b) ? x.cut : null;
-  const step = () => ({by, cut: cutOf(), from: x.from, to: byMon ? YEAR_END : x.to, dow: x.dow, o: x.o, books: byMon ? null : x.books, mon: byMon ? x.mon : null, carry: false, set: new Set()});
+  const cutOf = () => !byMon && x.cut && x.books.has(x.cut.b) ? x.cut : null;
+  const step = () => ({cut: cutOf(), from: x.from, to: byMon ? YEAR_END : x.to, dow: x.dow, o: x.o, books: byMon ? null : x.books, mon: byMon ? x.mon : null, carry: false, set: new Set()});
   /* 고른 책에서 아직 읽지 않은 장 수 */
   function readN2() { const got = new Set(days.filter(d => d.date < x.from && rec[d.date]).flatMap(d => d.chs)); return chsOf(byMon ? new Set(x.mon.filter((s, m) => m + 1 >= +x.from.slice(5, 7)).flatMap(s => [...s])) : new Set()).concat(byMon ? [] : chsIn({books: x.books, cut: cutOf()})).filter(c => !got.has(c)).length; }
   function sum() {
@@ -2989,7 +3005,7 @@ async function openMine() {
   function go2() { if (text) put(text, `나만의 계획을 저장했습니다. ${short(x.from)}부터 이 계획으로 읽습니다.`); }
   function toBase() {
     if (!confirm(`기본 계획(${short(END)}까지 성경 전체)으로 돌아갈까요? 이미 체크한 기록은 그대로 남습니다.`)) return;
-    const o = lastOrder(plan); put(!Object.keys(rec).length && !by ? "" : addMine({by, from: first, to: first > END ? YEAR_END : END, dow: "1111111", o, books: everyB(), mon: null, carry: false, set: new Set()}), "기본 계획으로 돌아왔습니다.");
+    const o = lastOrder(plan); put(!Object.keys(rec).length ? "" : addMine({from: first, to: first > END ? YEAR_END : END, dow: "1111111", o, books: everyB(), mon: null, carry: false, set: new Set()}), "기본 계획으로 돌아왔습니다.");
   }
   const mk = el("div", "mk"); mk.append(modes, pane1, pane2, pane3, sect("읽는 요일", wd), sect("읽는 순서", ord), sumB, prev, row, back, msg);
   openDlg(cus ? "나만의 계획 바꾸기" : "나만의 계획 만들기", mk); sum();
@@ -3864,7 +3880,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612282350"; let verAt = 0;
+const BUILD = "202612290005"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
