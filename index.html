@@ -883,11 +883,11 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
 <nav aria-label="메뉴">
   <div class="wrap" id="navG"><button type="button" data-g="word">말씀</button><button type="button" data-g="log">읽기 기록</button><button type="button" data-g="with">함께</button><button type="button" data-g="song">설교·찬양</button><button type="button" data-g="know">알아보기</button></div>
   <div id="navS">
-    <div class="wrap" data-g="word"><a href="#read" id="navR" hidden>오늘의 말씀</a><a href="#today" id="navT">오늘의 말씀</a><a href="#bible" id="navK" hidden>성경</a><a href="#sermon" id="navN" hidden>설교노트</a><a href="#find" id="navB" hidden>성경 검색</a></div>
+    <div class="wrap" data-g="word"><a href="#read" id="navR" hidden>오늘의 말씀</a><a href="#today" id="navT">오늘의 말씀</a><a href="#bible" id="navK" hidden>성경</a><a href="#sermon" id="navN" hidden>설교노트</a></div>
     <div class="wrap" data-g="log" hidden><a href="#status">읽기 현황</a><a href="#books">66권 책장</a><a href="#cal">날짜별 달력</a></div>
     <div class="wrap" data-g="with" hidden><a href="#people" id="navP">참여자와 모임</a></div>
     <div class="wrap" data-g="song" hidden><a href="#tv" id="navTV" hidden>설교 TV</a><a href="#hymn" id="navH">찬송가</a><a href="#ccm" id="navC">CCM</a></div>
-    <div class="wrap" data-g="know" hidden><a href="#fig" id="navF">성경인물</a><a href="#church" id="navX">교단과 이단</a></div>
+    <div class="wrap" data-g="know" hidden><a href="#fig" id="navF">성경인물</a><a href="#find" id="navB" hidden>성경 검색</a><a href="#church" id="navX">교단과 이단</a></div>
   </div>
 </nav>
 
@@ -4570,7 +4570,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291640"; let verAt = 0;
+const BUILD = "202612291650"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
