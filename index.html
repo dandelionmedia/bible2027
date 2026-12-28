@@ -528,6 +528,7 @@ nav{background:#fff;border-bottom:2px solid #12281f;box-shadow:0 3px 10px #00000
 @media(max-width:799px){#navG{gap:2px;padding:4px 6px}#navG button{min-height:44px;padding:0 4px;font-size:16.5px;letter-spacing:-.03em}#navS .wrap{gap:4px;padding:3px 6px}#navS a{min-height:38px;padding:0 13px;font-size:15.5px;letter-spacing:-.02em}section{scroll-margin-top:calc(var(--topH,64px) + 106px)}}@media(max-width:400px){#navS a{padding:0 9px}}@media(max-width:345px){#navG button{font-size:14.5px;padding:0 2px}#navS a{font-size:14.5px;padding:0 9px}#myTab{gap:4px}#myTab button{font-size:14px;padding:0 2px}}@media(min-width:800px){section{scroll-margin-top:calc(var(--topH,65px) + 125px)}}
 .rgoB{border:0;background:none;padding:0;min-height:0;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-decoration-thickness:1px;text-underline-offset:5px;padding:4px 0}.rgoB::after{content:"›";margin-left:8px;color:var(--gt);display:inline-block}.rgoB:hover{color:var(--gt)}
 .tip{background:#d9b873;color:#15170f;padding:10px 0;position:relative;z-index:8}.tip .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tip p{flex:1 1 180px;font-weight:700;line-height:1.5}.tip button{background:#15170f;color:#fff;border-color:#15170f;font-weight:700}
+.updT{flex:1 1 220px;min-width:0}.updT ul{margin:4px 0 0;padding-left:1.1em;list-style:disc;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.updT li+li{margin-top:2px}
 #newday{background:var(--chip);color:var(--chipT);padding:10px 0}#newday .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#newday p{flex:1 1 160px}#newday button{background:none;border-color:currentColor;font-weight:700}.adm #newday{display:none}
 #yrBar{background:var(--chip);color:var(--chipT);padding:12px 0}#yrBar .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}#yrBar p{flex:1 1 260px;line-height:1.6}#yrBar .row{margin:0;display:flex;flex-wrap:wrap;gap:8px}#yrBar button{background:none;color:inherit;border-color:currentColor;font-weight:700}
 .years{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.years[hidden]{display:none}
@@ -906,7 +907,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
   </div>
 </nav>
 
-<div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
+<div id="upd" class="tip" hidden><div class="wrap"><div class="updT"><p>새 버전이 나왔습니다.</p><ul id="updL" hidden></ul></div><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
 <div id="yrBar" hidden><div class="wrap"><p id="yrT"></p><div class="row" id="yrB"></div></div></div>
 <div id="newday" hidden><div class="wrap"><p id="newdayT"></p><button type="button" id="newdayGo"></button></div></div>
@@ -3677,7 +3678,7 @@ function drawVideo(url) {
   const v = $("video"), id = ytId(url), tall = /\/shorts\//.test(url), d = byDate[sel], r = rec[sel], text = rangeOf(d);
   v.className = "video"; v.replaceChildren();
   const card = el("div", "card" + (r || id ? "" : " pale") + (text.length > 14 ? " long" : ""));
-  card.append(el("span", "", `${sel.slice(0, 4)}년 ${korDate(sel)}`), el("strong", "", text));
+  card.append(el("span", "", `${sel.slice(0, 3)}년 ${korDate(sel)}`), el("strong", "", text));
   $("dState").textContent = r ? "✓ 읽음" : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다.";
   $("dState").className = "state" + (r ? " ok" : "");
   $("dLink").hidden = !id;
@@ -4717,10 +4718,20 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291740"; let verAt = 0;
+<<<<<<< Updated upstream
+const BUILD = "202612291750"; let verAt = 0;
+=======
+const BUILD = "202612291720"; let verAt = 0;
+/* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
+async function drawUpd(v) {
+  let l = [];
+  try { l = (await (await fetch("updates.json?v=" + v, {cache: "no-store", signal: AbortSignal.timeout(6000)})).json()).filter(x => x[0] > BUILD && x[0] <= v).sort((a, b) => a[0] < b[0] ? 1 : -1).map(x => x[1]); } catch {}
+  const more = l.length - 3; $("updL").replaceChildren(...l.slice(0, 3).map(t => el("li", "", t)), ...(more > 0 ? [el("li", "", `그 밖에 ${more}가지`)] : [])); $("updL").hidden = !l.length;
+}
+>>>>>>> Stashed changes
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
-  try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
+  try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { await drawUpd(v); $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
 }
 $("updGo").onclick = async () => {
   if ((canEdit() && $("memo").value.trim() !== ((rec[sel] || {}).memo || "")) || thxDirty()) { if (!confirm("아직 저장하지 않은 묵상이나 감사가 있습니다. 저장하지 않고 새로고침할까요?")) return; }
