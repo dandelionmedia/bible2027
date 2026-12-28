@@ -2073,7 +2073,7 @@ const LOGIN_ERR = {
 /* 로그인 방법 고르기. 카카오와 네이버는 그 회사 화면에 다녀온 뒤 Apps Script(USERS_URL)가 확인해 줌.
    아래 두 값은 공개되어도 되는 앱 주소 값이고, 비어 있으면 그 버튼은 나오지 않음. 비밀 값은 Apps Script 에만 있음 */
 const APPS = {
-  kakao: {id: "", name: "카카오", url: "https://kauth.kakao.com/oauth/authorize"},
+  kakao: {id: "de264306ba26626d6598a020ee75f30a", name: "카카오", url: "https://kauth.kakao.com/oauth/authorize"},
   naver: {id: "", name: "네이버", url: "https://nid.naver.com/oauth2.0/authorize"}
 };
 const WAYS = ["구글", ...Object.values(APPS).filter(a => a.id).map(a => a.name)];
