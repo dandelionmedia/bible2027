@@ -24,7 +24,7 @@ const num = n => n.toLocaleString("ko-KR");
 const ext = (href, t, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const crumbs = list => ({"@type": "BreadcrumbList", itemListElement: list.map(([name, url], i) => ({"@type": "ListItem", position: i + 1, name, item: SITE + url}))});
 
-function page({url, title, desc, trail, main, data = [], script = ""}) {
+function page({url, title, desc, trail, main, data = [], script = "", css = ""}) {
   const ld = JSON.stringify({"@context": "https://schema.org", "@graph": [crumbs(trail), ...data]}).replace(/</g, "\\u003c");
   const here = p => url.startsWith(p) ? ' aria-current="true"' : "";
   const html = `<!DOCTYPE html>
@@ -50,7 +50,7 @@ function page({url, title, desc, trail, main, data = [], script = ""}) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400..700&display=swap">
-<link rel="stylesheet" href="/pages.css?v=2">
+<link rel="stylesheet" href="/pages.css?v=2">${css ? `\n<link rel="stylesheet" href="${css}">` : ""}
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
@@ -174,6 +174,7 @@ ${PSRC}`
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), kDay = d => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
 const cols = json("columns.json").map((x, i) => ({...x, n: i + 1})).filter(x => x.d <= today).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n), last = cols[cols.length - 1];
 const CSRC = `<p class="fine">이 칼럼은 AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다. 성경 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료).</p>`;
+const CCSS = "/column.css?v=1";
 const cLink = x => `<a href="/column/${x.n}/">${esc(x.t)} <span>${kDay(x.d)}</span></a>`;
 cols.forEach((x, i) => {
   const [b, c, v, w = v] = x.v.split(" "), k = CODES.indexOf(b), verse = krv[k][c - 1].filter(([n]) => parseInt(n) >= +v && parseInt(n) <= +w).map(y => y[1]).join(" "), name = `${BOOKS[k]} ${c}:${v}${w !== v ? "~" + w : ""}`;
@@ -182,12 +183,15 @@ cols.forEach((x, i) => {
     url: `/column/${x.n}/`, title: `${x.t} | AI시대 신앙생활 - EVERYDAY BIBLE`, desc: `${x.s} ${name} 말씀과 함께 읽는 AI시대 신앙생활 칼럼입니다.`,
     trail: [["처음", "/"], ["AI시대 신앙생활", "/column/"], [x.t, `/column/${x.n}/`]],
     data: [{"@type": "Article", headline: x.t, description: x.s, datePublished: x.d, inLanguage: "ko", articleSection: x.k, image: `${SITE}/og.jpg`, url: `${SITE}/column/${x.n}/`, author: {"@type": "Organization", name: "EVERYDAY BIBLE", url: SITE}}],
-    main: `<h1><small>${kDay(x.d)} · ${esc(x.k)}</small>${esc(x.t)}</h1>
+    css: CCSS,
+    main: `<h1><small>${esc(x.k)}</small>${esc(x.t)}</h1>
 <p class="lead">${esc(x.s)}</p>
+<p class="date">${kDay(x.d)}</p>
 <ul class="vs"><li><p>${esc(verse)}</p><cite><a href="/#bible-${b}-${c}-${v}${w !== v ? "-" + w : ""}">${name} 앞뒤 말씀 읽기</a></cite></li></ul>
-${x.p.map(y => `<p>${esc(y)}</p>`).join("\n")}
-<h2>오늘 해 볼 일</h2><p>${esc(x.q)}</p>
+${x.p.map(y => `<p class="bd">${esc(y)}</p>`).join("\n")}
+<div class="todo"><h2>오늘 해 볼 일</h2><p>${esc(x.q)}</p></div>
 ${x.r ? `<p class="fine">자료: ${x.r.map(([n, u]) => ext(u, n)).join(", ")}</p>` : ""}
+<div class="row"><a class="btn" href="/#column">칼럼 모두 보기</a></div>
 <div class="pn">${i ? `<a rel="prev" href="/column/${cols[i - 1].n}/">‹ ${esc(cols[i - 1].t)}</a>` : "<span></span>"}${cols[i + 1] ? `<a rel="next" href="/column/${cols[i + 1].n}/">${esc(cols[i + 1].t)} ›</a>` : ""}</div>
 ${CSRC}`
   });
@@ -196,6 +200,7 @@ if (last) page({
   url: "/column/", title: "AI시대 신앙생활 | AI 시대를 사는 그리스도인을 위한 칼럼 - EVERYDAY BIBLE",
   desc: "딥페이크와 가짜뉴스 분별, AI와 기도, 설교, 자녀 교육, 일터까지 AI 시대를 사는 기독교인이 알아야 할 이야기를 성경 말씀과 함께 짧은 칼럼으로 전합니다.",
   trail: [["처음", "/"], ["AI시대 신앙생활", "/column/"]],
+  css: CCSS,
   main: `<h1>AI시대 신앙생활</h1>
 <p>AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p>
 ${[...new Set(cols.map(x => x.k))].map(k => `<h2>${esc(k)}</h2>\n<ul class="list">${cols.filter(x => x.k === k).reverse().map(x => `<li>${cLink(x)}</li>`).join("")}</ul>`).join("\n")}

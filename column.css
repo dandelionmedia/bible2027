@@ -1,0 +1,9 @@
+/* 칼럼 개별 페이지(/column/)만의 모양. pages.css 다음에 읽음. 홈페이지 #column 의 글 읽는 화면과 같은 분위기 */
+main.wrap{max-width:calc(40rem + 36px)}
+h1{margin-top:26px;letter-spacing:-.03em;line-height:1.36;text-wrap:balance}h1 small{font-size:16px;letter-spacing:0}
+.lead{margin-top:18px;font-weight:500;font-size:21px;line-height:1.7;color:var(--soft)}.date{margin-top:18px;font-size:16px;color:var(--soft)}
+.vs{margin:36px 0 38px}.vs li{margin:0;padding:30px 0 24px;border:solid #b8924a;border-width:1px 0;border-radius:0;background:none;box-shadow:none;text-align:center}.vs p{font-size:21px;line-height:1.95;text-wrap:pretty}.vs a{display:inline-block;padding:9px 0;text-underline-offset:5px}
+.bd{margin:0 0 1.5em;font:500 19px/2 var(--serif);text-wrap:pretty}
+.todo{margin:44px 0 0;padding:32px clamp(22px,5vw,40px) 34px;border-bottom:3px solid #b8924a;border-radius:5px;background:linear-gradient(#17392dbf,#12281fb8),url(/leather.webp) 0 0/88px,#12281f;color:#f6f3ea}.todo h2{margin:0;font-size:23px;color:#f4e3b8}.todo p{margin:10px 0 0;font:500 19px/1.85 var(--serif)}
+main>.fine{margin-top:22px}.row{margin-top:36px}.pn{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}.pn a{font-family:var(--serif);font-weight:600;font-size:19px;text-decoration:none}.pn a:hover{text-decoration:underline}
+.list{background:none;box-shadow:none;border-top:1px solid var(--line)}.list a{padding:16px 0;font-weight:600;font-size:21px}.list span{display:block;margin:4px 0 0}.list li:last-child{border-bottom:1px solid var(--line)}

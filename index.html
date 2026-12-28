@@ -616,12 +616,22 @@ main>section:has(>.pl,>div>.pl,>.band:not(:empty)),#bible,#tv,#column,#guide{pad
 .gdT{margin:16px 0 0;display:grid;gap:16px 40px}.gdT dt{font-size:18px;font-weight:700}.gdT dd{margin:2px 0 0;font-size:17px;line-height:1.75;color:var(--soft)}#guide>.gdTop:last-child{margin-top:64px}
 @media(min-width:800px){.gdS,.gdT{grid-template-columns:1fr 1fr}.gdG article{grid-template-columns:280px 1fr;gap:32px;padding:32px 0}}@media(max-width:560px){.gdTop{padding:24px 20px 26px}}
 /* AI시대 신앙생활 칼럼 */
-#coOne{max-width:42em;margin:0 auto}#coOne .coD{margin:0;font-size:16px;font-weight:700;color:var(--soft)}#coOne h3{margin:8px 0 0;font:600 clamp(28px,4.4vw,40px)/1.4 var(--serif);letter-spacing:-.02em;text-wrap:balance}#coOne .coS{margin:12px 0 0;font:500 20px/1.65 var(--serif);color:var(--soft)}
-#coOne blockquote{margin:28px 0;padding:22px 24px;background:var(--card);border-left:3px solid #b8924a;border-radius:4px}#coOne blockquote p{margin:0;font:500 20px/1.85 var(--serif)}#coOne blockquote a{display:inline-block;margin-top:8px;padding:8px 0;font-size:16px;font-weight:700;color:inherit;text-underline-offset:4px}
-#coOne .coP{margin:0 0 20px;font-size:18.5px;line-height:1.9}#coOne .coQ{margin:32px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:4px;background:var(--card)}.coQ b{font:600 21px/1.4 var(--serif)}.coQ p{margin:6px 0 0;font-size:18px;line-height:1.75}#coOne .fine{margin:18px 0 0}#coOne .fine a{color:inherit}
-.coN{display:grid;gap:10px;margin-top:30px}.coN a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit;text-decoration:none;line-height:1.5}.coN small{display:block;font-size:15px;color:var(--soft)}.coN a:hover,#coL a:hover{background:var(--pick)}@media(min-width:620px){.coN{grid-template-columns:1fr 1fr}.coN .nx{grid-column:2;text-align:right}}
-#coAll{margin-top:64px;scroll-margin-top:calc(var(--topH,64px) + 110px)}#column .pl .row{justify-content:center;margin-top:20px}#coAll h3{margin:0 0 12px;font:600 28px/1.4 var(--serif)}#coFind{width:100%;min-height:50px;margin:0 0 12px;font-size:18px}#coCnt{margin:14px 0 0}#coCnt:empty{display:none}#coK{display:flex;flex-wrap:wrap;gap:8px}#coK button{min-height:44px}#coK button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on)}
-#coL{list-style:none;margin:16px 0 0;padding:0;background:var(--card);border-radius:4px}#coL li+li{border-top:1px solid var(--line)}#coL a{display:grid;gap:2px;padding:16px 18px;color:inherit;text-decoration:none}#coL b{font:600 21px/1.45 var(--serif)}#coL span,#coL small{font-size:16px;line-height:1.6;color:var(--soft)}#coL a[aria-current]{box-shadow:inset 3px 0 #b8924a}#column>.sy{margin-top:26px;font-size:15px}
+#column.read>.pl{display:none}#column.read{padding-top:26px!important}#coMsg:empty{display:none}
+.coT{display:grid;gap:30px;padding:clamp(8px,2vw,26px) 0 clamp(40px,5vw,64px)}.coT .l{display:flex;flex-direction:column;align-items:flex-start}.coG{margin:0;font:700 16px/1.6 var(--sans);color:var(--num)}.coT h3{margin:12px 0 0;font:600 clamp(31px,4.4vw,50px)/1.32 var(--serif);letter-spacing:-.03em;text-wrap:balance}.coT h3 a{color:inherit;text-decoration:none}.coT h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}.coT .s{margin:18px 0 0;font:500 20px/1.75 var(--serif);color:var(--soft);text-wrap:pretty}.coT .go{display:inline-grid;place-items:center;min-height:52px;margin-top:28px;padding:0 30px;border-radius:4px;background:var(--on);color:var(--onT);font-weight:700;font-size:18px;text-decoration:none}.coT .go:hover{filter:brightness(1.2)}
+.coT .v{margin:0;padding:26px 0 0;border-top:1px solid #b8924a}.coT .v p{margin:0;font:500 20px/1.95 var(--serif);text-wrap:pretty}.coT .v cite{display:block;margin-top:12px;font:400 16px/1.6 var(--sans);color:var(--soft)}
+@media(min-width:900px){.coT{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 64px;align-items:center}.coT .v{padding:12px 0 12px 44px;border-top:0;border-left:1px solid #b8924a}.coT .v p{font-size:21px}}
+#coCats h3,#coAll h3{margin:0;font:600 clamp(26px,3vw,34px)/1.4 var(--serif);letter-spacing:-.02em}#coCats{padding-top:clamp(38px,4.6vw,60px);border-top:1px solid var(--line)}
+#coK{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-top:1px solid var(--line)}#coK button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;min-height:60px;padding:10px 8px 10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font-weight:400}#coK button:nth-child(odd){margin-right:9px}#coK button:nth-child(even){margin-left:9px}#coK button:last-child:nth-child(odd){grid-column:1/-1;margin-right:0}#coK b{font:600 18px/1.4 var(--serif);letter-spacing:-.03em}#coK i{font:400 16px/1 var(--sans);color:var(--num)}#coK span{display:none}#coK button:hover{border-bottom-color:#b8924a;background:none}#coK button[aria-pressed=true]{background:var(--on);color:var(--onT);padding-left:12px}#coK button[aria-pressed=true] :is(i,span){color:inherit}
+@media(min-width:800px){#coK{grid-template-columns:repeat(3,1fr);column-gap:40px}#coK button,#coK button:nth-child(n){margin:0;padding:20px 14px 20px 0}#coK button[aria-pressed=true]:nth-child(n){padding-left:14px}#coK button:last-child:nth-child(odd){grid-column:auto}#coK b{font-size:22px}#coK span{display:block;grid-column:1/-1;margin-top:3px;font-size:16px;line-height:1.6;color:var(--soft)}}
+#coAll{margin-top:clamp(56px,6vw,84px);scroll-margin-top:calc(var(--topH,64px) + 146px)}.coHd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.coHd h3 small{margin-left:8px;font:400 17px var(--sans);letter-spacing:0;color:var(--soft)}#coFind{width:100%;min-height:50px;margin:0;font-size:18px}@media(min-width:800px){#coFind{width:340px}}#coRe{margin-top:14px;min-height:44px}#coCnt{margin:14px 0 0}#coCnt:empty{display:none}
+#coL{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}#coL a{display:block;height:100%;padding:24px 0 26px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}#coL a:hover{border-bottom-color:#b8924a}#coL a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#coL b,.coR b{display:block;margin-top:4px;font:600 23px/1.45 var(--serif);letter-spacing:-.02em;text-wrap:pretty}#coL span{display:block;margin-top:6px;font-size:17px;line-height:1.7;color:var(--soft);text-wrap:pretty}#coL small{display:block;font-size:16px;line-height:1.6;color:var(--soft)}#coL small em{font-style:normal;font-weight:700;color:var(--num)}@media(min-width:800px){#coL{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+#coOne{max-width:40rem;margin:0 auto}#coOne[hidden]{display:none}.coB{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(28px,5vw,52px)}.coB a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:none}.coB a:hover{text-decoration:underline;text-underline-offset:5px}.coB div{display:flex;gap:6px}.coB button{min-width:46px;min-height:44px;padding:0 10px;font-size:16px}
+#coOne h3{margin:10px 0 0;font:600 clamp(31px,5vw,46px)/1.36 var(--serif);letter-spacing:-.03em;text-wrap:balance}#coOne .coS{margin:18px 0 0;font:500 21px/1.7 var(--serif);color:var(--soft);text-wrap:pretty}#coOne .coD{margin:22px 0 0;font-size:16px;color:var(--soft)}
+#coOne blockquote{margin:38px 0 40px;padding:30px 0 22px;border:solid #b8924a;border-width:1px 0;text-align:center}#coOne blockquote p{margin:0;font:500 calc(var(--cf,19)*1px + 2px)/1.95 var(--serif);text-wrap:pretty}#coOne blockquote a{display:inline-grid;align-items:center;min-height:44px;margin-top:10px;font-size:16px;color:var(--soft);text-underline-offset:5px}#coOne blockquote a:hover{color:var(--ink)}
+#coOne .coP{margin:0 0 1.5em;font:500 calc(var(--cf,19)*1px)/2 var(--serif);letter-spacing:-.005em;text-wrap:pretty}#coOne .coQ{margin:46px 0 0;padding:32px clamp(22px,5vw,40px) 34px;border-bottom:3px solid #b8924a;border-radius:5px;background:linear-gradient(#17392dbf,#12281fb8),url(leather.webp) 0 0/88px,var(--plate);color:#f6f3ea}.coQ b{font:600 23px/1.4 var(--serif);color:#f4e3b8}.coQ p{margin:10px 0 0;font:500 calc(var(--cf,19)*1px)/1.85 var(--serif)}#coOne .fine{margin:22px 0 0;line-height:1.75}#coOne .fine a{color:inherit}
+.coN{display:grid;margin-top:52px;border-top:1px solid var(--line)}.coN a{display:block;padding:18px 0 20px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font:600 19px/1.5 var(--serif)}.coN small{display:block;margin-bottom:3px;font:400 16px/1.6 var(--sans);color:var(--soft)}.coN a:hover,.coR a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.coN a:hover small{text-decoration:none}@media(min-width:620px){.coN{grid-template-columns:1fr 1fr;column-gap:40px}.coN .nx{grid-column:2;text-align:right}}
+.coR{margin-top:56px}.coR h4{margin:0 0 8px;font:600 24px/1.4 var(--serif)}.coR ul{list-style:none;margin:0;padding:0}.coR a{display:block;padding:12px 0;color:inherit;text-decoration:none}.coR b{margin:0;font-size:20px}.coR .go{display:inline-grid;place-items:center;min-height:48px;margin-top:12px;padding:0 22px;border:1px solid var(--edge);border-radius:4px;font-weight:700}
+#column>.sy{margin:clamp(52px,6vw,80px) auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:16px;line-height:1.75}#column.read>.sy{max-width:40rem}
 @media(max-width:430px){#navS .wrap{gap:2px;flex-wrap:wrap}#navS .wrap[data-g=know]{gap:0}#navS [data-g=know] a{padding:0 6px;font-size:14.5px}}
 .pl,.tvh,.bibTop{margin-bottom:34px}.bibTop:not([hidden])+#bibB{margin-top:0}
 main .pl h2,.bibTop h2,.tvh h2{color:#f4e3b8;font-size:clamp(32px,4.6vw,50px)!important;line-height:1.25!important;letter-spacing:-.02em;text-wrap:balance}main .pl h2,.bibTop h2{font-family:var(--serif);font-weight:600}.tvh h2{letter-spacing:.03em}
@@ -1219,10 +1229,15 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
 
   <section id="column" hidden>
     <div class="pl"><h2>AI시대 신앙생활</h2>
-    <p class="sub">AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p><div class="row"><button type="button" id="coGo" hidden>카테고리별로 보기</button></div></div>
+    <p class="sub">AI 시대를 사는 그리스도인이 함께 생각할 이야기를 칼럼으로 전합니다.</p></div>
     <p class="fine" id="coMsg" role="status"></p>
-    <article id="coOne"></article>
-    <div id="coAll" hidden><h3>칼럼 모두 보기</h3><input id="coFind" type="search" autocomplete="off" placeholder="칼럼 찾기 (예: 기도, 자녀)" aria-label="칼럼 찾기"><div id="coK" role="group" aria-label="카테고리 고르기"></div><p class="fine" id="coCnt" role="status"></p><ul id="coL"></ul><button type="button" class="more" id="coM" hidden></button></div>
+    <div id="coFront" hidden>
+      <div class="coT" id="coTop"></div>
+      <div id="coCats"><h3>주제별로 읽기</h3><div id="coK" role="group" aria-label="카테고리 고르기"></div></div>
+      <div id="coAll"><div class="coHd"><h3 id="coH"></h3><input id="coFind" type="search" autocomplete="off" placeholder="칼럼 찾기 (예: 기도, 자녀)" aria-label="칼럼 찾기"></div>
+        <button type="button" id="coRe" hidden>전체 칼럼 보기</button><p class="fine" id="coCnt" role="status"></p><ul id="coL"></ul><button type="button" class="more" id="coM" hidden></button></div>
+    </div>
+    <article id="coOne" hidden></article>
     <p class="fine sy">이 칼럼은 AI가 쓴 글이며, 교회나 목회자의 공식 의견이 아닙니다. 교단마다 생각이 다른 문제는 다니는 교회와 의논해 주세요. 성경 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료).</p>
   </section>
 
@@ -4688,7 +4703,9 @@ function drawQuick() {
    로그인 확인이 끝나기 전에는 열지 않음 */
 /* AI시대 신앙생활: columns.json = [{d 여는 날, k 카테고리, t 제목, s 한 줄, v 성경(책 장 시작 절 끝 절), p 본문, q 오늘 해 볼 일, r 출처}].
    칼럼 번호는 순서(1부터)이고 주소 #column-번호 와 /column/번호/ 에 쓰이므로 중간에 끼워 넣지 말고 끝에 더함. d 가 오늘(한국 날짜)보다 뒤인 칼럼은 보이지 않음 */
-let cols = null, colK = "", colN = 10, colNo = 0;
+let cols = null, colK = "", colN = 10, colY = 0, colF = Math.min(28, Math.max(17, +get("eb-cofs") || 19));
+/* 카테고리 설명. 새 카테고리는 columns.json 의 k 에 적으면 저절로 생기고, 여기에는 설명만 더함 */
+const COLD = {"AI 바로 알기": "원리와 한계를 쉬운 말로", "가짜와 진짜 분별": "딥페이크와 사기, 이단 앞에서", "AI와 성경 읽기": "말씀을 직접 읽도록 돕는 이야기", "기도와 예배": "기술 곁에서 지키는 신앙", "자녀와 가정": "아이와 함께 쓰는 지혜", "일과 배움": "일터와 공부의 정직", "교회와 사역": "교회가 함께 정할 일", "윤리와 개인정보": "이웃을 지키는 사용법", "사람과 마음": "외로움과 관계, 쉼"};
 const colOpen = () => cols.filter(x => x.d <= kst()).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.n - b.n), colRef = x => { const [b, c, v, w] = x.v.split(" "); return {b, k: CODES.indexOf(b), c: +c, v: +v, w: +(w || v)}; };
 const colLink = (x, cls) => { const a = el("a", cls || ""); a.href = "#column-" + x.n; return a; };
 async function colHash() {
@@ -4699,24 +4716,45 @@ async function colHash() {
     $("coMsg").textContent = "";
   }
   const m = /^#column(?:-(\d+))?$/.exec(location.hash), list = colOpen(); if (!m || !list.length) return;
-  markNav("column");   const x = list.find(y => y.n === +m[1]) || list[list.length - 1]; colNo = x.n; drawCol(x, list); drawCols(); if (m[1]) $("column").scrollIntoView();
+  markNav("column");   const x = list.find(y => y.n === +m[1]), was = !$("coOne").hidden; if (x && !was) colY = $("coFront").hidden ? 0 : scrollY;
+  $("coOne").hidden = !x; $("coFront").hidden = !!x; $("column").classList.toggle("read", !!x);
+  if (x) { drawCol(x, list); $("column").scrollIntoView(); return; }
+  drawTopCol(list[list.length - 1]); drawCols(); if (was && colY) requestAnimationFrame(() => scrollTo(0, colY));
 }
+const colName = r => `${books[r.k].name} ${r.c}:${r.v}${r.w > r.v ? "~" + r.w : ""}`;
+const colVerse = (r, t) => loadBook(r.b).then(b => { t.textContent = b[r.c - 1].filter(([n]) => parseInt(n) >= r.v && parseInt(n) <= r.w).map(y => y[1]).join(" "); }, () => { t.textContent = "본문을 불러오지 못했습니다. 성경 메뉴에서 읽어 주세요."; });
+/* 첫 화면: 가장 새 칼럼 하나, 카테고리, 목록 */
+function drawTopCol(x) {
+  const r = colRef(x), l = el("div", "l"), h = el("h3"), a = colLink(x), go = colLink(x, "go"), v = el("blockquote", "v"), t = el("p");
+  a.textContent = x.t; h.append(a); go.textContent = "칼럼 읽기"; go.setAttribute("aria-label", `${x.t} 읽기`); v.append(t, el("cite", "", colName(r))); colVerse(r, t);
+  l.append(el("p", "coG", `${x.d === kst() ? "오늘의 칼럼" : "새 칼럼"} · ${x.k}`), h, el("p", "s", x.s), go); $("coTop").replaceChildren(l, v);
+}
+/* 글 읽는 화면. 글자 크기는 이 기기에 저장 */
 function drawCol(x, list) {
-  const r = colRef(x), name = `${books[r.k].name} ${r.c}:${r.v}${r.w > r.v ? "~" + r.w : ""}`, q = el("blockquote"), t = el("p"), a = el("a", "", `${name} 앞뒤 말씀 읽기`), todo = el("div", "coQ"), nav = el("div", "coN"), at = list.indexOf(x), out = [];
-  a.href = `#bible-${r.b}-${r.c}-${r.v}${r.w > r.v ? "-" + r.w : ""}`; q.append(t, a);
-  loadBook(r.b).then(b => { t.textContent = b[r.c - 1].filter(([n]) => parseInt(n) >= r.v && parseInt(n) <= r.w).map(y => y[1]).join(" "); }, () => { t.textContent = "본문을 불러오지 못했습니다. 아래를 눌러 성경에서 읽어 주세요."; });
+  const r = colRef(x), q = el("blockquote"), t = el("p"), a = el("a", "", `${colName(r)} 앞뒤 말씀 읽기`), todo = el("div", "coQ"), nav = el("div", "coN"), at = list.indexOf(x), out = [], bar = el("div", "coB"), back = el("a", "", "‹ 칼럼 목록"), sz = el("div"), one = $("coOne");
+  const size = n => { colF = Math.min(28, Math.max(17, n)); set("eb-cofs", colF); one.style.setProperty("--cf", colF); }, sB = (h, n, w) => { const b = btnOf(h, () => size(colF + n)); b.setAttribute("aria-label", w); return b; };
+  one.style.setProperty("--cf", colF); back.href = "#column"; sz.append(sB("가−", -1.5, "글자 작게"), sB("가+", 1.5, "글자 크게")); bar.append(back, sz);
+  a.href = `#bible-${r.b}-${r.c}-${r.v}${r.w > r.v ? "-" + r.w : ""}`; q.append(t, a); colVerse(r, t);
   todo.append(el("b", "", "오늘 해 볼 일"), el("p", "", x.q));
   if (x.r) { const s = el("p", "fine", "자료: "); x.r.forEach(([n, u], i) => { if (i) s.append(", "); const l = el("a", "", n); l.href = u; l.target = "_blank"; l.rel = "noopener"; s.append(l); }); out.push(s); }
   [[list[at - 1], "이전 칼럼", ""], [list[at + 1], "다음 칼럼", "nx"]].forEach(([y, h, c]) => { if (y) { const l = colLink(y, c); l.append(el("small", "", h), y.t); nav.append(l); } });
-  $("coOne").replaceChildren(el("p", "coD", `${korDate(x.d)} · ${x.k}${at === list.length - 1 ? " · 새 칼럼" : ""}`), el("h3", "", x.t), el("p", "coS", x.s), q, ...x.p.map(y => el("p", "coP", y)), todo, ...out, nav);
+  const same = list.filter(y => y.k === x.k && y !== x).reverse(), near = same.filter(y => y !== list[at - 1] && y !== list[at + 1]).slice(0, 3);
+  if (near.length) {
+    const b = el("div", "coR"), ul = el("ul"), all = btnOf(`${x.k} 모두 보기`, () => { colPick(x.k); colY = 0; history.pushState(null, "", "#column"); colHash(); requestAnimationFrame(() => $("coAll").scrollIntoView()); }, "go");
+    ul.append(...near.map(y => { const li = el("li"), l = colLink(y); l.append(el("b", "", y.t)); li.append(l); return li; })); b.append(el("h4", "", `${x.k}, 더 읽어 보세요`), ul, all); out.push(nav, b);
+  } else out.push(nav);
+  one.replaceChildren(bar, el("p", "coG", x.k), el("h3", "", x.t), el("p", "coS", x.s), el("p", "coD", korDate(x.d)), q, ...x.p.map(y => el("p", "coP", y)), todo, ...out);
 }
+function colPick(k) { colK = k; colN = 10; $("coFind").value = ""; }
 function drawCols() {
-  const q = bare2($("coFind").value), all = colOpen().reverse(), list = all.filter(x => (!colK || x.k === colK) && (!q || bare2([x.t, x.s, x.k, ...x.p, x.q].join(" ")).includes(q))), left = list.length - colN; $("coAll").hidden = $("coGo").hidden = all.length < 2;
-  $("coK").replaceChildren(...["", ...new Set(colOpen().map(x => x.k))].map(k => { const b = btnOf(`${k || "전체"} ${k ? all.filter(x => x.k === k).length : all.length}`, () => { colK = k; colN = 10; drawCols(); }); b.setAttribute("aria-pressed", k === colK); return b; }));
-  $("coL").replaceChildren(...list.slice(0, colN).map(x => { const li = el("li"), a = colLink(x); if (x.n === colNo) a.setAttribute("aria-current", "true"); a.append(el("small", "", `${korDate(x.d)} · ${x.k}`), el("b", "", x.t), el("span", "", x.s)); li.append(a); return li; }));
+  const q = bare2($("coFind").value), all = colOpen().reverse(), list = all.filter(x => (!colK || x.k === colK) && (!q || bare2([x.t, x.s, x.k, ...x.p, x.q].join(" ")).includes(q))), left = list.length - colN;
+  const cats = [...new Set([...Object.keys(COLD).filter(k => all.some(x => x.k === k)), ...all.map(x => x.k)])];
+  $("coK").replaceChildren(...cats.map(k => { const b = btnOf("", () => { colPick(k === colK ? "" : k); drawCols(); $("coAll").scrollIntoView(); }), n = all.filter(x => x.k === k).length; b.append(el("b", "", k), el("i", "", n), el("span", "", COLD[k] || "")); b.setAttribute("aria-pressed", k === colK); b.setAttribute("aria-label", `${k} ${n}편`); return b; }));
+  $("coH").replaceChildren(colK || "모든 칼럼", el("small", "", `${colK ? all.filter(x => x.k === colK).length : all.length}편`)); $("coRe").hidden = !colK;
+  $("coL").replaceChildren(...list.slice(0, colN).map(x => { const li = el("li"), a = colLink(x), m = el("small"); m.append(el("em", "", x.k), ` · ${korDate(x.d)}`); a.append(m, el("b", "", x.t), el("span", "", x.s)); li.append(a); return li; }));
   $("coCnt").textContent = !q ? "" : list.length ? `찾은 칼럼 ${list.length}편` : "찾는 칼럼이 없습니다. 다른 낱말로 찾아보세요."; $("coM").hidden = left < 1; $("coM").textContent = `칼럼 더 보기 (${left}편)`;
 }
-$("coGo").onclick = () => $("coAll").scrollIntoView();
+$("coRe").onclick = () => { colPick(""); drawCols(); };
 $("coFind").oninput = () => { colN = 10; if (cols) drawCols(); };
 $("coM").onclick = () => { colN += 10; drawCols(); };
 const visPage = () => { const m = !isReader() && (me ? ready : !known) && /^#(bible|tv|column|guide)(-|$)/.exec(location.hash); return m ? m[1] : ""; };
