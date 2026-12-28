@@ -323,7 +323,7 @@ main h2,.range,.month h3,.stats b,.list .r{font-weight:400}
 #tIn{background:#d9b873;border-color:#d9b873;color:#15170f}#tIn:hover{background:#e9d3a0}#tIn:disabled{opacity:1}
 #signout{background:none;border:1px solid #d9b873;color:#e9d3a0}#signout:hover{background:#d9b873;color:#15170f}
 #top .startM{max-width:1240px;margin:0 auto;padding:0 18px 12px;color:#ffb9ae}#top .startM:empty{display:none}
-header{padding-top:28px}#join{scroll-margin-top:132px}
+header{padding-top:28px}#joinD #agreeBox ul{max-height:168px;overflow-y:auto;margin:0;padding:10px 12px 10px 28px;border:1px solid var(--line);border-radius:3px}#aStats>:first-child{grid-column:1/-1}@media(min-width:800px){#aStats{grid-template-columns:repeat(5,1fr)}#aStats>:first-child{grid-column:auto}}.jWarn{border-left:3px solid var(--gold);padding:4px 0 4px 14px;font-weight:700}#joinC{white-space:nowrap;flex:none}.inNote{font-size:14px;line-height:1.6;margin-top:12px}.inNote a{color:inherit}
 @media(min-width:800px){nav{top:65px}section{scroll-margin-top:114px}}
 @media(max-width:799px){section{scroll-margin-top:110px}}
 /* 오늘의 말씀 */
@@ -444,7 +444,7 @@ body:not(.reader) #fLine{display:none}
 .va{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px;font:500 16px/1.5 var(--sans)}.va button{flex:1 1 auto}.va p{flex-basis:100%;font-size:15px;color:var(--red)}.va p:empty{display:none}
 #savedL li{grid-template-columns:1fr}#savedL .q{font:400 18px/1.8 var(--serif)}#savedL .ref{font-size:15px;font-weight:700;color:var(--gt)}#savedL .act{margin-top:8px;display:flex;gap:8px}
 #bookCard{margin-top:10px;font-weight:700}
-#dlg{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}#dlg .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
+#dlg,#joinD{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop,#joinD::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}#dlg .asis,#joinD .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
 .dHead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dHead h3{font:400 22px/1.4 var(--serif)}
 #dlgB{display:grid;gap:14px;margin-top:14px}#dlgB img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}#dlgB .row>button{flex:1}#dlgB .big{font:400 21px/1.6 var(--serif)}
 /* 맨 아래 운영자 정보 */
@@ -538,6 +538,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
       <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
       <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
       <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
   <div class="plan"><div class="wrap">
@@ -609,6 +610,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
       <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
       <p>시편 119편 105절</p>
       <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
 </div>
@@ -655,31 +657,14 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
           <h3>함께 읽기</h3>
           <p class="sub" id="loginText"></p>
           <button id="signin" class="g" disabled>Google 계정으로 로그인</button>
+          <p class="inNote" id="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
           <p class="msg" id="loginMsg" role="status"></p>
         </div>
-        <form id="join" class="panel" hidden>
-          <h3 id="joinT"></h3>
-          <label>닉네임
-            <input id="nick" maxlength="12" autocomplete="off" placeholder="2~12자">
-          </label>
-          <label id="jOrderBox">읽는 순서 (나중에 바꿀 수 있습니다)
-            <select id="jOrder"><option value="ot">구약에서 신약으로</option><option value="nt">신약에서 구약으로</option><option value="story">성경 스토리별</option></select>
-          </label>
-          <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
-          <div class="fine" id="agreeBox">
-            <ul>
-              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날</li>
-              <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
-              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절은 보이지 않습니다.</li>
-              <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용과 저장한 구절은 본인만 볼 수 있습니다.</li>
-              <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
-              <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 공개된 기록은 구경할 수 있지만, 참여할 수는 없습니다.</li>
-            </ul>
-            <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
-          </div>
-          <div class="row"><button class="main" id="joinGo"></button><button type="button" id="joinX">로그아웃</button></div>
-          <p class="msg" id="joinMsg" role="status"></p>
-        </form>
+        <div id="joinBar" class="panel" hidden>
+          <h3>아직 가입이 끝나지 않았습니다</h3>
+          <p class="sub">닉네임을 정하고 '참여하기'를 눌러야 말씀을 읽고 기록할 수 있습니다.</p>
+          <button type="button" class="main" id="joinOpen">가입 마치기</button>
+        </div>
         <form id="form">
           <h3 id="chkT">읽은 말씀 체크</h3>
           <label>한 줄 묵상 (선택)
@@ -985,6 +970,33 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   </section>
 </main>
 <button type="button" id="goTop" aria-label="맨 위로 이동">TOP</button>
+<dialog id="joinD" aria-labelledby="joinT">
+        <form id="join" class="panel" hidden>
+          <div class="dHead"><h3 id="joinT"></h3><button type="button" id="joinC">나중에</button></div>
+          <p class="jWarn" id="joinW"></p>
+          <label>닉네임
+            <input id="nick" maxlength="12" autocomplete="off" placeholder="2~12자">
+          </label>
+          <label id="jOrderBox">읽는 순서 (나중에 바꿀 수 있습니다)
+            <select id="jOrder"><option value="ot">구약에서 신약으로</option><option value="nt">신약에서 구약으로</option><option value="story">성경 스토리별</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
+          <div class="fine" id="agreeBox">
+            <ul>
+              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날</li>
+              <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
+              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절은 보이지 않습니다.</li>
+              <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용과 저장한 구절은 본인만 볼 수 있습니다.</li>
+              <li>보관 기간: 내 기록을 삭제할 때까지. '참여 그만하기'로 언제든 지울 수 있습니다.</li>
+              <li>자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>에 있습니다. 동의하지 않아도 공개된 기록은 구경할 수 있지만, 참여할 수는 없습니다.</li>
+            </ul>
+            <label class="check" style="margin-top:10px"><input type="checkbox" id="agree"><span>만 14세 이상이며, 위 내용에 동의합니다. (필수)</span></label>
+          </div>
+          <div class="row"><button class="main" id="joinGo"></button><button type="button" id="joinX">로그아웃</button></div>
+          <p class="msg" id="joinMsg" role="status"></p>
+          <button type="button" class="asis" id="joinDel">가입하지 않고 내 로그인 정보 지우기</button>
+        </form>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgH">
   <div class="dHead"><h3 id="dlgH"></h3><button type="button" id="dlgX">닫기</button></div>
   <div id="dlgB"></div>
@@ -1480,10 +1492,21 @@ async function store(date, r) {
   if (people) drawPeople();
 }
 /* 로그인 상태가 바뀔 때 */
+/* 로그인만 한 사람도 운영자의 회원 목록에 보이도록 계정(이름, 이메일, 처음 로그인한 날)을 남김 */
+let accDay = "";
+async function keepAccount(user) {
+  const ref = fb.doc("accounts", user.uid), key = "eb-acc";
+  try { const x = await fb.f.getDoc(ref); if (x.exists()) { if (me === user) accDay = x.data().joined || kst(); return; } }
+  catch { const [id, day] = (get(key) || "").split("|"); if (id === user.uid && day) { if (me === user) accDay = day; return; } }
+  try { const joined = kst(); await fb.f.setDoc(ref, {email: user.email, name: String(user.displayName || "").slice(0, 100), joined}); set(key, user.uid + "|" + joined); if (me === user) accDay = joined; } catch {}
+}
+let accBusy = null;
+function openJoin() { if ($("join").hidden || $("joinD").open) return; $("joinD").showModal(); $("joinD").scrollTop = 0; }
+$("joinOpen").onclick = openJoin; $("joinC").onclick = () => $("joinD").close();
 async function onUser(user) {
   const from = document.body.classList.contains("intro");
   known = false; set("eb-in", user ? "1" : "0");
-  me = user; admin = false; member = null; ready = false; page = ""; accounts = null; face(); $("nick").value = ""; $("pub").checked = $("agree").checked = false;
+  me = user; accDay = ""; accBusy = null; admin = false; member = null; ready = false; page = ""; accounts = null; face(); $("nick").value = ""; $("pub").checked = $("agree").checked = false;
   if (user) {
     drawPanel();
     try {
@@ -1492,6 +1515,7 @@ async function onUser(user) {
       if (!admin) { const [m, t] = await Promise.all([fb.f.getDoc(fb.doc("members", user.uid)), getRest(user.uid)]); if (m.exists()) member = {...m.data(), rest: t}; }
       if (me !== user) return;
       ready = true; tell("");
+      if (!admin && !member) accBusy = keepAccount(user);
     } catch { tell("로그인 정보를 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); }
   }
   if (!user || ((get("eb-people") || "").includes('"u":"') && !(get("eb-people") || "").includes(`"u":"${user.uid}"`))) forget();
@@ -1501,17 +1525,18 @@ async function onUser(user) {
   await show({type: member ? "me" : "owner"});
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
   if (isReader() ? document.body.dataset.tab === "people" || kept("eb-people", 6e5) : again) loadPeople();
-  if (from && isNew()) $("join").scrollIntoView();
+  if (me === user && isNew()) openJoin();
 }
 function drawPanel() {
   drawTop(); if (page) stopVids();
   const edit = canEdit(), joining = isNew() && !(member && view.type !== "me");
   $("form").hidden = !edit;
-  $("join").hidden = !joining;
+  $("join").hidden = $("joinBar").hidden = !joining; if (!joining && $("joinD").open) $("joinD").close();
+  $("joinW").textContent = member ? "아래 내용에 동의하면 계속 쓸 수 있습니다." : "아직 가입이 끝나지 않았습니다. 닉네임을 적고 '참여하기'를 눌러 주세요."; $("joinDel").hidden = !!member;
   if (joining && member && !$("nick").value) { $("nick").value = member.name; $("pub").checked = member.public; }
   $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; $("my").hidden = page !== "my"; drawIdea(); $("tMe").classList.toggle("on", page === "me"); $("tMy").classList.toggle("on", page === "my"); drawMy(); document.body.classList.toggle("adm", !!page); document.body.classList.toggle("pg", page === "my" || page === "me" || page === "idea"); markNav(page ? "" : document.body.dataset.tab || "");
   $("login").hidden = edit || joining;
-  $("signin").hidden = !!me;
+  $("signin").hidden = $("inNote").hidden = !!me;
   $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
     : !ready ? "로그인 정보를 확인하는 중입니다." : `지금 보는 기록: ${titleOf()}${view.brief ? " (묵상은 본인만 볼 수 있습니다)" : ""}`;
   $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !edit;
@@ -1540,15 +1565,27 @@ $("join").onsubmit = async e => {
     {
       const joined = (member && member.joined) || kst(), old = member || {hidden: false};
       if (!member) { rec = {}; applyPlan($("jOrder").value); }
-      const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db);
+      const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
       b.set(fb.doc("members", me.uid), m);
-      b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined});
-      await b.commit(); member = m;
+      b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
+      /* 계정이 이미 저장돼 있어 다시 쓰지 못하면 회원 정보만 저장 */
+      try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await fb.f.setDoc(fb.doc("members", me.uid), m); }
+      member = m;
     }
     jsay(""); $("agree").checked = false; people = null; forget();
     await show({type: "me"}); scrollTo(0, 0); loadExtra(); if (invite) openMy();
   } catch { jsay("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
   $("joinGo").disabled = false;
+};
+$("joinDel").onclick = async () => {
+  if (!confirm("운영자의 회원 목록에서 내 이름과 이메일을 지우고 로그아웃할까요?")) return;
+  $("joinDel").disabled = true;
+  try {
+    await accBusy; await fb.f.deleteDoc(fb.doc("accounts", me.uid)); set("eb-acc", ""); bare();
+    try { await fb.u.deleteUser(me); } catch { await fb.u.signOut(fb.auth); }
+    alert("내 이름과 이메일을 지웠습니다.");
+  } catch { jsay("지우지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
+  $("joinDel").disabled = false;
 };
 $("leave").onclick = async () => {
   if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
@@ -1558,7 +1595,7 @@ $("leave").onclick = async () => {
     const [gs, ids] = await Promise.all(["groups", "ideas"].map(c => fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, c), fb.f.where(c === "groups" ? "owner" : "uid", "==", me.uid), fb.f.limit(100))))); [...gs.docs, ...ids.docs].forEach(d => b.delete(d.ref));
     const sent = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "amens"), fb.f.where("from", "==", me.uid), fb.f.limit(280))); sent.docs.forEach(d => b.delete(d.ref)); await b.commit();
   } catch { return psay("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
-  let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
+  set("eb-acc", ""); let text = "내 기록과 로그인 정보를 모두 삭제했습니다.";
   try { await fb.u.deleteUser(me); }
   catch { text = "내 기록을 모두 삭제했습니다. 로그인 정보까지 지우려면 운영자에게 요청해 주세요."; await fb.u.signOut(fb.auth); }
   alert(text);
@@ -1920,6 +1957,12 @@ $("toAdmin").onclick = async () => {
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
+/* 구글로 로그인만 하고 '참여하기'를 마치지 않은 사람 */
+const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid)).map(([uid, a]) => ({uid, a})); };
+function waitRow({a}) {
+  const li = el("li"), box = el("div"); box.append(el("b", "", String(a.name || "이름 없음").slice(0, 100)), el("em", "", "참여하기 전"));
+  box.append(el("div", "mail", a.email || ""), el("div", "fine", `로그인 ${a.joined || "-"} · 아직 닉네임을 정하지 않아 읽기 기록이 없습니다.`)); li.append(box); return li;
+}
 let idleOnly = false;
 $("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); drawAdmin(); };
 const amsg = (t, bad) => { $("aMsg").textContent = t; $("aMsg").className = "msg" + (bad ? " bad" : ""); };
@@ -1956,22 +1999,23 @@ $("aAll").onclick = async () => {
 function drawAdmin() {
   if (!accounts || !people) return;
   if (document.activeElement !== $("nText")) drawNotice(); drawSermAdm();
-  const all = roster(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
+  const all = roster(), wait = waiting(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
   const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length;
-  $("aText").textContent = "회원가입을 마친 모든 사람의 계정과 읽은 현황입니다. 이 페이지는 운영자 계정에만 보입니다.";
-  $("aStats").replaceChildren(tile(`${all.length}명`, "전체 회원"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
+  $("aText").textContent = "구글로 로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
+  $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
   if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
   list.sort({joined: (a, b) => joined(b).localeCompare(joined(a)), run: (a, b) => b.h.run - a.h.run, ch: (a, b) => (+b.p.ch || 0) - (+a.p.ch || 0), idle: (a, b) => b.h.idle - a.h.idle}[by]);
   const gs = Object.keys(groups || {}).sort((a, b) => groups[b].at.localeCompare(groups[a].at)); $("gaT").textContent = gs.length ? `회원들이 만든 모임 ${gs.length}개입니다. 이름을 고치거나 삭제할 수 있습니다.` : "아직 만든 모임이 없습니다."; $("gaL").replaceChildren(...gs.map(k => gRow(k, [], [btnOf("이름 바꾸기", () => renameG(k)), btnOf("모임 삭제", b => dropG(k, b))])));
-  $("aList").replaceChildren(...(list.length ? list.map(x => personRow(x.p, {
+  const wl = idleOnly ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
+  $("aList").replaceChildren(...wl.map(waitRow), ...(list.length ? list.map(x => personRow(x.p, {
     name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", ORDER_NAME[lastOrder(x.p.plan || "ot")]].concat(grpOf(x.p) ? [`모임 ${grpOf(x.p)}`] : []).concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
     mail: [x.a.name, x.a.email].filter(Boolean).join(" · "),
     more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
     go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(hideButton(x.p), resetButton(x.p))
-  })) : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
+  })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
 function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i])}` : "1월 1일부터 12월 1일 사이의 날짜를 골라 주세요."; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
@@ -2000,7 +2044,8 @@ $("nForm").onsubmit = e => {
 $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveNotice(null, "공지를 내렸습니다."); };
 $("aFind").oninput = $("aSort").onchange = () => drawAdmin();
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "구글 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서"]].concat(
-  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", ORDER_NAME[lastOrder(p.plan || "ot")]])));
+  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", ORDER_NAME[lastOrder(p.plan || "ot")]]),
+  waiting().map(({a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", "참여하기 전", "", ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => { x.textContent = bad ? t : ""; x.style.color = ""; }); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
@@ -2996,7 +3041,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612280447"; let verAt = 0;
+const BUILD = "202612281330"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
