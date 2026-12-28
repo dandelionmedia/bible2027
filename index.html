@@ -4601,7 +4601,7 @@ function drawOne(i) {
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); loadFig(); } }, {rootMargin: "600px"}); io.observe($("fig")); } else loadFig();
 /* 기독교: church.json = 교파, 교단, 이단 결의. 판단은 적지 않고 총회 결의와 연도를 옮김 */
 let chD = null, chBusy = null, chV = "d", chShown = "";
-const CHL = {"이": ["이단", "i"], "성": ["이단성", ""], "사": ["사이비", ""], "금": ["참여 금지", "n"], "주": ["주의", "n"], "기": ["그 밖의 결의", "n"], "문": ["총회 결의 미확인", "n"]};
+const CHL = {"이": ["이단", "i"], "성": ["이단성", ""], "사": ["사이비", ""], "금": ["참여 금지", "n"], "주": ["주의", "n"], "기": ["그 밖의 결의", "n"], "문": ["결의 미확인", "n"]};
 const CHR = {"총": "총회 자료", "언": "언론 기사", "목": "정리 목록", "단": "단체 공식", "백": "백과사전"};
 const chLink = (h, t, c) => { const a = el("a", c || "", t); a.href = (["www.gapck.org", "www.hapshin.org", "www.rpck.tv", "www.pck.or.kr"].includes(h) ? "http://" : "https://") + h; a.target = "_blank"; a.rel = "noopener"; return a; };
 const chLv = r => { const [t, c] = CHL[r[2]]; return el("span", "lv " + c, t); };
@@ -5124,7 +5124,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291950"; let verAt = 0;
+const BUILD = "202612291960"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
