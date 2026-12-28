@@ -841,7 +841,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     <details><summary>매일 무엇을 하면 되나요?</summary><p>그날 말씀을 읽고 '읽음 체크'를 누르면 됩니다. 한 줄 묵상과 감사는 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>읽는 순서를 바꿀 수 있나요?</summary><p>됩니다. 로그인한 뒤 '내 정보'에서 구약부터, 신약부터, 성경 스토리별 중에 고르면 됩니다. 도중에 바꿔도 이미 읽은 기록은 그대로 남고, 남은 장만 새 순서로 다시 나눕니다.</p></details>
-    <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 모임 이름, 읽은 날, 진도만 봅니다. 이메일과 묵상은 본인과 운영자만 봅니다. 감사 내용, 마음에 담은 구절, 설교노트는 본인만 봅니다. 원하면 묵상까지 모두에게 공개할 수 있습니다.</p></details>
+    <details><summary>내 기록은 누가 보나요?</summary><p>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 모임 이름, 읽은 날, 진도만 봅니다. 이메일과 묵상은 본인과 운영자만 봅니다. 감사 내용, 마음에 담은 구절, 설교노트는 본인만 봅니다. 원하면 묵상까지 참여자에게 보여 줄 수 있습니다. 로그인하지 않은 방문자에게는 회원 정보가 보이지 않습니다.</p></details>
     <details><summary>성경 본문도 볼 수 있나요?</summary><p>'성경'에서 개역한글 66권을 로그인하지 않아도 책, 장, 절로 찾아 읽을 수 있습니다. 로그인하면 그날 읽을 본문이 바로 나오고, 소리로 듣거나 '성경 검색'에서 단어로 구절을 찾을 수도 있습니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
     <details><summary>성경 본문은 저작권에 문제가 없나요?</summary><p>네. EVERYDAY BIBLE은 저작권에 문제가 없는 '성경전서 개역한글판'을 사용하고 있습니다. 1961년에 나온 번역본으로, 2011년 12월 31일에 저작재산권 보호기간이 끝났습니다. 출처인 대한성서공회를 밝히고 본문을 고치지 않고 싣습니다. <a href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank" rel="noopener">대한성서공회 저작권 안내</a></p></details>
     <details><summary>설교 영상은 어디서 가져오나요?</summary><p>유튜브의 옥한흠 채널과 새로남교회 채널에 공개된 영상입니다. 제목에 적힌 성경 본문으로 찾아 유튜브 화면 그대로 보여 드립니다.</p></details>
@@ -1205,7 +1205,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
         <label>기록 제목<input id="pTitle" maxlength="24" autocomplete="off"></label>
         <p class="fine">제목을 비워 두면 이름으로 자동으로 만듭니다.</p>
         <div class="pshow"><span class="fine">화면에 이렇게 보입니다</span><b id="pView"></b></div>
-        <label class="check" id="pPubBox"><input type="checkbox" id="pPub"><span>로그인하지 않은 방문자에게도 공개하기<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
+        <label class="check" id="pPubBox"><input type="checkbox" id="pPub"><span>다른 참여자에게 내 묵상도 보여 주기<br><span class="fine">선택하면 참여한 회원이 내 묵상까지 볼 수 있습니다. 로그인하지 않은 방문자에게는 보이지 않습니다.</span></span></label>
         <button class="main" id="pSave">저장</button>
         <p class="msg" id="pMsg" role="status"></p>
         <div class="pacc"><span class="fine">로그인한 계정</span><span id="pAcc"></span><span class="fine">이 이름과 이메일은 로그인에 쓴 계정에서만 바꿀 수 있습니다. 이메일은 다른 참여자에게 보이지 않습니다.</span></div>
@@ -1321,7 +1321,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
             <span class="fine" id="jOrderT" role="status"></span>
             <span class="jNote" id="jOrderN">성경 읽기 계획은 로그인 후 '내 정보'에서 언제든 바꿀 수 있습니다.</span>
           </label>
-          <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
+          <label class="check"><input type="checkbox" id="pub"><span>다른 참여자에게 내 묵상도 보여 주기 (선택)<br><span class="fine">선택하면 참여한 회원이 내 묵상까지 볼 수 있습니다. 로그인하지 않은 방문자에게는 보이지 않습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
               <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트</li>
@@ -2350,7 +2350,7 @@ function openPerson(p) {
 function hideButton(p) {
   const b = el("button", "", p.hidden ? "다시 보이기" : "숨기기"); b.setAttribute("aria-label", `${cut20(p)} ${b.textContent}`);
   b.onclick = async () => {
-    if (!p.hidden && !confirm(`${cut20(p)}님을 다른 참여자와 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
+    if (!p.hidden && !confirm(`${cut20(p)}님을 다른 참여자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
     b.disabled = true;
     try { const w = fb.f.writeBatch(fb.db), hidden = !p.hidden;
       /* 숨김은 모든 해에 똑같이 적용 */
@@ -2878,7 +2878,7 @@ function drawAdmin() {
   const oRow = memRow({id: "owner", name: owner.name, tags: [el("span", "gTag own", "관리자")].concat(groups ? el("span", og ? "gTag" : "gTag no", grpOf(op) || "모임 없음") : []), st: stOf(oh), pct: pctOf(op).pct, last: oh.lastRead,
     more: () => memMore(op, oh, me.email, [planTag(op)], "", [btn(() => jump({type: "owner"}))])}, "div"); oRow.className = "mBox top";
   const row = x => memRow({id: x.p.uid, name: cut20(x.p), tags: x.p.hidden ? [el("em", "", "숨김")] : [], st: stOf(x.h), pct: pctOf(x.p).pct, last: x.h.lastRead,
-    more: () => memMore(x.p, x.h, [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "), [x.p.public ? "방문자 공개" : "참여자끼리", planTag(x.p)].concat(x.p.shared ? [] : ["새 안내 동의 전"]), ` · 가입 ${joined(x) || "-"}`,
+    more: () => memMore(x.p, x.h, [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "), [x.p.public ? "묵상까지 공개" : "묵상 비공개", planTag(x.p)].concat(x.p.shared ? [] : ["새 안내 동의 전"]), ` · 가입 ${joined(x) || "-"}`,
       [btn(() => openPerson(x.p))].concat(x.h.idle >= 3 ? [cheerButton(x)] : [], moveButton(x.p), hideButton(x.p), resetButton(x.p)))});
   /* 모임별로 묶음. 인원과 평균 진도는 관리자를 뺀 그 모임 회원 전체로 셈 */
   const picked = !!(key || gOn || idleOnly), boxes = Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).concat("").map(k => {
@@ -2916,7 +2916,7 @@ $("nForm").onsubmit = e => {
 $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveNotice(null, "공지를 내렸습니다."); };
 $("aSort").onchange = () => drawAdmin(); $("aFind").oninput = $("aGrp").onchange = () => { mShutF.clear(); drawAdmin(); };
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서", "모임"]].concat(
-  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, pctOf(p).n, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", planTag(p), grpOf(p)]),
+  roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, pctOf(p).n, pctOf(p).pct, h.run, h.lastRead, p.public ? "묵상까지 공개" : "묵상 비공개", p.hidden ? "숨김" : "", planTag(p), grpOf(p)]),
   waiting().map(({uid, a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전", "", "", ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => { x.textContent = bad ? t : ""; x.style.color = ""; }); };
 const LOGIN_ERR = {
@@ -4509,7 +4509,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291401"; let verAt = 0;
+const BUILD = "202612291420"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
