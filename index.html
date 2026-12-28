@@ -444,7 +444,7 @@ body:not(.reader) #fLine{display:none}
 .va{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px;font:500 16px/1.5 var(--sans)}.va button{flex:1 1 auto}.va p{flex-basis:100%;font-size:15px;color:var(--red)}.va p:empty{display:none}
 #savedL li{grid-template-columns:1fr}#savedL .q{font:400 18px/1.8 var(--serif)}#savedL .ref{font-size:15px;font-weight:700;color:var(--gt)}#savedL .act{margin-top:8px;display:flex;gap:8px}
 #bookCard{margin-top:10px;font-weight:700}
-#dlg,#joinD{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop,#joinD::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}#dlg .asis,#joinD .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
+#dlg,#joinD{width:min(94vw,520px);max-height:94vh;padding:18px 18px 22px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#dlg::backdrop,#joinD::backdrop{background:#000a}.btnA{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:3px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;flex:1 1 150px}.ways3{display:grid;gap:10px;margin:6px 0 16px}.ways3 button{min-height:52px;width:100%;font-weight:700;border-radius:6px;border:1px solid #747775;background:#fff;color:#1f1f1f}.ways3 .kakao{background:#fee500;border-color:#fee500;color:#191919}.ways3 .naver{background:#03a94d;border-color:#03a94d;color:#fff}#dlg .asis,#joinD .asis{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:6px}
 .dHead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dHead h3{font:400 22px/1.4 var(--serif)}
 #dlgB{display:grid;gap:14px;margin-top:14px}#dlgB img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}#dlgB .row>button{flex:1}#dlgB .big{font:400 21px/1.6 var(--serif)}
 /* 맨 아래 운영자 정보 */
@@ -527,7 +527,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <button id="tMy" hidden>마이페이지</button>
   <button id="toAdmin" hidden><span class="lg">관리자 페이지</span><span class="sm">관리자</span></button>
   <button id="signout" hidden>로그아웃</button>
-  <button class="startB" id="tIn" disabled>Google 로그인</button>
+  <button class="startB" id="tIn" disabled>로그인</button>
 </div><p class="startM" role="status"></p></div>
 
 <div id="inapp" class="tip" hidden><div class="wrap"><p id="inappT"></p><button type="button" id="inappGo"></button></div></div>
@@ -537,8 +537,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <div class="wrap copy">
       <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
       <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
-      <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
-      <p class="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+      <div class="go"><button class="gold startB" disabled>로그인하고 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
   <div class="plan"><div class="wrap">
@@ -592,7 +592,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     </article>
     <div class="ask">
     <h2>궁금한 점</h2>
-    <details><summary>돈이 드나요?</summary><p>들지 않습니다. 구글 계정만 있으면 무료로 참여할 수 있습니다.</p></details>
+    <details><summary>돈이 드나요?</summary><p>들지 않습니다. <span class="ways">구글</span> 계정만 있으면 무료로 참여할 수 있습니다.</p></details>
     <details><summary>로그인하지 않아도 볼 수 있나요?</summary><p>성경인물, 찬송, CCM, 운영자의 읽기 기록은 로그인하지 않아도 볼 수 있습니다. 내 기록을 남기고 본문과 설교를 보려면 로그인해 주세요.</p></details>
     <details><summary>매일 무엇을 하면 되나요?</summary><p>그날 말씀을 읽고 '읽음 체크'를 누르면 됩니다. 한 줄 묵상과 감사는 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
@@ -609,8 +609,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
     <div class="wrap">
       <h2>주의 말씀은 내 발에 등이요 내 길에 빛이니이다</h2>
       <p>시편 119편 105절</p>
-      <div class="go"><button class="gold startB" disabled>Google 계정으로 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
-      <p class="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+      <div class="go"><button class="gold startB" disabled>로그인하고 시작하기</button><button class="plain tourB">기록 둘러보기</button></div>
+      <p class="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
   </div>
 </div>
@@ -656,8 +656,8 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
         <div id="login" hidden>
           <h3>함께 읽기</h3>
           <p class="sub" id="loginText"></p>
-          <button id="signin" class="g" disabled>Google 계정으로 로그인</button>
-          <p class="inNote" id="inNote">로그인하면 구글 계정의 이름과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+          <button id="signin" class="g" disabled>로그인하기</button>
+          <p class="inNote" id="inNote">로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
           <p class="msg" id="loginMsg" role="status"></p>
         </div>
         <div id="joinBar" class="panel" hidden>
@@ -846,7 +846,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
   <section id="idea" hidden>
     <div class="ptop"><h2>기능 제안</h2><button type="button" id="idBack">기록으로 돌아가기</button></div>
     <p class="sub">이런 기능이 있으면 좋겠다는 생각이나 불편한 점을 적어 주세요. 운영자가 직접 읽습니다.</p>
-    <div class="pbox panel" id="idIn" hidden><p>구글 계정으로 로그인하고 참여하면 제안을 보낼 수 있습니다.</p><div class="row"><button type="button" class="main" id="idLogin">구글로 로그인</button></div></div>
+    <div class="pbox panel" id="idIn" hidden><p>로그인하고 참여하면 제안을 보낼 수 있습니다.</p><div class="row"><button type="button" class="main" id="idLogin">로그인하기</button></div></div>
     <form class="pbox panel" id="idForm" hidden>
       <label>제목<input id="idT" maxlength="60" autocomplete="off" placeholder="예: 읽을 시간을 알려 주는 기능"></label>
       <label>내용<textarea id="idX" rows="6" maxlength="1500" placeholder="어떤 점이 불편했고, 어떻게 바뀌면 좋을지 적어 주세요."></textarea></label>
@@ -890,7 +890,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
         <label class="check" id="pPubBox"><input type="checkbox" id="pPub"><span>로그인하지 않은 방문자에게도 공개하기<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
         <button class="main" id="pSave">저장</button>
         <p class="msg" id="pMsg" role="status"></p>
-        <div class="pacc"><span class="fine">로그인한 구글 계정</span><span id="pAcc"></span><span class="fine">구글 이름과 이메일은 구글 계정에서만 바꿀 수 있습니다. 이메일은 다른 참여자에게 보이지 않습니다.</span></div>
+        <div class="pacc"><span class="fine">로그인한 계정</span><span id="pAcc"></span><span class="fine">이 이름과 이메일은 로그인에 쓴 계정에서만 바꿀 수 있습니다. 이메일은 다른 참여자에게 보이지 않습니다.</span></div>
         <button type="button" class="danger" id="leave" hidden>참여 그만하기 (내 기록 모두 삭제)</button>
       </form>
       <div class="pbox panel">
@@ -983,7 +983,7 @@ nav a[aria-current]{background:#12281f;color:#fff}[data-theme=dark] nav{backgrou
           <label class="check"><input type="checkbox" id="pub"><span>로그인하지 않은 방문자에게도 공개하기 (선택)<br><span class="fine">선택하면 내 묵상까지 누구나 볼 수 있습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 구글 계정의 이름·이메일·프로필 사진 주소, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날</li>
+              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 누른 아멘, 밀린 말씀을 나눈 날</li>
               <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
               <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 묵상, 감사 내용, 저장한 구절은 보이지 않습니다.</li>
               <li>운영자는 관리를 위해 이름, 이메일과 읽기 기록을 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용과 저장한 구절은 본인만 볼 수 있습니다.</li>
@@ -1164,7 +1164,7 @@ function clean(list) {
   return o;
 }
 const asList = () => Object.entries(rec).map(([date, r]) => ({date, ...r}));
-/* 구글 로그인과 저장 (Firebase) */
+/* 로그인과 저장 (Firebase) */
 const CDN = "https://www.gstatic.com/firebasejs/13.5.1/";
 const OWNER = "친절한유성쌤";
 let fb = null, admin = false, me = null, member = null, ready = false;
@@ -1494,7 +1494,9 @@ async function store(date, r) {
 /* 로그인 상태가 바뀔 때 */
 /* 로그인만 한 사람도 운영자의 회원 목록에 보이도록 계정(이름, 이메일, 처음 로그인한 날)을 남김 */
 let accDay = "";
+const viaOf = uid => /^kakao:/.test(uid) ? "카카오" : /^naver:/.test(uid) ? "네이버" : "";
 async function keepAccount(user) {
+  if (viaOf(user.uid)) return; /* 카카오·네이버는 Apps Script 가 로그인할 때 이름과 이메일을 남김 */
   const ref = fb.doc("accounts", user.uid), key = "eb-acc";
   try { const x = await fb.f.getDoc(ref); if (x.exists()) { if (me === user) accDay = x.data().joined || kst(); return; } }
   catch { const [id, day] = (get(key) || "").split("|"); if (id === user.uid && day) { if (me === user) accDay = day; return; } }
@@ -1537,7 +1539,7 @@ function drawPanel() {
   $("toAdmin").hidden = !admin; $("toAdmin").querySelector(".lg").textContent = page === "adm" ? "홈페이지로" : "관리자 페이지"; $("toAdmin").querySelector(".sm").textContent = page === "adm" ? "홈으로" : "관리자"; $("toAdmin").classList.toggle("on", page === "adm"); document.body.classList.toggle("own", admin); $("admin").hidden = page !== "adm"; $("profile").hidden = page !== "me"; $("my").hidden = page !== "my"; drawIdea(); $("tMe").classList.toggle("on", page === "me"); $("tMy").classList.toggle("on", page === "my"); drawMy(); document.body.classList.toggle("adm", !!page); document.body.classList.toggle("pg", page === "my" || page === "me" || page === "idea"); markNav(page ? "" : document.body.dataset.tab || "");
   $("login").hidden = edit || joining;
   $("signin").hidden = $("inNote").hidden = !!me;
-  $("loginText").textContent = !me ? "구글 계정으로 로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
+  $("loginText").textContent = !me ? "로그인하면 자신의 성경읽기를 기록하고, 참여자들과 매일 읽은 현황을 서로 볼 수 있습니다. 그날 읽을 성경 본문도 바로 볼 수 있습니다."
     : !ready ? "로그인 정보를 확인하는 중입니다." : `지금 보는 기록: ${titleOf()}${view.brief ? " (묵상은 본인만 볼 수 있습니다)" : ""}`;
   $("who").hidden = !(FIREBASE && edit); $("mine").hidden = !edit;
   $("whoText").textContent = admin ? `${me.email} (운영자)` : member ? `${member.name}님` : "";
@@ -1567,7 +1569,7 @@ $("join").onsubmit = async e => {
       if (!member) { rec = {}; applyPlan($("jOrder").value); }
       const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
       b.set(fb.doc("members", me.uid), m);
-      b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
+      if (!viaOf(me.uid)) b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
       /* 계정이 이미 저장돼 있어 다시 쓰지 못하면 회원 정보만 저장 */
       try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await fb.f.setDoc(fb.doc("members", me.uid), m); }
       member = m;
@@ -1612,7 +1614,8 @@ async function openMe() {
   if (!canEdit()) return;
   const p = mineNow(); page = "me"; psay(""); osay("");
   $("pName").value = p.name; $("pTitle").value = p.title || ""; $("pPub").checked = !!p.public; $("pPubBox").hidden = $("leave").hidden = admin;
-  $("pAcc").textContent = `${me.displayName ? me.displayName + " · " : ""}${me.email}`;
+  const my = me, acc = mail => { $("pAcc").textContent = [viaOf(my.uid), my.displayName, mail].filter(Boolean).join(" · "); }; acc(my.email);
+  if (viaOf(my.uid)) my.getIdTokenResult().then(t => { if (me === my) acc(t.claims.mail); }, () => {});
   oPick = lastOrder(plan); drawPanel(); drawTitle(); drawOrder(); scrollTo(0, 0);
 }
 function drawTitle() {
@@ -1847,7 +1850,7 @@ async function dropG(gid, b) {
   try { await fb.f.deleteDoc(fb.doc("groups", gid)); } catch (e) { b.disabled = false; return alert(why(e)); } delete groups[gid]; gRedo();
 }
 function sendInv(gid) {
-  const g = groups[gid], link = `${HERE}?join=${gid}`, name = admin ? owner.name : member.name, t = el("textarea"), l = el("label", "", "보낼 초대 글"), msg = el("p", "msg"); t.rows = 6; t.value = `${name}님이 EVERYDAY BIBLE 모임 '${g.name}'에 초대합니다. 함께 성경을 읽어요.\n아래 링크를 누르고 구글 계정으로 로그인한 뒤, 마이페이지에서 '수락'을 눌러 주세요.\n${link}`; l.append(t);
+  const g = groups[gid], link = `${HERE}?join=${gid}`, name = admin ? owner.name : member.name, t = el("textarea"), l = el("label", "", "보낼 초대 글"), msg = el("p", "msg"); t.rows = 6; t.value = `${name}님이 EVERYDAY BIBLE 모임 '${g.name}'에 초대합니다. 함께 성경을 읽어요.\n아래 링크를 누르고 로그인한 뒤, 마이페이지에서 '수락'을 눌러 주세요.\n${link}`; l.append(t);
   const copy = (x, ok) => async () => { try { await navigator.clipboard.writeText(x()); msg.textContent = ok; } catch { t.focus(); t.select(); msg.textContent = "글을 모두 골랐습니다. 길게 눌러 복사해 주세요."; } }, row = el("div", "row");
   row.append(btnOf("초대 링크 복사", copy(() => link, "링크를 복사했습니다. 초대할 분에게 보내 주세요."), "main"), btnOf("초대 글까지 복사", copy(() => t.value, "초대 글을 복사했습니다. 초대할 분에게 보내 주세요.")));
   if (navigator.share) row.append(btnOf("카카오톡 등으로 보내기", () => navigator.share({text: t.value}).catch(() => {})));
@@ -1907,7 +1910,7 @@ function ideaRow(x) {
   return li;
 }
 function drawIdea() {
-  $("idea").hidden = page !== "idea"; if (page !== "idea") return; const on = isReader(); $("idForm").hidden = !on || admin; $("idIn").hidden = on || !!me && !ready; $("idLogin").hidden = !!me; $("idIn").firstChild.textContent = me ? "'참여하기'를 마치면 제안을 보낼 수 있습니다. '기록으로 돌아가기'를 눌러 참여해 주세요." : "구글 계정으로 로그인하고 참여하면 제안을 보낼 수 있습니다.";
+  $("idea").hidden = page !== "idea"; if (page !== "idea") return; const on = isReader(); $("idForm").hidden = !on || admin; $("idIn").hidden = on || !!me && !ready; $("idLogin").hidden = !!me; $("idIn").firstChild.textContent = me ? "'참여하기'를 마치면 제안을 보낼 수 있습니다. '기록으로 돌아가기'를 눌러 참여해 주세요." : "로그인하고 참여하면 제안을 보낼 수 있습니다.";
   if (admin) { $("idIn").hidden = false; $("idIn").firstChild.textContent = "운영자는 관리자 페이지의 '기능 제안'에서 받은 제안을 볼 수 있습니다."; }
   $("idMine").hidden = !(on && !admin && ideas && ideas.length); $("idL").replaceChildren(...(on && !admin ? ideas || [] : []).map(ideaRow));
 }
@@ -1944,7 +1947,7 @@ function drawPeople() {
   drawAmenMe();
   if (page === "adm") drawAdmin();
 }
-/* Firebase 에 로그인한 적이 있는 사람 전체: 운영자에게만 답하는 Apps Script 에서 받음. 주소가 비어 있으면 쓰지 않음 */
+/* Firebase 에 로그인한 적이 있는 사람 전체(카카오·네이버 로그인 확인도 같은 주소를 씀): 운영자에게만 답하는 Apps Script 에서 받음. 주소가 비어 있으면 쓰지 않음 */
 const USERS_URL = "https://script.google.com/macros/s/AKfycbyzTYBpwuXNe4WWyGm2MjolUtzNVlVfiVsFejihUVO1Swkjoj2Gg_L4_6erLgZESDW0/exec";
 async function loadUsers() {
   if (!USERS_URL) return;
@@ -1968,11 +1971,11 @@ $("toAdmin").onclick = async () => {
   } catch { $("aText").textContent = "회원 정보를 불러오지 못했습니다. 새로고침해 주세요."; }
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
-/* 구글로 로그인만 하고 '참여하기'를 마치지 않은 사람 */
+/* 로그인만 하고 '참여하기'를 마치지 않은 사람 */
 const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid)).map(([uid, a]) => ({uid, a})); };
-function waitRow({a}) {
+function waitRow({uid, a}) {
   const li = el("li"), box = el("div"); box.append(el("b", "", String(a.name || "이름 없음").slice(0, 100)), el("em", "", "참여하기 전"));
-  box.append(el("div", "mail", a.email || ""), el("div", "fine", `로그인 ${a.joined || "-"} · 아직 닉네임을 정하지 않아 읽기 기록이 없습니다.`)); li.append(box); return li;
+  box.append(el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · 아직 닉네임을 정하지 않아 읽기 기록이 없습니다.`)); li.append(box); return li;
 }
 let idleOnly = false;
 $("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); drawAdmin(); };
@@ -2013,7 +2016,7 @@ function drawAdmin() {
   const all = roster(), wait = waiting(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
   const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length;
-  $("aText").textContent = "구글로 로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
+  $("aText").textContent = "로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
   $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
@@ -2023,7 +2026,7 @@ function drawAdmin() {
   const wl = idleOnly ? [] : wait.filter(x => !key || [x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key))).sort((a, b) => String(b.a.joined || "").localeCompare(String(a.a.joined || "")));
   $("aList").replaceChildren(...wl.map(waitRow), ...(list.length ? list.map(x => personRow(x.p, {
     name: cut20(x.p), tags: [x.p.public ? "방문자 공개" : "참여자끼리", ORDER_NAME[lastOrder(x.p.plan || "ot")]].concat(grpOf(x.p) ? [`모임 ${grpOf(x.p)}`] : []).concat(x.p.hidden ? ["숨김"] : [], x.p.shared ? [] : ["새 안내 동의 전"]),
-    mail: [x.a.name, x.a.email].filter(Boolean).join(" · "),
+    mail: [viaOf(x.p.uid), x.a.name, x.a.email].filter(Boolean).join(" · "),
     more: ` · 가입 ${joined(x) || "-"} · 마지막 ${x.h.lastRead ? short(x.h.lastRead) : "없음"}`,
     go: () => openPerson(x.p), extra: (x.h.idle >= 3 ? [cheerButton(x)] : []).concat(hideButton(x.p), resetButton(x.p))
   })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
@@ -2054,7 +2057,7 @@ $("nForm").onsubmit = e => {
 };
 $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveNotice(null, "공지를 내렸습니다."); };
 $("aFind").oninput = $("aSort").onchange = () => drawAdmin();
-$("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "구글 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서"]].concat(
+$("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서"]].concat(
   roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", ORDER_NAME[lastOrder(p.plan || "ot")]]),
   waiting().map(({a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", "참여하기 전", "", ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => { x.textContent = bad ? t : ""; x.style.color = ""; }); };
@@ -2064,25 +2067,62 @@ const LOGIN_ERR = {
   "auth/popup-blocked": "로그인 창이 차단되었습니다. 크롬이나 사파리에서 이 주소를 열고 팝업을 허용해 주세요.",
   "auth/unauthorized-domain": `Firebase의 승인된 도메인에 ${location.hostname} 을 추가해 주세요.`,
   "auth/operation-not-allowed": "Firebase의 로그인 방법에서 Google을 사용 설정해 주세요.",
+  "auth/user-disabled": "이용이 중지된 계정입니다. 운영자에게 문의해 주세요.",
   "auth/network-request-failed": "인터넷 연결을 확인하고 다시 눌러 주세요."
 };
+/* 로그인 방법 고르기. 카카오와 네이버는 그 회사 화면에 다녀온 뒤 Apps Script(USERS_URL)가 확인해 줌.
+   아래 두 값은 공개되어도 되는 앱 주소 값이고, 비어 있으면 그 버튼은 나오지 않음. 비밀 값은 Apps Script 에만 있음 */
+const APPS = {
+  kakao: {id: "", name: "카카오", url: "https://kauth.kakao.com/oauth/authorize"},
+  naver: {id: "", name: "네이버", url: "https://nid.naver.com/oauth2.0/authorize"}
+};
+const WAYS = ["구글", ...Object.values(APPS).filter(a => a.id).map(a => a.name)];
 /* 카카오톡 같은 앱 안의 브라우저: 구글이 로그인을 막는 일이 많아 크롬이나 사파리로 열게 함 */
 const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA), HERE = "https://everydaybible.net/";
 let invite = (/[?&]join=([A-Za-z0-9]{12})(?:&|$)/.exec(location.search) || [])[1] || "", fresh = !!invite;
 if (invite) { set("eb-join", invite); } else invite = /^[A-Za-z0-9]{12}$/.test(get("eb-join") || "") ? get("eb-join") : "";
+const Q = new URLSearchParams(location.search), BACK = Q.get("state") && (Q.get("code") || Q.get("error")) ? {code: Q.get("code"), state: Q.get("state"), error: Q.get("error")} : null;
+if (BACK) history.replaceState(null, "", location.pathname + location.hash);
 const LINK = HERE + (invite ? "?join=" + invite : ""); if (location.search.includes("join=")) history.replaceState(null, "", location.pathname + location.hash);
 const APP = /KAKAOTALK/i.test(UA) ? "카카오톡" : /NAVER\(inapp/i.test(UA) ? "네이버 앱" : /Instagram/i.test(UA) ? "인스타그램" : /FBAN|FBAV|FB_IAB/.test(UA) ? "페이스북" : /\bLine\//i.test(UA) ? "라인" : /Barcelona/.test(UA) ? "쓰레드" : /DaumApps/i.test(UA) ? "다음 앱" : /Android.*; wv\)/.test(UA) ? "앱" : "";
 const outUrl = APP === "카카오톡" ? "kakaotalk://web/openExternal?url=" + encodeURIComponent(LINK) : APP === "라인" ? LINK + (invite ? "&" : "?") + "openExternalBrowser=1" : APP && !IOS ? `intent://everydaybible.net/${invite ? "?join=" + invite : ""}#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(LINK)};end` : "";
 function openOut() {
-  const msg = el("p", "msg"), row = el("div", "row"), copy = el("button", outUrl ? "" : "main", "주소 복사"), nodes = [el("p", "big", `지금은 ${APP} 안의 화면이라 구글 로그인이 막힐 수 있습니다.`)]; copy.type = "button";
+  const msg = el("p", "msg"), row = el("div", "row"), copy = el("button", outUrl ? "" : "main", "주소 복사"), nodes = [el("p", "big", `지금은 ${APP} 안의 화면이라 구글 로그인이 막힐 수 있습니다.${WAYS.length > 1 ? ` ${WAYS.slice(1).join("나 ")} 계정은 이 화면에서도 됩니다.` : ""}`)]; copy.type = "button";
   if (outUrl) { const b = el("a", "btnA", `${IOS ? "사파리" : "크롬"}에서 열기`); b.href = outUrl; row.append(b); }
   copy.onclick = async () => { try { await navigator.clipboard.writeText(LINK); msg.textContent = `주소를 복사했습니다. ${IOS ? "사파리" : "크롬"}를 열고 주소창에 붙여 넣으세요.`.replace("크롬를", "크롬을"); } catch { msg.textContent = `${IOS ? "사파리" : "크롬"} 주소창에 everydaybible.net 을 적어 주세요.`; } };
   row.append(copy); nodes.push(el("p", "", IOS ? "버튼이 안 되면 화면 구석의 공유 또는 점 세 개(…) 메뉴에서 'Safari로 열기'를 눌러 주세요." : "버튼이 안 되면 화면 구석의 점 세 개(⋮) 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요."), row, msg);
-  const go = el("button", "asis", "이 화면에서 그대로 로그인해 보기"); go.type = "button"; go.onclick = () => { $("dlg").close(); signIn(true); }; nodes.push(go); openDlg("크롬이나 사파리에서 열어 주세요", ...nodes);
+  const go = el("button", "asis", "이 화면에서 구글로 로그인해 보기"); go.type = "button"; go.onclick = () => { $("dlg").close(); google(true); }; nodes.push(go); openDlg("크롬이나 사파리에서 열어 주세요", ...nodes);
 }
-$("inappT").textContent = `${APP} 안에서 열려 있습니다. ${IOS ? "사파리" : "크롬"}에서 열어야 로그인이 잘 됩니다.`; $("inappGo").textContent = "여는 방법"; $("inappGo").onclick = openOut;
-const signIn = async force => {
-  tell(""); if (APP && force !== true) return openOut();
+$("inappT").textContent = `${APP} 안에서 열려 있습니다. ${WAYS.length > 1 ? "구글 로그인은 " : ""}${IOS ? "사파리" : "크롬"}에서 열어야 ${WAYS.length > 1 ? "" : "로그인이 "}잘 됩니다.`; $("inappGo").textContent = "여는 방법"; $("inappGo").onclick = openOut;
+document.querySelectorAll(".ways").forEach(x => x.textContent = WAYS.join(", ") + (WAYS.length > 1 ? " 중 한" : ""));
+function signIn() {
+  tell(""); if (WAYS.length < 2) return google();
+  const box = el("div", "ways3"), add = (c, t, f) => { const b = el("button", c, t); b.type = "button"; b.onclick = f; box.append(b); };
+  Object.entries(APPS).forEach(([p, a]) => a.id && add(p, `${a.name}로 로그인`, () => goApp(p)));
+  add("goog", "Google로 로그인", () => { if (!APP) $("dlg").close(); google(); });
+  openDlg("로그인 방법 고르기", box, el("p", "fine", "이미 참여하고 있다면 처음 가입한 방법으로 로그인해 주세요. 다른 방법으로 로그인하면 새 회원이 되어 전에 읽은 기록이 보이지 않습니다."));
+}
+function goApp(p) {
+  const s = p + "." + [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
+  if (!set("eb-oauth", `${s}|${Date.now()}`)) return $("dlg").close(), tell("이 브라우저에서는 로그인할 수 없습니다. 비공개 창인지 확인해 주세요.", true);
+  location.href = `${APPS[p].url}?${new URLSearchParams({response_type: "code", client_id: APPS[p].id, redirect_uri: HERE, state: s})}`;
+}
+/* 카카오·네이버에서 돌아왔을 때 */
+async function backFromApp() {
+  if (!BACK) return;
+  const [s, at] = (get("eb-oauth") || "").split("|"), p = s.split(".")[0], a = APPS[p]; set("eb-oauth", "");
+  if (BACK.error) return tell(BACK.error === "access_denied" ? "로그인을 취소했습니다. 다시 하려면 로그인 버튼을 눌러 주세요." : "로그인하지 못했습니다. 잠시 후 다시 눌러 주세요.", true);
+  if (!a || s !== BACK.state || !(Date.now() - at < 9e5)) return tell("로그인을 시작한 화면과 달라 확인하지 못했습니다. 이 화면에서 로그인 버튼을 다시 눌러 주세요.", true);
+  openDlg(`${a.name} 계정을 확인하는 중입니다`, el("p", "", "몇 초 걸릴 수 있습니다. 이 화면을 그대로 두세요."));
+  try {
+    const x = await (await fetch(USERS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({login: p, code: BACK.code, state: s}), signal: AbortSignal.timeout(4e4)})).json();
+    if (!x.token) throw 0;
+    await fb.u.signInWithCustomToken(fb.auth, x.token);
+  } catch (e) { tell(LOGIN_ERR[e && e.code] || `${a.name} 계정을 확인하지 못했습니다. 로그인 버튼을 다시 눌러 주세요.`, true); }
+  if ($("dlgH").textContent.startsWith(a.name)) $("dlg").close();
+}
+const google = async force => {
+  if (APP && force !== true) return openOut();
   const p = new fb.u.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"});
   try { await fb.u.signInWithPopup(fb.auth, p); }
   catch (e) { tell(LOGIN_ERR[e.code] ?? "로그인하지 못했습니다. 카카오톡 같은 앱 안의 화면이라면 크롬이나 사파리에서 열어 주세요.", true); }
@@ -3097,7 +3137,7 @@ drawPanel(); drawIntro(); face();
   note("기록을 불러오는 중입니다.");
   try { await connect(); } catch { known = false; face(); tell("연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); note("연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); return; }
   $("signin").disabled = false; document.querySelectorAll(".startB").forEach(b => b.disabled = false);
-  fb.u.onAuthStateChanged(fb.auth, onUser);
+  fb.u.onAuthStateChanged(fb.auth, onUser); backFromApp();
   if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadPeople(); } }, {rootMargin: "400px"}).observe($("people"));
   else loadPeople();
 })();

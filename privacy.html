@@ -28,7 +28,7 @@ a{color:var(--gold)}.soft{color:var(--soft)}.tb{overflow-x:auto;margin:8px 0 14p
 <h2>1. 저장하는 정보와 이유</h2>
 <div class="tb"><table>
 <tr><th>정보</th><th>쓰는 이유</th></tr>
-<tr><td>구글 계정의 이름, 이메일, 프로필 사진 주소, 계정 식별 번호</td><td>로그인, 본인 확인, 회원 관리와 문의 답변</td></tr>
+<tr><td>로그인에 쓴 계정의 정보<br>구글: 이름, 이메일, 프로필 사진 주소, 계정 식별 번호<br>카카오: 닉네임, 이메일(제공한 경우), 회원번호<br>네이버: 이름 또는 별명, 이메일(제공한 경우), 이용자 식별 번호</td><td>로그인, 본인 확인, 회원 관리와 문의 답변</td></tr>
 <tr><td>닉네임, 기록 제목, 읽는 순서, 모임 이름, 공개 여부, 가입일</td><td>내 기록 표시, 참여자와 모임끼리 함께 보기</td></tr>
 <tr><td>읽은 날짜, 한 줄 묵상, 밀린 말씀을 나눈 날</td><td>진도와 연속 기록 표시</td></tr>
 <tr><td>감사 내용, 마음에 담은 구절, 즐겨찾기한 설교와 찬송</td><td>마이페이지에서 모아 보기</td></tr>
@@ -36,7 +36,7 @@ a{color:var(--gold)}.soft{color:var(--soft)}.tb{overflow-x:auto;margin:8px 0 14p
 <tr><td>기능 제안의 제목과 내용, 닉네임, 보낸 때</td><td>제안 확인과 답글</td></tr>
 <tr><td>누른 아멘</td><td>참여자끼리 격려</td></tr>
 </table></div>
-<p>구글로 로그인하면 이름, 이메일, 처음 로그인한 날이 운영자의 회원 목록에 저장됩니다. '참여하기'를 마치지 않아도 저장되며, 이 내용은 로그인 버튼 아래에 안내합니다. 나머지 정보는 '참여하기'에서 동의를 받고 저장합니다. 동의하지 않아도 공개된 기록은 볼 수 있지만, 참여할 수는 없습니다.</p>
+<p>구글, 카카오, 네이버 계정으로 로그인하면 이름(별명), 이메일, 처음 로그인한 날이 운영자의 회원 목록에 저장됩니다. '참여하기'를 마치지 않아도 저장되며, 이 내용은 로그인 버튼 아래에 안내합니다. 나머지 정보는 '참여하기'에서 동의를 받고 저장합니다. 동의하지 않아도 공개된 기록은 볼 수 있지만, 참여할 수는 없습니다.</p>
 <p>성경읽기 기록, 묵상, 감사에는 신앙에 관한 내용이 담길 수 있습니다. 묵상과 감사는 적지 않아도 되며, 다른 사람의 개인정보나 비밀번호는 적지 마세요.</p>
 
 <h2>2. 누가 볼 수 있나요</h2>
@@ -51,7 +51,7 @@ a{color:var(--gold)}.soft{color:var(--soft)}.tb{overflow-x:auto;margin:8px 0 14p
 
 <h2>3. 보관 기간과 삭제</h2>
 <ul>
-<li>정보는 참여를 그만둘 때까지 보관합니다. '내 정보'의 '참여 그만하기'를 누르면 기록과 로그인 정보가 바로 삭제됩니다. 내가 만든 모임과 보낸 제안도 함께 삭제됩니다. 이미 운영자 메일로 간 제안은 요청하시면 지웁니다.</li>
+<li>정보는 참여를 그만둘 때까지 보관합니다. '내 정보'의 '참여 그만하기'를 누르면 기록과 로그인 정보가 바로 삭제됩니다. 카카오나 네이버에 남은 연결은 그 회사의 계정 설정에서 끊을 수 있습니다. 내가 만든 모임과 보낸 제안도 함께 삭제됩니다. 이미 운영자 메일로 간 제안은 요청하시면 지웁니다.</li>
 <li>로그인만 하고 참여하지 않았다면, 가입 창의 '가입하지 않고 내 로그인 정보 지우기'를 누르면 이름과 이메일이 삭제됩니다.</li>
 <li>로그인 정보가 자동으로 지워지지 않았다는 안내가 나오면, 아래 연락처로 알려 주세요. 직접 삭제해 드립니다.</li>
 <li>홈페이지 운영을 끝낼 때는 미리 알리고, 기록을 내려받을 시간을 드린 뒤 모두 삭제합니다.</li>
@@ -63,10 +63,11 @@ a{color:var(--gold)}.soft{color:var(--soft)}.tb{overflow-x:auto;margin:8px 0 14p
 <p>로그인과 데이터 보관은 아래 회사의 서비스를 씁니다.</p>
 <div class="tb"><table>
 <tr><th>회사</th><th>맡기는 일</th><th>보관하는 곳</th></tr>
-<tr><td>Google LLC (Firebase)</td><td>로그인 처리, 기록 보관, 기능 제안을 운영자에게 메일로 알리기와 로그인한 사람 명단을 운영자에게 보여 주기(Google Apps Script, Gmail)</td><td>기록은 서울, 로그인 정보는 미국 등 구글 데이터센터</td></tr>
+<tr><td>Google LLC (Firebase)</td><td>로그인 처리(카카오·네이버 로그인 확인 포함), 기록 보관, 기능 제안을 운영자에게 메일로 알리기와 로그인한 사람 명단을 운영자에게 보여 주기(Google Apps Script, Gmail)</td><td>기록은 서울, 로그인 정보는 미국 등 구글 데이터센터</td></tr>
+<tr><td>(주)카카오, 네이버(주)</td><td>그 회사 계정으로 로그인할 때 본인 확인. 어느 계정으로 로그인했는지 그 회사가 알 수 있음</td><td>각 회사의 방침에 따름</td></tr>
 <tr><td>GitHub, Inc.</td><td>홈페이지 화면 제공</td><td>미국 등. 접속할 때 IP 주소가 전달될 수 있음</td></tr>
 </table></div>
-<p>로그인하거나 접속할 때 정보가 인터넷으로 국외에 전달될 수 있고, 참여를 그만둘 때까지 보관됩니다. 원하지 않으면 가입하지 않거나 참여를 그만두면 됩니다. 각 회사의 방침은 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>, <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호</a>에서 볼 수 있습니다.</p>
+<p>로그인하거나 접속할 때 정보가 인터넷으로 국외에 전달될 수 있고, 참여를 그만둘 때까지 보관됩니다. 원하지 않으면 가입하지 않거나 참여를 그만두면 됩니다. 각 회사의 방침은 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>, <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호</a>, <a href="https://www.kakao.com/policy/privacy">카카오 개인정보처리방침</a>, <a href="https://policy.naver.com/policy/privacy.html">네이버 개인정보처리방침</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호</a>에서 볼 수 있습니다.</p>
 
 <h2>5. 유튜브 영상</h2>
 <p>설교, 낭독, 찬송, CCM 영상은 YouTube API 서비스와 유튜브 재생 화면으로 보여 드립니다. 이 기능은 공개된 영상의 제목, 길이, 그림만 불러오고, 내 유튜브 계정 정보는 가져오지 않습니다. 영상을 재생하면 유튜브가 쿠키 같은 정보를 쓸 수 있습니다. <a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>이 적용됩니다.</p>
@@ -83,7 +84,7 @@ a{color:var(--gold)}.soft{color:var(--soft)}.tb{overflow-x:auto;margin:8px 0 14p
 
 <h2>8. 안전하게 지키는 방법</h2>
 <ul>
-<li>비밀번호는 저장하지 않습니다. 로그인은 구글이 처리합니다.</li>
+<li>비밀번호는 저장하지 않습니다. 비밀번호 확인은 로그인에 쓴 구글, 카카오, 네이버가 합니다.</li>
 <li>본인과 허용된 사람만 읽을 수 있도록 보안 규칙을 두었고, 주고받는 정보는 암호화됩니다.</li>
 </ul>
 
