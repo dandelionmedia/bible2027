@@ -14,6 +14,7 @@ const HSUB = grab(/^const HSUB = (\[.*\]);$/m, "HSUB"), SIT = grab(/^const SIT =
 const ERA = grab(/^const ERA = (\[[^\]]*\])/m, "ERA"), CODES = grab(/^const CODES = (".*?"\.split\(" "\));$/m, "CODES");
 const BOOKS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS").flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
 const LISTS = grab(/^const FIG_LIST = (\{.*\});$/m, "FIG_LIST"), figSay = grab(/^const figSay = (.*);$/m, "figSay"), figPara = grab(/^const figPara = (.*);$/m, "figPara");
+const FIG_IC = grab(/^const FIG_IC = (\{.*\});$/m, "FIG_IC"), ERA_C = grab(/^const ERA_C = (\[.*\]);$/m, "ERA_C"), figKey = grab(/^const figKey = (.*);$/m, "figKey");
 if (BOOKS.length !== 66 || CODES.length !== 66) throw new Error("성경 66권 목록이 맞지 않습니다.");
 
 const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json"), roles = json("roles.json"), more = json("figures.json");
@@ -117,39 +118,45 @@ const pHref = i => hasPage(i) ? `/person/${i}/` : `/#fig-${i}`, unit = k => BOOK
 const inVerse = (n, v) => { const [a, b] = String(n).split(/[-~]/).map(Number); return v >= a && v <= (b || a); };
 const mark = (t, names) => t.split(new RegExp(`(${names.map(n => n.replace(/ /g, "\\s?")).sort((a, b) => b.length - a.length).join("|")})`)).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("");
 const PSRC = `<p class="fine">본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료). 구절 위치와 가족 관계는 STEPBible.org의 ${ext("https://github.com/STEPBible/STEPBible-Data", "TIPNR 자료")}(Tyndale House, ${ext("https://creativecommons.org/licenses/by/4.0/deed.ko", "CC BY 4.0")})를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다.</p>`;
+const seal = i => `<span class="fg-seal"><svg class="fg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${FIG_IC[figKey(roles, i)]}"/></svg></span>`, tint = i => `style="--c:${ERA_C[people[i][3]] || "#5b6152"}"`, H = (t, s) => `<h2 class="fg-h">${t}${s ? `<small>${s}</small>` : ""}</h2>`;
+const pName = i => i === 2683 ? "야곱 (이스라엘)" : people[i][0];
+const pCard = (i, name, text) => { const k = figKey(roles, i), t = [ERA[people[i][3]], k !== "etc" && k !== "jes" && (k === "king" ? "왕" : roles.find(r => r.k === k).t), `${num(refs[i].length)}구절`].filter(Boolean); return `<li><a class="fg-card" ${tint(i)} href="${pHref(i)}">${seal(i)}<b>${esc(name)}</b><span>${esc(text)}</span><em>${t.map(x => `<i>${esc(x)}</i>`).join("")}</em></a></li>`; };
+const kin = (l, me = "") => `<div class="fg-kin">${me}${l.map(n => `<a href="${pHref(n)}"><b>${esc(pName(n))}</b>${people[n][6] ? `<small>${esc(people[n][6])}</small>` : ""}</a>`).join("")}</div>`;
+const family = i => {
+  const [p, s, m, k] = people[i][8].map(l => [...new Set(l)].filter(n => people[n] && n !== i)), gen = (t, l) => l.length ? `<div class="fg-gen"><i>${t}</i>${kin(l)}</div>` : "";
+  return p.length || s.length || m.length || k.length ? `${H("가족 관계")}<div class="fg-fam">${gen("부모", p)}<div class="fg-gen fg-self"><i>${m.length ? "본인과 배우자" : "본인"}</i>${kin(m, `<span class="fg-me"><b>${esc(pName(i))}</b></span>`)}${s.length ? `<div class="fg-sib"><i>형제자매</i>${kin(s)}</div>` : ""}</div>${gen("자녀", k)}</div>` : "";
+};
 const titles = {};
 ids.forEach(i => {
-  const p = people[i], [name, en, , era, tribe, alias, label, bio, fam] = p, r = refs[i], names = [name, ...alias], cnt = new Map(); r.forEach(x => cnt.set(x[0], (cnt.get(x[0]) || 0) + 1));
+  const p = people[i], [name, en, , era, tribe, alias, label, bio] = p, r = refs[i], names = [name, ...alias], cnt = new Map(); r.forEach(x => cnt.set(x[0], (cnt.get(x[0]) || 0) + 1));
   const shown = i === 2683 ? "야곱 (이스라엘)" : name; let title = `성경인물 ${shown}${label ? `, ${label}` : ""}`; if (titles[title]) title += ` (${BOOKS[r[0][0]]} ${r[0][1]}${unit(r[0][0])})`; if (titles[title]) title += ` ${en} ${i}`; titles[title] = 1;
   const all = r.length <= 12, seen = new Set(), show = all ? r : r.filter(x => !seen.has(x[0]) && seen.add(x[0])).slice(0, 12);
   const verses = show.map(([k, c, v, al]) => { const y = (krv[k][c - 1] || []).find(([n]) => inVerse(n, v)); if (!y) { missing.push(`${name} ${BOOKS[k]} ${c}:${v}`); return ""; } return `<li><p>${mark(y[1], names)}</p><cite><a href="/#bible-${CODES[k]}-${c}-${v}">${BOOKS[k]} ${c}${unit(k)} ${v}절</a>${al ? " (이 번역에는 다른 표기나 다른 말로 나옵니다)" : ""}</cite></li>`; }).join("");
-  const who = l => l.filter(n => people[n]).map(n => `<a href="${pHref(n)}">${esc(people[n][0])}</a>`).join(", "), rows = [];
-  if (en) rows.push(["영어 이름", esc(en)]); if (alias.length && !apos.some(x => x.id === i)) rows.push(["다른 이름", esc(alias.join(", "))]); if (era >= 0) rows.push(["시대", ERA[era]]); if (tribe) rows.push(["지파, 민족", esc(tribe)]);
+  const rows = []; if (alias.length && !apos.some(x => x.id === i)) rows.push(["다른 이름", esc(alias.join(", "))]); if (era >= 0) rows.push(["시대", ERA[era]]); if (tribe) rows.push(["지파, 민족", esc(tribe)]);
   const rs = roles.filter(x => x.g.some(g => g[1].includes(i))); if (rs.length) rows.push(["역할", rs.map(x => `<a href="/#fig-${x.k}">${esc(x.t)}</a>`).join(", ")]);
-  ["부모", "형제자매", "배우자", "자녀"].forEach((t, n) => { const w = who(fam[n]); if (w) rows.push([t, w]); });
+  rows.push(["성경에 나오는 곳", `${num(r.length)}구절`]);
   const a = apos.find(x => x.id === i), same = byName[name].filter(n => n !== i);
   const rg = ([k, c, v, w]) => `${BOOKS[k]} ${c}:${v}${w > v ? "~" + w : ""}`;
-  const apo = a ? `<h2>${esc(a.t)}</h2>\n<dl>${a.i.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>
-${a.s.map(([t, x]) => `<h2>${esc(t)}</h2><p>${esc(x)}</p>`).join("\n")}
-<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${a.e.map(e => `<li>${esc(e[4])} <cite><a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a></cite></li>`).join("")}</ol>
-<h2>마지막과 교회 전승</h2><p>${esc(a.l)}</p><h2>우리에게 주는 가르침</h2><p>${esc(a.g)}</p>` : "";
-  const d = more[i], ref = e => `<a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a>`;
-  const tale = d ? `<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${d.e.map(e => `<li>${esc(e[4])} <cite>${ref(e)}</cite></li>`).join("")}</ol>
-${d.l ? `<h2>전승과 해석</h2><p>${esc(d.l)}</p><p class="fine">성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다.</p>` : ""}${d.g ? `<h2>우리에게 주는 가르침</h2><p>${esc(d.g)}</p>` : ""}` : "";
+  const way = e => `${H("성경에 나오는 중요한 장면")}<ol class="fg-way">${e.map(e => `<li><span>${esc(e[4])}</span><a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a></li>`).join("")}</ol>`;
+  const teach = t => t ? `<div class="fg-teach"><h2>우리에게 주는 가르침</h2><p>${esc(t)}</p></div>` : "", note = (h, t) => t ? `${H(h)}<div class="fg-note"><p>${esc(t)}</p><p class="fg-hint">성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다.</p></div>` : "";
+  const d = more[i], tale = a ? `<dl class="fg-info">${a.i.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>\n${a.s.map(([t, x]) => `${H(esc(t))}<p class="fg-p">${esc(x)}</p>`).join("\n")}\n${way(a.e)}` : d ? way(d.e) : "";
+  const end = a ? note("마지막과 교회 전승", a.l) + teach(a.g) : d ? note("전승과 해석", d.l) + teach(d.g) : "";
   page({
-    url: `/person/${i}/`, title: `${title} - EVERYDAY BIBLE`,
+    url: `/person/${i}/`, css: "/figure.css?v=1", title: `${title} - EVERYDAY BIBLE`,
     desc: `성경인물 ${name}${en ? `(${en})` : ""}. ${bio} 가족과 시대, 성경에 나오는 ${num(r.length)}구절을 찾아볼 수 있습니다.`,
     trail: [["처음", "/"], ["성경인물", "/person/"], [name, `/person/${i}/`]],
     data: [{"@type": "Person", name, alternateName: [en, ...alias].filter(Boolean), description: [label, bio].filter(Boolean).join(". "), url: `${SITE}/person/${i}/`}],
-    main: `<h1><small>성경인물</small>${esc(shown)}</h1>
-${label ? `<p class="lead">${esc(label)}</p>\n` : ""}${d ? figPara(d.s).map(t => `<p>${esc(t)}</p>`).join("\n") : `<p>${esc(bio)}</p>\n<p>${esc(figSay(name, r, k => BOOKS[k], LISTS))}</p>`}
-<dl>${rows.map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join("")}</dl>
-${apo}${tale}
-<h2>성경에 나오는 곳 <small>${num(r.length)}구절</small></h2>
+    main: `<div class="fg-cov" ${tint(i)}>${seal(i)}<h1>${esc(shown)}${en ? `<small>${esc(en)}</small>` : ""}</h1>${label || a ? `<p>${esc(a ? a.t : label)}</p>` : ""}</div>
+<dl class="fg-facts">${rows.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>
+<div class="fg-story">${(d ? figPara(d.s) : [bio, figSay(name, r, k => BOOKS[k], LISTS)]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("\n")}</div>
+${tale}
+${family(i)}
+${end}
+${H("성경에 나오는 곳", `${num(r.length)}구절`)}
 <p>${[...cnt].map(([k, n]) => `${BOOKS[k]} ${n}`).join(", ")}</p>
 ${p[10] ? '<p class="fine">이 이름은 지파, 민족, 나라를 가리키는 구절도 함께 셌습니다.</p>\n' : ""}${all ? "" : `<p class="fine">${cnt.size > show.length ? `앞에서부터 ${show.length}권에서 ` : ""}책마다 처음 나오는 구절입니다.</p>\n`}<ol class="vs">${verses}</ol>
 <div class="row"><a class="btn" href="/#fig-${i}">${all ? "홈페이지에서 앞뒤 본문까지 보기" : `홈페이지에서 ${num(r.length)}구절 모두 보기`}</a></div>
-${same.length ? `<h2>이름이 같은 다른 인물</h2>\n<ul class="list">${same.map(n => `<li><a href="${pHref(n)}">${esc(name)}${people[n][6] ? ` <span>${esc(people[n][6])}</span>` : ""}</a></li>`).join("")}</ul>` : ""}
+${same.length ? `${H("이름이 같은 다른 인물")}<ul class="fg-list fg-two">${same.map(n => pCard(n, pName(n), people[n][6])).join("")}</ul>` : ""}
 ${PSRC}`
   });
 });
@@ -157,15 +164,15 @@ const CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], ch
 [...ids].sort((a, b) => people[a][0].localeCompare(people[b][0], "ko") || refs[b].length - refs[a].length).forEach(i => (groups[cho(people[i][0])] = groups[cho(people[i][0])] || []).push(i));
 const keys = Object.keys(groups);
 page({
-  url: "/person/", title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
+  url: "/person/", css: "/figure.css?v=1", title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
   desc: `아브라함, 모세, 다윗, 룻, 베드로, 바울까지 성경인물 ${num(ids.length)}명의 설명과 가족, 시대, 성경에 나오는 구절을 가나다순으로 찾아봅니다.`,
   trail: [["처음", "/"], ["성경인물", "/person/"]],
   main: `<h1>성경인물 사전</h1>
 <p>주요 인물과 성경에 세 구절 이상 나오는 인물 ${num(ids.length)}명을 가나다순으로 모았습니다. 이름이 나오는 ${num(people.length)}명 전체는 <a href="/#fig">성경인물 찾기</a>에 있습니다.</p>
-<h2>예수님의 열두 제자</h2><ul class="list">${apos.map(a => `<li><a href="${pHref(a.id)}">${esc(a.n)} <span>${esc(a.t)}</span></a></li>`).join("")}</ul>
-<h2>역할로 찾기</h2><p class="jump">${roles.map(r => `<a href="/#fig-${r.k}">${esc(r.t)}</a>`).join("")}</p>
-<h2>첫소리로 찾기</h2><p class="jump">${keys.map((k, n) => `<a href="#k${n}">${k}</a>`).join("")}</p>
-${keys.map((k, n) => `<h2 id="k${n}">${k}</h2>\n<ul class="list">${groups[k].map(i => `<li><a href="/person/${i}/">${esc(people[i][0])}${people[i][6] ? ` <span>${esc(people[i][6])}</span>` : ""}</a></li>`).join("")}</ul>`).join("\n")}
+${H("예수님의 열두 제자")}<ul class="fg-list fg-two">${apos.map(a => pCard(a.id, a.n, a.t)).join("")}</ul>
+${H("역할로 찾기")}<p class="jump">${roles.map(r => `<a href="/#fig-${r.k}">${esc(r.t)}</a>`).join("")}</p>
+${H("첫소리로 찾기")}<p class="jump">${keys.map((k, n) => `<a href="#k${n}">${k}</a>`).join("")}</p>
+${keys.map((k, n) => `<h2 class="fg-h" id="k${n}">${k}</h2>\n<ul class="fg-list fg-two">${groups[k].map(i => pCard(i, pName(i), people[i][6])).join("")}</ul>`).join("\n")}
 ${PSRC}`
 });
 
