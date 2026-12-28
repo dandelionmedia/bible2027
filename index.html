@@ -151,15 +151,20 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
   var(--gilt) 0 36px/100% 1px,var(--b) 0 38px/100% 6px,var(--gilt) 0 45px/100% 1px,
   var(--gilt) 0 calc(100% - 37px)/100% 1px,var(--b) 0 calc(100% - 30px)/100% 6px,var(--gilt) 0 calc(100% - 28px)/100% 1px,
   var(--gilt) 0 calc(100% - 8px)/100% 2px,var(--gilt) 0 calc(100% - 5px)/100% 1px;background-repeat:no-repeat}
-.book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#140c0780;pointer-events:none}
+.book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#120b0799;pointer-events:none}
+.book.ing::after{border-bottom:2px solid #f0cf7a}
 .book .cr{position:absolute;inset:0;z-index:1;pointer-events:none;filter:drop-shadow(0 1px 0 #0009);
  background:linear-gradient(#f8e4ac,#d2a550) 50% 16px/2px 16px,linear-gradient(#f0d592,#f0d592) 50% 21px/9px 2px,radial-gradient(circle,#f3dc9c 1.5px,#0000 2px) 50% calc(100% - 16px)/21px 5px;background-repeat:no-repeat}
 .book .nm{position:absolute;inset:49px 3px 41px;z-index:1;height:fit-content;min-height:72px;margin:auto 0;padding:6px 0;display:grid;place-items:center;writing-mode:vertical-rl;border-radius:1px;font:700 14.5px/1 var(--serif);letter-spacing:.01em;text-shadow:0 1px 1px #000d;white-space:nowrap;
  background:linear-gradient(90deg,#0009,#ffffff1c 36%,#0000 60%,#0008),var(--l);box-shadow:inset 0 0 0 1px #d2a550b3,inset 0 0 0 2px #0006,inset 0 0 0 3px #d2a55066}
 .book:not(.done):not(.ing) .nm{color:#e6cd93}.book:not(.done):not(.ing) .cr{opacity:.8}
-.book.done{box-shadow:0 0 0 1.5px #f0cf7a,0 0 12px #ffcf7066,2px 1px 6px #0009}
+.book.done{box-shadow:0 0 0 2px #f7dc8e,0 0 16px #ffcf7099,2px 1px 6px #0009;filter:brightness(1.05) saturate(1.1)}
+.book.done .nm{color:#2b1705;text-shadow:0 1px 0 #fff8;background:linear-gradient(100deg,#d9b25c,#fff0bf 36%,#ecca78 62%,#c99a45);box-shadow:inset 0 0 0 1px #8a6120,inset 0 0 0 2px #fff3c8,inset 0 0 0 3px #a87a2e}
 .book.done::after{inset:0;background:linear-gradient(90deg,#0000 16%,#fff3c829 34%,#0000 54%);box-shadow:inset 0 0 0 1px #f0cf7a99;border-radius:inherit}
-.book .rd{position:absolute;left:0;right:0;bottom:11px;z-index:2;font:700 11px/14px var(--sans,sans-serif);letter-spacing:-.04em;color:#ffe9b0;background:#1a0d05b3;white-space:nowrap;text-align:center}
+/* 책 아래쪽 표시: 금색 = 다 읽음(체크), 어두운 색 = 읽는 중 */
+.book .rd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:3px 0 5px;font:700 11px/13px var(--sans);letter-spacing:-.04em;white-space:nowrap;text-align:center;color:#2b1705;background:linear-gradient(100deg,#d9b25c,#fff0bf 36%,#ecca78 62%,#c99a45);box-shadow:0 -1px 0 #8a6120,0 -2px 3px #0008}
+.book .rd::before{content:"";display:block;width:13px;height:7px;margin:3px auto 4px;border:solid #17603f;border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.86);transform-origin:50% 60%}
+.book .rd.dim{color:#ffe9b0;background:#1a0d05d9;box-shadow:0 -1px 0 #d2a550}.book .rd.dim::before{content:none}
 .rnd{background:var(--card);border-radius:4px;margin-top:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.rnd b{font:400 21px/1.4 var(--serif);color:var(--ink)}.rnd span{flex:1 1 220px;color:var(--soft);font-size:15px}
 .book[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 0 0 2px #ffe08a,0 10px 16px #000c}
 .book:focus-visible{outline-offset:-3px}
@@ -852,7 +857,7 @@ body:not(.reader) .onlyR{display:none}
 
   <section id="books">
     <h2>성경 66권 책장</h2>
-    <p class="sub">읽은 만큼 가죽 색이 아래부터 밝아지고, 다 읽은 책에는 금테가 둘립니다. 로그인하면 책마다 몇 회독했는지도 보입니다. 책을 누르면 자세히 볼 수 있습니다.</p>
+    <p class="sub">읽은 만큼 가죽 색이 아래부터 밝아지고, 다 읽은 책은 제목이 금빛으로 바뀌고 체크 표시가 붙습니다. 로그인하면 책마다 몇 회독했는지도 보입니다. 책을 누르면 자세히 볼 수 있습니다.</p>
     <p class="bookinfo" id="bookInfo" role="status"></p>
     <button type="button" id="bookCard" hidden>완독 카드 보기</button>
     <div class="row seg" id="seg"><button data-t="구약">구약 39권</button><button data-t="신약">신약 27권</button></div>
@@ -2675,7 +2680,7 @@ function drawIntro() {
     const b = el("div", "book" + (i < 3 ? " done" : i === 3 ? " ing" : "")), slot = el("div", "slot");
     slot.style.setProperty("--s", Math.sqrt(k.n)); b.style.setProperty("--l", LABEL[i < 5 ? 0 : 1]);
     b.style.setProperty("--c", LEATHER[i < 5 ? 0 : 1]); b.style.setProperty("--p", i === 3 ? "40%" : "0%");
-    b.append(el("span", "cr"), el("span", "nm", k.name)); slot.append(b); return slot;
+    b.append(el("span", "cr"), el("span", "nm", k.name)); if (i < 4) b.append(el("span", i < 3 ? "rd" : "rd dim", i < 3 ? "읽음" : "40%")); slot.append(b); return slot;
   }));
 }
 
@@ -2725,7 +2730,8 @@ function drawAll() {
       const gi = GROUPS.findIndex(x => x[0] === k.g);
       slot.style.setProperty("--s", Math.sqrt(k.n)); b.style.setProperty("--c", LEATHER[gi]); b.style.setProperty("--l", LABEL[gi]);
       b.style.setProperty("--p", k.read / k.n * 100 + "%");
-      b.append(el("span", "cr"), el("span", "nm", k.name)); if (k.rounds) b.append(el("span", "rd", `${k.rounds}회독`));
+      b.append(el("span", "cr"), el("span", "nm", k.name)); const full = k.read === k.n;
+      if (k.rounds || full) b.append(el("span", full ? "rd" : "rd dim", k.rounds ? `${k.rounds}회독` : "읽음")); else if (k.read) b.append(el("span", "rd dim", `${Math.max(1, Math.floor(k.read / k.n * 100))}%`)); else if (k === nowBook()) b.append(el("span", "rd dim", "읽는중"));
       b.setAttribute("aria-label", `${k.name} ${k.n}장 중 ${k.read}장 읽음${k.rounds ? `, ${k.rounds}회독` : ""}`);
       b.setAttribute("aria-pressed", pick === k);
       b.onclick = () => { pick = k; document.querySelectorAll(".book").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBook(); $("bookInfo").scrollIntoView({block: "nearest"}); };
@@ -3947,7 +3953,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290050"; let verAt = 0;
+const BUILD = "202612290051"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
