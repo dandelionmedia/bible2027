@@ -837,7 +837,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
   </div></div>
   <div class="ask"><div class="wrap"><h2>궁금한 점</h2><div>
     <details><summary>돈이 드나요?</summary><p>들지 않습니다. <span class="ways">구글</span> 계정만 있으면 무료로 참여할 수 있습니다.</p></details>
-    <details><summary>로그인하지 않아도 볼 수 있나요?</summary><p>성경, 성경인물, 찬송, CCM, 운영자의 읽기 기록은 로그인하지 않아도 볼 수 있습니다. 내 기록을 남기고 그날의 말씀과 설교를 보려면 로그인해 주세요.</p></details>
+    <details><summary>로그인하지 않아도 볼 수 있나요?</summary><p>성경, 성경인물, 찬송, CCM, 기본 계획표는 로그인하지 않아도 볼 수 있습니다. 내 기록을 남기고 그날의 말씀과 설교를 보려면 로그인해 주세요.</p></details>
     <details><summary>매일 무엇을 하면 되나요?</summary><p>그날 말씀을 읽고 '읽음 체크'를 누르면 됩니다. 한 줄 묵상과 감사는 선택입니다.</p></details>
     <details><summary>1월 1일이 지나서 시작해도 되나요?</summary><p>됩니다. 가입한 날부터 연속 기록을 셉니다. 지나간 날의 말씀도 나중에 읽고 체크할 수 있습니다.</p></details>
     <details><summary>읽는 순서를 바꿀 수 있나요?</summary><p>됩니다. 로그인한 뒤 '내 정보'에서 구약부터, 신약부터, 성경 스토리별 중에 고르면 됩니다. 도중에 바꿔도 이미 읽은 기록은 그대로 남고, 남은 장만 새 순서로 다시 나눕니다.</p></details>
@@ -845,7 +845,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
     <details><summary>성경 본문도 볼 수 있나요?</summary><p>'성경'에서 개역한글 66권을 로그인하지 않아도 책, 장, 절로 찾아 읽을 수 있습니다. 로그인하면 그날 읽을 본문이 바로 나오고, 소리로 듣거나 '성경 검색'에서 단어로 구절을 찾을 수도 있습니다. 개역개정은 저작권이 있어, 그날의 장을 대한성서공회 공식 성경읽기 화면으로 바로 열어 드립니다.</p></details>
     <details><summary>설교 영상은 어디서 가져오나요?</summary><p>유튜브의 옥한흠 채널과 새로남교회 채널에 공개된 영상입니다. 제목에 적힌 성경 본문으로 찾아 유튜브 화면 그대로 보여 드립니다.</p></details>
     <details><summary>교회 구역이나 가족끼리 볼 수 있나요?</summary><p>됩니다. '함께' 메뉴에서 모임을 만들고 초대 링크를 보내면 됩니다. 링크를 받은 사람이 수락하면 같은 모임끼리 모아 볼 수 있습니다.</p></details>
-    <details><summary>누가 운영하나요?</summary><p>AI콘텐츠마케팅연구소 민들레미디어&amp;유쌤클래스에서 운영하고, 필요한 기능은 화면 아래 '기능 제안'으로 받습니다. 직접 매일 말씀을 읽으며 영상으로 기록합니다. '기록 둘러보기'에서 볼 수 있습니다.</p></details>
+    <details><summary>누가 운영하나요?</summary><p>AI콘텐츠마케팅연구소 민들레미디어&amp;유쌤클래스에서 운영하고, 필요한 기능은 화면 아래 '기능 제안'으로 받습니다. 직접 매일 말씀을 읽으며 영상으로 기록합니다.</p></details>
   </div></div></div>
   <div class="end">
     <img src="edge.webp" width="1800" height="810" alt="" loading="lazy">
@@ -4495,7 +4495,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291230"; let verAt = 0;
+const BUILD = "202612291300"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
