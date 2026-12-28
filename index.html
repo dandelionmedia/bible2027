@@ -47,8 +47,11 @@ const FIREBASE = {
   appId: "1:912758597258:web:cd5de85afcce256bb9af73"
 };
 
-const START = "2027-01-01";   // 시작일
-const END   = "2027-12-01";   // 마치는 날
+/* 읽는 해: 해마다 1월 1일에 시작해 335일 동안 읽습니다(2027년은 12월 1일, 윤년인 2028년은 11월 30일까지).
+   1월 1일이 되면 저절로 새해로 바뀌고, 12월 2일부터는 다음 해 계획을 미리 세울 수 있습니다. 지난 해는 주소 끝의 ?y=2027 로 봅니다. */
+const FIRST = 2027, KST = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const THIS_YEAR = Math.max(FIRST, +KST.slice(0, 4)), MAX_YEAR = THIS_YEAR + (KST > THIS_YEAR + "-12-01" ? 1 : 0);
+const YEAR = (y => y >= FIRST && y <= MAX_YEAR ? y : THIS_YEAR)(+(/[?&]y=(\d{4})(?:&|$)/.exec(location.search) || [])[1]);
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -558,6 +561,8 @@ body:not(.reader) .onlyR{display:none}
 .rgoB{border:0;background:none;padding:0;min-height:0;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-decoration-thickness:1px;text-underline-offset:5px;padding:4px 0}.rgoB::after{content:"›";margin-left:8px;color:var(--gt);display:inline-block}.rgoB:hover{color:var(--gt)}
 .tip{background:#d9b873;color:#15170f;padding:10px 0;position:relative;z-index:8}.tip .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tip p{flex:1 1 180px;font-weight:700;line-height:1.5}.tip button{background:#15170f;color:#fff;border-color:#15170f;font-weight:700}
 #newday{background:var(--chip);color:var(--chipT);padding:10px 0}#newday .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#newday p{flex:1 1 160px}#newday button{background:none;border-color:currentColor;font-weight:700}.adm #newday{display:none}
+#yrBar{background:var(--chip);color:var(--chipT);padding:12px 0}#yrBar .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}#yrBar p{flex:1 1 260px;line-height:1.6}#yrBar .row{margin:0;display:flex;flex-wrap:wrap;gap:8px}#yrBar button{background:none;color:inherit;border-color:currentColor;font-weight:700}
+.years{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.years[hidden]{display:none}
 #resume{display:block;width:100%;max-width:38em;margin:14px auto 0;font-weight:700;color:var(--gt);border-color:currentColor}
 #alG,#alI{flex:1 1 220px}#homeHow ol{margin:0;padding-left:20px}#homeHow li{margin-bottom:6px}#homeHow b{display:block;margin-bottom:6px}#homeHow div+div{margin-top:16px}
 #aIdle[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
@@ -615,7 +620,7 @@ body:not(.reader) .onlyR{display:none}
     <picture class="shot"><source media="(min-width:800px)" srcset="hero.webp" width="2000" height="1125"><img src="hero-m.webp" width="1080" height="1200" alt="금박으로 EVERYDAY BIBLE이라고 새긴 초록 가죽 성경책" fetchpriority="high"></picture>
     <div class="wrap copy">
       <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
-      <p class="about">2027년 1월 1일부터 12월 1일까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
+      <p class="about"><span class="yr">2027</span>년 1월 1일부터 <span class="yrE">12월 1일</span>까지 개역한글 성경 66권을 매일 읽고, 읽은 날을 체크하며 서로 격려하는 곳입니다.</p>
       <div class="go"><button class="gold startB" disabled>회원가입 및 로그인</button><button class="plain tourB">기록 둘러보기</button></div>
       <p class="inNote">가입하거나 로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
@@ -696,7 +701,7 @@ body:not(.reader) .onlyR{display:none}
 </div>
 
 <header><div class="wrap">
-  <h1>2027 매일 성경읽기</h1>
+  <h1><span class="yr">2027</span> 매일 성경읽기</h1>
   <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><button id="toMine" hidden>내 기록 보기</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
@@ -724,6 +729,7 @@ body:not(.reader) .onlyR{display:none}
 
 <div id="upd" class="tip" hidden><div class="wrap"><p>새 버전이 나왔습니다.</p><button type="button" id="updGo">새로고침</button></div></div>
 <div id="news" hidden><div class="wrap"><b>공지</b><p id="newsT"></p><button id="newsX" type="button">닫기</button></div></div>
+<div id="yrBar" hidden><div class="wrap"><p id="yrT"></p><div class="row" id="yrB"></div></div></div>
 <div id="newday" hidden><div class="wrap"><p id="newdayT"></p><button type="button" id="newdayGo"></button></div></div>
 <div class="note" id="note" role="status" hidden><div class="wrap" id="noteText"></div></div>
 
@@ -818,6 +824,7 @@ body:not(.reader) .onlyR{display:none}
   <section id="status">
     <h2>전체 현황</h2>
     <p class="sub" id="fLine"></p>
+    <div class="years" id="years" role="group" aria-label="기록을 볼 해" hidden></div>
     <div class="stats" id="stats"></div>
     <div class="row catchRow" id="undoBox" hidden><span id="undoT"></span><button type="button" id="undoGo">나누기 되돌리기</button></div>
     <div class="row catchRow" id="certBox" hidden><button type="button" class="main" id="certGo">완독 증서 보기</button></div>
@@ -1186,14 +1193,18 @@ GROUPS.forEach(([g, s]) => s.split(",").forEach(b => {
 
 /* 날짜와 읽기표 */
 const DAY = 864e5, toT = s => Date.parse(s + "T00:00:00Z"), toS = t => new Date(t).toISOString().slice(0, 10);
-/* 기본 계획은 START~END, 나만의 계획은 12월 31일까지. days, N, byDate, LAST 는 지금 보는 기록의 계획에 맞춰 바뀜 */
-const BASE = Math.round((toT(END) - toT(START)) / DAY) + 1, YEAR_END = START.slice(0, 4) + "-12-31";
-const ALL = Array.from({length: Math.round((toT(YEAR_END) - toT(START)) / DAY) + 1}, (_, i) => ({
-  i, date: toS(toT(START) + i * DAY),
-  chs: [], a: 0, b: 0
-}));
-const byOf = list => Object.fromEntries(list.map(d => [d.date, d])), allBy = byOf(ALL);
-let N = BASE, LAST = END, days = ALL.slice(0, BASE), byDate = byOf(days);
+/* 기본 계획은 START~END, 나만의 계획은 12월 31일까지. days, N, byDate, LAST, months 는 지금 보는 기록의 계획에 맞춰 바뀜 */
+const BASE = 335, START = YEAR + "-01-01", YEAR_END = YEAR + "-12-31";
+const byOf = list => Object.fromEntries(list.map(d => [d.date, d])), monthsOf = list => [...new Set(list.map(d => d.date.slice(0, 7)))];
+const daysOf = y => { const t = toT(y + "-01-01"); return Array.from({length: Math.round((toT(y + "-12-31") - t) / DAY) + 1}, (_, i) => ({i, date: toS(t + i * DAY), chs: [], a: 0, b: 0})); };
+let ALL = daysOf(YEAR), allBy = byOf(ALL), END = ALL[BASE - 1].date;
+/* 다른 해의 계획표를 셈할 때만 잠깐 그 해의 날짜로 바꿔서 f 를 부름 */
+function inYear(y, f) {
+  if (y === YEAR) return f();
+  const was = [ALL, allBy, END]; ALL = daysOf(y); allBy = byOf(ALL); END = ALL[BASE - 1].date;
+  try { return f(); } finally { [ALL, allBy, END] = was; }
+}
+let N = BASE, LAST = END, days = ALL.slice(0, BASE), byDate = byOf(days), months = monthsOf(days);
 const kst = () => toS(Date.now() + 9 * 36e5);
 const korDate = s => { const d = new Date(toT(s)); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${"일월화수목금토"[d.getUTCDay()]}요일`; };
 const wk = s => ({0: "sun", 6: "sat"}[new Date(toT(s)).getUTCDay()] || "");
@@ -1223,10 +1234,10 @@ const SEQ = {ot: allCh, nt: allCh.slice(part2).concat(allCh.slice(0, part2)), st
 const RANK = Object.fromEntries(Object.entries(SEQ).map(([o, q]) => { const a = []; q.forEach((c, i) => a[c] = i); return [o, a]; }));
 const split = (list, n) => Array.from({length: n}, (_, i) => list.slice(Math.round(i * list.length / n), Math.round((i + 1) * list.length / n)));
 /* 계획 글: "ot" 또는 "ot;2027-03-05=nt" (3월 5일부터 남은 장을 신약부터 다시 나눔). 그 전 날짜의 말씀은 바뀌지 않음 */
-const PLAN_RE = /^(ot|nt|story)(;2027-\d\d-\d\d=(ot|nt|story))*$/;
+const PLAN_RE = /^(ot|nt|story)(;20\d\d-\d\d-\d\d=(ot|nt|story))*$/;
 const okPlan = p => { if (typeof p !== "string" || p.length > 300 || !PLAN_RE.test(p)) return "ot"; const ds = p.split(";").slice(1).map(x => x.slice(0, 10)); return ds.every((d, i) => allBy[d] && d <= END && (!i || ds[i - 1] < d)) ? p : "ot"; };
 /* 나눈 기록: "2027-03-05:3-7,9" (3월 5일에 앞의 4~8일차, 10일차 말씀을 남은 날로 옮김). 숫자는 0부터 센 날 */
-const REST_RE = /^2027-\d\d-\d\d:\d+(-\d+)?(,\d+(-\d+)?)*(;2027-\d\d-\d\d:\d+(-\d+)?(,\d+(-\d+)?)*)*$/;
+const REST_RE = /^20\d\d-\d\d-\d\d:\d+(-\d+)?(,\d+(-\d+)?)*(;20\d\d-\d\d-\d\d:\d+(-\d+)?(,\d+(-\d+)?)*)*$/;
 function parseRest(t) {
   if (typeof t !== "string" || t.length > 2000 || !REST_RE.test(t)) return [];
   const list = t.split(";").map(x => { const [date, d] = x.split(":"), set = new Set(); d.split(",").forEach(y => { const [f, l = f] = y.split("-").map(Number); for (let i = f; i <= l && i < BASE; i++) set.add(i); }); return {date, set}; });
@@ -1236,7 +1247,7 @@ const nums = set => { const out = []; [...set].sort((a, b) => a - b).forEach(i =
 const restText = list => list.map(({date, set}) => `${date}:${nums(set)}`).join(";");
 /* 나만의 계획: "나눈 기록#계획#계획". 계획 하나 = 시작일~마치는 날~요일(일~토)~순서~책~c~비운 날
    책은 "0-38"(기간으로 나누기) 또는 달마다 "/"로 나눈 12칸. 비운 날은 읽지 않고 지나가 말씀을 새 계획으로 옮긴 날. c 는 달마다 고른 책에 없는 밀린 말씀도 이어서 나눔 */
-const MINE_RE = /^(2027-\d\d-\d\d)~(2027-\d\d-\d\d)~([01]{7})~(ot|nt|story)~([\d,/-]*)~(c?)~([\d,-]*)$/;
+const MINE_RE = /^(20\d\d-\d\d-\d\d)~(20\d\d-\d\d-\d\d)~([01]{7})~(ot|nt|story)~([\d,/-]*)~(c?)~([\d,-]*)$/;
 const openNums = (t, max) => { const set = new Set(); if (t) t.split(",").forEach(x => { const [f, l = f] = x.split("-").map(Number); for (let i = f; i <= l && i < max; i++) set.add(i); }); return set; };
 function parseMine(t) {
   if (typeof t !== "string" || t.length > 2000 || !t.includes("#")) return null;
@@ -1297,8 +1308,8 @@ function applyPlan(p, t = "") {
   const c = parseMine(t); p = okPlan(p); t = c ? mineText(c) : restText(parseRest(t)); if (p === plan && t === rest) return; plan = p; rest = t; cus = c;
   nowPlan = buildPlan(p, t); const moved = nowPlan.moved || new Set();
   if (nowPlan.length !== N) {
-    N = nowPlan.length; days = ALL.slice(0, N); byDate = byOf(days); LAST = days[N - 1].date; $("tDate").max = LAST;
-    if (live) { if (sel > LAST) sel = LAST; else if (sel === END && kst() > END) sel = inPlan(kst()); }
+    N = nowPlan.length; days = ALL.slice(0, N); byDate = byOf(days); LAST = days[N - 1].date; months = monthsOf(days); $("tDate").max = LAST;
+    if (live) { fillMonths(); if (sel > LAST) sel = LAST; else if (sel === END && kst() > END) sel = inPlan(kst()); }
   }
   let n = 0; nowPlan.forEach((chs, i) => { const d = days[i]; d.chs = chs; d.a = n; n += chs.length; d.b = n; d.moved = moved.has(i); d.off = !!c && !chs.length && !d.moved; });
   goal = n; finish = c ? (days.filter(d => d.chs.length).pop() || days[N - 1]).date : END;
@@ -1371,9 +1382,10 @@ function ytId(s) {
 }
 
 /* 저장소 */
-const LS = "bible2027";
+const LS = "bible" + YEAR;
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+const PEOPLE = "eb-people" + (YEAR === FIRST ? "" : YEAR);
 let rec = {}, sel, pick = null, part = "", partSet = false, listAll = false;
 function clean(list) {
   const o = {};
@@ -1392,7 +1404,26 @@ async function connect() {
   const [a, u, f] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(`${CDN}firebase-${x}.js`)));
   const app = a.initializeApp(FIREBASE), auth = u.getAuth(app), db = f.getFirestore(app);
   auth.languageCode = "ko";
-  fb = {u, f, auth, db, doc: (...p) => f.doc(db, ...p)};
+  fb = {u, f, auth, db, root: (...p) => f.doc(db, ...p), doc: (...p) => f.doc(db, ...inY(YEAR, p)), col: c => f.collection(db, ...inY(YEAR, [c]))};
+}
+/* 해마다 따로 두는 기록. 2027년은 맨 위(members, records, rests, lists)에 있고, 2028년부터는 years/연도/ 아래에 같은 이름으로 있음.
+   members/{uid} 는 해가 바뀌어도 회원의 원본(닉네임, 기록 제목, 공개 여부, 모임, 숨김)이고, 해마다의 회원 문서는 그 값을 옮겨 적음.
+   운영자의 읽는 순서와 나만의 계획은 site/records 의 items 에 plan2028, rest2028 처럼 해를 붙여 둠 */
+const YEARLY = ["members", "records", "rests", "lists"], inY = (y, p) => y > FIRST && YEARLY.includes(p[0]) ? ["years", String(y), ...p] : p;
+const yearKey = (k, y = YEAR) => y === FIRST ? k : k + y, laterYears = () => Array.from({length: Math.max(YEAR, MAX_YEAR) - FIRST}, (_, i) => FIRST + 1 + i);
+const planIn = (d, y) => String((y === FIRST ? d.plan : (d.items || {})["plan" + y]) || (y === FIRST ? "ot" : lastOf(planIn(d, y - 1)))), restIn = (d, y) => String((d.items || {})[yearKey("rest", y)] || "");
+const lastOf = p => (/(ot|nt|story)$/.exec(String(p || "")) || ["ot"])[0];
+const SELF = ["name", "title", "public", "group"], selfOf = m => Object.fromEntries(SELF.filter(k => m[k] !== undefined).map(k => [k, m[k]]));
+let yearBase = null;
+/* 새해에 처음 들어온 회원: 닉네임과 모임은 그대로, 읽은 기록은 0에서 시작. 이미 있으면 바뀐 회원 정보만 맞춤 */
+async function carry(uid, b, m) {
+  if (b.shared !== true) return b;
+  let plan = m && m.plan;
+  if (!m) { plan = b.plan; for (let y = YEAR - 1; y > FIRST; y--) { const x = await fb.f.getDoc(fb.f.doc(fb.db, ...inY(y, ["members", uid]))); if (x.exists()) { plan = x.data().plan; break; } } plan = lastOf(plan); }
+  const base = cardOf(b), now = {...(m || {days: 0, ch: 0, last: "", log: "0".repeat(BASE)}), plan, ...selfOf(base), shared: true, hidden: base.hidden === true, joined: base.joined};
+  if (sameCard(now, m)) return m;
+  const w = fb.f.setDoc(fb.doc("members", uid), now); if (m) w.catch(() => {}); else await w;
+  return now;
 }
 /* 함께 읽는 사람들 명단: 회원마다 문서를 따로 읽으면 무료 사용량이 금방 차서, lists/people 문서 하나에 모아 한 번에 읽음.
    원본은 members 이고, 회원은 자기 칸만 고칠 수 있음. 명단 저장이 실패해도 읽기 기록 저장에는 영향이 없음 */
@@ -1416,7 +1447,8 @@ async function load() {
   return clean(Object.entries(items).map(([date, r]) => ({date, ...r})));
 }
 let ownerRec = {}, vids = {}, notice = null, ownerAt = 0;
-const setOwner = d => { ownerRec = clean(Object.entries(d.items || {}).map(([date, r]) => ({date, ...r}))); vids = Object.fromEntries(Object.entries((d.items && d.items.video) || {}).filter(([k, v]) => allBy[k] && ytId(String(v)))); const w = d.items && d.items.notice; notice = w && w.text ? {text: String(w.text).slice(0, 200), at: String(w.at || "")} : null; ownerAt = Date.now(); setSerm(d.items && d.items.sermon); owner = {name: String(d.name || OWNER).slice(0, 12), title: String(d.title || "").slice(0, 24), plan: okPlan(d.plan || "ot"), rest: String((d.items && d.items.rest) || ""), group: String((d.items && d.items.group) || "").slice(0, 16)}; drawNews(); drawLead(); drawSerm(); drawTV(); };
+let ownRaw = {};
+const setOwner = d => { ownRaw = d; ownerRec = clean(Object.entries(d.items || {}).map(([date, r]) => ({date, ...r}))); vids = Object.fromEntries(Object.entries((d.items && d.items.video) || {}).filter(([k, v]) => allBy[k] && ytId(String(v)))); const w = d.items && d.items.notice; notice = w && w.text ? {text: String(w.text).slice(0, 200), at: String(w.at || "")} : null; ownerAt = Date.now(); setSerm(d.items && d.items.sermon); owner = {name: String(d.name || OWNER).slice(0, 12), title: String(d.title || "").slice(0, 24), plan: okPlan(planIn(d, YEAR)), rest: restIn(d, YEAR), group: String((d.items && d.items.group) || "").slice(0, 16)}; drawNews(); drawLead(); drawSerm(); drawTV(); };
 async function loadOwner() {
   const own = await fb.f.getDoc(fb.doc("site", "records")); setOwner((own.exists() && own.data()) || {});
   ownerStat = stat(ownerRec, buildPlan(owner.plan, owner.rest)); if (people) drawPeople();
@@ -1673,17 +1705,20 @@ function drawNews() {
 }
 $("newsX").onclick = () => { if (notice) set("eb-news", notice.at + notice.text.length); $("news").hidden = true; };
 /* 운영자의 낭독 영상: 날짜가 아니라 읽을 장으로 찾으므로 읽는 순서가 달라도 맞는 영상이 나옴 */
-let leadKey = "", ownWhere = {plan: "", at: []};
+let leadKey = "", ownClips = {key: "", list: []};
+/* 해마다의 운영자 계획표와 영상. 올해 영상이 없는 장은 지난 해에 올린 영상을 보여 줌 */
+function clipsOf() {
+  const key = [owner.plan, owner.rest, ownerAt].join("|"); if (ownClips.key === key) return ownClips.list;
+  const make = y => inYear(y, () => { const it = ownRaw.items || {}, v = it.video || {}, dates = ALL.map(d => d.date), list = y === YEAR ? buildPlan(owner.plan, owner.rest) : buildPlan(okPlan(planIn(ownRaw, y)), restIn(ownRaw, y)), at = []; list.forEach((chs, i) => chs.forEach(c => { at[c] = i; })); return {y, list, at, url: i => y === YEAR ? ownVid(dates[i]) : String(v[dates[i]] || (it[dates[i]] || {}).url || "")}; });
+  ownClips = {key, list: Array.from({length: YEAR - FIRST + 1}, (_, i) => make(YEAR - i))}; return ownClips.list;
+}
 function drawLead(force) {
-  const box = $("lead"); let list = [];
-  if (isReader() && !admin && sel) {
-    if (ownWhere.plan !== owner.plan + "|" + owner.rest) { ownWhere = {plan: owner.plan + "|" + owner.rest, at: [], list: buildPlan(owner.plan, owner.rest)}; ownWhere.list.forEach((chs, i) => chs.forEach(c => ownWhere.at[c] = i)); }
-    list = [...new Set(byDate[sel].chs.map(c => ownWhere.at[c]))].filter(i => ytId(ownVid(ALL[i].date)));
-  }
-  const key = list.map(i => ownVid(ALL[i].date)).join(); box.hidden = !list.length;
+  const box = $("lead"), got = new Map();
+  if (isReader() && !admin && sel) byDate[sel].chs.forEach(c => { for (const k of clipsOf()) { const i = k.at[c], url = i === undefined ? "" : k.url(i); if (ytId(url)) { got.set(k.y + "-" + i, {url, chs: k.list[i]}); break; } } });
+  const list = [...got.values()], key = list.map(x => x.url).join(); box.hidden = !list.length;
   if (key === leadKey && !force) return; leadKey = key;
-  box.replaceChildren(...(list.length ? [el("h3", "", `${owner.name}과 함께 읽기`)] : []), ...list.map(i => {
-    const url = ownVid(ALL[i].date), text = range(ownWhere.list[i]), v = el("div", "video"), b = el("button", "play"), card = el("div", "card" + (text.length > 14 ? " long" : ""));
+  box.replaceChildren(...(list.length ? [el("h3", "", `${owner.name}과 함께 읽기`)] : []), ...list.map(({url, chs}) => {
+    const text = range(chs), v = el("div", "video"), b = el("button", "play"), card = el("div", "card" + (text.length > 14 ? " long" : ""));
     card.append(el("span", "", "낭독 영상"), el("strong", "", text)); b.append(card); b.type = "button"; b.setAttribute("aria-label", `${owner.name} 낭독 영상, ${text} 보기`);
     b.onclick = () => { hush(true); stopVids(); playIn(v, url, `${text} 낭독 영상`); }; v.append(b); return v;
   }));
@@ -1756,19 +1791,20 @@ async function onUser(user) {
     try {
       try { await fb.f.getDoc(fb.doc("admin", "check")); admin = true; }
       catch (e) { if (e.code !== "permission-denied") throw e; }
-      if (!admin) { const [m, t] = await Promise.all([fb.f.getDoc(fb.doc("members", user.uid)), getRest(user.uid)]); if (m.exists()) member = {...m.data(), rest: t}; }
+      if (!admin) { const [m, t] = await Promise.all([fb.f.getDoc(fb.doc("members", user.uid)), getRest(user.uid)]); if (m.exists()) member = {...m.data(), rest: t};
+        if (YEAR > FIRST) { const b = await fb.f.getDoc(fb.root("members", user.uid)); if (me !== user) return; member = b.exists() ? {...await carry(user.uid, b.data(), m.exists() ? m.data() : null), rest: t} : null; if (me === user) putCard(); } }
       if (me !== user) return;
       ready = true; tell("");
       if (!admin && !member) accBusy = keepAccount(user);
     } catch { tell("로그인 정보를 확인하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.", true); }
   }
-  if (!user || ((get("eb-people") || "").includes('"u":"') && !(get("eb-people") || "").includes(`"u":"${user.uid}"`))) forget();
+  if (!user || ((get(PEOPLE) || "").includes('"u":"') && !(get(PEOPLE) || "").includes(`"u":"${user.uid}"`))) forget();
   const again = !!people; people = null;
   if (member) loadOwner().catch(() => {});
   mine = amens = thanks = favs = groups = ideas = myHym = notes = null; hyOnly = false; drawHym(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
   await show({type: member ? "me" : "owner"});
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
-  if (isReader() ? document.body.dataset.tab === "people" || kept("eb-people", 6e5) : again) loadPeople();
+  if (isReader() ? document.body.dataset.tab === "people" || kept(PEOPLE, 6e5) : again) loadPeople();
   if (me === user && isNew()) openJoin();
 }
 function drawPanel() {
@@ -1791,13 +1827,14 @@ function drawPanel() {
   $("joinT").textContent = member ? "참여자끼리 서로 보이도록 바뀌었습니다. 확인해 주세요." : "성경읽기에 참여하기";
   $("joinGo").textContent = member ? "동의하고 계속하기" : "참여하기"; $("jOrderBox").hidden = !!member;
   if (sel) { drawRead(); drawAmenMe(); drawSaved(); }
+  drawYear();
 }
 const defTitle = (name, own) => `${name}${own ? "" : "님"}의 기록`;
 const titleOf = () => { const p = view.type === "owner" ? owner : view.type === "me" ? member : view; return p.title || defTitle(p.name, p === owner); };
 $("toMine").onclick = () => { setTab("read"); show({type: admin ? "owner" : "me"}); };
 $("joinX").onclick = () => { bare(); fb.u.signOut(fb.auth); };
 const jsay = (t, bad) => { $("joinMsg").textContent = t; $("joinMsg").className = "msg" + (bad ? " bad" : ""); };
-const drawJOrder = () => { const o = $("jOrder").value; $("jOrderT").textContent = o === "mine" ? "'참여하기'를 누르면 기간, 요일, 읽을 책을 정하는 창이 바로 열립니다. 정하기 전에는 구약에서 신약으로 읽습니다." : `${ORDER_TEXT[o]} 1월 1일부터 12월 1일까지 성경 전체를 읽습니다.`; };
+const drawJOrder = () => { const o = $("jOrder").value; $("jOrderT").textContent = o === "mine" ? "'참여하기'를 누르면 기간, 요일, 읽을 책을 정하는 창이 바로 열립니다. 정하기 전에는 구약에서 신약으로 읽습니다." : `${ORDER_TEXT[o]} 1월 1일부터 ${short(END)}까지 성경 전체를 읽습니다.`; };
 $("jOrder").onchange = drawJOrder; drawJOrder();
 $("join").onsubmit = async e => {
   e.preventDefault();
@@ -1813,10 +1850,10 @@ $("join").onsubmit = async e => {
       const joined = (member && member.joined) || kst(), old = member || {hidden: false};
       if (!member) { rec = {}; applyPlan(own1st ? "ot" : $("jOrder").value); }
       const m = {name, title: old.title || "", plan, public: pub, shared: true, hidden: old.hidden, joined, ...stat()}, b = fb.f.writeBatch(fb.db); await accBusy;
-      b.set(fb.doc("members", me.uid), m);
+      const put = w => { if (YEAR > FIRST) w.set(fb.root("members", me.uid), member ? {...selfOf(m), shared: true} : {...m, plan: lastOf(m.plan), days: 0, ch: 0, last: "", log: "0".repeat(BASE)}, {merge: true}); w.set(fb.doc("members", me.uid), m); return w; }; put(b);
       if (!viaOf(me.uid)) b.set(fb.doc("accounts", me.uid), {email: me.email, name: String(me.displayName || "").slice(0, 100), joined: accDay || joined});
       /* 계정이 이미 저장돼 있어 다시 쓰지 못하면 회원 정보만 저장 */
-      try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await fb.f.setDoc(fb.doc("members", me.uid), m); }
+      try { await b.commit(); } catch (e) { if (!accDay || e.code !== "permission-denied") throw e; await put(fb.f.writeBatch(fb.db)).commit(); }
       member = m; putCard();
     }
     jsay(""); $("agree").checked = false; people = null; forget();
@@ -1839,7 +1876,9 @@ $("leave").onclick = async () => {
   try {
     const sn = await fb.f.getDocs(snQ()); for (let i = 0; i < sn.docs.length; i += 400) { const c = fb.f.writeBatch(fb.db); sn.docs.slice(i, i + 400).forEach(d => c.delete(d.ref)); await c.commit(); } setDrafts({});
     const b = fb.f.writeBatch(fb.db);
-    b.delete(fb.doc("records", me.uid)); b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("members", me.uid)); b.delete(fb.doc("rests", me.uid)); b.delete(fb.doc("mine", me.uid)); clearTimeout(cardT); b.set(fb.doc("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true});
+    b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("mine", me.uid)); clearTimeout(cardT);
+    b.delete(fb.root("members", me.uid)); b.delete(fb.root("records", me.uid)); b.delete(fb.root("rests", me.uid)); b.set(fb.root("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true});
+    laterYears().forEach(y => { const at = (...p) => fb.f.doc(fb.db, ...inY(y, p)); ["members", "records", "rests"].forEach(c => b.delete(at(c, me.uid))); b.set(at("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true}); });
     const [gs, ids] = await Promise.all(["groups", "ideas"].map(c => fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, c), fb.f.where(c === "groups" ? "owner" : "uid", "==", me.uid), fb.f.limit(100))))); [...gs.docs, ...ids.docs].forEach(d => b.delete(d.ref));
     const sent = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "amens"), fb.f.where("from", "==", me.uid), fb.f.limit(280))); sent.docs.forEach(d => b.delete(d.ref));
     const cheers = await fb.f.getDocs(fb.f.collection(fb.db, "amendays")); cheers.docs.forEach(d => { if (d.data()[me.uid] !== undefined) b.set(d.ref, {[me.uid]: fb.f.deleteField()}, {merge: true}); }); await b.commit();
@@ -1927,7 +1966,11 @@ function myList(k, dates, ul, more, text, max, fix, add, save, cut, ask, drop) {
   }));
 }
 $("pBack").onclick = () => { page = ""; drawPanel(); scrollTo(0, 0); };
-const saveMine = d => admin ? fb.f.setDoc(fb.doc("site", "records"), d, {merge: true}) : fb.f.setDoc(fb.doc("members", me.uid), d, {merge: true});
+function saveMine(d) {
+  if (admin) { const {plan: p, ...x} = d; return fb.f.setDoc(fb.doc("site", "records"), YEAR === FIRST || !p ? d : {...x, items: {[yearKey("plan")]: p}}, {merge: true}); }
+  const b = fb.f.writeBatch(fb.db), my = selfOf(d); b.set(fb.doc("members", me.uid), d, {merge: true});
+  if (YEAR > FIRST && Object.keys(my).length) b.set(fb.root("members", me.uid), my, {merge: true}); return b.commit();
+}
 const why = e => e.code === "permission-denied" ? "저장 권한이 없습니다. 로그아웃한 뒤 다시 로그인해 주세요." : "저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";
 $("pForm").onsubmit = async e => {
   e.preventDefault();
@@ -1976,33 +2019,35 @@ $("oSave").onclick = async () => {
 /* 함께 읽는 사람들: 참여자끼리는 닉네임, 매일 읽었는지, 진도만 보임 */
 /* 명단은 '함께'를 열 때만 받고 10분 동안 다시 씀. 저장해 둔 값은 로그아웃하면 지움 */
 const keep = (k, list) => set(k, JSON.stringify({u: me ? me.uid : "", at: Date.now(), list})), kept = (k, ms) => { try { const x = JSON.parse(get(k)); return x && x.u === (me ? me.uid : "") && Date.now() - x.at < ms && Date.now() >= x.at && Array.isArray(x.list) ? x.list : null; } catch { return null; } };
-const forget = () => { ["eb-people", "eb-amens", "eb-groups"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); };
-function touchPeople() { if (!people) return; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member, stat()); keep("eb-people", people); drawPeople(); }
+const forget = () => { [PEOPLE, "eb-people", "eb-amens", "eb-groups"].forEach(k => { try { localStorage.removeItem(k); } catch {} }); };
+function touchPeople() { if (!people) return; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member, stat()); keep(PEOPLE, people); drawPeople(); }
 const MAX = 1500; let peopleBusy = null;
 function loadPeople(fresh) { return peopleBusy = peopleBusy || loadPeople2(fresh).finally(() => { peopleBusy = null; }); }
 async function loadPeople2(fresh) {
   if (!fb) return;
   if (isReader()) await loadGroups(fresh);
-  const old = !fresh && kept("eb-people", 6e5);
+  const old = !fresh && kept(PEOPLE, 6e5);
   if (old) { if (!ownerStat && !member) await loadOwner().catch(() => {}); people = old; const p = member && people.find(x => x.uid === me.uid); if (p) Object.assign(p, member); return drawPeople(); }
-  const {query, where, limit, getDocs} = fb.f, c = fb.f.collection(fb.db, "members"), my = me;
+  const {query, where, limit, getDocs} = fb.f, c = fb.col("members"), my = me;
   try {
     const joined = !admin && member && member.shared, list = fb.doc("lists", "people"), own = ownerStat ? null : loadOwner(); if (own) own.catch(() => {});
     let all = admin || joined ? await fb.f.getDoc(list).then(x => (x.exists() && x.data()) || null, () => null) : null;
     if (admin || !joined || !all || !Object.keys(all).length) {
       const got = await getDocs(admin ? query(c, limit(MAX)) : joined ? query(c, where("shared", "==", true), where("hidden", "==", false), limit(300)) : query(c, where("public", "==", true), where("hidden", "==", false), limit(100)));
-      if (my !== me) return; const was = all; all = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
+      if (admin && (YEAR > FIRST || YEAR < THIS_YEAR)) yearBase = new Set((await getDocs(query(fb.f.collection(fb.db, "members"), limit(MAX)))).docs.map(d => d.id));
+      /* 지난 해를 볼 때는 그 뒤에 가입한 회원을 뺌 */
+      if (my !== me) return; const was = all; all = Object.fromEntries(got.docs.map(d => [d.id, d.data()]).filter(([, p]) => YEAR >= THIS_YEAR || String(p.joined || "") <= YEAR_END));
       /* 운영자가 열 때마다 원본과 견주어 명단을 바로잡음 */
       if (admin && got.docs.length < MAX) { const now = Object.fromEntries(Object.entries(all).filter(([, p]) => p.shared === true && !p.hidden).map(([k, p]) => [k, cardOf(p)])), ks = Object.keys(now); if (!was || ks.length !== Object.keys(was).length || ks.some(k => !sameCard(now[k], was[k]))) fb.f.setDoc(list, now).catch(() => {}); }
     }
     await own; if (my !== me) return;
     if (joined && !member.hidden && !sameCard(all[me.uid], member)) { all[me.uid] = cardOf(member); putCard(); }
-    people = Object.entries(all).map(([uid, p]) => ({uid, ...p})); keep("eb-people", people); drawPeople();
+    people = Object.entries(all).map(([uid, p]) => ({uid, ...p})); keep(PEOPLE, people); drawPeople();
   } catch { $("peopleText").textContent = "참여자를 불러오지 못했습니다. 새로고침해 주세요."; }
 }
 /* 읽은 날 표시(log)로 연속 기록과 최근 7일 계산 */
 function habit(p) {
-  const today = kst(), log = /^([012]{335}|[012]{365})$/.test(p.log) ? p.log : "", D = ALL.slice(0, log.length || BASE), on = today >= START && today <= D[D.length - 1].date, end = D.filter(d => d.date <= today).length - 1;
+  const today = kst(), log = /^[012]+$/.test(p.log) && [BASE, ALL.length].includes(p.log.length) ? p.log : "", D = ALL.slice(0, log.length || BASE), on = today >= START && today <= D[D.length - 1].date, end = D.filter(d => d.date <= today).length - 1;
   const now = on ? log[end] === "1" : false;
   let i = on && !now ? end - 1 : end, run = 0;
   while (i >= 0 && (log[i] === "1" || log[i] === "2")) { if (log[i] === "1") run++; i--; }
@@ -2047,7 +2092,10 @@ function hideButton(p) {
   b.onclick = async () => {
     if (!p.hidden && !confirm(`${cut20(p)}님을 다른 참여자와 방문자에게 보이지 않게 할까요? 기록은 지워지지 않습니다.`)) return;
     b.disabled = true;
-    try { const w = fb.f.writeBatch(fb.db), hidden = !p.hidden; w.set(fb.doc("members", p.uid), {hidden}, {merge: true}); w.set(fb.doc("lists", "people"), {[p.uid]: hidden || p.shared !== true ? fb.f.deleteField() : {...cardOf(p), hidden}}, {merge: true}); await w.commit(); p.hidden = hidden; drawPeople(); }
+    try { const w = fb.f.writeBatch(fb.db), hidden = !p.hidden;
+      /* 숨김은 모든 해에 똑같이 적용 */
+      for (const y of [FIRST, ...laterYears()]) if (y !== YEAR) { const at = (...q) => fb.f.doc(fb.db, ...inY(y, q)), x = await fb.f.getDoc(at("members", p.uid)); if (x.exists()) { w.set(at("members", p.uid), {hidden}, {merge: true}); w.set(at("lists", "people"), {[p.uid]: hidden || x.data().shared !== true ? fb.f.deleteField() : {...cardOf(x.data()), hidden}}, {merge: true}); } }
+      w.set(fb.doc("members", p.uid), {hidden}, {merge: true}); w.set(fb.doc("lists", "people"), {[p.uid]: hidden || p.shared !== true ? fb.f.deleteField() : {...cardOf(p), hidden}}, {merge: true}); await w.commit(); p.hidden = hidden; drawPeople(); }
     catch { b.disabled = false; alert("바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."); }
   };
   return b;
@@ -2081,7 +2129,7 @@ function loadGroups(fresh) {
 }
 const keepG = () => keep("eb-groups", Object.entries(groups)), gRedo = () => { keepG(); if (people) drawPeople(); else if (page === "adm") drawAdmin(); drawMy(); };
 async function saveGroup(g) {
-  try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await fb.f.setDoc(fb.doc("members", me.uid), {group: g}, {merge: true}); }
+  try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await saveMine({group: g}); }
   catch (e) { return why(e); }
   if (admin) owner.group = g; else { member.group = g; putCard(); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); return "";
 }
@@ -2227,10 +2275,11 @@ $("toAdmin").onclick = async () => {
 };
 const roster = () => (people || []).map(p => ({p, h: habit(p), a: (accounts && accounts[p.uid]) || {}}));
 /* 로그인만 하고 '참여하기'를 마치지 않은 사람 */
-const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid)).map(([uid, a]) => ({uid, a})); };
+const waiting = () => { const on = new Set((people || []).map(p => p.uid)); return Object.entries(accounts || {}).filter(([uid]) => !on.has(uid) && !(YEAR < THIS_YEAR && yearBase && yearBase.has(uid))).map(([uid, a]) => ({uid, a})); };
+const inBase = uid => YEAR > FIRST && !!yearBase && yearBase.has(uid);
 function waitRow({uid, a}) {
-  const li = el("li"), box = el("div"); box.append(el("b", "", String(a.name || "이름 없음").slice(0, 100)), el("em", "", "참여하기 전"));
-  box.append(el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · 아직 닉네임을 정하지 않아 읽기 기록이 없습니다.`)); li.append(box); return li;
+  const li = el("li"), box = el("div"); box.append(el("b", "", String(a.name || "이름 없음").slice(0, 100)), el("em", "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전"));
+  box.append(el("div", "mail", [viaOf(uid), a.email].filter(Boolean).join(" · ")), el("div", "fine", `로그인 ${a.joined || "-"} · ${inBase(uid) ? `회원이지만 ${YEAR}년 화면에 아직 들어오지 않았습니다.` : "아직 닉네임을 정하지 않아 읽기 기록이 없습니다."}`)); li.append(box); return li;
 }
 let idleOnly = false;
 $("aIdle").onclick = () => { idleOnly = !idleOnly; $("aIdle").setAttribute("aria-pressed", idleOnly); drawAdmin(); };
@@ -2272,7 +2321,7 @@ function drawAdmin() {
   const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length;
   $("aText").textContent = "로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
-  $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
+  $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, YEAR > FIRST ? "아직 시작 전" : "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
   if (idleOnly) list.splice(0, list.length, ...list.filter(x => x.h.idle >= 3));
@@ -2287,7 +2336,7 @@ function drawAdmin() {
   })) : wl.length ? [] : [el("li", "", key ? "찾는 회원이 없습니다." : idleOnly ? "3일 이상 쉰 회원이 없습니다." : "아직 가입한 회원이 없습니다.")]));
 }
 const vsay = (t, bad) => { $("vMsg").textContent = t; $("vMsg").className = "msg" + (bad ? " bad" : ""); };
-function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i] || [])}` : "1월 1일부터 12월 1일 사이의 날짜를 골라 주세요."; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
+function drawVid() { const d = byDate[$("vDate").value]; $("vRange").textContent = d ? `${short(d.date)}: ${range(buildPlan(owner.plan, owner.rest)[d.i] || [])}` : `1월 1일부터 ${short(END)} 사이의 날짜를 골라 주세요.`; $("vUrl").value = d ? ownVid(d.date) : ""; $("vDel").hidden = !(d && vids[d.date]); $("vGo").textContent = d && ownVid(d.date) ? "영상 바꾸기" : "영상 등록"; }
 $("vDate").onchange = () => { vsay(""); drawVid(); };
 async function saveVid(url, done) {
   const date = $("vDate").value; $("vGo").disabled = $("vDel").disabled = true; vsay("저장하는 중입니다.");
@@ -2314,7 +2363,7 @@ $("nDel").onclick = () => { if (confirm("지금 공지를 내릴까요?")) saveN
 $("aFind").oninput = $("aSort").onchange = () => drawAdmin();
 $("aCsv").onclick = () => saveCsv(`성경읽기회원_${kst()}.csv`, [["닉네임", "계정 이름", "이메일", "가입일", "읽은 날", "읽은 장", "진도(%)", "연속(일)", "마지막 읽은 날", "공개 범위", "숨김", "읽는 순서"]].concat(
   roster().map(({p, h, a}) => [p.name || "", a.name || "", a.email || "", p.joined || a.joined || "", p.days || 0, p.ch || 0, pctOf(p).pct, h.run, h.lastRead, p.public ? "방문자 공개" : "참여자끼리", p.hidden ? "숨김" : "", planTag(p)]),
-  waiting().map(({a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", "참여하기 전", "", ""])));
+  waiting().map(({uid, a}) => ["", a.name || "", a.email || "", a.joined || "", 0, 0, "0.0", 0, "", inBase(uid) ? `${YEAR}년 시작 전` : "참여하기 전", "", ""])));
 const tell = (t, bad) => { $("loginMsg").textContent = t; $("loginMsg").className = "msg" + (bad ? " bad" : ""); document.querySelectorAll(".startM").forEach(x => { x.textContent = bad ? t : ""; x.style.color = ""; }); };
 const LOGIN_ERR = {
   "auth/popup-closed-by-user": "로그인 창이 닫혔습니다. 다시 눌러 주세요.",
@@ -2492,7 +2541,7 @@ function drawIntro() {
   $("iOrd").append(...Object.keys(ORDER_NAME).map(o => { const b = el("button", "", ORDER_FULL[o]); b.setAttribute("aria-pressed", o === order);
     b.onclick = () => { order = o; list = buildPlan(o); $("iOrd").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); turn(); }; return b; }));
   const text = range(list[byDate[sel].i]);
-  $("iCard").append(el("span", "", `2027년 ${korDate(sel)}`), el("strong", "", text)); if (text.length > 14) $("iCard").classList.add("long");
+  $("iCard").append(el("span", "", `${YEAR}년 ${korDate(sel)}`), el("strong", "", text)); if (text.length > 14) $("iCard").classList.add("long");
   $("iShelf").append(...books.slice(0, 7).map((k, i) => {
     const b = el("div", "book" + (i < 3 ? " done" : i === 3 ? " ing" : "")), slot = el("div", "slot");
     slot.style.setProperty("--s", Math.sqrt(k.n)); b.style.setProperty("--l", LABEL[i < 5 ? 0 : 1]);
@@ -2562,7 +2611,7 @@ function drawAll() {
 let calM = "", calAll = false;
 function drawCal() {
   const today = kst(), at = months.indexOf(calM);
-  $("cName").textContent = calAll ? "전체 12개월" : +calM.slice(5) + "월";
+  $("cName").textContent = calAll ? `전체 ${months.length}개월` : +calM.slice(5) + "월";
   $("cAll").textContent = calAll ? "한 달만" : "전체 보기";
   $("cPrev").hidden = $("cNext").hidden = calAll;
   $("cPrev").disabled = at <= 0; $("cNext").disabled = at >= months.length - 1;
@@ -2595,7 +2644,6 @@ function calSide(today) {
   if (names.length) box.append(el("h4", "", "이달의 성경"), el("p", "", names.slice(0, 8).join(", ") + (names.length > 8 ? ` 외 ${names.length - 8}권` : "")));
   return box;
 }
-const months = [...new Set(days.map(d => d.date.slice(0, 7)))];
 const STATES = [["all", "전체"], ["done", "읽음"], ["miss", "미등록"], ["plan", "예정"]];
 let fMonth = "", fState = "all";
 /* 성경 말씀을 누르면 그날의 본문으로 이동 */
@@ -2656,7 +2704,11 @@ function drawList() {
     li.append(left, right); return li;
   }));
 }
-$("fMonth").append(...["all", ...months].map(m => { const o = el("option", "", m === "all" ? "전체 기간" : +m.slice(5) + "월"); o.value = m; return o; }));
+function fillMonths() {
+  $("fMonth").replaceChildren(...["all", ...months].map(m => { const o = el("option", "", m === "all" ? "전체 기간" : +m.slice(5) + "월"); o.value = m; return o; }));
+  const last = months[months.length - 1]; if (calM > last) calM = last; if (fMonth !== "all" && fMonth > last) fMonth = last;
+}
+fillMonths();
 $("fMonth").onchange = e => { fMonth = e.target.value; listAll = false; drawList(); };
 $("more").onclick = () => { listAll = !listAll; drawList(); if (!listAll) $("daily").scrollIntoView(); };
 document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { part = b.dataset.t; partSet = true; pick = null; drawAll(); });
@@ -2757,7 +2809,7 @@ function drawCatch(missed, ch) {
 }
 async function saveRest(t) {
   const old = rest, b = fb.f.writeBatch(fb.db); applyPlan(plan, t);
-  if (admin) b.set(fb.doc("site", "records"), {items: {rest: rest || fb.f.deleteField()}}, {merge: true});
+  if (admin) b.set(fb.doc("site", "records"), {items: {[yearKey("rest")]: rest || fb.f.deleteField()}}, {merge: true});
   else { b.set(fb.doc("rests", me.uid), {rest}); b.set(fb.doc("members", me.uid), stat(), {merge: true}); }
   try { await b.commit(); } catch (e) { applyPlan(plan, old); throw e; }
   mineNow().rest = rest; if (admin) ownerStat = stat(); else { Object.assign(member, stat()); putCard(); }
@@ -2786,7 +2838,7 @@ function mineWords() {
 async function openMine() {
   if (!canEdit()) await show({type: admin ? "owner" : "me"});
   if (!canEdit() || !loaded) return;
-  const first = mineFrom(); if (!first) return note("2027년이 끝나 새 계획을 만들 수 없습니다.", true);
+  const first = mineFrom(); if (!first) return note(`${YEAR}년이 끝나 새 계획을 만들 수 없습니다.`, true);
   const was = cus && cus.steps[cus.steps.length - 1], everyB = () => new Set(books.map((k, i) => i)), nt = books.findIndex(k => k.at === part2);
   const x = {from: was && was.from > first ? was.from : first, to: was && !was.mon && was.to >= first ? was.to : YEAR_END, dow: was ? was.dow : "1111111", o: curOrder(), books: was && was.books ? new Set(was.books) : everyB(), mon: was && was.mon ? was.mon.map(s => new Set(s)) : Array.from({length: 12}, () => new Set())};
   let byMon = !!(was && was.mon), text = "";
@@ -2853,7 +2905,7 @@ async function openMine() {
   }
   function go2() { if (text) put(text, `나만의 계획을 저장했습니다. ${short(x.from)}부터 이 계획으로 읽습니다.`); }
   function toBase() {
-    if (!confirm("기본 계획(12월 1일까지 성경 전체)으로 돌아갈까요? 이미 체크한 기록은 그대로 남습니다.")) return;
+    if (!confirm(`기본 계획(${short(END)}까지 성경 전체)으로 돌아갈까요? 이미 체크한 기록은 그대로 남습니다.`)) return;
     const o = lastOrder(plan); put(!Object.keys(rec).length ? "" : addMine({from: first, to: first > END ? YEAR_END : END, dow: "1111111", o, books: everyB(), mon: null, carry: false, set: new Set()}), "기본 계획으로 돌아왔습니다.");
   }
   const mk = el("div", "mk"); mk.append(modes, pane1, pane2, pane3, sect("읽는 요일", wd), sect("읽는 순서", ord), sumB, prev, row, back, msg);
@@ -2947,7 +2999,7 @@ function certWords() {
 }
 function certificate(sample) {
   const [title, words] = sample ? ["완독 증서", "개역한글 성경 66권 1,189장을"] : certWords(), date = sample ? END : lastRead(() => true), box = el("label", "", "증서에 넣을 이름"), inp = el("input"); inp.maxLength = 20; inp.value = sample ? "홍길동" : mineNow().name; box.append(inp);
-  const body = `위 사람은 2027 매일 성경읽기에 참여하여 ${words} 모두 읽었기에 이 증서를 드립니다.`;
+  const body = `위 사람은 ${YEAR} 매일 성경읽기에 참여하여 ${words} 모두 읽었기에 이 증서를 드립니다.`;
   let t = 0; const draw = cardDlg(sample ? "완독 증서 미리보기" : title, "성경_완독_증서", 1240, 1754, (g, w, h) => {
     leather(g, w, h, "#fffdf6", "#f3ecd9", "#a9823c"); g.lineWidth = 10; g.strokeStyle = "#12281f"; g.strokeRect(22, 22, w - 44, h - 44);
     g.strokeStyle = "#a9823c"; g.lineWidth = 6; g.beginPath(); g.moveTo(620, 170); g.lineTo(620, 300); g.moveTo(577, 212); g.lineTo(663, 212); g.stroke();
@@ -3075,7 +3127,7 @@ document.querySelectorAll("#navG button").forEach(b => b.onclick = () => { const
 showGroup("word");
 /* 맨 위 줄에 안내 글이 떠서 높아져도 메뉴를 가리지 않게 */
 if ("ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--topH", Math.floor($("top").getBoundingClientRect().height) + "px")).observe($("top"));
-function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "sermon") snHash(); if (k === "find") findTab(); if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept("eb-people", 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
+function setTab(k, stay) { if (!document.body.classList.contains("reader")) return; if (document.body.dataset.tab !== k) keepVids(); document.body.dataset.tab = k; markNav(k); if (k === "tv") { drawTV(); freshSerm(); } if (k === "sermon") snHash(); if (k === "find") findTab(); if (k === "fig") loadFig(); if (k === "hymn") { loadHym(); drawHyNew(); } if (k === "ccm") drawCc(); if (k === "church") loadCh(); if (k === "people" && isReader()) { if (!people || !kept(PEOPLE, 6e5)) loadPeople(); loadAmens(6e5); } if (!stay) scrollTo(0, 0); }
 document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { if (!document.body.classList.contains("reader")) { if (a.hash === "#church" && !chD) { loadCh(); if (chBusy) chBusy.then(() => requestAnimationFrame(() => $("church").scrollIntoView())).catch(() => {}); } return; } e.preventDefault(); const k = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, "", a.hash); const was = page; page = ""; if (k === "fig") figBack(); if (k === "ccm") ccBack(); setTab(k); if (was) { drawPanel(); scrollTo(0, 0); } }));
 addEventListener("popstate", () => { if (document.body.classList.contains("reader")) { const was = page; page = ""; const h = location.hash.slice(1).split("-"); setTab(TABS[h[0]] || "read"); figHash(); ccHash(); hymHash(); if (was) drawPanel(); } else { figHash(); ccHash(); hymHash(); } });
 /* 설교노트: notes 문서 하나가 노트 하나. 쓴 사람만 읽고 고칠 수 있음.
@@ -3197,7 +3249,7 @@ $("snAdd").onclick = () => { snRefs = snAll(); snClear(); drawRefs(); $("snB").f
 $("snX").onclick = () => { if (snNow() !== snBase && !confirm("저장하지 않은 내용을 지우고 그만둘까요?")) return; dropDraft(snId); snGo(snId === "new" ? "" : "-" + snId, true); };
 $("snForm").onsubmit = async e => {
   e.preventDefault(); const v = snRead(), my = me, key = snId, id = key === "new" ? snNewId : key;
-  if (!/^202[67]-\d\d-\d\d$/.test(v.date)) return snsay("예배 날짜를 골라 주세요.", true); if (!v.kind) return snsay("예배 이름을 적어 주세요.", true); if (!v.title) { $("snTitle").focus(); return snsay("설교 제목을 적어 주세요.", true); }
+  if (!/^20\d\d-\d\d-\d\d$/.test(v.date) || v.date < "2026-12-01" || v.date > MAX_YEAR + "-12-31") return snsay("예배 날짜를 골라 주세요.", true); if (!v.kind) return snsay("예배 이름을 적어 주세요.", true); if (!v.title) { $("snTitle").focus(); return snsay("설교 제목을 적어 주세요.", true); }
   const d = {...v, at: stamp()}; $("snGo").disabled = true; snsay("저장하는 중입니다.");
   try { await fb.f.setDoc(fb.doc("notes", id), {uid: my.uid, ...d}); } catch (x) { if (me === my && snId === key) { $("snGo").disabled = false; snsay(why(x) + " 쓴 내용은 이 기기에 남아 있습니다.", true); } return; }
   if (me !== my) return; const same = snId === key && !$("snForm").hidden; notes = notes.filter(x => x.id !== id).concat({id, ...d}); snSort();
@@ -3692,6 +3744,10 @@ const inPlan = d => d < START ? START : d > LAST ? LAST : d;
 let dayNow = kst(), awayAt = Date.now();
 function newDay(back) {
   const old = dayNow, now = kst(); if (now === old) return; dayNow = now;
+  if (+now.slice(0, 4) > THIS_YEAR) { /* 새해: 새 계획으로 바꿈 */
+    if (back && !talking && !page && $("snForm").hidden && !thxDirty() && $("memo").value.trim() === ((rec[sel] || {}).memo || "")) return goYear(0);
+    $("newdayT").textContent = `${now.slice(0, 4)}년 새해가 되었습니다. 쓰던 글이 있으면 저장한 뒤 새 계획으로 넘어가세요.`; $("newdayGo").textContent = `${now.slice(0, 4)}년 시작하기`; $("newdayGo").onclick = () => goYear(0); $("newday").hidden = false; return;
+  }
   const was = sel, dirty = $("memo").value.trim() !== ((rec[sel] || {}).memo || "") || thxDirty() || !$("snForm").hidden, next = inPlan(now);
   fMonth = next.slice(0, 7); drawAll(); drawDay2(); if (isReader()) loadExtra();
   if (was !== inPlan(old) || next === was) { if (next === was) $("newday").hidden = true; return; }
@@ -3719,13 +3775,13 @@ $("alG").onclick = () => {
 };
 $("alI").onclick = () => {
   const x = alarm(); if (!x) return; set("eb-alarm", x.t);
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EVERYDAY BIBLE//KO", "BEGIN:VEVENT", "UID:daily-2027@everydaybible.net", `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${x.a}`, `DTEND:${x.b}`, `RRULE:FREQ=DAILY;UNTIL=${finish.replace(/-/g, "")}T235959`, `SUMMARY:${x.title}`, `DESCRIPTION:${x.text}`, "URL:https://everydaybible.net/", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${x.title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EVERYDAY BIBLE//KO", "BEGIN:VEVENT", `UID:daily-${YEAR}@everydaybible.net`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${x.a}`, `DTEND:${x.b}`, `RRULE:FREQ=DAILY;UNTIL=${finish.replace(/-/g, "")}T235959`, `SUMMARY:${x.title}`, `DESCRIPTION:${x.text}`, "URL:https://everydaybible.net/", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${x.title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
   const a = el("a"); a.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar;charset=utf-8"})); a.download = "everydaybible.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   $("alM").textContent = "받은 파일을 열고 달력에 '모두 추가'를 눌러 주세요.";
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612281745"; let verAt = 0;
+const BUILD = "202612281800"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
@@ -3758,7 +3814,23 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawTheme)
 addEventListener("storage", e => { if (e.key === "eb-theme") drawTheme(); });
 drawTheme();
 
-/* 시작 */
+/* 해 바꾸기. 0 은 올해 */
+const goYear = y => { const h = location.hash; location.href = location.pathname + (y ? "?y=" + y : "") + (/^#(status|books|cal|people)$/.test(h) ? h : ""); if (location.search === (y ? "?y=" + y : "")) location.reload(); };
+function drawYear() {
+  const on = isReader(), key = "eb-yr", next = YEAR === MAX_YEAR && YEAR > THIS_YEAR, past = YEAR < THIS_YEAR, soon = YEAR === THIS_YEAR && MAX_YEAR > YEAR;
+  const btn = (t, f) => { const b = el("button", "", t); b.type = "button"; b.onclick = f; return b; }, mark = `${YEAR}${next ? "n" : soon ? "s" : "w"}`;
+  const order = btn("읽는 순서 바꾸기", openMe), own = btn("나만의 계획", openMine), shut = btn("닫기", () => { set(key, mark); drawYear(); });
+  let t = "", b = [];
+  if (past) { t = `${YEAR}년 기록을 보고 있습니다.`; b = [btn(`${THIS_YEAR}년으로 돌아가기`, () => goYear(0))]; }
+  else if (next) { t = `${YEAR}년 계획을 미리 보고 있습니다. 1월 1일부터 ${short(finish)}까지 읽습니다. 지금 정한 계획은 그대로 저장됩니다.`; b = [order, own, btn(`${THIS_YEAR}년으로 돌아가기`, () => goYear(0))]; }
+  else if (soon && get(key) !== mark) { t = `${MAX_YEAR}년에도 함께 읽어요. 1월 1일에 새 계획이 저절로 시작되고, 읽는 순서는 지금 미리 고를 수 있습니다.`; b = [btn(`${MAX_YEAR}년 계획 세우기`, () => goYear(MAX_YEAR)), shut]; }
+  else if (YEAR > FIRST && get(key) !== mark && kst() < YEAR + "-02-01") { t = `${YEAR}년 새 계획을 시작합니다. 닉네임과 모임, 읽는 순서는 그대로 이어지고, 지난 해 기록은 '읽기 현황'에서 볼 수 있습니다.`; b = [order, own, shut]; }
+  $("yrBar").hidden = !on || !t || !!page; $("yrT").textContent = t; $("yrB").replaceChildren(...b);
+  $("years").hidden = !on || MAX_YEAR === FIRST;
+  $("years").replaceChildren(...Array.from({length: MAX_YEAR - FIRST + 1}, (_, i) => { const y = FIRST + i, x = btn(`${y}년`, () => goYear(y === THIS_YEAR ? 0 : y)); x.setAttribute("aria-pressed", y === YEAR); x.disabled = y === YEAR; return x; }));
+}
+$("tDate").min = $("vDate").min = START; $("tDate").max = LAST; $("vDate").max = END; $("snDate").max = MAX_YEAR + "-12-31";
+if (YEAR !== FIRST) { document.querySelectorAll(".yr").forEach(x => { x.textContent = YEAR; }); document.querySelectorAll(".yrE").forEach(x => { x.textContent = short(END); }); document.title = document.title.replace(String(FIRST), YEAR); }
 $("fPeriod").textContent = `${korDate(START)}부터 ${korDate(END)}까지 ${N}일`;
 const t0 = kst();
 sel = t0 < START ? START : t0 > END ? END : t0;
