@@ -1015,6 +1015,7 @@ body:not(.reader) .onlyR{display:none}
     <div class="ptop"><h2>마이페이지</h2><div class="row"><button type="button" id="mySn">설교노트</button><button type="button" class="mineGo">나만의 계획</button><button type="button" class="ideaGo">기능 제안</button><button id="myBack">기록으로 돌아가기</button></div></div>
     <p class="sub" id="myT"></p>
     <div id="inv" hidden></div>
+    <div id="myOwnG" hidden><h3 class="aH">모임 관리</h3><p class="sub" id="moT"></p><ul class="ideas" id="moL"></ul></div>
     <div class="stats" id="myS"></div>
     <div class="rnd" hidden></div>
     <div id="myMap"></div>
@@ -2386,7 +2387,7 @@ function sendInv(gid) {
 }
 async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
 /* 모임 설정: 모임 문서의 plan 저장을 허용하는 보안규칙을 2026-12-28에 게시함 */
-const G_SET = true, ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(gid))] : [btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))])];
+const G_SET = true, ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(gid))] : []), btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))];
 function drawGroup(real, gid, inG, all) {
   $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return; const today = kst(), g = gid && groups[gid];
   $("grpH").textContent = g ? `모임 '${g.name}'` : "구역, 가족, 친구끼리 모임 만들기";
@@ -2395,7 +2396,7 @@ function drawGroup(real, gid, inG, all) {
   document.querySelectorAll("#grpS button").forEach(b => { b.setAttribute("aria-pressed", (get("eb-grp") !== "all") === !!b.dataset.g); b.textContent = b.dataset.g ? `우리 모임 ${inG.length}` : `전체 ${all.length}`; });
 }
 document.querySelectorAll("#grpS button").forEach(b => b.onclick = () => { set("eb-grp", b.dataset.g ? "mine" : "all"); drawPeople(); });
-/* 마이페이지의 모임 칸 */
+/* 마이페이지의 모임 칸: 내가 만든 모임은 맨 위 '모임 관리'에, 들어가 있기만 한 모임은 '모임' 탭에 보임 */
 function gRow(gid, tags, acts) {
   const g = groups[gid], li = el("li"), men = gMen(gid), row = el("div", "row"); li.append(el("b", "", g.name)); tags.forEach(t => li.append(el("em", "", t)));
   li.append(el("p", "fine", `만든 사람 ${gMaker(g)} · ${g.at} · ${men.length}명`)); if (men.length) li.append(el("p", "fine", men.slice(0, 40).join(", ") + (men.length > 40 ? " 외" : "")));
@@ -2403,11 +2404,14 @@ function gRow(gid, tags, acts) {
   row.append(...acts); li.append(row); return li;
 }
 function drawMyGrp() {
+  const own = myOwn().map(([k]) => k), now = myGid(), mineG = own.includes(now); $("myOwnG").hidden = !own.length || !people;
   if (!groups) { $("gT").textContent = "모임을 불러오는 중입니다."; $("gL").replaceChildren(); $("gB").replaceChildren(); return; }
-  const now = myGid(), own = myOwn().map(([k]) => k), list = [...new Set([...(now ? [now] : []), ...own])];
-  $("gT").textContent = list.length ? (G_SET ? "내가 만든 모임은 초대 링크를 보내고, 모임 설정에서 이름과 성경 읽기 계획을 정하거나 모임을 삭제할 수 있습니다." : "내가 만든 모임은 초대 링크를 보내고 이름을 바꾸거나 삭제할 수 있습니다.") + " 모임은 한 번에 한 곳에 들어갈 수 있습니다." : "아직 들어간 모임이 없습니다. 모임을 만들어 초대하거나, 받은 초대 링크를 눌러 들어갈 수 있습니다.";
-  $("gL").replaceChildren(...list.map(k => gRow(k, k === now ? ["지금 내 모임"] : [], [...(own.includes(k) ? ownBtns(k) : []), k === now ? btnOf("모임에서 나가기", quitG) : btnOf("이 모임으로 들어가기", async b => { b.disabled = true; const bad = await saveGroup(k); if (bad) { b.disabled = false; alert(bad); } })])));
-  $("gB").replaceChildren(btnOf("모임 만들기", makeGroup, list.length ? "" : "main"));
+  const move = k => k === now ? btnOf("모임에서 나가기", quitG) : btnOf("이 모임으로 들어가기", async b => { b.disabled = true; const bad = await saveGroup(k); if (bad) { b.disabled = false; alert(bad); } });
+  $("moT").textContent = `내가 만든 모임 ${own.length}개입니다. 초대 링크를 보내고, 이름과 성경 읽기 계획을 정하거나 삭제할 수 있습니다. 이 칸은 모임을 만든 사람에게만 보입니다.`;
+  $("moL").replaceChildren(...(people ? own.sort((a, b) => (b === now) - (a === now)) : []).map(k => gRow(k, k === now ? ["지금 내 모임"] : [], [...ownBtns(k), move(k)])));
+  $("gT").textContent = (mineG ? `지금 내가 만든 '${groups[now].name}' 모임에 있습니다. 모임 관리는 이 페이지 위쪽에 있습니다.` : now ? "지금 들어가 있는 모임입니다." : "아직 들어간 모임이 없습니다. 모임을 만들어 초대하거나, 받은 초대 링크를 눌러 들어갈 수 있습니다.") + (now ? " 모임은 한 번에 한 곳에 들어갈 수 있습니다." : "");
+  $("gL").replaceChildren(...(now && !mineG ? [gRow(now, ["지금 내 모임"], [move(now)])] : []));
+  $("gB").replaceChildren(btnOf("모임 만들기", makeGroup, now || own.length ? "" : "main"));
 }
 /* 받은 초대: 주소의 ?join= 을 기억했다가 마이페이지에서 수락이나 거절 */
 const endInv = () => { invite = ""; try { localStorage.removeItem("eb-join"); } catch {} drawTop(); drawMy(); };
@@ -4056,7 +4060,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290150"; let verAt = 0;
+const BUILD = "202612290210"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
