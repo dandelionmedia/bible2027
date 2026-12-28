@@ -2468,15 +2468,14 @@ async function afterOut(uid) {
 }
 function outButton(uid, name, p) {
   const b = btnOf("강제탈퇴", () => {
-    const l = el("label", "check"), c = el("input"), row = el("div", "row"), msg = el("p", "msg"), save = btnOf("먼저 읽기 기록 백업하기", async () => { save.disabled = true; msg.className = "msg"; msg.textContent = "기록을 모으는 중입니다."; try { const rows = await backupOf([p]); saveCsv(`${name.replace(/[\\/:*?"<>|]/g, "")}_성경읽기기록_${kst()}.csv`, rows); msg.textContent = `기록 ${rows.length - 1}건을 내려받았습니다.`; } catch { msg.className = "msg bad"; msg.textContent = "내려받지 못했습니다. 다시 눌러 주세요."; } save.disabled = false; });
-    const own = Object.values(groups || {}).filter(g => g.owner === uid), yes = btnOf("강제탈퇴시키기", async () => {
-      yes.disabled = c.disabled = save.disabled = true; msg.className = "msg"; msg.textContent = "탈퇴시키는 중입니다. 20초쯤 걸릴 수 있으니 이 창을 닫지 마세요."; const bad = await askOut({out: uid}); await afterOut(uid);
-      if (bad) { yes.disabled = c.disabled = save.disabled = false; msg.className = "msg bad"; msg.textContent = bad; return; }
+    const row = el("div", "row"), msg = el("p", "msg"), save = btnOf("먼저 읽기 기록 백업하기", async () => { save.disabled = true; msg.className = "msg"; msg.textContent = "기록을 모으는 중입니다."; try { const rows = await backupOf([p]); saveCsv(`${name.replace(/[\\/:*?"<>|]/g, "")}_성경읽기기록_${kst()}.csv`, rows); msg.textContent = `기록 ${rows.length - 1}건을 내려받았습니다.`; } catch { msg.className = "msg bad"; msg.textContent = "내려받지 못했습니다. 다시 눌러 주세요."; } save.disabled = false; });
+    const own = Object.values(groups || {}).filter(g => g.owner === uid), yes = btnOf("확인", async () => {
+      yes.disabled = no.disabled = save.disabled = true; msg.className = "msg"; msg.textContent = "탈퇴시키는 중입니다. 20초쯤 걸릴 수 있으니 이 창을 닫지 마세요."; const bad = await askOut({out: uid}); await afterOut(uid);
+      if (bad) { yes.disabled = no.disabled = save.disabled = false; msg.className = "msg bad"; msg.textContent = bad; return; }
       $("dlg").close(); amsg(`${name}님을 탈퇴시키고 기록을 모두 지웠습니다. 다시 가입하게 하려면 아래 '탈퇴시킨 회원'에서 허용해 주세요.`);
-    }, "danger"); yes.disabled = true; c.type = "checkbox"; c.onchange = () => { yes.disabled = !c.checked; }; l.append(c, el("span", "", "기록이 모두 지워지고 되돌릴 수 없다는 것을 확인했습니다."));
-    row.append(btnOf("그만두기", () => $("dlg").close()), yes);
-    openDlg("회원 강제탈퇴", el("p", "big", `${name}님을 홈페이지에서 탈퇴시킬까요?`), el("p", "", p ? `읽은 기록 ${Math.max(0, +p.days || 0)}일, 묵상, 감사 내용, 담은 구절, 설교노트, 누른 아멘, 보낸 제안이 모두 지워집니다.` : "저장된 이름과 이메일이 지워집니다."), el("p", "", "탈퇴한 뒤에는 로그인할 수 없고 같은 계정이나 같은 이메일로 다시 가입할 수 없습니다. 나중에 관리자 페이지에서 풀어 줄 수 있습니다."),
-      ...(own.length ? [el("p", "", `이 회원이 만든 모임: ${own.map(g => g.name).join(", ")}. 다른 회원이 있는 모임은 남기고 관리자가 이어받으며, 빈 모임은 지웁니다.`)] : []), el("p", "fine", "회원에게 알림이 따로 가지는 않습니다."), ...(p ? [save] : []), l, row, msg);
+    }, "danger"), no = btnOf("취소", () => $("dlg").close()); yes.setAttribute("aria-label", `확인, ${name}님을 강제탈퇴시키기`); row.append(no, yes);
+    openDlg("회원 강제탈퇴", el("p", "big", `정말 ${name}님을 강제탈퇴시킬까요?`), el("p", "", p ? `읽은 기록 ${Math.max(0, +p.days || 0)}일, 묵상, 감사 내용, 담은 구절, 설교노트, 누른 아멘, 보낸 제안이 모두 지워지고 되돌릴 수 없습니다.` : "저장된 이름과 이메일이 지워집니다."), el("p", "", "탈퇴한 뒤에는 로그인할 수 없고 같은 계정이나 같은 이메일로 다시 가입할 수 없습니다. 나중에 관리자 페이지에서 풀어 줄 수 있습니다."),
+      ...(own.length ? [el("p", "", `이 회원이 만든 모임: ${own.map(g => g.name).join(", ")}. 다른 회원이 있는 모임은 남기고 관리자가 이어받으며, 빈 모임은 지웁니다.`)] : []), el("p", "fine", "회원에게 알림이 따로 가지는 않습니다."), ...(p ? [save] : []), row, msg);
   }, "danger"); b.setAttribute("aria-label", `${name} 강제탈퇴`); return b;
 }
 function drawBans() {
@@ -4859,7 +4858,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612291860"; let verAt = 0;
+const BUILD = "202612291870"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
