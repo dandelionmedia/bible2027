@@ -1,5 +1,5 @@
 /* 찬송가(/hymn/장/)와 성경인물(/person/번호/) 개별 주소, 그리고 sitemap.xml을 만드는 도구.
-   hymn.json, people.json, roles.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
+   hymn.json, people.json, roles.json, figures.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
    만들어지는 hymn/, person/ 폴더는 직접 고치지 말 것(다시 만들면 지워짐). 모양은 pages.css */
 import fs from "node:fs";
 import path from "node:path";
@@ -13,9 +13,10 @@ const grab = (re, what) => { const m = re.exec(app); if (!m) throw new Error(`in
 const HSUB = grab(/^const HSUB = (\[.*\]);$/m, "HSUB"), SIT = grab(/^const SIT = (\[.*\]);$/m, "SIT");
 const ERA = grab(/^const ERA = (\[[^\]]*\])/m, "ERA"), CODES = grab(/^const CODES = (".*?"\.split\(" "\));$/m, "CODES");
 const BOOKS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS").flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
+const LISTS = grab(/^const FIG_LIST = (\{.*\});$/m, "FIG_LIST"), figSay = grab(/^const figSay = (.*);$/m, "figSay"), figPara = grab(/^const figPara = (.*);$/m, "figPara");
 if (BOOKS.length !== 66 || CODES.length !== 66) throw new Error("성경 66권 목록이 맞지 않습니다.");
 
-const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json"), roles = json("roles.json");
+const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json"), roles = json("roles.json"), more = json("figures.json");
 const krv = CODES.map(c => json(`krv/${c}.json`));
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -119,7 +120,7 @@ const PSRC = `<p class="fine">본문은 대한성서공회의 성경전서 개�
 const titles = {};
 ids.forEach(i => {
   const p = people[i], [name, en, , era, tribe, alias, label, bio, fam] = p, r = refs[i], names = [name, ...alias], cnt = new Map(); r.forEach(x => cnt.set(x[0], (cnt.get(x[0]) || 0) + 1));
-  let title = `성경인물 ${name}${label ? `, ${label}` : ""}`; if (titles[title]) title += ` (${BOOKS[r[0][0]]} ${r[0][1]}${unit(r[0][0])})`; if (titles[title]) title += ` ${en} ${i}`; titles[title] = 1;
+  const shown = i === 2683 ? "야곱 (이스라엘)" : name; let title = `성경인물 ${shown}${label ? `, ${label}` : ""}`; if (titles[title]) title += ` (${BOOKS[r[0][0]]} ${r[0][1]}${unit(r[0][0])})`; if (titles[title]) title += ` ${en} ${i}`; titles[title] = 1;
   const all = r.length <= 12, seen = new Set(), show = all ? r : r.filter(x => !seen.has(x[0]) && seen.add(x[0])).slice(0, 12);
   const verses = show.map(([k, c, v, al]) => { const y = (krv[k][c - 1] || []).find(([n]) => inVerse(n, v)); if (!y) { missing.push(`${name} ${BOOKS[k]} ${c}:${v}`); return ""; } return `<li><p>${mark(y[1], names)}</p><cite><a href="/#bible-${CODES[k]}-${c}-${v}">${BOOKS[k]} ${c}${unit(k)} ${v}절</a>${al ? " (이 번역에는 다른 표기나 다른 말로 나옵니다)" : ""}</cite></li>`; }).join("");
   const who = l => l.filter(n => people[n]).map(n => `<a href="${pHref(n)}">${esc(people[n][0])}</a>`).join(", "), rows = [];
@@ -132,15 +133,18 @@ ids.forEach(i => {
 ${a.s.map(([t, x]) => `<h2>${esc(t)}</h2><p>${esc(x)}</p>`).join("\n")}
 <h2>성경에 나오는 중요한 장면</h2><ol class="ev">${a.e.map(e => `<li>${esc(e[4])} <cite><a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a></cite></li>`).join("")}</ol>
 <h2>마지막과 교회 전승</h2><p>${esc(a.l)}</p><h2>우리에게 주는 가르침</h2><p>${esc(a.g)}</p>` : "";
+  const d = more[i], ref = e => `<a href="/#bible-${CODES[e[0]]}-${e[1]}-${e[2]}${e[3] > e[2] ? "-" + e[3] : ""}">${rg(e)}</a>`;
+  const tale = d ? `<h2>성경에 나오는 중요한 장면</h2><ol class="ev">${d.e.map(e => `<li>${esc(e[4])} <cite>${ref(e)}</cite></li>`).join("")}</ol>
+${d.l ? `<h2>전승과 해석</h2><p>${esc(d.l)}</p><p class="fine">성경 본문이 아니라 뒤에 전해지거나 학자들이 짐작하는 내용입니다.</p>` : ""}<h2>우리에게 주는 가르침</h2><p>${esc(d.g)}</p>` : "";
   page({
     url: `/person/${i}/`, title: `${title} - EVERYDAY BIBLE`,
     desc: `성경인물 ${name}${en ? `(${en})` : ""}. ${bio} 가족과 시대, 성경에 나오는 ${num(r.length)}구절을 찾아볼 수 있습니다.`,
     trail: [["처음", "/"], ["성경인물", "/person/"], [name, `/person/${i}/`]],
     data: [{"@type": "Person", name, alternateName: [en, ...alias].filter(Boolean), description: [label, bio].filter(Boolean).join(". "), url: `${SITE}/person/${i}/`}],
-    main: `<h1><small>성경인물</small>${esc(name)}</h1>
-${label ? `<p class="lead">${esc(label)}</p>\n` : ""}<p>${esc(bio)}</p>
+    main: `<h1><small>성경인물</small>${esc(shown)}</h1>
+${label ? `<p class="lead">${esc(label)}</p>\n` : ""}${d ? figPara(d.s).map(t => `<p>${esc(t)}</p>`).join("\n") : `<p>${esc(bio)}</p>\n<p>${esc(figSay(name, r, k => BOOKS[k], LISTS))}</p>`}
 <dl>${rows.map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join("")}</dl>
-${apo}
+${apo}${tale}
 <h2>성경에 나오는 곳 <small>${num(r.length)}구절</small></h2>
 <p>${[...cnt].map(([k, n]) => `${BOOKS[k]} ${n}`).join(", ")}</p>
 ${p[10] ? '<p class="fine">이 이름은 지파, 민족, 나라를 가리키는 구절도 함께 셌습니다.</p>\n' : ""}${all ? "" : `<p class="fine">${cnt.size > show.length ? `앞에서부터 ${show.length}권에서 ` : ""}책마다 처음 나오는 구절입니다.</p>\n`}<ol class="vs">${verses}</ol>
