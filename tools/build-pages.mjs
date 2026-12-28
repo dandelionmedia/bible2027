@@ -115,7 +115,7 @@ const ids = people.map((_, i) => i).filter(hasPage), byName = {}; people.forEach
 const pHref = i => hasPage(i) ? `/person/${i}/` : `/#fig-${i}`, unit = k => BOOKS[k] === "시편" ? "편" : "장";
 const inVerse = (n, v) => { const [a, b] = String(n).split(/[-~]/).map(Number); return v >= a && v <= (b || a); };
 const mark = (t, names) => t.split(new RegExp(`(${names.map(n => n.replace(/ /g, "\\s?")).sort((a, b) => b.length - a.length).join("|")})`)).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("");
-const PSRC = `<p class="fine">본문은 개역한글입니다. 구절 위치와 가족 관계는 STEPBible.org의 ${ext("https://github.com/STEPBible/STEPBible-Data", "TIPNR 자료")}(Tyndale House, ${ext("https://creativecommons.org/licenses/by/4.0/deed.ko", "CC BY 4.0")})를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다.</p>`;
+const PSRC = `<p class="fine">본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료). 구절 위치와 가족 관계는 STEPBible.org의 ${ext("https://github.com/STEPBible/STEPBible-Data", "TIPNR 자료")}(Tyndale House, ${ext("https://creativecommons.org/licenses/by/4.0/deed.ko", "CC BY 4.0")})를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다.</p>`;
 const titles = {};
 ids.forEach(i => {
   const p = people[i], [name, en, , era, tribe, alias, label, bio, fam] = p, r = refs[i], names = [name, ...alias], cnt = new Map(); r.forEach(x => cnt.set(x[0], (cnt.get(x[0]) || 0) + 1));
