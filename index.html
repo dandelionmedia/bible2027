@@ -497,6 +497,24 @@ body:not(.reader) #fLine{display:none}
 .mRow .pr{display:flex;align-items:center;gap:10px;font-size:15px}.mRow .pr i{flex:1;height:8px;border-radius:4px;background:var(--empty);overflow:hidden}.mRow .pr u{display:block;height:100%;background:var(--green)}.mRow .pr span{min-width:46px;text-align:right}.mRow .la{font-size:15px}.mRow .la small{display:none}
 .mMore{padding:4px 16px 16px;overflow-wrap:anywhere}.mMore .fire{color:var(--late);font-weight:700}.mMore .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.mNo{padding:14px 16px}
 @media(max-width:799px){.mCols{display:none}#aList .mRow{grid-template-columns:minmax(0,1fr) auto 16px;padding:12px 16px}.mRow .st{grid-area:1/2}.mRow::after{grid-area:1/3}.mRow .pr{grid-area:2/1}.mRow .la{grid-area:2/2/3/4;justify-self:end}.mRow .la small{display:inline;font-size:inherit;color:var(--soft)}}
+/* 관리자 대시보드: PC 는 왼쪽 메뉴, 휴대폰은 위에 붙는 메뉴 */
+.adm:not(.pg) .wrap,.adm:not(.pg) #top .wrap{max-width:1240px}.adm:not(.pg) header{display:none}#aBody{min-width:0}#aBody .aH{margin-top:0}
+#aNav{position:sticky;top:var(--topH,64px);z-index:2;display:flex;gap:2px;margin:14px -18px 18px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+#aNav button{flex:1 1 auto;min-height:44px;padding:0 6px;border:0;background:none;color:var(--soft);font-weight:700;white-space:nowrap}#aNav button[aria-current]{background:var(--ink);color:var(--inv)}
+#aNav i{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:var(--late);color:var(--inv);font:700 13px/22px var(--sans);text-align:center}
+#ap-home .stats{margin-top:0}.stats small{display:block;font-size:14px;line-height:1.5}
+#aDash{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}.dK{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}.dC{min-width:0;background:var(--card);border-radius:4px;padding:20px 18px}.dC .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.dC h3{font:400 20px/1.4 var(--serif)}.dC .top button{flex:none;min-height:40px;padding:0 14px;font-size:15px}
+.dL{list-style:none;margin:8px 0 0;padding:0}.dL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.dL div{min-width:0;overflow-wrap:anywhere}.dL b{display:block}.dL span{display:block;font-size:15px;color:var(--soft)}.dL button{flex:none;min-height:40px;padding:0 14px;font-size:15px}.dE{margin-top:8px;padding:14px 0 4px;border-top:1px solid var(--line);color:var(--soft)}
+.dV{color:var(--soft);font-size:15px}.dP{position:relative;height:170px;margin:26px 0 0 34px}.dP>span{position:absolute;left:0;right:0;height:1px;background:var(--line)}.dP>span i{position:absolute;right:calc(100% + 8px);top:-10px;font:400 13px/20px var(--sans);color:var(--soft);white-space:nowrap}
+.dB{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}#aDash .dB button{position:relative;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none}.dB button:hover,.dB button:focus-visible{background:var(--pick)!important}
+.dB u{position:absolute;left:50%;bottom:0;width:min(24px,62%);transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--green)}[data-theme=dark] .dB u{background:#3d9a7f}.dB b{position:absolute;left:-9px;right:-9px;white-space:nowrap;font:700 14px/20px var(--sans);text-align:center}
+.dX span{display:flex;justify-content:center}.dX{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));margin:6px 0 0 34px;font-size:13px;line-height:1.4;color:var(--soft);text-align:center;white-space:nowrap}.dX .t{color:var(--ink);font-weight:700}@media(max-width:560px){.dX span:not(.k){visibility:hidden}}
+.dC details{margin-top:8px}.dC details summary{font-size:15px}.dC table{width:100%;border-collapse:collapse;font-size:15px}.dC th,.dC td{padding:6px 0;border-top:1px solid var(--line);text-align:left}.dC td{text-align:right}
+.dG,.dGh{display:grid;grid-template-columns:minmax(0,1.6fr) 62px 74px 84px minmax(0,1fr);gap:4px 14px;align-items:center}.dGh{margin-top:8px;font-size:14px;color:var(--soft)}#aDash .dG{width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}#aDash .dG:hover{background:var(--pick)}.dG small{display:none}.dG .late{color:var(--late);font-weight:700}
+.dG .pr{display:flex;align-items:center;gap:10px;font-size:15px}.dG .pr i{flex:1;height:8px;border-radius:4px;background:var(--empty);overflow:hidden}.dG .pr u{display:block;height:100%;background:var(--green)}.dG .pr em{font-style:normal;min-width:46px;text-align:right}
+@media(max-width:799px){.dGh{display:none}#aDash .dG{grid-template-columns:repeat(3,auto) 1fr;gap:2px 14px;padding:12px 0}.dG b,.dG .pr{grid-column:1/-1}.dG span{font-size:15px}.dG small{display:inline;font-size:inherit;color:var(--soft)}}
+@media(min-width:800px){#ap-home .stats{grid-template-columns:repeat(5,1fr)}#aDash{grid-template-columns:repeat(2,minmax(0,1fr))}#aDash .w{grid-column:1/-1}.dC{padding:22px 24px}}
+@media(min-width:1000px){#aGrid{display:grid;grid-template-columns:184px minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}#aNav{flex-direction:column;top:calc(var(--topH,65px) + 16px);margin:0;padding:8px;background:var(--card);border:0;border-radius:4px}#aNav button{flex:none;min-height:48px;padding:0 14px;text-align:left}}
 .gPick{list-style:none;margin:0;padding:0;max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.gPick li{padding:10px 12px;border-top:1px solid var(--line)}.gPick li:first-child{border-top:0}.gPick label{display:flex;flex-direction:row;align-items:center;gap:12px;cursor:pointer}.gPick input{width:20px;height:20px;min-height:0;flex:none;margin:0}.gPick span{min-width:0}.gPick small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .aH{font:400 22px/1.4 var(--serif);margin-top:34px}#admin form{margin-top:16px}#admin form label{gap:6px}.act .danger{color:var(--red);border-color:var(--red)}
 /* 아멘, 따라잡기, 구절, 완독 */
@@ -1099,7 +1117,14 @@ body:not(.reader) .onlyR{display:none}
   <section id="admin" hidden>
     <h2>관리자 페이지</h2>
     <p class="sub" id="aText" role="status"></p>
+    <div id="aGrid">
+    <div id="aNav" role="navigation" aria-label="관리자 메뉴"></div>
+    <div id="aBody">
+    <div id="ap-home">
     <div class="stats" id="aStats"></div>
+    <div id="aDash"></div>
+    </div>
+    <div id="ap-mem" hidden>
     <h3 class="aH">회원 목록</h3>
     <div class="tools">
       <input id="aFind" type="search" placeholder="닉네임, 이름, 이메일 찾기" aria-label="회원 찾기">
@@ -1111,14 +1136,20 @@ body:not(.reader) .onlyR{display:none}
     </div>
     <p class="msg" id="aMsg" role="status"></p>
     <div id="aList"></div>
+    </div>
+    <div id="ap-grp" hidden>
     <h3 class="aH">모임 관리</h3>
     <p class="sub" id="gaT"></p>
     <p class="msg" id="gaM" role="status"></p>
     <ul class="ideas" id="gaL"></ul>
+    </div>
+    <div id="ap-idea" hidden>
     <h3 class="aH" id="idaH">기능 제안</h3>
     <p class="sub" id="idaT" role="status"></p>
     <div class="row"><button type="button" id="idaTry">메일 알림 시험하기</button></div><p class="msg" id="idaM" role="status"></p>
     <ul class="ideas" id="idaL"></ul>
+    </div>
+    <div id="ap-site" hidden>
     <h3 class="aH">참여자에게 보여 주기</h3>
     <form id="nForm" class="pbox panel">
       <h3>참여자에게 공지</h3>
@@ -1148,6 +1179,9 @@ body:not(.reader) .onlyR{display:none}
       <p class="msg" id="sMsg" role="status"></p>
     </form>
     <div class="row catchRow"><button type="button" id="certTry">완독 증서 미리보기</button></div>
+    </div>
+    </div>
+    </div>
   </section>
 </main>
 <button type="button" id="goTop" aria-label="맨 위로 이동">TOP</button>
@@ -2519,7 +2553,7 @@ function drawIdea() {
   if (admin) { $("idIn").hidden = false; $("idIn").firstChild.textContent = "운영자는 관리자 페이지의 '기능 제안'에서 받은 제안을 볼 수 있습니다."; }
   $("idMine").hidden = !(on && !admin && ideas && ideas.length); $("idL").replaceChildren(...(on && !admin ? ideas || [] : []).map(ideaRow));
 }
-const ideaHead = () => { $("idaT").textContent = !ideas ? "제안을 불러오는 중입니다." : ideas.length ? `받은 제안 ${ideas.length}건, 아직 확인하지 않은 제안 ${ideas.filter(x => !x.state).length}건입니다.` : "아직 받은 제안이 없습니다."; };
+const ideaHead = () => { drawDash(); $("idaT").textContent = !ideas ? "제안을 불러오는 중입니다." : ideas.length ? `받은 제안 ${ideas.length}건, 아직 확인하지 않은 제안 ${ideas.filter(x => !x.state).length}건입니다.` : "아직 받은 제안이 없습니다."; };
 function drawIdeaAdm() { if (page !== "adm") return; ideaHead(); $("idaL").replaceChildren(...(ideas || []).map(ideaRow)); }
 $("idForm").onsubmit = async e => {
   e.preventDefault(); const title = $("idT").value.trim(), text = $("idX").value.trim(); if (title.length < 2) return idsay("제목을 두 글자 이상 적어 주세요.", true); if (text.length < 5) return idsay("내용을 다섯 글자 이상 적어 주세요.", true);
@@ -2554,21 +2588,73 @@ function drawPeople() {
 }
 /* Firebase 에 로그인한 적이 있는 사람 전체(카카오·네이버 로그인 확인도 같은 주소를 씀): 운영자에게만 답하는 Apps Script 에서 받음. 주소가 비어 있으면 쓰지 않음 */
 const USERS_URL = "https://script.google.com/macros/s/AKfycbyzTYBpwuXNe4WWyGm2MjolUtzNVlVfiVsFejihUVO1Swkjoj2Gg_L4_6erLgZESDW0/exec";
+let usersBad = "";
 async function loadUsers() {
   if (!USERS_URL) return;
   const my = me; let x = {};
   try { x = await (await fetch(USERS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({t: await my.getIdToken()}), signal: AbortSignal.timeout(3e4)})).json(); } catch {}
   if (me !== my || !accounts) return;
-  if (!Array.isArray(x.users)) return amsg("로그인한 사람 전체 목록을 불러오지 못해, 저장된 회원만 보입니다. 새로고침해 주세요.", true);
+  if (!Array.isArray(x.users)) { usersBad = "로그인한 사람 전체 목록을 불러오지 못해, 저장된 회원만 보입니다. 새로고침해 주세요."; $("aText").textContent = usersBad; return; } usersBad = "";
   x.users.forEach(u => { if (u.uid !== my.uid && !accounts[u.uid]) accounts[u.uid] = {name: u.name, email: u.email, joined: u.at ? toS(u.at + 9 * 36e5) : ""}; });
   drawAdmin();
+}
+/* 관리자 페이지 메뉴 */
+const A_TABS = [["home", "현황"], ["mem", "회원"], ["grp", "모임"], ["idea", "제안"], ["site", "공지·영상"]]; let aTab = "home";
+function drawATabs() {
+  const n = (ideas || []).filter(x => !x.state).length;
+  if (!$("aNav").firstChild) $("aNav").append(...A_TABS.map(([k, t]) => { const b = btnOf(t, () => goATab(k)); b.dataset.k = k; return b; }));
+  for (const b of $("aNav").children) {
+    const on = b.dataset.k === aTab, i = b.querySelector("i"); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); $("ap-" + b.dataset.k).hidden = !on;
+    if (b.dataset.k !== "idea") continue; if (i) i.remove(); if (n) { const x = el("i", "", n); x.setAttribute("aria-label", `새 제안 ${n}건`); b.append(x); }
+  }
+}
+function goATab(k) { aTab = k; drawATabs(); if (k === "home") drawDash(); scrollTo(0, 0); }
+/* 회원 메뉴를 골라 보기와 함께 열기 */
+function goMem(gid, idle) { $("aFind").value = ""; idleOnly = !!idle; $("aIdle").setAttribute("aria-pressed", idleOnly); $("aGrp").value = gid; mShutF.clear(); drawAdmin(); goATab("mem"); }
+/* 현황 화면. 회원 목록을 그릴 때 이미 읽어 둔 자료(people, accounts, groups, ideas, notice)만 씀 */
+function dCard(title, btn, ...body) { const c = el("div", "dC"), t = el("div", "top"); t.append(el("h3", "", title), ...(btn ? [btn] : [])); c.append(t, ...body); return c; }
+function dList(rows, none) { if (!rows.length) return el("p", "dE", none); const ul = el("ul", "dL"); ul.append(...rows.map(([b, t, act]) => { const li = el("li"), d = el("div"); d.append(el("b", "", b), el("span", "", t)); li.append(d, ...(act ? [act] : [])); return li; })); return ul; }
+function drawDash() {
+  if (page !== "adm" || !accounts || !people) return; drawATabs();
+  const all = roster(), wait = waiting(), today = kst(), soon = today < START, idle = all.filter(x => x.h.idle >= 3).sort((a, b) => b.h.idle - a.h.idle), now = all.filter(x => x.h.now).length;
+  const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length, rate = n => soon ? "1월 1일부터 셉니다" : all.length ? `참여 회원의 ${Math.round(n / all.length * 100)}%` : "";
+  const tile = (n, t, s) => { const x = el("div"); x.append(t, el("b", "", `${num(n)}명`), el("small", "", s)); return x; };
+  $("aStats").replaceChildren(tile(all.length + wait.length, "전체 회원", "관리자 제외"), tile(now, "오늘 읽음", rate(now)), tile(wk, "최근 7일 참여", rate(wk)), tile(idle.length, "3일 이상 쉼", rate(idle.length)), tile(wait.length, YEAR > FIRST ? "아직 시작 전" : "참여하기 전", YEAR > FIRST ? `${YEAR}년 기록 없음` : "로그인만 한 사람"));
+  /* 날마다 읽은 인원: 14일 */
+  const end = ALL.filter(d => d.date <= today).length - 1, from = Math.max(0, end - 13), days = ALL.slice(from, from + 14).map(d => ({d, on: d.i <= end, n: all.filter(x => x.h.log[d.i] === "1").length})), past = days.filter(x => x.on), chart = [];
+  if (!past.length) chart.push(el("p", "dE", `성경 읽기는 ${korDate(START)}에 시작합니다. ${Math.round((toT(START) - toT(today)) / DAY)}일 남았습니다. 시작하면 날마다 몇 명이 읽었는지 여기에 막대로 나타납니다.`));
+  else {
+    const most = Math.max(...past.map(x => x.n)), top = [2, 4, 10, 20, 40, 100, 200, 400, 1000, 2000].find(v => v >= most), wd = d => "일월화수목금토"[new Date(toT(d.date)).getUTCDay()], say = x => `${short(x.d.date)} ${wd(x.d)}요일, ${num(x.n)}명이 읽었습니다.`, last = past[past.length - 1], peak = past.find(x => x.n === most);
+    const read = el("p", "dV", say(last)), plot = el("div", "dP"), bars = el("div", "dB"), axis = el("div", "dX"), more = el("details"), tb = el("table");
+    [0, top / 2, top].forEach(v => { const g = el("span"); g.style.bottom = v / top * 100 + "%"; g.append(el("i", "", num(v))); plot.append(g); });
+    bars.append(...days.map(x => {
+      if (!x.on) return el("div"); const b = el("button"), u = el("u"); b.type = "button"; b.setAttribute("aria-label", say(x)); u.style.height = x.n / top * 100 + "%"; b.append(u);
+      if (x.n && (x === last || x === peak)) { const v = el("b", "", num(x.n)); v.style.bottom = `calc(${x.n / top * 100}% + 2px)`; b.append(v); }
+      b.onpointerenter = b.onfocus = b.onclick = () => { read.textContent = say(x); }; b.onpointerleave = b.onblur = () => { read.textContent = say(last); }; return b;
+    })); plot.append(bars); axis.setAttribute("aria-hidden", "true");
+    const lastAt = days.indexOf(last), step = i => (lastAt - i) % 4 === 0; axis.append(...days.map((x, i) => el("span", (step(i) ? "k" : "") + (x === last ? " t" : ""), `${+x.d.date.slice(5, 7)}/${+x.d.date.slice(8)}`)));
+    tb.append(...past.slice().reverse().map(x => { const r = el("tr"), h = el("th", "", `${short(x.d.date)} (${wd(x.d)})`); h.scope = "row"; r.append(h, el("td", "", `${num(x.n)}명`)); return r; })); more.append(el("summary", "", "표로 보기"), tb); chart.push(read, plot, axis, more);
+  }
+  const c1 = dCard("날마다 읽은 회원", null, ...chart); c1.classList.add("w");
+  /* 모임별 현황 */
+  const gs = Object.keys(groups || {}).sort((a, b) => groups[a].name.localeCompare(groups[b].name, "ko")).concat("").map(k => [k, all.filter(x => gidOf(x.p) === k)]).filter(([k, m]) => k || m.length), gHead = el("div", "dGh"); gHead.setAttribute("aria-hidden", "true"); gHead.append(...["모임", "인원", "오늘 읽음", "3일 이상 쉼", "평균 진도"].map(t => el("span", "", t)));
+  const gRows = gs.map(([k, m]) => {
+    const b = btnOf("", () => goMem(k || "-"), "dG"), n = m.filter(x => x.h.now).length, i = m.filter(x => x.h.idle >= 3).length, avg = m.length ? (m.reduce((s, x) => s + +pctOf(x.p).pct, 0) / m.length).toFixed(1) : "0.0", cell = (t, v, c) => { const s = el("span", c || ""); s.append(el("small", "", t + " "), v); return s; }, pr = el("span", "pr"), bar = el("i"), u = el("u"); u.style.width = avg + "%"; bar.append(u); pr.append(bar, el("em", "", avg + "%"));
+    b.append(el("b", "", k ? groups[k].name : "모임 없음"), cell("인원", `${m.length}명`), cell("오늘", `${n}명`), cell("쉼", `${i}명`, i ? "late" : ""), pr); b.setAttribute("aria-label", `${k ? groups[k].name : "모임 없음"}, 인원 ${m.length}명, 오늘 읽음 ${n}명, 3일 이상 쉼 ${i}명, 평균 진도 ${avg}%. 회원 보기`); return b;
+  });
+  const c2 = dCard("모임별 현황", btnOf("모임 관리", () => goATab("grp")), ...(!groups ? [el("p", "dE", "모임을 불러오지 못했습니다. 새로고침해 주세요.")] : gRows.length ? [gHead, ...gRows] : [el("p", "dE", "아직 모임과 회원이 없습니다.")])); c2.classList.add("w");
+  const c3 = dCard("3일 이상 쉰 회원", idle.length ? btnOf(`${idle.length}명 모두 보기`, () => goMem("", true)) : null, dList(idle.slice(0, 5).map(x => [cut20(x.p), [`${x.h.idle}일째 쉼`, grpOf(x.p)].filter(Boolean).join(" · "), cheerButton(x)]), soon ? "읽기가 시작되면 쉬고 있는 회원이 여기에 나옵니다." : "쉬고 있는 회원이 없습니다."));
+  const when = x => x.p.joined || x.a.joined || "", c4 = dCard("최근 가입한 회원", btnOf("회원 모두 보기", () => goMem("")), dList(all.filter(when).sort((a, b) => when(b).localeCompare(when(a))).slice(0, 5).map(x => [cut20(x.p), [`${short(when(x))} 가입`, grpOf(x.p) || "모임 없음"].join(" · ")]), "아직 가입한 회원이 없습니다."));
+  const fresh = (ideas || []).filter(x => !x.state), c5 = dCard("확인하지 않은 제안", btnOf("제안 보기", () => goATab("idea")), dList(fresh.slice(0, 3).map(x => [x.title, [x.name, x.at].filter(Boolean).join(" · ")]), ideas ? "새로 들어온 제안이 없습니다." : "제안을 불러오는 중입니다."));
+  const c6 = dCard("지금 보이는 공지", btnOf(notice ? "공지 바꾸기" : "공지 올리기", () => goATab("site")), dList(notice ? [[notice.text, notice.at ? `${notice.at} 올림` : ""]] : [], "올린 공지가 없습니다."));
+  $("aDash").replaceChildren(c1, c2, ...[[c3, c5], [c4, c6]].map(x => { const k = el("div", "dK"); k.append(...x); return k; }));
 }
 /* 관리자 페이지 */
 $("toAdmin").onclick = async () => {
   page = page === "adm" ? "" : "adm"; drawPanel(); scrollTo(0, 0); gaSay("");
   if (page !== "adm") return;
   const t = kst(); $("vDate").value = t < START ? START : t > END ? END : t; vsay(""); drawVid(); amsg("");
-  $("aText").textContent = "회원 정보를 불러오는 중입니다.";
+  drawATabs(); $("aText").textContent = "회원 정보를 불러오는 중입니다.";
   try {
     const got = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "accounts"), fb.f.limit(MAX)));
     accounts = Object.fromEntries(got.docs.map(d => [d.id, d.data()]));
@@ -2640,10 +2726,8 @@ function drawAdmin() {
   if (!accounts || !people) return;
   if (document.activeElement !== $("nText")) drawNotice(); drawSermAdm();
   const all = roster(), wait = waiting(), key = $("aFind").value.trim().toLowerCase(), by = $("aSort").value;
-  const tile = (v, t) => { const x = el("div"); x.append(el("b", "", v), t); return x; };
-  const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length;
-  $("aText").textContent = "로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
-  $("aStats").replaceChildren(tile(`${all.length + wait.length}명`, "전체 회원"), tile(`${wait.length}명`, YEAR > FIRST ? "아직 시작 전" : "참여하기 전"), tile(`${all.filter(x => x.h.now).length}명`, "오늘 읽음"), tile(`${wk}명`, "최근 7일 참여"), tile(`${all.filter(x => x.h.idle >= 3).length}명`, "3일 이상 쉼"));
+  $("aText").textContent = usersBad || "로그인한 모든 사람의 계정과 읽은 현황입니다. '참여하기 전'은 로그인만 하고 가입을 마치지 않은 사람입니다. 이 페이지는 운영자 계정에만 보입니다.";
+  drawDash();
   const joined = x => x.p.joined || x.a.joined || "";
   const list = all.filter(x => !key || [x.p.name, x.a.name, x.a.email].some(v => String(v || "").toLowerCase().includes(key)));
   /* 모임별로 골라 보기 */
@@ -4214,7 +4298,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290430"; let verAt = 0;
+const BUILD = "202612290500"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
