@@ -3027,8 +3027,8 @@ const myId = () => admin ? "owner" : me.uid;
 const amenTo = (id, date) => (amens || []).filter(x => x.date === date && Array.isArray(x.to) && x.to.includes(id));
 function amenButton(id, name) {
   if (!isReader() || !amens) return null;
-  const list = amenTo(id, kst()), on = list.some(x => x.from === me.uid), b = el("button", "amen", `아멘${list.length ? " " + list.length : ""}`);
-  b.type = "button"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${name}님에게 아멘, 오늘 ${list.length}명${on ? ", 누름" : ""}`);
+  const list = amenTo(id, kst()), on = list.some(x => x.from === me.uid), b = el("button", "amen", `아멘으로 응원${list.length ? " " + list.length : ""}`);
+  b.type = "button"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${name}님에게 아멘으로 응원, 오늘 ${list.length}명${on ? ", 누름" : ""}`);
   b.onclick = async () => {
     const date = kst(), old = amens.find(x => x.date === date && x.from === me.uid), to = old ? old.to.filter(x => x !== id) : [];
     if (!on) to.push(id); if (to.length > 300) return;
@@ -4056,7 +4056,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612290130"; let verAt = 0;
+const BUILD = "202612290131"; let verAt = 0;
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
