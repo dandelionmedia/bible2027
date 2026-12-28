@@ -3678,7 +3678,7 @@ function drawVideo(url) {
   const v = $("video"), id = ytId(url), tall = /\/shorts\//.test(url), d = byDate[sel], r = rec[sel], text = rangeOf(d);
   v.className = "video"; v.replaceChildren();
   const card = el("div", "card" + (r || id ? "" : " pale") + (text.length > 14 ? " long" : ""));
-  card.append(el("span", "", `${sel.slice(0, 3)}년 ${korDate(sel)}`), el("strong", "", text));
+  card.append(el("span", "", `${sel.slice(0, 4)}년 ${korDate(sel)}`), el("strong", "", text));
   $("dState").textContent = r ? "✓ 읽음" : sel > kst() ? "아직 읽기 전입니다." : "아직 체크하지 않았습니다.";
   $("dState").className = "state" + (r ? " ok" : "");
   $("dLink").hidden = !id;
@@ -4718,17 +4718,13 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-<<<<<<< Updated upstream
-const BUILD = "202612291750"; let verAt = 0;
-=======
-const BUILD = "202612291720"; let verAt = 0;
+const BUILD = "202612291760"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
   try { l = (await (await fetch("updates.json?v=" + v, {cache: "no-store", signal: AbortSignal.timeout(6000)})).json()).filter(x => x[0] > BUILD && x[0] <= v).sort((a, b) => a[0] < b[0] ? 1 : -1).map(x => x[1]); } catch {}
   const more = l.length - 3; $("updL").replaceChildren(...l.slice(0, 3).map(t => el("li", "", t)), ...(more > 0 ? [el("li", "", `그 밖에 ${more}가지`)] : [])); $("updL").hidden = !l.length;
 }
->>>>>>> Stashed changes
 async function checkVer() {
   if (Date.now() - verAt < 3e5) return; verAt = Date.now();
   try { const v = (await (await fetch("version.txt?t=" + Date.now(), {cache: "no-store"})).text()).trim(); if (/^[\w.-]{4,30}$/.test(v) && v !== BUILD) { let tried = ""; try { tried = sessionStorage.getItem("eb-upd"); } catch {} if (tried !== v) { await drawUpd(v); $("upd").hidden = false; $("updGo").dataset.v = v; } } } catch {}
