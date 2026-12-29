@@ -3260,14 +3260,11 @@ const LOGIN_ERR = {
   "auth/network-request-failed": "인터넷 연결을 확인하고 다시 눌러 주세요."
 };
 /* 로그인 방법 고르기. 카카오와 네이버는 그 회사 화면에 다녀온 뒤 Apps Script(USERS_URL)가 확인해 줌.
-   아래 두 값은 공개되어도 되는 앱 주소 값이고, 비어 있으면 그 버튼은 나오지 않음.
-   test: true 인 곳은 검수 전이라 everydaybible.net/?naver=1 로 들어온 브라우저에만 버튼이 보임. 검수를 통과하면 test 를 지움. 비밀 값은 Apps Script 에만 있음 */
+   아래 두 값은 공개되어도 되는 앱 주소 값이고, 비어 있으면 그 버튼은 나오지 않음. 비밀 값은 Apps Script 에만 있음 */
 const APPS = {
   kakao: {id: "de264306ba26626d6598a020ee75f30a", name: "카카오", url: "https://kauth.kakao.com/oauth/authorize"},
-  naver: {id: "MTrxz6ezAsh9dOD1r_Sg", test: true, name: "네이버", url: "https://nid.naver.com/oauth2.0/authorize"}
+  naver: {id: "MTrxz6ezAsh9dOD1r_Sg", name: "네이버", url: "https://nid.naver.com/oauth2.0/authorize"}
 };
-if (/[?&]naver=1(&|$)/.test(location.search)) set("eb-naver", "1");
-Object.values(APPS).forEach(a => { if (a.test && get("eb-naver") !== "1") a.id = ""; });
 const WAYS = ["구글", ...Object.values(APPS).filter(a => a.id).map(a => a.name), "이메일"];
 /* 카카오톡 같은 앱 안의 브라우저: 구글이 로그인을 막는 일이 많아 크롬이나 사파리로 열게 함 */
 const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA), HERE = "https://everydaybible.net/";
@@ -5186,7 +5183,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612292000"; let verAt = 0;
+const BUILD = "202612292001"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
