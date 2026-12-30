@@ -11,7 +11,7 @@ const app = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), CCM = JSON.p
 const plain = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const day = t => new Date(t + 9 * 36e5).toISOString().slice(2, 10).replace(/-/g, "");
 /* 찬양이 아닌 영상과 예배 전체 실황의 제목 */
-const NO = /^#|설교|말씀 ?묵상|브이로그|v-?log|홍보|모집|예고|티저|teaser|trailer|behind|비하인드|인터뷰|interview|다큐|토크|talk|podcast|sermon|message|devotional|tutorial|악기와 음색|북 ?리뷰|스케치|recap|story|breakdown|안내|출시|선공개|읽어주는|송리스트|setlist|silent prayer|심포니|메세지|메시지|고백 \||간증|번개탄|현웃|집회|감사영상|tour!|hours of|순간 #|ephesians|days of jesus|worship wednesday|outreach|목요예배|정기예배|예배 실황|LIVE WORSHIP$|콘서트 ?(실황|\d)|\d+월 ?\d+일|full (album|length)|전곡|전체 ?듣기|모아듣기|playlist|playiist|\d+분|\bMR\b|instrumental|commercial|\?$|\?\?/i;
+const NO = /^#|설교|말씀 ?묵상|브이로그|v-?log|홍보|모집|예고|티저|teaser|trailer|behind|비하인드|인터뷰|interview|다큐|토크|talk|podcast|sermon|message|devotional|tutorial|악기와 음색|북 ?리뷰|스케치|recap|story|breakdown|안내|출시|선공개|읽어주는|송리스트|오프닝 ?영상|연주곡|setlist|silent prayer|심포니|메세지|메시지|고백 \||간증|번개탄|현웃|집회|감사영상|tour!|hours of|순간 #|ephesians|days of jesus|worship wednesday|outreach|목요예배|정기예배|예배 실황|LIVE WORSHIP$|콘서트 ?(실황|\d)|\d+월 ?\d+일|full (album|length)|전곡|전체 ?듣기|모아듣기|playlist|playiist|\d+분|\bMR\b|instrumental|commercial|\?$|\?\?/i;
 const TALK = /^(Alistair Begg|John Lennox)/; // 게티 채널에 올라오는 강연
 const SKIP = ["Ufp3t5_kP3k"]; // 제목으로 가려지지 않아 직접 뺀 영상
 
