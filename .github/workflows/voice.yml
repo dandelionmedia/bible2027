@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for v in m5 m2; do for t in ot nt ot-at nt-at; do
+          for v in m5 m2 f5 f1; do for t in ot nt ot-at nt-at; do
             gh release view "voice-$v-$t" >/dev/null 2>&1 || gh release create "voice-$v-$t" --target main --prerelease --latest=false --title "성경 낭독 음성 $v $t" --notes "개역한글 본문을 AI 음성(Supertonic 3, OpenRAIL-M)으로 읽은 파일입니다. 홈페이지의 '말씀 듣기'가 여기서 불러오니 지우지 마세요."
           done; done
   make:
@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        voice: ["m5:9", "m2:6"]
+        voice: ["f5:4", "f1:0"]
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
@@ -58,12 +58,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for v in m5 m2; do for t in ot nt; do mkdir -p t/$v; gh release download "voice-$v-$t-at" -D t/$v --pattern '*.json' --clobber || true; done; done
+          for v in m5 m2 f5 f1; do for t in ot nt; do mkdir -p t/$v; gh release download "voice-$v-$t-at" -D t/$v --pattern '*.json' --clobber || true; done; done
           python3 - <<'P'
           import json, glob, os
           krv = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob("krv/*.json")}
           rep = {}
-          for v in ("m5", "m2"):
+          for v in ("m5", "m2", "f5", "f1"):
               os.makedirs(f"o/voice/{v}", exist_ok=True); miss, bad, sec = [], [], 0
               for b, chs in krv.items():
                   row = []
