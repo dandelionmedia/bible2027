@@ -41,10 +41,6 @@ addEventListener("DOMContentLoaded", () => {
 <link rel="icon" type="image/png" sizes="192x192" href="cover-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="cover-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest?v=3">
-<script>
-/* 아이폰은 홈 화면에 추가한 앱 모양으로 열어야 알림을 받을 수 있음. 다른 기기는 지금처럼 브라우저로 열림 */
-if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.querySelector("link[rel=manifest]").href = "manifest-ios.webmanifest?v=3";
-</script>
 <meta name="application-name" content="EVERYDAY BIBLE">
 <meta name="apple-mobile-web-app-title" content="EVERYDAY BIBLE">
 <meta property="og:type" content="website">
@@ -68,7 +64,6 @@ const FIREBASE = {
   apiKey: "AIzaSyAmvi5nYWN2eSzXVaVvAlZmcNB65czJhYM",
   authDomain: "bible2027-bea5f.firebaseapp.com",
   projectId: "bible2027-bea5f",
-  messagingSenderId: "912758597258",
   appId: "1:912758597258:web:cd5de85afcce256bb9af73"
 };
 
@@ -256,7 +251,6 @@ select{max-width:100%;min-height:44px;border:1px solid var(--edge);border-radius
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
 .check input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--green)}
 .fine{font-size:16px;color:var(--soft)}
-#puL+.row{display:flex;flex-wrap:wrap}#puL+.row button{flex:1 1 auto;white-space:nowrap}.puHow{margin:0;padding-left:22px;font-size:16px}.puCal{border-top:1px solid var(--line);padding-top:6px}.puCal summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}.puCal[open]>*+*{margin-top:12px}.puCal label{display:grid;gap:4px}
 .fine li{margin:2px 0}.fine ul{margin:4px 0 0;padding-left:20px}
 .danger{color:var(--red);border-color:var(--red)}
 .people{list-style:none;margin:16px 0 0;padding:0 16px;background:var(--card);border-radius:12px}
@@ -1447,17 +1441,10 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
       </div>
       <div class="pbox panel">
         <h3>매일 알림</h3>
-        <p class="fine" id="puT" role="status"></p>
-        <ol class="puHow" id="puHow" hidden></ol>
-        <label id="puL">알림 시간 (한국 시간)<select id="puH"></select></label>
-        <div class="row"><button type="button" class="main" id="puOn">알림 켜기</button><button type="button" id="puTest">시험 알림 받기</button><button type="button" id="puOff">알림 끄기</button></div>
-        <p class="msg" id="puM" role="status"></p>
-        <details class="puCal"><summary>휴대폰 달력으로 알림 받기</summary>
-          <p class="fine">휴대폰 달력에 매일 반복되는 일정을 넣습니다. 알림은 달력 앱이 울려 줍니다.</p>
-          <label>알림 시간<input type="time" id="alT" value="06:00"></label>
-          <div class="row"><button type="button" id="alG">구글 캘린더에 넣기</button><button type="button" id="alI">아이폰·다른 달력에 넣기</button></div>
-          <p class="msg" id="alM" role="status"></p>
-        </details>
+        <p class="fine">휴대폰 달력에 매일 반복되는 일정을 넣습니다. 알림은 달력 앱이 울려 줍니다.</p>
+        <label>알림 시간<input type="time" id="alT" value="06:00"></label>
+        <div class="row"><button type="button" class="main" id="alG">구글 캘린더에 넣기</button><button type="button" id="alI">아이폰·다른 달력에 넣기</button></div>
+        <p class="msg" id="alM" role="status"></p>
       </div>
       <div class="pbox panel">
         <h3>휴대폰 홈 화면에 추가</h3>
@@ -1877,7 +1864,7 @@ async function connect() {
   const [a, u, f] = await Promise.all(["app", "auth", "firestore-lite"].map(x => import(`${CDN}firebase-${x}.js`)));
   const app = a.initializeApp(FIREBASE), auth = u.getAuth(app), db = f.getFirestore(app);
   auth.languageCode = "ko";
-  fb = {app, u, f, auth, db, root: (...p) => f.doc(db, ...p), doc: (...p) => f.doc(db, ...inY(YEAR, p)), col: c => f.collection(db, ...inY(YEAR, [c]))};
+  fb = {u, f, auth, db, root: (...p) => f.doc(db, ...p), doc: (...p) => f.doc(db, ...inY(YEAR, p)), col: c => f.collection(db, ...inY(YEAR, [c]))};
 }
 /* 해마다 따로 두는 기록. 2027년은 맨 위(members, records, rests, lists)에 있고, 2028년부터는 years/연도/ 아래에 같은 이름으로 있음.
    members/{uid} 는 해가 바뀌어도 회원의 원본(닉네임, 기록 제목, 공개 여부, 모임, 숨김)이고, 해마다의 회원 문서는 그 값을 옮겨 적음.
@@ -2432,7 +2419,7 @@ async function onUser(user) {
   await show({type: member ? "me" : "owner"}); if (me === user) useGPlan();
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv" || visPage() === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
   if (!isReader()) { forget(); drawSample(); } else if (document.body.dataset.tab === "people" || kept(PEOPLE, 6e5)) loadPeople();
-  if (me === user && isNew()) openJoin(); if (me === user) pushCheck();
+  if (me === user && isNew()) openJoin();
 }
 function drawPanel() {
   drawTop(); if (page) keepVids();
@@ -2509,8 +2496,7 @@ $("leave").onclick = async () => {
   if (!confirm("내 기록을 모두 삭제하고 참여를 그만할까요? 되돌릴 수 없습니다.")) return;
   try {
     const sn = await fb.f.getDocs(snQ()); for (let i = 0; i < sn.docs.length; i += 400) { const c = fb.f.writeBatch(fb.db); sn.docs.slice(i, i + 400).forEach(d => c.delete(d.ref)); await c.commit(); } setDrafts({});
-    await pushOff(); const al = await fb.f.getDocs(fb.f.query(fb.f.collection(fb.db, "alarms"), fb.f.where("uid", "==", me.uid), fb.f.limit(50)));
-    const b = fb.f.writeBatch(fb.db); al.docs.forEach(d => b.delete(d.ref));
+    const b = fb.f.writeBatch(fb.db);
     b.delete(fb.doc("accounts", me.uid)); b.delete(fb.doc("mine", me.uid)); clearTimeout(cardT);
     b.delete(fb.root("members", me.uid)); b.delete(fb.root("records", me.uid)); b.delete(fb.root("rests", me.uid)); b.set(fb.root("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true});
     laterYears().forEach(y => { const at = (...p) => fb.f.doc(fb.db, ...inY(y, p)); ["members", "records", "rests"].forEach(c => b.delete(at(c, me.uid))); b.set(at("lists", "people"), {[me.uid]: fb.f.deleteField()}, {merge: true}); });
@@ -2537,7 +2523,7 @@ async function openMe() {
   $("pName").value = p.name; $("pTitle").value = p.title || ""; $("pPub").checked = !!p.public; $("pPubBox").hidden = $("leave").hidden = admin;
   const my = me, acc = mail => { $("pAcc").textContent = [viaOf(my.uid), my.displayName, mail].filter(Boolean).join(" · "); }; acc(my.email); chuShow(); loadChurch();
   if (viaOf(my.uid)) my.getIdTokenResult().then(t => { if (me === my) acc(t.claims.mail); }, () => {});
-  oPick = lastOrder(plan); pmsg(""); if (pushOf()) $("puH").value = pushOf().time; drawPush(); drawPanel(); drawTitle(); drawOrder(); scrollTo(0, 0);
+  oPick = lastOrder(plan); drawPanel(); drawTitle(); drawOrder(); scrollTo(0, 0);
 }
 function drawTitle() {
   const n = $("pName").value.trim() || mineNow().name; $("pTitle").placeholder = defTitle(n, admin);
@@ -3582,7 +3568,7 @@ function drawTop() {
   if (me) $("tWho").textContent = admin ? `${owner.name} (운영자)` : (member ? member.name : me.displayName || me.email || "") + "님";
 }
 const bare = () => history.replaceState(null, "", location.pathname + location.search);
-$("signout").onclick = async () => { if (Object.keys(drafts()).length && !confirm("저장하지 않은 설교노트가 있습니다. 로그아웃하면 지워집니다. 로그아웃할까요?")) return; setDrafts({}); bare(); $("signout").disabled = true; await Promise.race([pushOff(), new Promise(r => setTimeout(r, 4000))]); $("signout").disabled = false; fb.u.signOut(fb.auth); };
+$("signout").onclick = () => { if (Object.keys(drafts()).length && !confirm("저장하지 않은 설교노트가 있습니다. 로그아웃하면 지워집니다. 로그아웃할까요?")) return; setDrafts({}); bare(); fb.u.signOut(fb.auth); };
 
 /* 첫 화면: 로그인 전이고 주소에 #이 없을 때만 보임 */
 let known = get("eb-in") === "1";
@@ -5424,79 +5410,6 @@ setInterval(() => { if (!document.hidden) newDay(false); }, 30000);
 document.addEventListener("visibilitychange", () => { if (document.hidden) awayAt = Date.now(); else newDay(Date.now() - awayAt > 9e5); });
 addEventListener("pageshow", e => { if (e.persisted) newDay(true); });
 
-/* 매일 알림: 휴대폰으로 바로 보내기. 켠 기기마다 alarms 문서 하나(기기 주소, 시간)를 저장하고, Apps Script 'EVERYDAY BIBLE 알림'이 5분마다 확인해 보냄.
-   이 기기에 켜 둔 내용은 eb-push 에 적어 둠. 화면에 띄우는 일은 sw.js 가 함 */
-const APPLE = IOS || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), canPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-const pushOf = () => { try { const x = JSON.parse(get("eb-push")); return x && me && x.uid === me.uid && /^[0-9a-f]{32}$/.test(x.id) ? x : null; } catch { return null; } };
-const pmsg = (t, bad) => { $("puM").textContent = t; $("puM").className = "msg" + (bad ? " bad" : ""); };
-const hourText = t => { const h = +t.slice(0, 2); return `${h < 12 ? "오전" : "오후"} ${h % 12 || 12}시${t.slice(3) === "30" ? " 30분" : ""}`; };
-$("puH").append(...Array.from({length: 48}, (_, i) => { const t = `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`, o = el("option", "", hourText(t)); o.value = t; return o; })); $("puH").value = "06:00";
-function drawPush() {
-  const on = pushOf(), no = canPush && Notification.permission === "denied", how = !canPush ? APP ? [] : APPLE ? ["사파리로 everydaybible.net을 열고 공유 단추(네모에서 화살표가 위로 나온 모양)를 누릅니다.", "'홈 화면에 추가'를 누릅니다. 예전에 추가한 아이콘이 있으면 지우고 다시 추가합니다.", "홈 화면에 생긴 아이콘으로 열고 로그인한 뒤, 여기에서 알림을 켭니다."] : [] : no ? ["휴대폰 설정에서 지금 쓰는 인터넷 앱(아이폰은 EVERYDAY BIBLE)의 알림을 허용합니다.", "안드로이드는 인터넷 앱의 설정에서 '사이트 권한'이나 '알림'을 열고 everydaybible.net을 허용합니다.", "이 화면을 새로고침합니다."] : [];
-  $("puT").textContent = !canPush ? APP ? `${APP} 안의 화면에서는 알림을 켤 수 없습니다. 크롬이나 삼성 인터넷, 사파리에서 열어 주세요.` : APPLE ? "아이폰과 아이패드는 iOS 16.4부터, 홈 화면에 추가한 아이콘으로 열었을 때 알림을 켤 수 있습니다." : "이 브라우저는 알림을 받을 수 없습니다. 크롬이나 삼성 인터넷에서 열거나, 아래의 달력 알림을 써 주세요."
-    : no ? "이 기기에서 알림이 차단되어 있습니다." : on ? `매일 ${hourText(on.time)}에 이 기기로 알림을 보냅니다. 오늘 말씀을 이미 체크했거나 쉬는 날이면 보내지 않습니다.` : "정한 시간에 이 기기로 오늘 읽을 말씀을 알려 드립니다. 켠 기기에만 보내고, 언제든 끌 수 있습니다. 켜면 알림을 보내기 위한 이 기기의 주소와 시간을 저장합니다.";
-  $("puHow").replaceChildren(...how.map(x => el("li", "", x))); $("puHow").hidden = !how.length;
-  $("puL").hidden = $("puOn").hidden = !canPush || no; $("puOn").textContent = on ? "시간 바꾸기" : "알림 켜기"; $("puTest").hidden = !on || no; $("puOff").hidden = !on;
-}
-const pushBusy = x => { ["puOn", "puTest", "puOff", "puH"].forEach(k => { $(k).disabled = x; }); };
-/* 기기 주소 받기. fresh 면 예전 주소를 버리고 새로 받음 */
-async function pushToken(fresh) {
-  const M = await import(`${CDN}firebase-messaging.js`); if (!await M.isSupported()) throw new Error("no push");
-  await navigator.serviceWorker.register("sw.js"); const serviceWorkerRegistration = await navigator.serviceWorker.ready, m = M.getMessaging(fb.app);
-  if (fresh) { try { await M.deleteToken(m); } catch {} }
-  const token = await M.getToken(m, {serviceWorkerRegistration}); if (!token) throw new Error("no token");
-  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
-  return {token, id: [...h.slice(0, 16)].map(x => x.toString(16).padStart(2, "0")).join("")};
-}
-async function pushSave(time, test, fresh) {
-  const my = me, was = pushOf(), {token, id} = await pushToken(fresh); if (me !== my) return;
-  await fb.f.setDoc(fb.doc("alarms", id), {uid: my.uid, token, time, test, at: stamp()}); set("eb-push", JSON.stringify({uid: my.uid, id, time, at: Date.now()})); keepReading();
-  if (was && was.id !== id) fb.f.deleteDoc(fb.doc("alarms", was.id)).catch(() => {});
-}
-/* 알림에 오늘 읽을 말씀을 적을 수 있게, 내 계획의 날짜별 말씀을 이 기기에 적어 둠 */
-async function keepReading() {
-  if (!pushOf() || !canEdit() || !loaded || !("caches" in window)) return;
-  const now = Object.fromEntries(days.filter(d => d.chs.length).map(d => [d.date, range(d.chs)])), t = JSON.stringify(now); if (t === keepReading.was) return;
-  try {
-    /* 다른 해의 화면에서 적어 둔 말씀은 남기고 이 해의 것만 바꿈 */
-    const c = await caches.open("eb-alarm"), r = await c.match("plan.json"), old = r ? await r.json() : {}, all = {...Object.fromEntries(Object.entries(old).filter(([d]) => !d.startsWith(YEAR + "-"))), ...now};
-    await c.put("plan.json", new Response(JSON.stringify(all), {headers: {"content-type": "application/json"}})); keepReading.was = t; } catch {}
-}
-/* 이 기기의 알림을 끔. 저장한 주소를 지우지 못하면 false. 로그아웃할 때도 부름 */
-async function pushOff() {
-  const x = pushOf(); let ok = true; if (!x) return ok;
-  try { await fb.f.deleteDoc(fb.doc("alarms", x.id)); } catch { ok = false; }
-  /* 기기 주소를 없애면 저장한 문서가 남았더라도 더는 알림이 오지 않음 */
-  try { const r = await navigator.serviceWorker.getRegistration(), s = r && await r.pushManager.getSubscription(); if (s && await s.unsubscribe()) ok = true; } catch {}
-  if (ok) { set("eb-push", ""); keepReading.was = ""; try { await caches.delete("eb-alarm"); } catch {} } return ok;
-}
-const pushWhy = e => e.code === "permission-denied" ? "저장 권한이 없습니다. 로그아웃한 뒤 다시 로그인해 주세요." : "알림을 켜지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 비공개 창에서는 켤 수 없습니다.";
-$("puOn").onclick = async () => {
-  const was = pushOf(), time = $("puH").value; pushBusy(true); pmsg(was ? "저장하는 중입니다." : "알림을 켜는 중입니다. 허용할지 묻는 창이 나오면 '허용'을 눌러 주세요.");
-  try {
-    /* 아이폰은 누른 직후에만 허락을 물을 수 있어 가장 먼저 물음 */
-    if (await Notification.requestPermission() !== "granted") pmsg("알림을 허용하지 않아 켜지 못했습니다.", true);
-    else {
-      /* 이 기기를 쓰던 다른 회원의 주소가 남아 있으면 새 주소를 받음 */
-      try { await pushSave(time, !was); } catch (e) { if (e.code !== "permission-denied") throw e; await pushSave(time, !was, true); }
-      pmsg(was ? `알림 시간을 ${hourText(time)}${time.endsWith("30") ? "으로" : "로"} 바꿨습니다.` : "알림을 켰습니다. 5분쯤 안에 확인 알림이 한 번 옵니다.");
-    }
-  } catch (e) { pmsg(pushWhy(e), true); }
-  pushBusy(false); drawPush();
-};
-$("puTest").onclick = async () => {
-  const x = pushOf(); if (!x) return drawPush(); pushBusy(true); pmsg("요청하는 중입니다.");
-  try { await pushSave(x.time, true); pmsg("5분쯤 안에 시험 알림이 옵니다. 화면을 끄고 기다려 보세요."); } catch (e) { pmsg(pushWhy(e), true); }
-  pushBusy(false); drawPush();
-};
-$("puOff").onclick = async () => { pushBusy(true); pmsg("끄는 중입니다."); const ok = await pushOff(); pushBusy(false); drawPush(); pmsg(ok ? "이 기기의 알림을 껐습니다." : "끄지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", !ok); };
-/* 기기 주소는 가끔 바뀌므로 일주일에 한 번 다시 확인해 저장 */
-async function pushCheck() {
-  const x = pushOf(); if (!x || !canPush || !isReader()) return; if (Notification.permission !== "granted") { if (Notification.permission === "denied") await pushOff(); return; }
-  keepReading(); if (Date.now() - (x.at || 0) > 6048e5) try { await pushSave(x.time, false); } catch {}
-}
-document.addEventListener("visibilitychange", () => { if (document.hidden) keepReading(); });
-
 /* 매일 알림: 달력에 반복 일정 넣기 */
 function alarm() {
   const t = $("alT").value; if (!/^\d\d:\d\d$/.test(t)) { $("alM").textContent = "시간을 골라 주세요."; return null; }
@@ -5517,7 +5430,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612302230"; let verAt = 0;
+const BUILD = "202612302240"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
