@@ -1,0 +1,80 @@
+name: 성경 낭독 음성 만들기
+on:
+  push:
+    branches: [voice-build]
+permissions:
+  contents: write
+concurrency: voice-build
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  M: https://github.com/k2-fsa/sherpa-onnx/releases/download
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for v in m5 m2; do for t in ot nt ot-at nt-at; do
+            gh release view "voice-$v-$t" >/dev/null 2>&1 || gh release create "voice-$v-$t" --target main --prerelease --latest=false --title "성경 낭독 음성 $v $t" --notes "개역한글 본문을 AI 음성(Supertonic 3, OpenRAIL-M)으로 읽은 파일입니다. 홈페이지의 '말씀 듣기'가 여기서 불러오니 지우지 마세요."
+          done; done
+  make:
+    needs: ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        voice: ["m5:9", "m2:6"]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip -q install sherpa-onnx numpy
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          mkdir models && cd models
+          for u in tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11 asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL --retry 5 "$M/$u.tar.bz2" | tar xj; done
+      - name: 만들기
+        env:
+          VOICES: ${{ matrix.voice }}
+        run: |
+          v=${VOICES%%:*}; NT="MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV"
+          for t in ot nt; do gh api --paginate "repos/$GH_REPO/releases/tags/voice-$v-$t-at" --jq .id | head -1 | while read id; do for p in $(seq 1 10); do gh api "repos/$GH_REPO/releases/$id/assets?per_page=100&page=$p" --jq '.[]|select(.state=="uploaded")|.name'; done; done; done | sed -n "s#^\(.*\)\.json\$#$v/\1#p" > done.txt
+          wc -l done.txt
+          # 만들어지는 대로 올림. 소리를 먼저, 시각 파일을 나중에 올려 시각 파일이 있으면 다 된 장임
+          MODELS=models python make-voice.py ${{ matrix.part }} 16 out > make.log 2>err.log & p=$!
+          up() { for f in out/$v/*.json; do [ -e "$f" ] || continue; k=$(basename "$f" .json); [ -e "out/$v/$k.mp3" ] || continue
+            t=ot; case " $NT " in *" ${k%-*} "*) t=nt;; esac
+            for n in 1 2 3 4 5 6; do gh release upload "voice-$v-$t" "out/$v/$k.mp3" --clobber && gh release upload "voice-$v-$t-at" "$f" --clobber && { mkdir -p sent; mv "$f" sent/; rm "out/$v/$k.mp3"; break; }; sleep $((n*60)); done; done; }
+          while kill -0 $p 2>/dev/null; do up; sleep 20; done
+          up; r=0; wait $p || r=$?; tail -5 make.log; grep -vE 'offline-stream|sample_rate|^ *$' err.log | tail -20; exit $r
+  times:
+    needs: make
+    if: always() && needs.ready.result != 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for v in m5 m2; do for t in ot nt; do mkdir -p t/$v; gh release download "voice-$v-$t-at" -D t/$v --pattern '*.json' --clobber || true; done; done
+          python3 - <<'P'
+          import json, glob, os
+          krv = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob("krv/*.json")}
+          rep = {}
+          for v in ("m5", "m2"):
+              os.makedirs(f"o/voice/{v}", exist_ok=True); miss, bad, sec = [], [], 0
+              for b, chs in krv.items():
+                  row = []
+                  for c, ch in enumerate(chs):
+                      try: j = json.load(open(f"t/{v}/{b}-{c + 1}.json"))
+                      except OSError: j = None
+                      if not j or len(j["at"]) != len(ch): miss.append(f"{b}-{c + 1}"); row.append(0); continue
+                      sec += j["len"]; bad += [[f"{b}-{c + 1}"] + x for x in j["bad"]]; row.append([round(x, 1) for x in j["at"]])
+                  json.dump(row, open(f"o/voice/{v}/{b}.json", "w"), separators=(",", ":"))
+              rep[v] = {"hours": round(sec / 3600, 1), "missing": miss, "bad": bad}
+          json.dump(rep, open("o/report.json", "w"), ensure_ascii=False, indent=1)
+          print({k: (x["hours"], len(x["missing"]), len(x["bad"])) for k, x in rep.items()})
+          P
+          cd o && git init -q -b voice-times && git add . && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "낭독 시각 모음" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO" voice-times
