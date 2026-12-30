@@ -843,7 +843,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
 @media(max-width:560px){#intro .hero .go .gold,#intro .join .gold,#intro .end .gold{flex:1 1 100%}#intro .plain{margin-inline:auto}#intro .iord{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}#intro .iord button{padding:4px 2px;font-size:16px;line-height:1.35;letter-spacing:-.04em}.pic{height:360px;padding:30px 24px}.chk{padding-inline:12px}.page p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#intro .menu button::after,.ask summary::after{transition:none}}
 </style>
-<link rel="stylesheet" href="radio.css?v=1">
+<link rel="stylesheet" href="radio.css?v=2">
 <link rel="stylesheet" href="figure.css?v=1">
 </head>
 <body>
@@ -1255,14 +1255,15 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
   <!-- 기독교 라디오: 방송국 목록과 재생은 radio.js, 모양은 radio.css -->
   <section id="radio" hidden>
     <div class="pl"><h2>기독교 라디오</h2>
-    <p class="sub">방송국을 누르면 주파수를 맞추고 실시간 방송을 들려 드립니다.</p></div>
+    <p class="sub">전국의 기독교 방송을 실시간으로 듣습니다.</p></div>
     <div id="rdSet">
+      <div class="rdGrl" aria-hidden="true"><div id="rdLogo"></div></div>
       <div class="rdFace">
-        <div class="rdNow"><div id="rdLogo"></div><div class="rdNm"><b id="rdName"></b><p id="rdRel"></p></div><p class="rdHz" id="rdHz"><span></span><small>MHz</small></p></div>
+        <div class="rdNow"><div class="rdNm"><p id="rdAir"></p><b id="rdName"></b><p id="rdRel"></p></div><p class="rdHz" id="rdHz"><span></span><small>MHz</small></p></div>
         <div id="rdDial" aria-hidden="true"></div>
+        <div class="rdCtl"><div class="rdKeys"><button type="button" id="rdPrev">이전</button><button type="button" id="rdGo"><i aria-hidden="true"></i><span></span></button><button type="button" id="rdNext">다음</button></div><label id="rdVolL">소리<input type="range" id="rdVol" min="0" max="100" aria-label="소리 크기"></label></div>
+        <p id="rdMsg" role="status"></p>
       </div>
-      <div class="rdCtl"><span id="rdAir"></span><div class="rdKeys"><button type="button" id="rdPrev">이전</button><button type="button" id="rdGo">듣기</button><button type="button" id="rdNext">다음</button></div><label id="rdVolL">소리<input type="range" id="rdVol" min="0" max="100" aria-label="소리 크기"></label></div>
-      <p id="rdMsg" role="status"></p>
     </div>
     <div id="rdArea" role="group" aria-label="지역 고르기"></div>
     <div id="rdBox"></div>
@@ -5565,6 +5566,6 @@ window.ebKit = {$, el, btnOf, hush, stopVids};
 })();
 })();
 </script>
-<script type="module" src="radio.js?v=2"></script>
+<script type="module" src="radio.js?v=3"></script>
 </body>
 </html>

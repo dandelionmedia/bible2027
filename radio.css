@@ -1,34 +1,41 @@
-/* 기독교 라디오: 호두나무 상자에 불 켜진 주파수 눈금판. wood.webp는 책장과 같은 그림 */
+/* 기독교 라디오. wood.webp는 책장과 같은 그림 */
 #radio{padding-top:0!important}
-#rdSet{position:relative;max-width:900px;margin:0 auto;padding:22px;border-radius:22px;background:linear-gradient(#ffffff24,#0000 10px calc(100% - 12px),#0007),url(wood.webp) #4a2b18;box-shadow:0 30px 50px -26px #1a0e06cc,0 3px 8px #0004;color:#f8ecd2}
-#rdSet::before,#rdSet::after{content:"";position:absolute;bottom:-10px;width:54px;height:12px;border-radius:0 0 6px 6px;background:#24130a}#rdSet::before{left:52px}#rdSet::after{right:52px}
-.rdFace{border-radius:12px;padding:20px 24px 16px;background:radial-gradient(120% 130% at 50% 0,#4d3410,#241705 72%);box-shadow:inset 0 0 0 2px #c79a4d,inset 0 3px 14px #000c}
-#rdSet.on .rdFace{background:radial-gradient(120% 130% at 50% 0,#8a5c17,#3a2407 74%)}
-.rdNow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 20px}
-.rdLg{display:grid;place-items:center;flex:none;width:104px;height:64px;padding:8px 10px;border-radius:6px;background:#fff}.rdLg img{display:block;max-width:100%;max-height:100%;object-fit:contain}.rdLg.febc{background:#2b3a55}
-.rdNm{min-width:0}.rdNm b{display:block;font:600 26px/1.35 var(--serif)}.rdNm p{font-size:16px;line-height:1.5;color:#ecd9b0}
-.rdHz{text-align:right;font:700 60px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#ffdf9a;white-space:nowrap}#rdSet.on .rdHz{text-shadow:0 0 22px #ffb84a99}.rdHz small{margin-left:6px;font-size:17px;font-weight:500;letter-spacing:0}.rdHz.net{font-size:34px;line-height:60px}
-#rdDial{position:relative;height:74px;margin-top:16px;border-top:1px solid #e9c98166}
-#rdDial i{position:absolute;top:0;width:1px;height:9px;background:#e9c981aa}#rdDial i.m{height:18px;width:2px;margin-left:-.5px;background:#ffe3a6}
-#rdDial span{position:absolute;white-space:nowrap;top:21px;transform:translateX(-50%);font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;color:#f3dca9}
-#rdDial u{position:absolute;top:52px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#e9c981;opacity:.55}
-#rdPin{position:absolute;top:-6px;bottom:6px;left:0;width:3px;margin-left:-1.5px;border-radius:2px;background:#ff5a3c;box-shadow:0 0 10px #ff5a3c}#rdPin.net{opacity:.25}
-.rdCtl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:20px}
-#rdSet button{color:#f8ecd2;border-color:#e9d3a08c;background:#1d0f07b8;font-weight:700}#rdSet button:hover{background:#3a2110}
-.rdKeys{display:flex;align-items:center;gap:14px}#rdPrev,#rdNext{min-height:52px;border-radius:26px;padding:0 20px}
-#rdSet #rdGo{display:grid;place-items:center;width:92px;height:92px;padding:0;border-radius:50%;border:3px solid #f3dca9;background:radial-gradient(circle at 36% 28%,#f7dfa6,#c4934a 62%,#8c6128);color:#1c1007;font-size:18px;box-shadow:0 8px 16px -6px #000c}#rdSet #rdGo:hover{background:radial-gradient(circle at 36% 28%,#fff0c8,#d3a356 62%,#966a2e)}
-#rdAir{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border-radius:6px;background:#1c0d08;color:#c9a79c;font-size:16px;font-weight:700}#rdAir::before{content:"";width:11px;height:11px;border-radius:50%;background:#6d3a31}#rdSet.live #rdAir{background:#b3231b;color:#fff}#rdSet.live #rdAir::before{background:#fff;box-shadow:0 0 8px #fff}
-#rdVolL{justify-self:end;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}#rdVol{width:130px;min-height:44px;padding:0;border:0;background:none;accent-color:#e3b868}
-#rdMsg{margin-top:16px;text-align:center;font-size:17px;line-height:1.6;min-height:1.6em;padding:0 8px;text-shadow:0 1px 3px #000}#rdMsg a{color:#ffe3a6;display:inline-block;padding:8px 6px;font-weight:700}
-#rdArea{display:flex;flex-wrap:wrap;gap:8px;margin:46px 0 0}#rdArea button{min-height:48px;padding:0 18px;font-weight:700}#rdArea button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on)}
-.rdG{margin-top:30px}.rdG h3{font:600 26px/1.4 var(--serif)}.rdG>p{margin-top:2px;color:var(--soft)}
-.rdL{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
-.rdL button{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:4px 16px;width:100%;height:100%;padding:14px 16px;text-align:left;border-radius:8px;border-color:var(--line);background:var(--card);box-shadow:var(--lift)}
-.rdL .rdLg{width:92px;height:58px;border:1px solid #dcddcf}.rdL b{display:block;font-size:19px;line-height:1.4}.rdL em{display:block;font-style:normal;font-weight:700;font-size:18px;color:var(--gt);font-variant-numeric:tabular-nums}.rdL small{display:block;font-size:15px;line-height:1.5;color:var(--soft)}
-.rdL button[aria-pressed=true]{border-color:#b8924a;background:var(--pick);box-shadow:0 0 0 2px #b8924a}.rdL .rdOn{color:var(--red)}
-#radio>.sy{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;line-height:1.75}#radio>.sy a{color:inherit}
+/* 왼쪽은 호두나무 살과 방송국 이름표, 오른쪽은 상아색 눈금판. 어두운 화면에서는 눈금판도 어둡게 */
+#rdSet{--rf:#fbf6e8;--rf2:#f1e8d0;--ri:#1d2520;--rs:#5b5442;--rl:#1d252059;--rg:#17382c;--rgT:#f6e4b6;--rr:#b3231b;
+ display:grid;grid-template-columns:270px minmax(0,1fr);padding:13px;border-radius:12px;background:linear-gradient(#ffffff1a,#0000 3px calc(100% - 4px),#0008),linear-gradient(#1c0d06a6,#1c0d06a6),url(wood.webp) #3a2115;box-shadow:0 34px 44px -34px #1a0e06e6}
+[data-theme=dark] #rdSet{--rf:#1f1d17;--rf2:#181610;--ri:#f4ecd9;--rs:#cfc4a8;--rl:#f4ecd966;--rg:#dcbc78;--rgT:#17150f;--rr:#ff8d7c}
+.rdGrl{display:grid;place-items:center;border-radius:4px 0 0 4px;background:repeating-linear-gradient(90deg,#0000 0 9px,#0c0502 9px 15px),linear-gradient(90deg,#0006,#0000 30% 70%,#0006),url(wood.webp) 0 0/520px #4a2b18}
+.rdLg{display:grid;place-items:center;flex:none;background:#fff;border-radius:4px}.rdLg img{display:block;max-width:100%;max-height:100%;object-fit:contain}.rdLg.febc{background:#2b3a55}
+.rdGrl .rdLg{width:164px;height:98px;padding:16px 20px;box-shadow:0 0 0 1px #c9a35c,0 0 0 5px #1c0f08,0 0 0 6px #c9a35c}
+.rdFace{min-width:0;padding:26px 34px 20px;border-radius:0 4px 4px 0;background:linear-gradient(var(--rf),var(--rf2));color:var(--ri);box-shadow:inset 0 0 0 1px #c9a35c}
+.rdNow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 24px}
+.rdNm b{display:block;margin-top:4px;font:600 36px/1.25 var(--serif);letter-spacing:-.02em}#rdRel{margin-top:4px;font-size:17px;line-height:1.5;color:var(--rs)}
+#rdAir{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;line-height:1.5;color:var(--rs)}#rdSet.on #rdAir::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}#rdSet.live #rdAir{color:var(--rr)}
+.rdHz{font:600 84px/.95 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.045em;white-space:nowrap}.rdHz small{margin-left:8px;font:500 19px/1 var(--sans);letter-spacing:0;color:var(--rs)}.rdHz.net{font-size:46px;line-height:80px}
+#rdDial{position:relative;height:64px;margin:20px 0 0;border-top:1px solid var(--rl)}
+#rdDial i{position:absolute;top:0;width:1px;height:11px;background:var(--rl)}#rdDial i.m{height:20px;width:2px;margin-left:-.5px;background:var(--ri)}
+#rdDial span{position:absolute;top:25px;transform:translateX(-50%);white-space:nowrap;font:500 19px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+#rdPin{position:absolute;top:-9px;height:40px;left:0;width:3px;margin-left:-1.5px;background:#c4291c}[data-theme=dark] #rdPin{background:#ff6a55}#rdPin.net{opacity:0}
+.rdCtl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:14px}.rdKeys{display:flex;align-items:center;gap:6px}
+#rdSet button{background:none;border:0;color:var(--ri);font-size:18px;font-weight:700}#rdPrev,#rdNext{min-height:56px;padding:0 16px}#rdPrev:hover,#rdNext:hover{text-decoration:underline;text-underline-offset:5px}
+#rdSet #rdGo{display:flex;align-items:center;justify-content:center;gap:12px;min-width:150px;min-height:58px;padding:0 26px;border-radius:29px;background:var(--rg);color:var(--rgT);font-size:20px;order:-1;margin-right:8px}#rdSet #rdGo:hover{filter:brightness(1.12)}
+#rdGo i{width:0;height:0;border:solid #0000;border-width:9px 0 9px 15px;border-left-color:currentColor}#rdSet.on #rdGo i{width:15px;height:15px;border:0;background:currentColor;border-radius:1px}
+#rdVolL{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500}#rdVolL[hidden]{display:none}#rdVol{width:130px;min-height:44px;padding:0;border:0;background:none;accent-color:var(--rg)}
+#rdMsg{margin-top:10px;font-size:17px;line-height:1.6;min-height:1.6em;color:var(--rs)}#rdMsg a{color:var(--ri);display:inline-block;padding:8px 0;font-weight:700;text-underline-offset:4px}
+/* 지역 고르기와 방송국 목록: CCM과 같은 밑줄 탭, 줄 목록 */
+#rdArea{display:flex;margin-top:44px;border-bottom:1px solid var(--line)}#rdArea button{flex:1 0 auto;min-height:54px;padding:0 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--soft);font-size:18px;white-space:nowrap}#rdArea button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:#b9974f}
+.rdG .ccH{margin:44px 0 0;padding-bottom:12px;border-bottom:2px solid #b9974f;flex-wrap:wrap}.rdG:first-child .ccH{margin-top:32px}
+.rdL{list-style:none;margin:0;padding:0;display:grid;column-gap:44px}.rdL li{border-bottom:1px solid var(--line)}
+.rdL button{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;height:100%;min-height:92px;padding:16px 0;border:0;border-radius:0;background:none;text-align:left}.rdL button:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.rdL .rdLg{width:86px;height:56px;padding:9px 12px;box-shadow:0 0 0 1px var(--line)}.rdL b{display:block;font:600 22px/1.35 var(--serif);color:var(--ink);word-break:keep-all}.rdL small{display:block;margin-top:3px;font-size:16px;line-height:1.5;color:var(--soft)}
+.rdL em{font:600 31px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.rdL em i{margin-right:3px;font:500 16px/1 var(--sans);letter-spacing:0;color:var(--soft)}.rdL em.net{font:500 17px/1 var(--sans);letter-spacing:0;color:var(--soft)}
+.rdOn:empty{display:none}.rdL .rdOn{display:block;margin-top:3px;font-size:16px;font-weight:700;color:var(--gt)}.rdL button[aria-pressed=true] :is(b,em){color:var(--gt)}
+@media(min-width:900px){.rdL{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#radio>.sy{margin-top:48px;font-size:16px;line-height:1.75}#radio>.sy a{color:inherit}
 /* 다른 메뉴로 옮겨도 이어 듣는 아래 줄 */
-#rdBar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;gap:12px;padding:9px max(16px,calc(50vw - 520px)) calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#0006,#0008),url(wood.webp) #4a2b18;color:#f8ecd2;border-top:2px solid #c79a4d}#rdBar p{flex:1;min-width:0;font-size:16px;line-height:1.4}#rdBar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rdBar button{flex:none;background:#1d0f07;color:#f8ecd2;border-color:#e9d3a08c;font-weight:700}
+#rdBar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;gap:12px;padding:9px max(16px,calc(50vw - 520px)) calc(9px + env(safe-area-inset-bottom));background:#12281f;color:#f6f3ea;border-top:2px solid #b8924a}#rdBar p{flex:1;min-width:0;font-size:16px;line-height:1.4}#rdBar b{display:block;font:600 19px/1.4 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rdBar button{flex:none;background:none;color:#f6f3ea;border-color:#e9d3a08c;font-weight:700}
 .reader:not(.adm)[data-tab=read] #rdBar{bottom:calc(52px + env(safe-area-inset-bottom));padding-bottom:9px}body.rdOut{padding-bottom:84px}body.rdOut #goTop{display:none}@media(min-width:1200px){.reader:not(.adm)[data-tab=read] #rdBar{bottom:0}}
-@media(max-width:619px){#rdSet{margin-inline:-6px;padding:13px;border-radius:18px}.rdFace{padding:14px 14px 8px}.rdNow{grid-template-columns:auto 1fr;gap:12px 14px}.rdNow .rdLg{width:86px;height:54px}.rdNm b{font-size:21px}.rdHz{grid-column:1/-1;text-align:center;font-size:58px}#rdDial span{font-size:14px}.rdCtl{grid-template-columns:1fr 1fr;gap:14px}.rdKeys{grid-column:1/-1;grid-row:1;justify-content:center}#rdSet #rdGo{width:84px;height:84px}#rdVol{width:92px}#rdArea button{padding:0 14px}}
+@media(max-width:959px){#rdSet{grid-template-columns:minmax(0,1fr);padding:9px}.rdGrl{height:104px;border-radius:4px 4px 0 0}.rdGrl .rdLg{width:112px;height:66px;padding:11px 14px}.rdFace{border-radius:0 0 4px 4px;padding:20px 20px 14px}}
+@media(max-width:799px){#rdArea{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--line)}#rdArea button{padding:0;border:0;background:var(--card);font-size:17px}#rdArea button[aria-pressed=true]{background:var(--on);color:var(--onT)}}
+@media(max-width:619px){#rdSet{margin-inline:-6px}.rdNow{grid-template-columns:minmax(0,1fr)}.rdNm b{font-size:28px}.rdHz{margin-top:8px;font-size:68px}.rdHz.net{font-size:38px;line-height:65px}#rdDial{margin-top:16px;height:60px}#rdDial span{font-size:17px}.rdKeys{width:100%;gap:0}#rdSet #rdGo{flex:1;margin-right:4px;min-width:0}#rdPrev,#rdNext{padding:0 12px}#rdVolL{width:100%}#rdVol{flex:1;width:auto}.rdL button{grid-template-columns:72px minmax(0,1fr) auto;gap:14px}.rdL .rdLg{width:72px;height:50px;padding:8px 10px}.rdL b{font-size:20px}.rdL em{font-size:27px}.rdL em i{display:none}}
 @media print{#rdBar{display:none}}

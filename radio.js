@@ -6,7 +6,7 @@
   const C = x => `https://m-aac.cbs.co.kr/${x}.stream/playlist.m3u8`, c = x => C(`${x}/_definst_/${x}`), F = x => `https://mlive3.febc.net/live5/${x}/playlist.m3u8`;
   const CH = "https://www.cbs.co.kr/onair/";
   const LOGO = {cbs: ["radio-cbs.webp", "CBS"], febc: ["radio-febc.webp", "극동방송"]};
-  const AREA = [["전국·수도권", "전국 어디서나 듣는 대표 채널입니다. 적힌 주파수는 서울과 수도권 기준입니다."], ["강원"], ["대전·충청"], ["전북"], ["광주·전남"], ["대구·경북"], ["부산·울산·경남"], ["제주"]];
+  const AREA = [["전국·수도권", "전국", "주파수는 수도권 기준"], ["강원"], ["대전·충청"], ["전북"], ["광주·전남"], ["대구·경북"], ["부산·울산·경남", "부산·경남"], ["제주"]];
   const ST = [
     ["CBS 표준FM", 0, 98.1, "", "cbs", C("mweb_cbs981/_definst_/cbs981"), CH + "fm"],
     ["CBS 음악FM", 0, 93.9, "", "cbs", C("mweb_cbs939/_definst_/cbs939"), CH + "musicFm"],
@@ -52,7 +52,6 @@
 
   /* 눈금판 */
   for (let f = 88; f <= 108; f++) { const i = el("i", f % 4 ? "" : "m"); i.style.left = pos(f) + "%"; $("rdDial").append(i); if (f % 4 === 0) { const s = el("span", "", f); s.style.left = pos(f) + "%"; $("rdDial").append(s); } }
-  [...new Set(ST.map(s => s.f).filter(Boolean))].forEach(f => { const u = el("u"); u.style.left = pos(f) + "%"; $("rdDial").append(u); });
   const pin = el("b"); pin.id = "rdPin"; $("rdDial").append(pin);
   function hz(f) { at = f; pin.style.left = pos(f) + "%"; $("rdHz").firstChild.textContent = f.toFixed(1); }
   /* 바늘과 숫자가 지금 자리에서 고른 주파수까지 함께 움직임 */
@@ -65,19 +64,19 @@
 
   function draw() {
     const on = st === "wait" || st === "live"; $("rdSet").classList.toggle("on", on); $("rdSet").classList.toggle("live", st === "live");
-    $("rdLogo").replaceChildren(logo(cur)); $("rdName").textContent = cur.n; $("rdRel").textContent = cur.r && cur.f ? `중계소 ${cur.r}` : cur.r || AREA[cur.a][0];
-    $("rdAir").textContent = st === "live" ? "ON AIR" : st === "wait" ? "연결 중" : "꺼짐"; $("rdGo").textContent = on ? "끄기" : "듣기"; $("rdGo").setAttribute("aria-label", `${cur.n} ${on ? "끄기" : "듣기"}`);
+    $("rdLogo").replaceChildren(logo(cur)); $("rdName").textContent = cur.n; $("rdRel").textContent = cur.r || (cur.l === "cbs" ? "CBS 기독교방송" : "FEBC 극동방송");
+    $("rdAir").textContent = st === "live" ? "ON AIR" : st === "wait" ? "연결 중" : AREA[cur.a][0]; $("rdGo").lastChild.textContent = on ? "끄기" : "듣기"; $("rdGo").setAttribute("aria-label", `${cur.n} ${on ? "끄기" : "듣기"}`);
     const m = $("rdMsg"); m.replaceChildren();
     if (st === "live") m.textContent = "다른 메뉴로 옮겨도 계속 나옵니다."; else if (st === "wait") m.textContent = `${cur.n}에 맞추고 있습니다.`;
     else if (st === "bad") { const a = el("a", "", `${LOGO[cur.l][1]} 홈페이지 열기`); a.href = cur.h; a.target = "_blank"; a.rel = "noopener"; m.append("지금은 이 방송을 연결하지 못했습니다. 잠시 뒤 다시 누르거나 방송사에서 들어 주세요. ", a); }
-    else m.textContent = "아래에서 방송국을 누르면 주파수를 맞추고 바로 들려 드립니다.";
-    document.querySelectorAll(".rdL button").forEach(b => { const me = +b.dataset.i === cur.i && !!st; b.setAttribute("aria-pressed", me); const s = b.querySelector("em"), t = ST[b.dataset.i]; s.replaceChildren(fm(t)); if (me && st !== "bad") s.append(el("span", "rdOn", st === "live" ? " · 듣는 중" : " · 연결 중")); });
+    else m.textContent = "아래에서 방송국을 누르면 바로 들립니다.";
+    document.querySelectorAll(".rdL button").forEach(b => { const me = +b.dataset.i === cur.i && !!st; b.setAttribute("aria-pressed", me); b.querySelector(".rdOn").textContent = !me ? "" : st === "live" ? "듣는 중" : st === "wait" ? "연결 중" : "연결 안 됨"; });
     const out = !!st && !seen; $("rdBar").hidden = !out; document.body.classList.toggle("rdOut", out); $("rdBarN").textContent = cur.n; $("rdBarF").textContent = st === "bad" ? "연결하지 못했습니다" : st === "wait" ? "연결 중" : fm(cur);
   }
   function list() {
-    $("rdArea").replaceChildren(...[["", "모두"], ...AREA.map((x, i) => [String(i), x[0]])].map(([k, t]) => { const b = btnOf(t, () => { area = k; put("eb-rdA", k); list(); }); b.setAttribute("aria-pressed", k === area); return b; }));
-    $("rdBox").replaceChildren(...AREA.map(([t, d], i) => { if (area && area !== String(i)) return ""; const g = el("div", "rdG"), ul = el("ul", "rdL"); g.append(el("h3", "", t)); if (d) g.append(el("p", "", d));
-      ul.append(...ST.filter(s => s.a === i).map(s => { const li = el("li"), b = el("button"), x = el("span"); b.type = "button"; b.dataset.i = s.i; x.append(el("b", "", s.n), el("em")); if (s.r) x.append(el("small", "", s.r)); b.append(logo(s), x); b.onclick = () => cur === s && (st === "live" || st === "wait") ? stop() : play(s); li.append(b); return li; })); g.append(ul); return g; }).filter(Boolean));
+    $("rdArea").replaceChildren(...[["", "모두"], ...AREA.map((x, i) => [String(i), x[1] || x[0]])].map(([k, t]) => { const b = btnOf(t, () => { area = k; put("eb-rdA", k); list(); }); b.setAttribute("aria-pressed", k === area); return b; }));
+    $("rdBox").replaceChildren(...AREA.map(([t, , d], i) => { if (area && area !== String(i)) return ""; const g = el("div", "rdG"), ul = el("ul", "rdL"), hd = el("div", "ccH"); hd.append(el("h3", "", t)); if (d) hd.append(el("span", "", d)); g.append(hd);
+      ul.append(...ST.filter(s => s.a === i).map(s => { const li = el("li"), b = el("button"), x = el("span", "rdT"), q = el("em", s.f ? "" : "net", s.f ? s.f.toFixed(1) : "인터넷"); b.type = "button"; b.dataset.i = s.i; x.append(el("b", "", s.n)); if (s.r) x.append(el("small", "", s.r.replace(/ (?=\d)/g, "\u00a0"))); x.append(el("span", "rdOn")); if (s.f) q.prepend(el("i", "", "FM ")); b.append(logo(s), x, q); b.onclick = () => cur === s && (st === "live" || st === "wait") ? stop() : play(s); li.append(b); return li; })); g.append(ul); return g; }).filter(Boolean));
     draw();
   }
 
