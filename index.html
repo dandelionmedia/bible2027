@@ -2148,7 +2148,7 @@ async function savePastor(k, v) { await fb.f.setDoc(fb.doc("site", "records"), {
 
 /* 교회 찾기: 교단 총회 주소록과 카카오맵을 Apps Script(CHURCH_URL)가 대신 찾아 줌. 로그인한 사람만 쓸 수 있음.
    결과 한 줄 = {name 교회, area 주소, den 교단(모르면 빈 글자), pastor 담임목사(모르면 빈 글자), src 찾은 곳}. 회원가입 창에서도 같은 함수를 씀 */
-const CHURCH_URL = "";
+const CHURCH_URL = "https://script.google.com/macros/s/AKfycbzdGe7qmXWnFNJ4NSPUAbzHj-MSehlPDLnB5kcUvfcJKGjfpcehk2W6i6yq54mC2xtN9w/exec";
 const DENS = ["예장합동", "예장통합", "예장백석", "예장고신", "예장합신", "예장대신", "예장개혁", "한국기독교장로회", "기독교대한감리회", "예수교대한감리회", "기독교대한성결교회", "예수교대한성결교회", "나사렛성결회", "기독교한국침례회", "기독교대한하나님의성회", "기독교한국루터회", "대한성공회", "구세군", "그리스도의교회", "독립교회"];
 async function findChurch(name, area) {
   if (!CHURCH_URL) throw 0;
@@ -5517,7 +5517,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612302220"; let verAt = 0;
+const BUILD = "202612302230"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
