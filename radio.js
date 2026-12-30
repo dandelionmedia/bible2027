@@ -5,14 +5,13 @@
   const {$, el, btnOf, hush, stopVids} = window.ebKit;
   const C = x => `https://m-aac.cbs.co.kr/${x}.stream/playlist.m3u8`, c = x => C(`${x}/_definst_/${x}`), F = x => `https://mlive3.febc.net/live5/${x}/playlist.m3u8`;
   const CH = "https://www.cbs.co.kr/onair/";
-  const LOGO = {cbs: ["radio-cbs.webp", "CBS"], febc: ["radio-febc.webp", "극동방송"], wow: ["radio-wowccm.webp", "WOWCCM"]};
+  const LOGO = {cbs: ["radio-cbs.webp", "CBS"], febc: ["radio-febc.webp", "극동방송"]};
   const AREA = [["전국·수도권", "전국 어디서나 듣는 대표 채널입니다. 적힌 주파수는 서울과 수도권 기준입니다."], ["강원"], ["대전·충청"], ["전북"], ["광주·전남"], ["대구·경북"], ["부산·울산·경남"], ["제주"]];
   const ST = [
     ["CBS 표준FM", 0, 98.1, "", "cbs", C("mweb_cbs981/_definst_/cbs981"), CH + "fm"],
     ["CBS 음악FM", 0, 93.9, "", "cbs", C("mweb_cbs939/_definst_/cbs939"), CH + "musicFm"],
     ["CBS JOY4U", 0, 0, "24시간 CCM", "cbs", C("mweb_cbscmc/_definst_/cbscmc"), CH + "joy4u"],
     ["극동방송 서울", 0, 106.9, "백령도 106.7", "febc", F("seoulfm"), 1],
-    ["와우씨씨엠", 0, 0, "24시간 찬양", "wow", "https://live.wowccm.net/live.mp3", "https://wowccm.net/"],
     ["강원CBS", 1, 93.7, "원주 94.9", "cbs", c("chuncheon"), "https://www.cbs.co.kr/event/view/aboutCBS_network"],
     ["강원영동CBS", 1, 91.5, "동해 91.9, 속초 91.9", "cbs", c("youngdong"), "https://www.cbs.co.kr/event/view/aboutCBS_network"],
     ["강원극동방송", 1, 90.1, "춘천 92.9, 원주 104.3, 속초 102.9, 동해 100.9", "febc", F("ydlive"), 6],
