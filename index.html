@@ -1566,7 +1566,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
           <label class="check"><input type="checkbox" id="pub"><span>다른 참여자에게 내 묵상도 보여 주기 (선택)<br><span class="fine">선택하면 참여한 회원이 내 묵상까지 볼 수 있습니다. 로그인하지 않은 방문자에게는 보이지 않습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트, 섬기는 교회(2027년 1월 7일부터, 적은 경우), 접속 중인지와 보고 있는 메뉴 이름</li>
+              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트, 섬기는 교회(2027년 1월 1일부터, 적은 경우), 접속 중인지와 보고 있는 메뉴 이름</li>
               <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
               <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지.</b> 이메일, 섬기는 교회, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
               <li>운영자는 관리를 위해 이름, 이메일, 섬기는 교회, 읽기 기록과 지금 접속 중인지를 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
@@ -2393,7 +2393,7 @@ async function isOut(user) {
   } catch { return false; }
 }
 /* 섬기는 교회(선택): 다른 참여자가 보는 members 가 아니라 본인과 운영자만 보는 accounts 에 저장. 처리방침의 시행일 전에는 칸이 나오지 않음 */
-const CH_FROM = "2027-01-07", tidyCh = id => $(id).value.trim().replace(/\s+/g, " ").slice(0, 30);
+const CH_FROM = "2027-01-01", tidyCh = id => $(id).value.trim().replace(/\s+/g, " ").slice(0, 30);
 let chuWas = "";
 const chuAsk = id => { const v = tidyCh(id), on = !!v && (id === "jChu" || v !== chuWas); $(id + "Y").hidden = !on; if (!on) $(id + "Ok").checked = false; return on; };
 const chuShow = () => { $("jChuB").hidden = kst() < CH_FROM || !!member; $("pChuB").hidden = kst() < CH_FROM || admin; };
@@ -5517,7 +5517,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612302210"; let verAt = 0;
+const BUILD = "202612302220"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];
