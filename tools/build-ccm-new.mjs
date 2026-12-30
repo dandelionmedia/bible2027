@@ -35,6 +35,14 @@ await Promise.all(Array.from({length: 6}, async () => {
   }
 }));
 if (found.length < 20) throw new Error(`새 영상이 ${found.length}개뿐이라 바꾸지 않았습니다.`);
+/* 채널 그림 주소. 받지 못한 곳은 지난번 것을 그대로 씀 */
+let face = {}; try { face = JSON.parse(fs.readFileSync(OUT, "utf8")).f || {}; } catch {}
+const chans = CCM.filter(c => /^UC.{22}$/.test(c[2])), names = new Set(chans.map(c => c[0])); Object.keys(face).forEach(n => { if (!names.has(n)) delete face[n]; });
+await Promise.all(Array.from({length: 4}, async () => {
+  for (let c; (c = chans.shift());) {
+    try { const m = /<meta property="og:image" content="https:\/\/yt3\.googleusercontent\.com\/([^"=]+)=/.exec(await (await get("https://www.youtube.com/channel/" + c[2])).text()); if (m) face[c[0]] = m[1] + "=s176-c-k-c0x00ffffff-no-rj"; } catch {}
+  }
+}));
 found.sort((a, b) => b[4] - a[4]);
-fs.writeFileSync(OUT, `{"day":"${day(now)}","l":[\n${found.map(x => JSON.stringify(x.slice(0, 4))).join(",\n")}\n]}\n`);
+fs.writeFileSync(OUT, `{"day":"${day(now)}","l":[\n${found.map(x => JSON.stringify(x.slice(0, 4))).join(",\n")}\n],"f":${JSON.stringify(face)}}\n`);
 console.log(`새 영상 ${found.length}개를 적었습니다. 60일 안에 새 찬양 영상이 없는 곳 ${quiet.length}곳: ${quiet.join(", ")}`);
