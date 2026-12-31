@@ -5909,7 +5909,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612311902"; let verAt = 0;
+const BUILD = "202701010800"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
