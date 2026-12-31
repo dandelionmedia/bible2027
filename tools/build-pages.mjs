@@ -144,7 +144,7 @@ ids.forEach(i => {
   const d = more[i], tale = a ? `<dl class="fg-info">${a.i.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>\n${a.s.map(([t, x]) => `${H(esc(t))}<p class="fg-p">${esc(x)}</p>`).join("\n")}\n${way(a.e)}` : d ? way(d.e) : "";
   const end = a ? note("마지막과 교회 전승", a.l) + teach(a.g) : d ? note("전승과 해석", d.l) + teach(d.g) : "";
   page({
-    url: `/person/${i}/`, css: "/figure.css?v=2", script: ART, title: `${title} - EVERYDAY BIBLE`,
+    url: `/person/${i}/`, css: "/figure.css?v=3", script: ART, title: `${title} - EVERYDAY BIBLE`,
     desc: `성경인물 ${name}${en ? `(${en})` : ""}. ${bio} 가족과 시대, 성경에 나오는 ${num(r.length)}구절을 찾아볼 수 있습니다.`,
     trail: [["처음", "/"], ["성경인물", "/person/"], [name, `/person/${i}/`]],
     data: [{"@type": "Person", name, alternateName: [en, ...alias].filter(Boolean), description: [label, bio].filter(Boolean).join(". "), url: `${SITE}/person/${i}/`}],
@@ -166,7 +166,7 @@ const CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], ch
 [...ids].sort((a, b) => people[a][0].localeCompare(people[b][0], "ko") || refs[b].length - refs[a].length).forEach(i => (groups[cho(people[i][0])] = groups[cho(people[i][0])] || []).push(i));
 const keys = Object.keys(groups);
 page({
-  url: "/person/", css: "/figure.css?v=2", script: ART, title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
+  url: "/person/", css: "/figure.css?v=3", script: ART, title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
   desc: `아브라함, 모세, 다윗, 룻, 베드로, 바울까지 성경인물 ${num(ids.length)}명의 설명과 가족, 시대, 성경에 나오는 구절을 가나다순으로 찾아봅니다.`,
   trail: [["처음", "/"], ["성경인물", "/person/"]],
   main: `<h1>성경인물 사전</h1>

@@ -65,5 +65,5 @@
 
 /* 인물 그림(figart.js) */
 .fg-pic{overflow:hidden;width:92px;height:92px;background:radial-gradient(circle at 34% 20%,#ffffff45,#0000 60%),var(--c,#5b6152);box-shadow:0 0 0 3px var(--fg-paper),0 0 0 4.5px #b8924a,0 8px 14px -6px #0007}.fg-pic .fg-art{display:block;width:100%;height:100%}.fg-card .fg-pic{margin:4px 4px 4px 3px}
-.fg-cov .fg-pic{width:208px;height:208px;margin-bottom:22px;box-shadow:0 0 0 4px #1a1206a0,0 0 0 7px #e2bf72,0 0 0 8px #0005,0 18px 30px -12px #000b}.fg-cov .fg-pic .fg-art{width:100%;height:100%}.fg-cov .fg-say{margin-top:12px;font:400 15.5px/1.6 var(--fg-sans);color:#f1e4c3}
+.fg-cov .fg-pic{width:208px;height:208px;margin-bottom:22px;box-shadow:0 0 0 4px #1a1206a0,0 0 0 7px #e2bf72,0 0 0 8px #0005,0 18px 30px -12px #000b}.fg-cov .fg-pic .fg-art{width:100%;height:100%}.fg-cov .fg-say{max-width:38em;margin-top:12px;font:400 15.5px/1.6 var(--fg-sans);color:#f1e4c3}
 @media(max-width:639px){.fg-pic{width:80px;height:80px}.fg-cov .fg-pic{width:168px;height:168px}.fg-cov .fg-pic .fg-art{width:100%;height:100%}}
