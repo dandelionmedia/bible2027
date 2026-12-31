@@ -62,3 +62,8 @@
  .fg-story{margin-top:28px}.fg-story p,.fg-p{font-size:18px;line-height:1.9}.fg-story p:first-child{font-size:19.5px}.fg-h{font-size:24px;margin-top:42px;gap:12px}.fg-way li{padding-left:54px;padding-bottom:20px}.fg-way span{font-size:19px}.fg-fam{padding:22px 12px}.fg-bar p{flex-basis:130px;font-size:20px}.fg-kin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fg-kin>:only-child{grid-column:1/-1;justify-self:center}.fg-kin :is(button,a){padding:8px 9px;max-width:none}.fg-me{padding:8px 10px}.fg-gen.fg-self{padding:16px 10px}
  .fg-teach{padding:30px 20px 32px;margin-top:42px}.fg-teach p{font-size:20px}.fg-note,#fApoB{padding:18px}.fg-info{grid-template-columns:1fr;gap:0;padding:18px}.fg-info dd+dt{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.fg-card{transition:none}.fg-card:hover{transform:none}}
+
+/* 인물 그림(figart.js) */
+.fg-pic{overflow:hidden;width:92px;height:92px;background:radial-gradient(circle at 34% 20%,#ffffff45,#0000 60%),var(--c,#5b6152);box-shadow:0 0 0 3px var(--fg-paper),0 0 0 4.5px #b8924a,0 8px 14px -6px #0007}.fg-pic .fg-art{display:block;width:100%;height:100%}.fg-card .fg-pic{margin:4px 4px 4px 3px}
+.fg-cov .fg-pic{width:208px;height:208px;margin-bottom:22px;box-shadow:0 0 0 4px #1a1206a0,0 0 0 7px #e2bf72,0 0 0 8px #0005,0 18px 30px -12px #000b}.fg-cov .fg-pic .fg-art{width:100%;height:100%}.fg-cov .fg-say{margin-top:12px;font:400 15.5px/1.6 var(--fg-sans);color:#f1e4c3}
+@media(max-width:639px){.fg-pic{width:80px;height:80px}.fg-cov .fg-pic{width:168px;height:168px}.fg-cov .fg-pic .fg-art{width:100%;height:100%}}

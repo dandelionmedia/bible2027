@@ -893,7 +893,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
 @media(max-width:799px){#my .pl{padding-top:26px;padding-bottom:22px}#my .pl .ptop>.row{margin-top:6px}#my #myBack{min-height:40px;border:0;text-decoration:underline;text-underline-offset:5px;font-size:16px}.myP{padding:18px 20px 16px}.myP>b{font-size:46px;margin-bottom:8px}.myD{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:16px 20px}.myD>b{margin:2px 0 0;font-size:24px}.myD .main{grid-column:2;grid-row:1/3;min-height:50px;padding:0 18px;font-size:17px}.myN div{padding:12px 4px}.myN b{font-size:24px}#myHd .rnd{padding:10px 20px;gap:0 12px}#myHd .rnd b{font-size:19px}#myHd .rnd span{flex:1 1 100%;order:3;padding-bottom:6px}#myHd .rnd button{margin-left:auto;font-size:16px}#myTab{margin-top:28px}.myH{margin-top:30px}}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
-<link rel="stylesheet" href="figure.css?v=1">
+<link rel="stylesheet" href="figure.css?v=2">
 </head>
 <body>
 
@@ -1266,7 +1266,7 @@ nav{background:#fffffc;border-bottom:1px solid var(--line);box-shadow:none}[data
       <button type="button" class="more" id="fM" hidden></button>
     </div>
     <div id="fOne" class="fg-one" hidden></div>
-    <p class="fine sy">구절 위치와 가족 관계는 STEPBible.org의 <a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">TIPNR 자료</a>(Tyndale House, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>)를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다. 절 번호와 위치는 개역개정과 함께 쓸 수 있고, 이름은 개역한글 본문에서 가져와 개역개정과 표기가 조금 다를 수 있습니다.</p>
+    <p class="fine sy">인물 그림은 실제 모습이 아니라 성경에 나오는 일과 신분을 바탕으로 상상해 그린 그림입니다. 구절 위치와 가족 관계는 STEPBible.org의 <a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">TIPNR 자료</a>(Tyndale House, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>)를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다. 절 번호와 위치는 개역개정과 함께 쓸 수 있고, 이름은 개역한글 본문에서 가져와 개역개정과 표기가 조금 다를 수 있습니다.</p>
   </section>
 
   <section id="hymn">
@@ -4915,7 +4915,7 @@ const figRefs = x => x[9] ? x[9].split(";").map(b => { const [k, l] = b.split(":
 const figName = i => i === 2683 ? "야곱 (이스라엘)" : figs[i][0], roleIds = r => r.g.flatMap(g => g[1]), roleOf = k => roles.find(r => r.k === k);
 function loadFig() {
   const file = f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json(); });
-  if (figs) { figDay(); return Promise.resolve(); } return figBusy = figBusy || Promise.all([file("people.json?v=2"), file("roles.json?v=1")]).then(([x, r]) => {
+  if (figs) { figDay(); return Promise.resolve(); } return figBusy = figBusy || Promise.all([file("people.json?v=2"), file("roles.json?v=1"), figPics(file)]).then(([x, r]) => {
     roles = r; x.forEach(p => { p.r = figRefs(p); p.n = p.r.reduce((n, b) => n + b[1].length, 0); const f = p.r[0]; p.at = f ? f[0] * 1e6 + f[1][0][0] * 1e3 + f[1][0][1] : 1e9; p.nm = [p[0], ...p[5]].map(t => [...t].filter(c => /[가-힣]/.test(c))); }); figs = x;
     $("fT").textContent = `성경에 이름이 나오는 인물 ${num(figs.length)}명입니다. 이름의 초성만 눌러도 찾습니다. 다윗은 ㄷㅇ`;
     const opts = (s, l) => s.replaceChildren(...l.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
@@ -5023,7 +5023,10 @@ const FIG_IC = {pat: "M12 3v2M12 5 3 20h18L12 5M12 11l-4 9M12 11l4 9", jdg: "M12
 const ERA_C = ["#5a6238", "#80502a", "#944424", "#66466f", "#7c2c36", "#2f4d70", "#3f5b62", "#1d5a45"];
 const figKey = (roles, i) => ["apo", "king", "pro", "jdg", "pat", "pri", "wrk", "for", "jes"].find(k => roles.find(r => r.k === k).g.some(g => g[1].includes(i))) || "etc";
 const figIcon = k => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "fg-ic"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", FIG_IC[k]); s.append(p); return s; };
-const figSeal = i => { const x = el("span", "fg-seal"); x.append(figIcon(figKey(roles, i))); return x; }, figTint = (x, i) => { x.style.setProperty("--c", ERA_C[figs[i][3]] || "#5b6152"); return x; };
+/* 인물 그림: figart.js(그리는 법)와 figart.json(이름난 사람의 그림 설명). 받지 못하면 역할 선 그림이 그대로 나옴 */
+let figMade = null; const figPics = file => Promise.all([file("figart.json?v=1"), new Promise((ok, no) => { const s = el("script"); s.src = "figart.js?v=1"; s.onload = ok; s.onerror = no; document.head.append(s); })]).then(([m]) => { figMade = m; }, () => {});
+const figPic = i => figSpec(i, figs[i], figKey(roles, i), figMade);
+const figSeal = i => { const x = el("span", "fg-seal"); x.append(figIcon(figKey(roles, i))); if (figMade) { x.classList.add("fg-pic"); figLazy(x, figPic(i)); } return x; }, figTint = (x, i) => { x.style.setProperty("--c", ERA_C[figs[i][3]] || "#5b6152"); return x; };
 /* 목록 카드: 이름, 한 줄 소개, 시대와 역할과 구절 수 */
 const figCard = (i, name, text, ...tags) => { const b = figTint(btnOf("", () => openFig(i)), i), e = el("em"); b.className = "fg-card"; e.append(...tags.filter(Boolean).map(t => el("i", "", t))); b.append(figSeal(i), el("b", "", name), el("span", "", text), e); return b; };
 const figRole = i => { const k = figKey(roles, i); return k === "etc" || k === "jes" ? "" : k === "king" ? "왕" : roleOf(k).t; };
@@ -5036,7 +5039,7 @@ let figMore = null; const loadMore = () => figMore ? Promise.resolve() : fetch("
 const figPara = t => { const l = t.split(/(?<=[다까요오]\.) /), o = []; for (let i = 0; i < l.length; i += 3) o.push(l.slice(i, i + 3)); if (o.length > 1 && o[o.length - 1].length < 2) o[o.length - 2].push(...o.pop()); return o.map(x => x.join(" ")); };
 function drawOne(i) {
   const p = figs[i], cov = figTint(el("div", "fg-cov"), i), h = el("h3", "", figName(i)), names = [p[0], ...p[5]], dl = el("dl", "fg-facts"), refs = p.r, line = (t, l) => { if (!l.length) return; const x = el("div"), d = el("dd"); d.append(...l); x.append(el("dt", "", t), d); dl.append(x); };
-  const tag = el("p", "", p[6]), story = el("div", "fg-story"), more = el("div"), end = el("div"); h.append(el("small", "", p[1])); story.append(...(p[7] ? [el("p", "", p[7])] : []), el("p", "", figSay(figName(i).split(" (")[0], refs.flatMap(([k, l]) => l.map(([c, v]) => [k, c, v])), k => books[k].name, FIG_LIST))); cov.append(figSeal(i), h, tag);
+  const tag = el("p", "", p[6]), story = el("div", "fg-story"), more = el("div"), end = el("div"); h.append(el("small", "", p[1])); story.append(...(p[7] ? [el("p", "", p[7])] : []), el("p", "", figSay(figName(i).split(" (")[0], refs.flatMap(([k, l]) => l.map(([c, v]) => [k, c, v])), k => books[k].name, FIG_LIST))); cov.append(figSeal(i), h, tag); if (figMade) cov.append(el("p", "fg-say", figArtNote(figPic(i), !!figMade[i])));
   const tell = () => { const d = figMore[i]; if (!d) return; story.replaceChildren(...figPara(d.s).map(t => el("p", "", t))); more.replaceChildren(...figWay(d.e, names)); end.replaceChildren(...(d.l ? figNote("전승과 해석", d.l) : []), ...(d.g ? [figTeach(d.g)] : [])); }; if (p[11]) figMore ? tell() : loadMore().then(tell, () => {});
   if (p[5].length) line("다른 이름", [p[5].join(", ")]); if (p[3] >= 0) line("시대", [ERA[p[3]]]); if (p[4]) line("지파, 민족", [p[4]]);
   const rs = roles.filter(r => roleIds(r).includes(i)); line("역할", rs.map(r => { const b = btnOf(r.t, () => { fY = 0; history.pushState(null, "", "#fig-" + r.k); figHash(); $("fig").scrollIntoView(); }); b.setAttribute("aria-label", r.t + " 모두 보기"); return b; })); line("성경에 나오는 곳", [`${num(p.n)}구절`]);
@@ -5784,7 +5787,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612311750"; let verAt = 0;
+const BUILD = "202612311760"; let verAt = 0;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
   let l = [];

@@ -15,6 +15,7 @@ const ERA = grab(/^const ERA = (\[[^\]]*\])/m, "ERA"), CODES = grab(/^const CODE
 const BOOKS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS").flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
 const LISTS = grab(/^const FIG_LIST = (\{.*\});$/m, "FIG_LIST"), figSay = grab(/^const figSay = (.*);$/m, "figSay"), figPara = grab(/^const figPara = (.*);$/m, "figPara");
 const FIG_IC = grab(/^const FIG_IC = (\{.*\});$/m, "FIG_IC"), ERA_C = grab(/^const ERA_C = (\[.*\]);$/m, "ERA_C"), figKey = grab(/^const figKey = (.*);$/m, "figKey");
+(0, eval)(read("figart.js")); /* 인물 그림: figSpec, figArtNote */
 if (BOOKS.length !== 66 || CODES.length !== 66) throw new Error("성경 66권 목록이 맞지 않습니다.");
 
 const hymns = json("hymn.json"), people = json("people.json"), apos = json("apostles.json"), roles = json("roles.json"), more = json("figures.json");
@@ -117,8 +118,9 @@ const ids = people.map((_, i) => i).filter(hasPage), byName = {}; people.forEach
 const pHref = i => hasPage(i) ? `/person/${i}/` : `/#fig-${i}`, unit = k => BOOKS[k] === "시편" ? "편" : "장";
 const inVerse = (n, v) => { const [a, b] = String(n).split(/[-~]/).map(Number); return v >= a && v <= (b || a); };
 const mark = (t, names) => t.split(new RegExp(`(${names.map(n => n.replace(/ /g, "\\s?")).sort((a, b) => b.length - a.length).join("|")})`)).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("");
-const PSRC = `<p class="fine">본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료). 구절 위치와 가족 관계는 STEPBible.org의 ${ext("https://github.com/STEPBible/STEPBible-Data", "TIPNR 자료")}(Tyndale House, ${ext("https://creativecommons.org/licenses/by/4.0/deed.ko", "CC BY 4.0")})를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다.</p>`;
-const seal = i => `<span class="fg-seal"><svg class="fg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${FIG_IC[figKey(roles, i)]}"/></svg></span>`, tint = i => `style="--c:${ERA_C[people[i][3]] || "#5b6152"}"`, H = (t, s) => `<h2 class="fg-h">${t}${s ? `<small>${s}</small>` : ""}</h2>`;
+const PSRC = `<p class="fine">인물 그림은 실제 모습이 아니라 성경에 나오는 일과 신분을 바탕으로 상상해 그린 그림입니다. 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료). 구절 위치와 가족 관계는 STEPBible.org의 ${ext("https://github.com/STEPBible/STEPBible-Data", "TIPNR 자료")}(Tyndale House, ${ext("https://creativecommons.org/licenses/by/4.0/deed.ko", "CC BY 4.0")})를 바탕으로 한글 이름을 맞추고 설명을 새로 썼습니다.</p>`;
+const made = json("figart.json"), pic = i => figSpec(i, people[i], figKey(roles, i), made), ART = `<script defer src="/figart.js?v=1"></script>\n`;
+const seal = i => `<span class="fg-seal fg-pic" data-art="${pic(i)}"><svg class="fg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${FIG_IC[figKey(roles, i)]}"/></svg></span>`, tint = i => `style="--c:${ERA_C[people[i][3]] || "#5b6152"}"`, H = (t, s) => `<h2 class="fg-h">${t}${s ? `<small>${s}</small>` : ""}</h2>`;
 const pName = i => i === 2683 ? "야곱 (이스라엘)" : people[i][0];
 const pCard = (i, name, text) => { const k = figKey(roles, i), t = [ERA[people[i][3]], k !== "etc" && k !== "jes" && (k === "king" ? "왕" : roles.find(r => r.k === k).t), `${num(refs[i].length)}구절`].filter(Boolean); return `<li><a class="fg-card" ${tint(i)} href="${pHref(i)}">${seal(i)}<b>${esc(name)}</b><span>${esc(text)}</span><em>${t.map(x => `<i>${esc(x)}</i>`).join("")}</em></a></li>`; };
 const kin = (l, me = "") => `<div class="fg-kin">${me}${l.map(n => `<a href="${pHref(n)}"><b>${esc(pName(n))}</b>${people[n][6] ? `<small>${esc(people[n][6])}</small>` : ""}</a>`).join("")}</div>`;
@@ -142,11 +144,11 @@ ids.forEach(i => {
   const d = more[i], tale = a ? `<dl class="fg-info">${a.i.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>\n${a.s.map(([t, x]) => `${H(esc(t))}<p class="fg-p">${esc(x)}</p>`).join("\n")}\n${way(a.e)}` : d ? way(d.e) : "";
   const end = a ? note("마지막과 교회 전승", a.l) + teach(a.g) : d ? note("전승과 해석", d.l) + teach(d.g) : "";
   page({
-    url: `/person/${i}/`, css: "/figure.css?v=1", title: `${title} - EVERYDAY BIBLE`,
+    url: `/person/${i}/`, css: "/figure.css?v=2", script: ART, title: `${title} - EVERYDAY BIBLE`,
     desc: `성경인물 ${name}${en ? `(${en})` : ""}. ${bio} 가족과 시대, 성경에 나오는 ${num(r.length)}구절을 찾아볼 수 있습니다.`,
     trail: [["처음", "/"], ["성경인물", "/person/"], [name, `/person/${i}/`]],
     data: [{"@type": "Person", name, alternateName: [en, ...alias].filter(Boolean), description: [label, bio].filter(Boolean).join(". "), url: `${SITE}/person/${i}/`}],
-    main: `<div class="fg-cov" ${tint(i)}>${seal(i)}<h1>${esc(shown)}${en ? `<small>${esc(en)}</small>` : ""}</h1>${label || a ? `<p>${esc(a ? a.t : label)}</p>` : ""}</div>
+    main: `<div class="fg-cov" ${tint(i)}>${seal(i)}<h1>${esc(shown)}${en ? `<small>${esc(en)}</small>` : ""}</h1>${label || a ? `<p>${esc(a ? a.t : label)}</p>` : ""}<p class="fg-say">${figArtNote(pic(i), !!made[i])}</p></div>
 <dl class="fg-facts">${rows.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>
 <div class="fg-story">${(d ? figPara(d.s) : [bio, figSay(name, r, k => BOOKS[k], LISTS)]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("\n")}</div>
 ${tale}
@@ -164,7 +166,7 @@ const CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], ch
 [...ids].sort((a, b) => people[a][0].localeCompare(people[b][0], "ko") || refs[b].length - refs[a].length).forEach(i => (groups[cho(people[i][0])] = groups[cho(people[i][0])] || []).push(i));
 const keys = Object.keys(groups);
 page({
-  url: "/person/", css: "/figure.css?v=1", title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
+  url: "/person/", css: "/figure.css?v=2", script: ART, title: `성경인물 사전 | 이름으로 찾는 성경 속 인물 ${num(ids.length)}명 - EVERYDAY BIBLE`,
   desc: `아브라함, 모세, 다윗, 룻, 베드로, 바울까지 성경인물 ${num(ids.length)}명의 설명과 가족, 시대, 성경에 나오는 구절을 가나다순으로 찾아봅니다.`,
   trail: [["처음", "/"], ["성경인물", "/person/"]],
   main: `<h1>성경인물 사전</h1>
