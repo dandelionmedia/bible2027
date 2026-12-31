@@ -63,8 +63,8 @@ footer a{display:inline-block;margin-right:18px;padding:9px 0}
 footer p{margin:6px 0 0}
 @media(max-width:480px){h1{font-size:28px}dl{grid-template-columns:1fr;gap:0}dd+dt{margin-top:10px}.logo{font-size:18px}nav a{padding:0 9px}}
 /* 전체 분위기는 index.html과 같음: 종이 바탕, 짙은 녹색 가죽, 금박 선 */
-header,aside{background:radial-gradient(120% 170% at 50% 0,#1f4636,#12281f 70%)}
-header{border-bottom:1px solid #b8924a}.logo{color:#e9d3a0;letter-spacing:.08em}
+aside{background:radial-gradient(120% 170% at 50% 0,#1f4636,#12281f 70%)}
+header{background:#0f1713;border-bottom:1px solid #b8924a}.logo{color:#e9d3a0;letter-spacing:.08em}
 aside{border-radius:5px;padding:34px 32px;border-bottom:3px solid #b8924a}aside h2{color:#f4e3b8;font-weight:600}
 h1,h2,.lead{font-weight:600}h1{font-size:clamp(30px,6vw,40px);letter-spacing:-.01em}h2{font-size:24px}
 dl,.list,.vs li,.video{border-radius:5px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px #2a2f1f66}
