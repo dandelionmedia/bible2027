@@ -139,23 +139,23 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
 @media(min-width:800px){.day{grid-template-columns:1.35fr 1fr;padding:28px;gap:24px 32px}.dayhead{grid-column:1/-1}}
 .miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .miss button{border-color:var(--late)}
-/* 책장: wood.webp = 호두나무 결, leather.webp = 가죽 결. --s 책 두께, --c 가죽 색, --l 제목 라벨 색, --p 읽은 비율 */
-.shelf{--gilt:linear-gradient(90deg,#8d6627,#f7e2a6 36%,#d2a550 62%,#7d5820);position:relative;margin:26px 0 14px;padding:0 10px 12px;display:flex;flex-wrap:wrap;gap:0 12px;border-radius:3px;
- background:linear-gradient(90deg,#0008,#0000 14px calc(100% - 14px),#0008),url(wood.webp) #4a2b18;box-shadow:0 22px 40px -18px #1a0e06b3,0 3px 8px #0004}
-.shelf::before,.shelf::after{content:"";flex:0 0 calc(100% + 32px);margin:0 -16px;border-radius:3px;
- background:linear-gradient(#fff5 0 1px,#fff2 1px,#0000 30%,#0006 58%,#ffffff1f 62%,#0000 76%,#000b),url(wood.webp) 0 60px #5a361f;box-shadow:0 5px 9px -2px #000a}
-.shelf::before{height:24px}
-.shelf::after{height:20px;margin-top:12px;margin-bottom:-12px;box-shadow:0 -3px 6px -2px #0009}
+/* 책장: walnut.webp = 호두나무 결(라디오는 wood.webp), leather.webp = 가죽 결. --s 책 두께, --c 가죽 색, --l 제목 라벨 색, --p 읽은 비율 */
+.shelf{--gilt:linear-gradient(90deg,#7c5a22,#f3dfa9 34%,#c9a25a 62%,#6f4f1d);position:relative;margin:26px 0 14px;padding:0 10px 12px;display:flex;flex-wrap:wrap;gap:0 12px;border-radius:3px;
+ background:linear-gradient(90deg,#0008,#0000 14px calc(100% - 14px),#0008),url(walnut.webp) #4a2b18;box-shadow:0 22px 40px -18px #1a0e06b3,0 3px 8px #0004}
+.shelf::before,.shelf::after{content:"";flex:0 0 calc(100% + 36px);margin:0 -18px;border-radius:2px;box-shadow:0 6px 10px -2px #000b}
+.shelf::before{height:38px;background:linear-gradient(#ffe2b04d 0 1px,#0000 1px 9px,#0006 9px 10px,#0000 10px 21px,#0007 21px 22px,#0000 22px 28px,#f3dfa9 28px 29px,#a87f3c 29px 30px,#0000 30px),repeating-linear-gradient(90deg,#0000 0 9px,#0008 9px 14px) 0 11px/100% 10px no-repeat,linear-gradient(#fff2,#0000 40%,#0007),url(walnut.webp) 0 60px #4a2816}
+.shelf::after{height:28px;margin-top:14px;margin-bottom:-12px;background:linear-gradient(#ffe2b033 0 1px,#0000 1px 6px,#f3dfa9 6px 7px,#a87f3c 7px 8px,#0000 8px),linear-gradient(#fff1,#0000 40%,#000a),url(walnut.webp) 0 200px #4a2816;box-shadow:0 -3px 6px -2px #0009}
 .shelf>div{flex:1 1 auto;max-width:100%}
-.shelf h3{position:relative;width:fit-content;margin:13px auto 11px;padding:5px 28px;border-radius:3px;font:700 15px/1.4 var(--serif);letter-spacing:.04em;color:#2b1a06;text-shadow:0 1px 0 #fff6;
- background:radial-gradient(circle at 12px 50%,#5b3f12 0 1.6px,#fff3b8 2px 2.6px,#0000 3px),radial-gradient(circle at calc(100% - 12px) 50%,#5b3f12 0 1.6px,#fff3b8 2px 2.6px,#0000 3px),linear-gradient(100deg,#b98d3f,#f3dc9c 32%,#d3a853 58%,#ecd08a 80%,#b0823a);box-shadow:inset 0 0 0 1px #7d5820,inset 0 1px 1px 1px #fff7,0 2px 5px #000a}
-.books{--row:258px;--gilt:linear-gradient(90deg,#8d6627,#f7e2a6 36%,#d2a550 62%,#7d5820);display:flex;flex-wrap:wrap;padding:0 9px;border-radius:2px;overflow:hidden;
+.shelf h3{display:flex;align-items:baseline;gap:12px;width:fit-content;margin:15px auto 13px;padding:6px 26px 7px;border-radius:2px;font:600 16px/1.4 var(--serif);letter-spacing:.06em;color:#2a1a08;text-shadow:0 1px 0 #fff5;
+ background:radial-gradient(circle at 11px 50%,#4d3510 0 1.5px,#fff0bd 1.8px 2.4px,#0000 2.8px),radial-gradient(circle at calc(100% - 11px) 50%,#4d3510 0 1.5px,#fff0bd 1.8px 2.4px,#0000 2.8px),linear-gradient(100deg,#a88146,#e9d3a0 30%,#c7a262 58%,#dfc48a 80%,#9d7639);box-shadow:inset 0 0 0 1px #6f4f1d,inset 0 1px 1px 1px #fff6,0 2px 6px #000b}
+.shelf h3 span{font:600 14px/1.4 var(--serif);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+.books{--row:258px;--gilt:linear-gradient(90deg,#7c5a22,#f3dfa9 34%,#c9a25a 62%,#6f4f1d);display:flex;flex-wrap:wrap;padding:0 9px;border-radius:2px;overflow:hidden;
  background:
   linear-gradient(#0000 calc(100% - 14px),#f0c58c88 calc(100% - 14px) calc(100% - 13px),#ffffff14 calc(100% - 13px),#0007) 0 0/100% var(--row),
   linear-gradient(#000c,#0000 46px calc(100% - 44px),#0009 calc(100% - 14px),#0000 calc(100% - 14px)) 0 0/100% var(--row),
-  radial-gradient(75% 62% at 50% 34%,#ffc98038,#0000) 0 0/100% var(--row),
-  linear-gradient(#180d06b8 calc(100% - 14px),#0000 calc(100% - 14px)) 0 0/100% var(--row),url(wood.webp) #4a2b18;
- box-shadow:0 0 0 1px #1a0d05,0 0 0 2px #c08a5033}
+  radial-gradient(70% 78% at 50% 14%,#ffcf8a4d,#0000) 0 0/100% var(--row),
+  linear-gradient(#0f0804c4 calc(100% - 14px),#0000 calc(100% - 14px)) 0 0/100% var(--row),url(walnut.webp) #4a2b18;
+ box-shadow:0 0 0 1px #140904,0 0 0 4px #5b321c,0 0 0 5px #c9a25a80,0 0 0 6px #0007}
 .books::after{content:none}
 .slot{--w:calc(33px + var(--s)*1.6px);flex:1 1 auto;width:var(--w);max-width:calc(var(--w)*1.36);height:var(--row);padding:0 1px 13px;display:flex;align-items:flex-end}
 .book{position:relative;width:100%;height:calc(200px + var(--s)*2.7px);min-height:0;padding:0;border:0;border-radius:46% 46% 2px 2px/6px 6px 2px 2px;overflow:hidden;color:#f6e0a8;
@@ -167,16 +167,17 @@ input,textarea{width:100%;min-height:48px;border:1px solid var(--edge);border-ra
   var(--gilt) 0 calc(100% - 8px)/100% 2px,var(--gilt) 0 calc(100% - 5px)/100% 1px;background-repeat:no-repeat}
 .book::after{content:"";position:absolute;inset:0 0 var(--p) 0;background:#120b0799;pointer-events:none}
 .book.ing::after{border-bottom:2px solid #f0cf7a}
+.book .cr::before{content:"";position:absolute;inset:51px 5px 43px;border:1px solid #e0bf7a70;border-radius:1px}
 .book .cr{position:absolute;inset:0;z-index:1;pointer-events:none;filter:drop-shadow(0 1px 0 #0009);
  background:linear-gradient(#f8e4ac,#d2a550) 50% 16px/2px 16px,linear-gradient(#f0d592,#f0d592) 50% 21px/9px 2px,radial-gradient(circle,#f3dc9c 1.5px,#0000 2px) 50% calc(100% - 16px)/21px 5px;background-repeat:no-repeat}
 .book .nm{position:absolute;inset:49px 3px 41px;z-index:1;height:fit-content;min-height:72px;margin:auto 0;padding:6px 0;display:grid;place-items:center;writing-mode:vertical-rl;border-radius:1px;font:700 14.5px/1 var(--serif);letter-spacing:.01em;text-shadow:0 1px 1px #000d;white-space:nowrap;
  background:linear-gradient(90deg,#0009,#ffffff1c 36%,#0000 60%,#0008),var(--l);box-shadow:inset 0 0 0 1px #d2a550b3,inset 0 0 0 2px #0006,inset 0 0 0 3px #d2a55066}
 .book:not(.done):not(.ing) .nm{color:#e6cd93}.book:not(.done):not(.ing) .cr{opacity:.8}
-.book.done{box-shadow:0 0 0 2px #f7dc8e,0 0 16px #ffcf7099,2px 1px 6px #0009;filter:brightness(1.05) saturate(1.1)}
-.book.done .nm{color:#2b1705;text-shadow:0 1px 0 #fff8;background:linear-gradient(100deg,#d9b25c,#fff0bf 36%,#ecca78 62%,#c99a45);box-shadow:inset 0 0 0 1px #8a6120,inset 0 0 0 2px #fff3c8,inset 0 0 0 3px #a87a2e}
+.book.done{box-shadow:0 0 0 1.5px #ecd49c,0 0 14px #ffd48a5c,2px 1px 6px #0009}
+.book.done .nm{color:#2b1705;text-shadow:0 1px 0 #fff8;background:linear-gradient(100deg,#c39a4e,#f8eac2 38%,#dfc181 64%,#b98d42);box-shadow:inset 0 0 0 1px #8a6120,inset 0 0 0 2px #fff3c8,inset 0 0 0 3px #a87a2e}
 .book.done::after{inset:0;background:linear-gradient(90deg,#0000 16%,#fff3c829 34%,#0000 54%);box-shadow:inset 0 0 0 1px #f0cf7a99;border-radius:inherit}
 /* 책 아래쪽 표시: 금색 = 다 읽음(체크), 어두운 색 = 읽는 중 */
-.book .rd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:3px 0 5px;font:700 11px/13px var(--sans);letter-spacing:-.04em;white-space:nowrap;text-align:center;color:#2b1705;background:linear-gradient(100deg,#d9b25c,#fff0bf 36%,#ecca78 62%,#c99a45);box-shadow:0 -1px 0 #8a6120,0 -2px 3px #0008}
+.book .rd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:3px 0 5px;font:700 11px/13px var(--sans);letter-spacing:-.04em;white-space:nowrap;text-align:center;color:#2b1705;background:linear-gradient(100deg,#c39a4e,#f8eac2 38%,#dfc181 64%,#b98d42);box-shadow:0 -1px 0 #8a6120,0 -2px 3px #0008}
 .book .rd::before{content:"";display:block;width:13px;height:7px;margin:3px auto 4px;border:solid #17603f;border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.86);transform-origin:50% 60%}
 .book .rd.dim{color:#ffe9b0;background:#1a0d05d9;box-shadow:0 -1px 0 #d2a550}.book .rd.dim::before{content:none}
 .rnd{background:var(--card);border-radius:4px;margin-top:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.rnd b{font:600 21px/1.4 var(--serif);color:var(--ink)}.rnd span{flex:1 1 220px;color:var(--soft);font-size:16px}
@@ -960,7 +961,6 @@ main>section>h2+.sub{margin-top:12px}
 :is(#books #seg,#people #grpS,#church #chTab) button{flex:1 1 0;max-width:none;min-height:56px;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--soft);font-size:18px;font-weight:500}
 :is(#books #seg,#people #grpS,#church #chTab) button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--gd);font-weight:700}
 @media(min-width:800px){:is(#books #seg,#people #grpS,#church #chTab) button{flex:0 0 auto;padding:0 30px;font-size:19px}#books #seg,#people #grpS{justify-content:center}}
-#books .bookinfo{margin:0;padding:0 0 6px;text-align:center;font:500 19px/1.7 var(--serif)}#books #seg{margin-bottom:22px}
 /* 참여자와 모임 */
 #grp{padding:0 0 34px;margin:0 0 26px;border-bottom:1px solid var(--line)}#grp h3{font-size:clamp(23px,3vw,28px);letter-spacing:-.02em}@media(min-width:800px){#grp{padding:6px 0 38px}}
 #people .people{padding:0;border-top:2px solid var(--gd);margin-top:18px}#people .people li{padding:26px 0;border-top:0;border-bottom:1px solid var(--line)}#people .people b{font:600 22px/1.4 var(--serif);letter-spacing:-.02em}
@@ -992,6 +992,19 @@ body:not(.reader):not(.intro):not(.adm) header .pct{font-size:clamp(50px,8vw,84p
 /* 내 설정, 마이페이지: 제목이 두 번 나오지 않게 위쪽 제목은 감춤 */
 body.adm.reader>header{display:none}
 :is(#notice,#free) .bd>p:last-child{margin-top:26px;text-align:center;font:500 20px/1.7 var(--serif)}
+/* 66권 책장: 제목 띠에서 이어지는 짙은 서재. 밝은 모드에서도 어둡게 */
+#books .pl{margin-bottom:0}
+#books .room{--side:calc(50vw - 50%);--ink:#f6f0df;--soft:#c9d0c6;--line:#d9b8733d;--gt:#ecd49c;margin-inline:calc(var(--side)*-1);padding:14px max(18px,var(--side)) 84px;color:var(--ink);background:radial-gradient(ellipse 900px 620px at 50% 150px,#3b5a4659,#0000),linear-gradient(#0f1c16,#0a110d 60%,#0d1511)}
+#books #seg{margin:0}#books #seg button:hover{color:var(--ink)}
+#books .bookinfo{margin:0 auto;padding:34px 0 8px;max-width:860px;scroll-margin-top:220px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 40px}
+.biN{text-align:center;padding-right:40px;border-right:1px solid var(--line)}.biN small{display:block;font:500 16px/1.5 var(--sans);color:var(--soft)}.biN b{display:block;font:600 clamp(32px,4vw,44px)/1.35 var(--serif);letter-spacing:-.02em;color:#ecd49c;white-space:nowrap}
+.biD .n{font:500 19px/1.5 var(--serif);display:flex;justify-content:space-between;gap:16px;font-variant-numeric:lining-nums}.biD .n em{flex:none;font-style:normal;font-weight:600;color:#ecd49c}
+.biD i{display:block;height:4px;margin:9px 0 11px;border-radius:2px;background:#ffffff24;overflow:hidden}.biD i u{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#a9823c,#f0dba8)}
+.biD .m{display:block;font-size:17px;line-height:1.6;color:var(--soft);text-wrap:pretty}
+#books #bookCard{display:block;margin:18px auto 0;border-color:#d9b873;background:none;color:#ecd49c;min-height:48px;padding:0 26px}#books #bookCard[hidden]{display:none}
+#books .shelf{margin:34px 0 0;box-shadow:0 50px 60px -30px #000,0 0 90px #ffc97a14}
+@media(min-width:1000px){.books.solo::before,.books.solo::after{content:"";align-self:flex-end;width:46px;height:78px;margin:0 3px 13px;border-radius:100% 0 0 0;background:radial-gradient(ellipse 34px 62px at 100% 100%,#0000 0 96%,#3a270a99 97% 100%,#0000),linear-gradient(110deg,#5a4018,#c9a25a 48%,#8a662c 74%,#4d3510);box-shadow:inset 0 0 0 1px #3f2b0c,0 2px 6px #000a}.books.solo::after{transform:scaleX(-1)}}
+@media(max-width:799px){#books .room{padding-top:4px;padding-bottom:56px}#books .bookinfo{grid-template-columns:1fr;gap:10px;padding:22px 2px 4px}.biN{padding:0;border:0}.biN b{font-size:32px}.biD .n{font-size:18px}#books .shelf{margin-top:24px}.shelf .books{justify-content:center}.shelf::before,.shelf::after{flex-basis:calc(100% + 26px)!important;margin-left:-13px!important;margin-right:-13px!important}}
 @media(min-width:800px) and (max-width:999px){#read .read{padding-inline:40px}#read .tts{margin-inline:-40px}#read .chs button{padding:0 8px;letter-spacing:-.04em}}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
@@ -1249,10 +1262,12 @@ body.adm.reader>header{display:none}
   <section id="books">
     <div class="pl"><h2>성경 66권 책장</h2>
     <p class="sub">다 읽은 책은 제목이 금빛으로 바뀝니다. 책을 누르면 자세히 볼 수 있습니다.</p></div>
-    <p class="bookinfo" id="bookInfo" role="status"></p>
-    <button type="button" id="bookCard" hidden>완독 카드 보기</button>
+    <div class="room">
     <div class="row seg" id="seg"><button data-t="구약">구약 39권</button><button data-t="신약">신약 27권</button></div>
+    <div class="bookinfo" id="bookInfo" role="status"></div>
+    <button type="button" id="bookCard" hidden>완독 카드 보기</button>
     <div class="shelf" id="shelf"></div>
+    </div>
   </section>
 
   <section id="cal">
@@ -4001,7 +4016,8 @@ function drawAll() {
   if (!partSet) part = bookOf[next ?? 0].g.slice(0, 2);
   document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === part));
   $("shelf").replaceChildren(...GROUPS.filter(([g]) => g.startsWith(part)).map(([g]) => {
-    const box = el("div"), row = el("div", "books"); box.style.flexGrow = books.filter(k => k.g === g).length;
+    const box = el("div"), row = el("div", "books" + (g === GROUPS[6][0] ? " solo" : "")), own = books.filter(k => k.g === g), h = el("h3", "", g.slice(5)); box.style.flexGrow = own.length;
+    const c = el("span", "", `${own.filter(k => k.read === k.n).length} / ${own.length}`); c.setAttribute("aria-label", `${own.length}권 중 ${own.filter(k => k.read === k.n).length}권 다 읽음`); c.setAttribute("role", "img"); h.append(c);
     books.filter(k => k.g === g).forEach(k => {
       const b = el("button", "book" + (k.read === k.n ? " done" : k.read || k === nowBook() ? " ing" : "")), slot = el("div", "slot");
       const gi = GROUPS.findIndex(x => x[0] === k.g);
@@ -4014,7 +4030,7 @@ function drawAll() {
       b.onclick = () => { pick = k; document.querySelectorAll(".book").forEach(x => x.setAttribute("aria-pressed", x === b)); drawBook(); $("bookInfo").scrollIntoView({block: "nearest"}); };
       slot.append(b); row.append(slot);
     });
-    box.append(el("h3", "", g), row); return box;
+    box.append(h, row); return box;
   }));
   drawBook(); drawRounds();
 
@@ -4491,7 +4507,9 @@ const shownBook = () => { const l = books.filter(x => x.g.startsWith(part)); con
 function drawBook() {
   const k = shownBook(); $("bookCard").hidden = !(FIREBASE && canEdit() && k.read === k.n && !allCh.slice(k.at, k.at + k.n).every(c => prior.has(c)));
   const inIt = days.filter(d => firstOf(d.raw).some(c => bookOf[c] === k)), re = days.filter(d => againOf(d.raw).some(c => bookOf[c] === k)), reN = re.reduce((n, d) => rec[d.date] ? n + againOf(d.raw).filter(c => bookOf[c] === k).length : n, 0);
-  $("bookInfo").textContent = `${k.name}: ${k.n}장 중 ${k.read}장 읽음 (${Math.floor(k.read / k.n * 100)}%)${k.rounds ? ` · ${k.rounds}회독` : ""}${k === nowBook() && !k.read ? " · 읽는 중" : ""} · ${inIt.length ? `읽는 기간 ${short(inIt[0].date)}${inIt.length > 1 ? " ~ " + short(inIt[inIt.length - 1].date) : ""}` : prior.has(k.at) ? "모임에서 이미 읽은 책" : "내 계획에 없는 책"}${re.length ? ` · 다시 읽는 기간 ${short(re[0].date)}${re.length > 1 ? " ~ " + short(re[re.length - 1].date) : ""}${reN ? ` (${reN}장 읽음)` : ""}` : ""}`;
+  const pc = Math.floor(k.read / k.n * 100), nm = el("div", "biN"), dt = el("div", "biD"), n = el("span", "n"), bar = el("i"), fill = el("u"); fill.style.width = pc + "%"; bar.append(fill);
+  nm.append(el("small", "", k.g), el("b", "", k.name)); n.append(el("span", "", `${k.n}장 중 ${k.read}장 읽음${k.rounds ? ` · ${k.rounds}회독` : ""}${k === nowBook() && !k.read ? " · 읽는 중" : ""}`), el("em", "", pc + "%"));
+  dt.append(n, bar, el("span", "m", `${inIt.length ? `읽는 기간 ${short(inIt[0].date)}${inIt.length > 1 ? " ~ " + short(inIt[inIt.length - 1].date) : ""}` : prior.has(k.at) ? "모임에서 이미 읽은 책" : "내 계획에 없는 책"}${re.length ? ` · 다시 읽는 기간 ${short(re[0].date)}${re.length > 1 ? " ~ " + short(re[re.length - 1].date) : ""}${reN ? ` (${reN}장 읽음)` : ""}` : ""}`)); $("bookInfo").replaceChildren(nm, dt);
 }
 /* 영상 칸: 유튜브 썸네일 대신 날짜와 읽은 말씀을 보여 주는 카드 */
 function drawVideo(url) {
@@ -5891,7 +5909,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202612311900"; let verAt = 0;
+const BUILD = "202612311901"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
