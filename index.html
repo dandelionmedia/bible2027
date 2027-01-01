@@ -351,7 +351,7 @@ header{padding-top:28px}.chuB{display:grid;gap:8px}.chuB .fine{margin:0}.chuB[hi
 #gil summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--num);border-width:0 2px 2px 0;transform:rotate(45deg)}#gil[open]>summary::after,#gil .gilK[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
 #gil>summary{display:block;padding:14px 44px 14px 20px}#gil>summary::after{right:22px}#gil>summary small{display:block;font-size:15px;font-weight:700;color:var(--chipT)}#gil>summary b{display:block;font:600 21px/1.5 var(--serif);word-break:keep-all}
 .gilB{padding:0 20px 20px;font-size:17px;line-height:1.75;word-break:keep-all}.gilB p{margin:0}.gilTip{margin-top:8px!important;color:var(--soft)}
-.gilK{margin-top:14px;border-block:1px solid var(--hair)}.gilK>summary{min-height:48px;display:flex;align-items:center;padding-right:28px;font-weight:700}.gilK>div{padding-bottom:16px}.gilK .gilR:first-child{margin-top:4px}.gilK .gilR p{margin-top:4px}
+.gilK{margin-top:14px;border-block:1px solid var(--hair)}.gilK>summary{min-height:48px;display:flex;align-items:center;padding-right:28px;font-weight:700}.gilK>div{padding-bottom:16px}.gilK .gilR:first-child{margin-top:4px}#gil .gilK .fine{margin-top:14px}#gil .gilK .fine a{display:inline-block;padding:8px 0;color:inherit;font-weight:700;text-underline-offset:5px}.gilK .gilR p{margin-top:4px}
 .gilR{margin-top:16px}.gilR>b{display:block;font-size:16px;color:var(--soft)}.gilP{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.gilP button{padding:0 14px}
 .gilR dl{margin:6px 0 0}.gilR dl div{display:grid;grid-template-columns:6.2em 1fr;gap:12px;padding:5px 0}.gilR dt{font-weight:700}.gilR dd{margin:0}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
@@ -1817,7 +1817,7 @@ body.adm.reader>header{display:none}
 </dialog>
 
 <footer>
-  <div class="wrap fNote"><p class="krvN">EVERYDAY BIBLE은 저작권에 문제가 없는 <b>개역한글판 성경</b>을 사용하고 있습니다. <a href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank" rel="noopener">저작권 안내</a></p><span id="fPeriod"></span> <a href="#guide">이용 안내</a> <a href="/hymn/">찬송가 645장 목록</a> <a href="/person/">성경인물 사전</a> <a href="#idea" class="ideaGo">기능 제안</a></div>
+  <div class="wrap fNote"><p class="krvN">EVERYDAY BIBLE은 저작권에 문제가 없는 <b>개역한글판 성경</b>을 사용하고 있습니다. <a href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank" rel="noopener">저작권 안내</a></p><span id="fPeriod"></span> <a href="#guide">이용 안내</a> <a href="/bible/">성경 장별 줄거리</a> <a href="/hymn/">찬송가 645장 목록</a> <a href="/person/">성경인물 사전</a> <a href="#idea" class="ideaGo">기능 제안</a></div>
   <div class="fDark"><div class="wrap">
     <div class="fTop"><img src="f-logo.webp" alt="YUSSAM CLASS AI콘텐츠마케팅연구소 유쌤클래스" width="600" height="99" loading="lazy" decoding="async"><a href="privacy.html">개인정보처리방침</a></div>
     <details class="fBr"><summary>FAMILY BRANDS</summary><div>
@@ -5963,6 +5963,8 @@ async function drawGil(x) {
   if (who.length) { const r = el("div", "gilP"); r.append(...who.map(([i, n]) => { const b = btnOf(n, () => { fY = 0; history.pushState(null, "", "#fig-" + i); setTab("fig"); figHash(); }); b.setAttribute("aria-label", `${n}, 성경인물에서 보기`); return b; })); mb.append(lab("나오는 인물", r)); }
   if (ws.length) { const l = el("dl"); ws.forEach(i => { const d = el("div"); d.append(el("dt", "", gil.w[i][0]), el("dd", "", gil.w[i][1])); l.append(d); }); mb.append(lab("어려운 낱말", l)); }
   if (mb.children.length) { more.append(ms, mb); more.open = get("eb-gil2") === "1"; ms.onclick = () => set("eb-gil2", more.open ? "0" : "1"); out.append(more); }
+  /* 검색에도 나오는 개별 주소. 만드는 곳은 tools/build-pages.mjs */
+  const pg = el("a", "", `${chName(x)} 줄거리만 따로 보기`), pw = el("p", "fine"); pg.href = `/bible/${x.code.toLowerCase()}/${x.c + 1}/`; pw.append(pg); mb.append(pw);
   box.replaceChildren(sum, out); box.open = get("eb-gil") !== "0"; box.dataset.key = key; box.hidden = false;
   sum.onclick = () => set("eb-gil", box.open ? "0" : "1");
 }
@@ -6235,7 +6237,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011600"; let verAt = 0;
+const BUILD = "202701011610"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {

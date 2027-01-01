@@ -1,6 +1,6 @@
-/* 찬송가(/hymn/장/)와 성경인물(/person/번호/) 개별 주소, 그리고 sitemap.xml을 만드는 도구.
-   hymn.json, people.json, roles.json, figures.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
-   만들어지는 hymn/, person/ 폴더는 직접 고치지 말 것(다시 만들면 지워짐). 모양은 pages.css */
+/* 성경 장별 줄거리(/bible/gen/1/), 찬송가(/hymn/장/), 성경인물(/person/번호/), 칼럼(/column/번호/) 개별 주소, 그리고 sitemap.xml을 만드는 도구.
+   guide.json, hymn.json, people.json, roles.json, figures.json, apostles.json 이나 index.html의 HSUB, SIT, ERA 를 고친 뒤 실행:  node tools/build-pages.mjs
+   만들어지는 bible/, hymn/, person/, column/ 폴더는 직접 고치지 말 것(다시 만들면 지워짐). 모양은 pages.css, 성경은 bible.css */
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -10,9 +10,10 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8"), json = f => JSON.
 const app = read("index.html");
 /* 목록은 index.html에 한 벌만 둠 */
 const grab = (re, what) => { const m = re.exec(app); if (!m) throw new Error(`index.html에서 ${what}을(를) 찾지 못했습니다.`); return Function(`return (${m[1]})`)(); };
+const GROUPS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS"), LEATHER = grab(/^const LEATHER = (\[[^\]]*\])/m, "LEATHER");
 const HSUB = grab(/^const HSUB = (\[.*\]);$/m, "HSUB"), SIT = grab(/^const SIT = (\[.*\]);$/m, "SIT");
 const ERA = grab(/^const ERA = (\[[^\]]*\])/m, "ERA"), CODES = grab(/^const CODES = (".*?"\.split\(" "\));$/m, "CODES");
-const BOOKS = grab(/^const GROUPS = (\[[\s\S]*?\n\]);/m, "GROUPS").flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
+const BOOKS = GROUPS.flatMap(g => g[1].split(",").map(x => x.split(" ")[0]));
 const LISTS = grab(/^const FIG_LIST = (\{.*\});$/m, "FIG_LIST"), figSay = grab(/^const figSay = (.*);$/m, "figSay"), figPara = grab(/^const figPara = (.*);$/m, "figPara");
 const FIG_IC = grab(/^const FIG_IC = (\{.*\});$/m, "FIG_IC"), ERA_C = grab(/^const ERA_C = (\[.*\]);$/m, "ERA_C"), figKey = grab(/^const figKey = (.*);$/m, "figKey");
 (0, eval)(read("figart.js")); /* 인물 그림: figSpec, figArtNote */
@@ -52,24 +53,24 @@ function page({url, title, desc, trail, main, data = [], script = "", css = ""})
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400..700&display=swap">
-<link rel="stylesheet" href="/pages.css?v=2">${css ? `\n<link rel="stylesheet" href="${css}">` : ""}
+<link rel="stylesheet" href="/pages.css?v=2">${[css].flat().filter(Boolean).map(c => `\n<link rel="stylesheet" href="${c}">`).join("")}
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">EVERYDAY BIBLE</a><nav aria-label="메뉴"><a href="/hymn/"${here("/hymn/")}>찬송가</a><a href="/person/"${here("/person/")}>성경인물</a>${url.startsWith("/column/") ? `<a href="/column/"${here("/column/")}>칼럼</a>` : ""}</nav></div></header>
+<header><div class="wrap"><a class="logo" href="/">EVERYDAY BIBLE</a><nav aria-label="메뉴"><a href="/bible/"${here("/bible/")}>성경</a><a href="/hymn/"${here("/hymn/")}>찬송가</a><a href="/person/"${here("/person/")}>성경인물</a>${url.startsWith("/column/") ? `<a href="/column/"${here("/column/")}>칼럼</a>` : ""}</nav></div></header>
 <main class="wrap">
 <p class="crumb">${trail.map(([t, u], i) => i < trail.length - 1 ? `<a href="${u}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join(" › ")}</p>
 ${main}
 <aside><h2>2027년, 성경 66권을 함께 읽습니다</h2><p>하루 서너 장씩 335일 동안 읽고, 읽은 날을 달력에 남깁니다.</p><a class="btn" href="/">EVERYDAY BIBLE 열기</a></aside>
 </main>
-<footer><div class="wrap"><a href="/">처음 화면</a><a href="/hymn/">찬송가 645장</a><a href="/person/">성경인물</a><a href="/privacy.html">개인정보처리방침</a><p>© 2026 유쌤클래스 · 민들레미디어</p></div></footer>
+<footer><div class="wrap"><a href="/">처음 화면</a><a href="/bible/">성경 장별 줄거리</a><a href="/hymn/">찬송가 645장</a><a href="/person/">성경인물</a><a href="/privacy.html">개인정보처리방침</a><p>© 2026 유쌤클래스 · 민들레미디어</p></div></footer>
 ${script}</body>
 </html>
 `;
   const dir = path.join(ROOT, url); fs.mkdirSync(dir, {recursive: true}); fs.writeFileSync(path.join(dir, "index.html"), html); urls.push(url);
 }
 const urls = ["/", "/privacy.html"], missing = [];
-for (const d of ["hymn", "person", "column"]) fs.rmSync(path.join(ROOT, d), {recursive: true, force: true});
+for (const d of ["bible", "hymn", "person", "column"]) fs.rmSync(path.join(ROOT, d), {recursive: true, force: true});
 
 /* ---------- 찬송가 ---------- */
 const subs = HSUB.flatMap(([g, a, b, t]) => { if (!t) return [[g, a, b, g]]; const x = t.split(" "), l = []; for (let i = 0; i < x.length; i += 2) l.push([x[i].replace(/_/g, " "), +x[i + 1], i + 3 < x.length ? +x[i + 3] - 1 : b, g]); return l; });
@@ -178,6 +179,59 @@ ${keys.map((k, n) => `<h2 class="fg-h" id="k${n}">${k}</h2>\n<ul class="fg-list 
 ${PSRC}`
 });
 
+/* ---------- 성경 장별 줄거리 ----------
+   글은 guide.json(원고는 tools/guide/), 본문은 krv/. 주소는 /bible/책 약자/장/ 이고 약자는 CODES를 소문자로 쓴 것.
+   guide.json의 장마다 [제목, 줄거리, [[인물 번호, 이름]], [낱말 번호], [묵상 질문]]. 묵상 질문은 없어도 됨 */
+const gil = json("guide.json"), BCSS = ["/figure.css?v=3", "/bible.css?v=1"];
+const gOf = BOOKS.map(b => GROUPS.findIndex(g => g[1].split(",").some(x => x.split(" ")[0] === b))), bHref = (k, c) => `/bible/${CODES[k].toLowerCase()}/${c ? c + "/" : ""}`, chT = (k, c) => `${BOOKS[k]} ${c}${unit(k)}`, bTint = k => `style="--c:${LEATHER[gOf[k]]}"`;
+const BSRC = `<p class="fine">줄거리와 책 소개는 AI가 성경 본문을 바탕으로 쓴 글이며, 교회나 목회자의 공식 해설이 아닙니다. 본문은 대한성서공회의 성경전서 개역한글판입니다(저작재산권 보호기간 만료).</p>`;
+const flat = []; CODES.forEach((code, k) => { if (!gil.b[k] || (gil.c[code] || []).length !== krv[k].length) throw new Error(`guide.json의 ${BOOKS[k]} 장 수가 본문과 다릅니다.`); krv[k].forEach((_, i) => flat.push([k, i + 1])); });
+const chLi = (k, c) => { const [t, s] = gil.c[CODES[k]][c - 1]; return `<li><a href="${bHref(k, c)}"><i>${c}${unit(k)}</i><b>${esc(t)}</b><span>${esc(s)}</span></a></li>`; };
+flat.forEach(([k, c], n) => {
+  const code = CODES[k], [t, s, who, ws, qs] = gil.c[code][c - 1], [bt, bs, tip] = gil.b[k], vs = krv[k][c - 1], name = chT(k, c), url = bHref(k, c), prev = flat[n - 1], next = flat[n + 1];
+  const near = [prev, next].filter(x => x && x[0] === k), lastV = String(vs[vs.length - 1][0]).split(/[-~]/).pop();
+  page({
+    url, css: BCSS, title: `${name} 줄거리와 본문 | ${t} - EVERYDAY BIBLE`, desc: `${name} 줄거리: ${s} ${who.length ? "나오는 인물과 " : ""}개역한글 본문 ${lastV}절을 함께 읽습니다.`,
+    trail: [["처음", "/"], ["성경", "/bible/"], [BOOKS[k], bHref(k)], [`${c}${unit(k)}`, url]],
+    data: [{"@type": "Chapter", name: `${name} ${t}`, headline: `${name} 줄거리`, abstract: s, position: c, inLanguage: "ko", url: SITE + url, isPartOf: {"@type": "Book", name: BOOKS[k], url: SITE + bHref(k)}}],
+    main: `<div class="fg-cov bp-cov" ${bTint(k)}><h1>${name}<small>${esc(t)}</small></h1></div>
+${H(`${name} 줄거리`)}<p class="bp-sum">${esc(s)}</p>
+${who.length ? `${H("나오는 인물")}<ul class="bp-who">${who.map(([i, w]) => `<li><a href="${pHref(i)}"><b>${esc(w)}</b>${people[i][6] ? `<span>${esc(people[i][6])}</span>` : ""}</a></li>`).join("")}</ul>` : ""}
+${ws.length ? `${H("어려운 낱말")}<dl>${ws.map(i => `<dt>${esc(gil.w[i][0])}</dt><dd>${esc(gil.w[i][1])}</dd>`).join("")}</dl>` : ""}
+${Array.isArray(qs) && qs.length ? `${H("묵상 질문")}<ol class="bp-q">${qs.map(q => `<li>${esc(q)}</li>`).join("")}</ol>` : ""}
+${H(`${name} 본문`, "개역한글")}<ol class="bp-vs">${vs.map(([v, x]) => `<li id="v${parseInt(v)}"><b>${v}</b><p>${esc(x)}</p></li>`).join("")}</ol>
+<div class="row"><a class="btn" href="/#bible-${code}-${c}">홈페이지에서 이 ${unit(k)} 읽기</a></div>
+${near.length ? `${H("앞뒤 이야기")}<ul class="list bp-ch">${near.map(([a, b]) => chLi(a, b)).join("")}</ul>` : ""}
+${H(`${BOOKS[k]}: ${esc(bt)}`)}<p class="fg-p">${esc(bs)}</p><p class="fg-p">${esc(tip)}</p>
+<p class="row"><a href="${bHref(k)}">${krv[k].length > 1 ? `${BOOKS[k]} ${krv[k].length}${unit(k)} 줄거리 모두 보기` : `${BOOKS[k]} 소개 보기`}</a></p>
+<div class="pn">${prev ? `<a rel="prev" href="${bHref(...prev)}">‹ ${chT(...prev)}</a>` : "<span></span>"}${next ? `<a rel="next" href="${bHref(...next)}">${chT(...next)} ›</a>` : ""}</div>
+${BSRC}`
+  });
+});
+CODES.forEach((code, k) => {
+  const [bt, bs, tip] = gil.b[k], n = krv[k].length, u = unit(k);
+  page({
+    url: bHref(k), css: BCSS, title: `${BOOKS[k]} 줄거리 | ${n > 1 ? `1${u}부터 ${n}${u}까지 ${u}별 요약` : "한 장 요약과 본문"} - EVERYDAY BIBLE`, desc: `${BOOKS[k]}, ${bt}. ${bs}`,
+    trail: [["처음", "/"], ["성경", "/bible/"], [BOOKS[k], bHref(k)]],
+    data: [{"@type": "Book", name: BOOKS[k], abstract: bs, inLanguage: "ko", url: SITE + bHref(k), isPartOf: {"@type": "Book", name: "성경전서 개역한글판"}}],
+    main: `<div class="fg-cov bp-cov" ${bTint(k)}><h1>${BOOKS[k]}<small>${esc(bt)}</small></h1><p>${esc(GROUPS[gOf[k]][0])}, 모두 ${n}${u}</p></div>
+${H(`${BOOKS[k]}는 어떤 책인가요`.replace(/^(.*)는 어떤/, (_, b) => `${b}${(b.charCodeAt(b.length - 1) - 44032) % 28 ? "은" : "는"} 어떤`))}<p class="fg-p">${esc(bs)}</p>
+${H("읽는 요령")}<p class="fg-p">${esc(tip)}</p>
+${H(`${u}별 줄거리`, `${n}${u}`)}<ul class="list bp-ch">${krv[k].map((_, i) => chLi(k, i + 1)).join("")}</ul>
+<div class="pn">${k ? `<a rel="prev" href="${bHref(k - 1)}">‹ ${BOOKS[k - 1]}</a>` : "<span></span>"}${k < 65 ? `<a rel="next" href="${bHref(k + 1)}">${BOOKS[k + 1]} ›</a>` : ""}</div>
+${BSRC}`
+  });
+});
+page({
+  url: "/bible/", css: BCSS, title: `성경 66권 장별 줄거리 | 창세기부터 요한계시록까지 ${num(flat.length)}장 요약 - EVERYDAY BIBLE`,
+  desc: `창세기 1장부터 요한계시록 22장까지 성경 ${num(flat.length)}장의 줄거리를 쉬운 말로 짧게 정리했습니다. 나오는 인물, 어려운 낱말, 개역한글 본문도 함께 봅니다.`,
+  trail: [["처음", "/"], ["성경", "/bible/"]],
+  main: `<h1>성경 66권 장별 줄거리</h1>
+<p>책을 누르면 책 소개와 장마다의 줄거리가 나옵니다. 장을 누르면 나오는 인물, 어려운 낱말, 본문까지 볼 수 있습니다.</p>
+${GROUPS.map((g, i) => `${H(esc(g[0]))}<ul class="bp-bk" style="--c:${LEATHER[i]}">${BOOKS.map((b, k) => gOf[k] === i ? `<li><a href="${bHref(k)}"><b>${b}</b><span>${esc(gil.b[k][0])}</span><i>${krv[k].length}${unit(k)}</i></a></li>` : "").join("")}</ul>`).join("\n")}
+${BSRC}`
+});
+
 /* ---------- AI시대 신앙생활 칼럼 ----------
    columns.json 가운데 여는 날(d)이 된 것만 만듦. 번호는 순서이고 홈페이지의 #column-번호와 같음 */
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), kDay = d => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
@@ -217,5 +271,5 @@ ${CSRC}`
 });
 
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-console.log(`찬송가 ${hymns.length}장, 성경인물 ${ids.length}명, 칼럼 ${cols.length}편, sitemap ${urls.length}개 주소`);
+console.log(`성경 ${flat.length}장, 찬송가 ${hymns.length}장, 성경인물 ${ids.length}명, 칼럼 ${cols.length}편, sitemap ${urls.length}개 주소`);
 if (missing.length) console.warn("본문을 찾지 못한 구절:", missing.length, missing.slice(0, 20));

@@ -1,4 +1,5 @@
 # AI시대 신앙생활: 그날 열린 칼럼의 개별 주소(/column/번호/)와 sitemap.xml을 만듦.
+# 본문 길잡이(guide.json)가 바뀌면 성경 장별 주소(/bible/)도 함께 다시 만듦.
 # 홈페이지 안의 칼럼은 columns.json의 날짜에 맞춰 저절로 보이므로, 이 작업이 늦거나 실패해도 글은 열림.
 # 매일 0시 7분(한국 시간)에 실행하고, 달라졌을 때만 올림.
 name: AI시대 신앙생활 칼럼
@@ -8,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/column.yml", "columns.json"]
+    paths: [".github/workflows/column.yml", "columns.json", "guide.json"]
 permissions:
   contents: write
   pages: write
@@ -28,11 +29,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add column sitemap.xml
-          if git diff --cached --quiet; then echo "새 칼럼이 없습니다."; exit 0; fi
+          git add bible column sitemap.xml
+          if git diff --cached --quiet; then echo "달라진 것이 없습니다."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "오늘의 칼럼 주소 만들기"
+          git commit -m "칼럼과 성경 장별 주소 만들기"
           git checkout -- .
           git pull --rebase origin main
           git push origin HEAD:main
