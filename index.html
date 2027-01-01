@@ -452,6 +452,7 @@ body:not(.reader) #fLine{display:none}
 @media(max-width:799px){.mCols{display:none}#aList .mRow{grid-template-columns:minmax(0,1fr) auto 16px;padding:12px 16px}.mRow .st{grid-area:1/2}.mRow::after{grid-area:1/3}.mRow .pr{grid-area:2/1}.mRow .la{grid-area:2/2/3/4;justify-self:end}.mRow .la small{display:inline;font-size:inherit;color:var(--soft)}}
 /* 관리자 대시보드: PC 는 왼쪽 메뉴, 휴대폰은 위에 붙는 메뉴 */
 .adm:not(.pg) .wrap,.adm:not(.pg) #top .wrap{max-width:1240px}.adm:not(.pg) header{display:none}#aBody{min-width:0}#aBody .aH{margin-top:0}
+#aAllN{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:16px;padding:16px 20px;background:var(--card);border-radius:6px;box-shadow:0 0 0 1px var(--line),var(--lift);color:var(--soft);font-size:16px}#aAllN[hidden]{display:none}#aAllN b{font:600 34px/1.3 var(--serif);color:var(--ink)}#aAllN span:first-child{font-weight:700;color:var(--ink);font-size:18px}
 #aNav{position:sticky;top:var(--topH,64px);z-index:2;display:flex;gap:2px;margin:14px -18px 18px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 #aNav button{flex:1 1 auto;min-height:44px;padding:0 6px;border:0;background:none;color:var(--soft);font-weight:700;white-space:nowrap}#aNav button[aria-current]{background:var(--on);color:var(--onT)}
 #aNav i{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:var(--late);color:var(--inv);font:700 13px/22px var(--sans);text-align:center}
@@ -1695,6 +1696,7 @@ body.adm.reader>header{display:none}
   <section id="admin" hidden>
     <h2>관리자 페이지</h2>
     <p class="sub" id="aText" role="status"></p>
+    <p id="aAllN" hidden></p>
     <div id="aGrid">
     <div id="aNav" role="navigation" aria-label="관리자 메뉴"></div>
     <div id="aBody">
@@ -3635,6 +3637,11 @@ function drawATabs() {
 function goATab(k) { aTab = k; drawATabs(); if (k === "home") { drawDash(); onCheck(); } scrollTo(0, 0); }
 /* 회원 메뉴를 골라 보기와 함께 열기 */
 function goMem(gid, idle) { $("aFind").value = ""; idleOnly = !!idle; $("aIdle").setAttribute("aria-pressed", idleOnly); $("aGrp").value = gid; mShutF.clear(); drawAdmin(); goATab("mem"); }
+/* 관리자 페이지 맨 위의 총 회원수. '참여하기'(가입)를 마친 사람만 세고 관리자와 탈퇴한 사람은 뺌. 새해에는 아직 기록이 없는 기존 회원(yearBase)도 셈 */
+function drawAllN(wait) {
+  const ids = new Set([...people.map(p => p.uid), ...(yearBase || [])].filter(k => k !== me.uid && !bans[k])), n = wait.filter(x => !ids.has(x.uid) && x.uid !== me.uid).length;
+  $("aAllN").replaceChildren(el("span", "", "총 회원수"), el("b", "", `${num(ids.size)}명`), el("span", "", "가입을 마친 회원, 관리자 제외" + (n ? ` · 로그인만 하고 가입하지 않은 사람 ${num(n)}명은 따로` : ""))); $("aAllN").hidden = false; return ids.size;
+}
 /* 현황 화면. 회원 목록을 그릴 때 이미 읽어 둔 자료(people, accounts, groups, ideas, notice)만 씀 */
 function dCard(title, btn, ...body) { const c = el("div", "dC"), t = el("div", "top"); t.append(el("h3", "", title), ...(btn ? [btn] : [])); c.append(t, ...body); return c; }
 function dList(rows, none) { if (!rows.length) return el("p", "dE", none); const ul = el("ul", "dL"); ul.append(...rows.map(([b, t, act]) => { const li = el("li"), d = el("div"); d.append(el("b", "", b), el("span", "", t)); li.append(d, ...(act ? [act] : [])); return li; })); return ul; }
@@ -3657,7 +3664,7 @@ function drawDash() {
   const all = roster(), wait = waiting(), today = kst(), soon = today < START, idle = all.filter(x => x.h.idle >= 3).sort((a, b) => b.h.idle - a.h.idle), now = all.filter(x => x.h.now).length;
   const wk = all.filter(x => x.h.end >= 0 && x.h.log.slice(Math.max(0, x.h.end - 6), x.h.end + 1).includes("1")).length, rate = n => soon ? "1월 1일부터 셉니다" : all.length ? `참여 회원의 ${Math.round(n / all.length * 100)}%` : "";
   const tile = (n, t, s) => { const x = el("div"); x.append(t, el("b", "", `${num(n)}명`), el("small", "", s)); return x; };
-  $("aStats").replaceChildren(tile(all.length + wait.length, "전체 회원", "관리자 제외"), tile(now, "오늘 읽음", rate(now)), tile(wk, "최근 7일 참여", rate(wk)), tile(idle.length, "3일 이상 쉼", rate(idle.length)), tile(wait.length, YEAR > FIRST ? "아직 시작 전" : "참여하기 전", YEAR > FIRST ? `${YEAR}년 기록 없음` : "로그인만 한 사람"));
+  $("aStats").replaceChildren(tile(drawAllN(wait), "총 회원수", "가입을 마친 회원"), tile(now, "오늘 읽음", rate(now)), tile(wk, "최근 7일 참여", rate(wk)), tile(idle.length, "3일 이상 쉼", rate(idle.length)), tile(wait.length, YEAR > FIRST ? "아직 시작 전" : "참여하기 전", YEAR > FIRST ? `${YEAR}년 기록 없음` : "로그인만 한 사람"));
   /* 날마다 읽은 인원: 14일 */
   const end = ALL.filter(d => d.date <= today).length - 1, from = Math.max(0, end - 13), days = ALL.slice(from, from + 14).map(d => ({d, on: d.i <= end, n: all.filter(x => x.h.log[d.i] === "1").length})), past = days.filter(x => x.on), chart = [];
   if (!past.length) chart.push(el("p", "dE", `성경 읽기는 ${korDate(START)}에 시작합니다. ${Math.round((toT(START) - toT(today)) / DAY)}일 남았습니다. 시작하면 날마다 몇 명이 읽었는지 여기에 막대로 나타납니다.`));
@@ -6213,7 +6220,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011540"; let verAt = 0;
+const BUILD = "202701011550"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
