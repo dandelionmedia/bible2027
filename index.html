@@ -5924,7 +5924,7 @@ document.querySelectorAll("#guide [data-to]").forEach(b => { b.dataset.t = b.tex
 }; });
 document.querySelectorAll("#gdK button").forEach(b => b.onclick = () => $(b.dataset.at).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
 /* 본문 길잡이: guide.json = {b [[책 제목, 배경, 읽는 요령]], w [[낱말, 뜻]], c {책: [[장 제목, 줄거리, [[인물 번호, 이름]], [낱말 번호]]]}}. 원고는 tools/guide/, 만드는 법은 tools/build-guide.py.
-   날짜가 아니라 지금 펼친 장에 맞춰 나오므로 어떤 읽기 계획에서도 같음. 줄거리가 아직 없는 장은 책 소개를 보여 줌. 접고 펼친 상태는 이 기기에 저장 */
+   날짜가 아니라 지금 펼친 장에 맞춰 나오므로 어떤 읽기 계획에서도 같음. 줄거리가 비어 있는 장은 책 소개를 보여 줌. 접고 펼친 상태는 이 기기에 저장 */
 let gil = null, gilBusy = null, gilAt = "";
 const loadGil = () => gil ? Promise.resolve() : gilBusy = gilBusy || fetch("guide.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { gil = x; }).finally(() => { gilBusy = null; });
 async function drawGil(x) {
@@ -6213,7 +6213,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011510"; let verAt = 0;
+const BUILD = "202701011530"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
