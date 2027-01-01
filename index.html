@@ -15,6 +15,11 @@
   window.themeMode = () => { try { return localStorage.getItem("eb-theme") || "auto"; } catch { return window.themeKeep || "auto"; } };
   window.paintTheme = () => { const m = themeMode(), t = m === "auto" ? (dark.matches ? "dark" : "light") : m; document.documentElement.dataset.theme = t; document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#10130f" : "#ffffff"; return t; };
   paintTheme();
+  /* 화면 글자 크기(휴대폰): 화면을 넓게 잡지 않고 배율만 정해 글자와 단추가 함께 커짐. 가로 300px 보다 좁아지지 않게 함 */
+  window.bigMode = () => { try { return localStorage.getItem("eb-big") || "1"; } catch { return window.bigKeep || "1"; } };
+  window.bigScale = () => Math.max(1, Math.min({2: 1.12, 3: 1.25}[bigMode()] || 1, Math.min(screen.width, screen.height) / 300));
+  window.paintBig = () => { const z = matchMedia("(pointer:coarse)").matches ? bigScale() : 1; document.querySelector("meta[name=viewport]").content = (z > 1 ? "initial-scale=" + z.toFixed(3) : "width=device-width, initial-scale=1") + ", viewport-fit=cover"; };
+  if (bigMode() !== "1") paintBig();
 })();
 </script>
 <script>
@@ -74,9 +79,13 @@ const THIS_YEAR = Math.max(FIRST, +KST.slice(0, 4)), MAX_YEAR = THIS_YEAR + (KST
 const YEAR = (y => y >= FIRST && y <= MAX_YEAR ? y : THIS_YEAR)(+(/[?&]y=(\d{4})(?:&|$)/.exec(location.search) || [])[1]);
 </script>
 
+<!-- 로그인 도구는 미리 받아 두어 기록이 빨리 나오게 함. 버전은 아래 CDN 과 같아야 함 -->
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Marcellus&family=Noto+Serif+KR:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<!-- media="print" 로 받아 글꼴을 기다리느라 화면이 멈추지 않게 함. 카드 그림에만 쓰는 고운바탕은 cardFont() 가 따로 받음 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+KR:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   color-scheme:light;
@@ -1027,6 +1036,10 @@ body.adm.reader>header{display:none}
 .vcT i{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}#dlgB .vcT button[aria-pressed=true]{border-bottom-color:var(--gold);color:var(--ink);font-weight:700}#dlgB .vcT button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
 #dlgB .vcI{max-height:40vh}.vcO{display:grid;gap:10px}.vcV{display:flex;align-items:center;gap:8px}.vcV p{flex:1;white-space:nowrap;margin:0;text-align:center;font-size:16px}.vcV button{flex:none;white-space:nowrap}
 .vcS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#dlgB .vcS button{padding-inline:4px;white-space:nowrap}#dlgB .vcS button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on);font-weight:700}.vcO input{width:100%}
+/* 기기의 글자를 크게 해 둔 회원(카카오톡 안에서 열 때 등): 맨 위 단추와 메뉴가 화면 밖으로 나가지 않고 두 줄이 됨 */
+@media(max-width:560px){.reader #top .wrap{flex-wrap:wrap;justify-content:flex-end}.reader #top .mark{width:min-content}#navG{flex-wrap:wrap}.fDark .wrap>*{min-width:0;max-width:100%}.fTx span,.fTx b{display:inline-block;max-width:100%;white-space:normal}}
+@media(max-width:330px){.reader #top .wrap{gap:2px;padding:0 10px}.reader #top button{padding:0 5px}}
+@media(max-width:360px){#cal .calnav{gap:6px}#cal .calnav b{min-width:2.2em;font-size:27px}#cal .calnav :is(#cPrev,#cNext){width:44px;height:44px;min-width:44px}#cal .calnav #cAll{padding:0 2px}.reader:not(.adm) header .whose{gap:6px 8px;font-size:18px}.reader:not(.adm) header .whose :is(a,button){padding:0 8px}}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
 <link rel="stylesheet" href="figure.css?v=3">
@@ -1564,13 +1577,13 @@ body.adm.reader>header{display:none}
     <div class="gdG" id="gd-mine">
       <h3 class="gdH">내 메뉴</h3><p class="sub">로그인하면 화면 맨 위에 나오는 단추와, 화면 맨 아래에 있는 메뉴입니다.</p>
       <article><div><h4>마이페이지</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="my" data-lock="1">마이페이지 열기</button></div><div><p>내가 이 홈페이지에서 읽고, 즐겨찾기하고, 적은 것이 한곳에 모여 있습니다.</p><ul><li>월별 읽기 현황과 읽은 기록을 봅니다. '돌아보기'를 누르면 한 달 동안 읽은 날과 장수가 그림 한 장으로 나옵니다.</li><li>즐겨찾기한 설교, 찬송가, CCM을 바로 엽니다.</li><li>받은 모임 초대도 여기서 수락합니다.</li><li>한 달 동안 적은 감사로 감사 카드를 만들 수 있습니다.</li><li>'읽기 계획'에서 읽는 순서를 구약부터, 신약부터, 성경 스토리별 가운데 고르거나, 기간과 요일, 읽을 책을 직접 정합니다. 바꿔도 읽은 기록은 그대로 남습니다.</li></ul></div></article>
-      <article><div><h4>내 설정</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="me" data-lock="1">내 설정 열기</button></div><div><p>별명과 비밀번호, 화면 모드를 바꾸고 가입 정보를 확인하는 곳입니다.</p><ul><li>비밀번호는 이메일로 가입한 회원만 여기서 바꿉니다. 구글, 카카오, 네이버로 로그인하면 그 회사의 계정 설정에서 바꿉니다.</li><li>'매일 알림'으로 휴대폰 달력에 읽을 시간을 넣어 둘 수 있습니다.</li><li>휴대폰 홈 화면에 아이콘을 추가하는 방법도 있습니다.</li><li>맨 아래에서 지금 저장된 내 자료를 확인하고, '회원 탈퇴하기'로 언제든 스스로 탈퇴할 수 있습니다.</li></ul></div></article>
+      <article><div><h4>내 설정</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="me" data-lock="1">내 설정 열기</button></div><div><p>별명과 비밀번호, 화면 모드, 화면 글자 크기를 바꾸고 가입 정보를 확인하는 곳입니다.</p><ul><li>비밀번호는 이메일로 가입한 회원만 여기서 바꿉니다. 구글, 카카오, 네이버로 로그인하면 그 회사의 계정 설정에서 바꿉니다.</li><li>'매일 알림'으로 휴대폰 달력에 읽을 시간을 넣어 둘 수 있습니다.</li><li>휴대폰 홈 화면에 아이콘을 추가하는 방법도 있습니다.</li><li>맨 아래에서 지금 저장된 내 자료를 확인하고, '회원 탈퇴하기'로 언제든 스스로 탈퇴할 수 있습니다.</li></ul></div></article>
       <article><div><h4>기능 제안</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="idea" data-lock="1">기능 제안 열기</button></div><div><p>있으면 좋을 기능이나 불편한 점을 운영자에게 보내는 곳입니다. 화면 맨 아래에서도 열 수 있습니다.</p><ul><li>보낸 제안은 운영자만 봅니다.</li></ul></div></article>
     </div>
     <div class="gdTop">
       <h3>알아 두면 편합니다</h3>
       <dl class="gdT">
-        <div><dt>글자가 작을 때</dt><dd>'오늘의 말씀' 본문 위의 '가+'를 누르면 성경 글자가 커집니다.</dd></div>
+        <div><dt>글자가 작을 때</dt><dd>'오늘의 말씀' 본문 위의 '가+'를 누르면 성경 글자가 커집니다. 모든 메뉴의 글자와 단추를 키우려면 로그인한 뒤 '내 설정'의 '화면 글자 크기'에서 '크게'나 '아주 크게'를 고릅니다.</dd></div>
         <div><dt>화면이 눈부실 때</dt><dd>'내 설정'의 '화면 모드'에서 '다크'를 고르면 어두운 화면으로 바뀝니다. PC에서는 화면 맨 위의 달 모양 단추로도 바꿀 수 있습니다.</dd></div>
         <div><dt>맨 위로 가고 싶을 때</dt><dd>화면을 위로 조금 올리면 오른쪽 아래에 나오는 'TOP' 단추를 누릅니다.</dd></div>
         <div><dt>새 버전 안내가 나올 때</dt><dd>'새로고침'을 누르면 새 기능이 바로 보입니다. 기록은 그대로 있습니다.</dd></div>
@@ -1672,6 +1685,7 @@ body.adm.reader>header{display:none}
         <p id="pwX" hidden></p>
       </div>
       <div class="pbox panel"><h3>화면 모드</h3><div class="themes" role="group" aria-label="화면 모드"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button><button type="button" data-t="auto">기기 설정 따름</button></div></div>
+      <div class="pbox panel"><h3>화면 글자 크기</h3><div class="themes" id="bigB" role="group" aria-label="화면 글자 크기"><button type="button" data-b="1">보통</button><button type="button" data-b="2">크게</button><button type="button" data-b="3">아주 크게</button></div><p class="fine" id="bigT"></p></div>
       <div class="pbox panel">
         <h3>매일 알림</h3>
         <p class="fine">휴대폰 달력에 매일 반복되는 일정을 넣습니다. 알림은 달력 앱이 울려 줍니다.</p>
@@ -4568,7 +4582,7 @@ function cardDlg(title, file, w, h, paint, words, alt, ...top) {
   save.onclick = () => { const a = el("a"); a.href = dlgUrl; a.download = file + ".png"; document.body.append(a); a.click(); a.remove(); msg.textContent = "저장했습니다. 사진이나 내려받은 파일에서 확인해 주세요."; };
   const draw = async () => {
     const my = ++turn, text = words(); ready(false);
-    try { await Promise.race([Promise.all([`400 60px "Gowun Batang"`, `700 60px "Gowun Batang"`, `500 30px "Noto Sans KR"`].map(f => document.fonts.load(f, text + "0123456789장절편권년월일님")).concat(document.fonts.load('400 40px "Marcellus"', "EVERYDAY BIBLE"))), new Promise(ok => setTimeout(ok, my > 1 ? 1200 : 4000))]); } catch {}
+    try { await Promise.race([cardFont().then(() => Promise.all([`400 60px "Gowun Batang"`, `700 60px "Gowun Batang"`, `500 30px "Noto Sans KR"`].map(f => document.fonts.load(f, text + "0123456789장절편권년월일님")).concat(document.fonts.load('400 40px "Marcellus"', "EVERYDAY BIBLE")))), new Promise(ok => setTimeout(ok, my > 1 ? 1200 : 4000))]); } catch {}
     if (my !== turn || no !== dlgNo) return;
     const [cw, ch] = size ? size() : [w, h], c = el("canvas"); c.width = img.width = cw; c.height = img.height = ch; paint(c.getContext("2d"), cw, ch);
     const got = await new Promise(ok => c.toBlob(ok, "image/png")); if (my !== turn || no !== dlgNo || !got) return;
@@ -4577,6 +4591,8 @@ function cardDlg(title, file, w, h, paint, words, alt, ...top) {
   draw.face = (t, f) => { img.alt = t; file = f; };
   draw(); return draw;
 }
+let cardF = null;
+const cardFont = () => cardF = cardF || new Promise(ok => { const l = el("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"; l.onload = ok; l.onerror = () => { cardF = null; l.remove(); ok(); }; document.head.append(l); });
 const SERIF = '"Gowun Batang","Noto Serif CJK KR",serif', SANS = '"Noto Sans KR",sans-serif', MARC = '"Marcellus",serif';
 function wrapText(g, text, width) {
   const out = []; let line = "";
@@ -5950,8 +5966,12 @@ document.querySelectorAll("#gdK button").forEach(b => b.onclick = () => $(b.data
 let gil = null, gilBusy = null, gilAt = "";
 const loadGil = () => gil ? Promise.resolve() : gilBusy = gilBusy || fetch("guide.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(x => { gil = x; }).finally(() => { gilBusy = null; });
 async function drawGil(x) {
-  const box = $("gil"), key = gilAt = x.code + x.c; if (box.dataset.key === key) return; box.hidden = true; box.dataset.key = "";
-  try { await loadGil(); } catch { return; }
+  const box = $("gil"), key = gilAt = x.code + x.c; if (box.dataset.key === key) return; box.dataset.key = "";
+  /* 처음 받는 동안 자리를 비워 두어, 뒤늦게 나오며 본문을 아래로 밀지 않게 함 */
+  if (!gil) { box.replaceChildren(); box.style.minHeight = Math.min(400, +get("eb-gilH") || 190) + "px"; box.style.visibility = "hidden"; } box.hidden = !!gil;
+  const clear = () => { box.style.minHeight = box.style.visibility = ""; };
+  try { await loadGil(); } catch { box.hidden = true; clear(); return; }
+  if (gilAt === key) { clear(); box.hidden = true; }
   if (gilAt !== key || !gil.c[x.code]) return;
   const [t, s, who, ws] = gil.c[x.code][x.c], [bt, bs, tip] = gil.b[CODES.indexOf(x.code)], sum = el("summary"), out = el("div", "gilB");
   const book = () => [el("p", "", bs), el("p", "gilTip", tip)], lab = (h, ...l) => { const d = el("div", "gilR"); d.append(el("b", "", h), ...l); return d; };
@@ -5965,7 +5985,7 @@ async function drawGil(x) {
   if (mb.children.length) { more.append(ms, mb); more.open = get("eb-gil2") === "1"; ms.onclick = () => set("eb-gil2", more.open ? "0" : "1"); out.append(more); }
   /* 검색에도 나오는 개별 주소. 만드는 곳은 tools/build-pages.mjs */
   const pg = el("a", "", `${chName(x)} 줄거리만 따로 보기`), pw = el("p", "fine"); pg.href = `/bible/${x.code.toLowerCase()}/${x.c + 1}/`; pw.append(pg); mb.append(pw);
-  box.replaceChildren(sum, out); box.open = get("eb-gil") !== "0"; box.dataset.key = key; box.hidden = false;
+  box.replaceChildren(sum, out); box.open = get("eb-gil") !== "0"; box.dataset.key = key; box.hidden = false; requestAnimationFrame(() => { if (box.offsetHeight) set("eb-gilH", String(box.offsetHeight)); });
   sum.onclick = () => set("eb-gil", box.open ? "0" : "1");
 }
 async function drawRead() {
@@ -6276,11 +6296,19 @@ $("goTop").onclick = () => { scrollTo({top: 0, behavior: matchMedia("(prefers-re
 /* 라이트, 다크 */
 function drawTheme() {
   const t = paintTheme(); $("tDark").setAttribute("aria-label", t === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기"); $("tDark").title = t === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기";
-  document.querySelectorAll(".themes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === themeMode()));
+  document.querySelectorAll(".themes [data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === themeMode()));
 }
 const setTheme = m => { window.themeKeep = m; set("eb-theme", m); drawTheme(); };
 $("tDark").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-document.querySelectorAll(".themes button").forEach(b => b.onclick = () => setTheme(b.dataset.t));
+document.querySelectorAll(".themes [data-t]").forEach(b => b.onclick = () => setTheme(b.dataset.t));
+/* 화면 글자 크기. 바로 바뀌지 않는 휴대폰에서는 화면을 한 번 다시 엶 */
+const drawBig = () => { const t = matchMedia("(pointer:coarse)").matches; $("bigB").hidden = !t; $("bigB").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === bigMode())); $("bigT").textContent = t ? "글자와 단추가 모든 메뉴에서 함께 커집니다. 이 기기에만 저장됩니다." : "PC에서는 키보드의 Ctrl(맥은 command)과 + 를 함께 누르면 화면 전체가 커집니다. 0을 함께 누르면 처음 크기로 돌아옵니다."; };
+$("bigB").onclick = e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.b === bigMode()) return;
+  const was = innerWidth, z0 = bigScale(); window.bigKeep = b.dataset.b; set("eb-big", b.dataset.b); paintBig(); drawBig(); const z = bigScale();
+  if (z !== z0) setTimeout(() => { if (Math.abs(innerWidth - was * z0 / z) > 12 && !(window.visualViewport && visualViewport.scale > 1.02)) location.reload(); else b.scrollIntoView({block: "center"}); }, 500);
+};
+drawBig();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawTheme);
 addEventListener("storage", e => { if (e.key === "eb-theme") drawTheme(); });
 drawTheme();
