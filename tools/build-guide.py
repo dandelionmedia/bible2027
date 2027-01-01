@@ -33,6 +33,19 @@ for f in sorted(glob.glob(S+'[0-9]*.txt')):
       if n(q) not in T: print('QUOTE',cur,i,q)
 for c in ch: assert len(ch[c])==len(B[c]),(c,len(ch[c]),len(B[c]))
 print(sum(map(len,ch.values())),'장')
+# 오늘의 묵상 질문: tools/questions/*.txt (#책, 그다음 한 줄에 한 장씩. 한 장에 둘 이상이면 | 로 나눔)
+ask={};cur=None
+for f in sorted(glob.glob(R+'tools/questions/*.txt')):
+  for l in open(f):
+    l=l.strip()
+    if not l: continue
+    if l[0]=='#': cur=l[1:]; assert cur in C and cur not in ask,cur; ask[cur]=[]; continue
+    q=l.split('|'); ask[cur].append(q); i=len(ask[cur]); assert i<=len(B[cur]),(cur,i); T=n(''.join(t for _,t in B[cur][i-1]))
+    for x in q:
+      if not 10<=len(x)<=60 or x[-1]!='?' or re.search('[—→]',x): print('ASK',cur,i,x)
+      for y in re.findall("'([^']+)'",x):
+        if n(y) not in T: print('ASKQ',cur,i,x)
+for c in C: assert len(ask[c])==len(B[c]),(c,len(ask[c]),len(B[c]))
 SKIP={('바알','1CH')}   # 사람 이름
 words=[];wd=[]
 for l in open(S+'낱말.txt'):
@@ -56,5 +69,5 @@ for bi,c in enumerate(C):
       m=r.search(T)
       if m and not (nt and bi<39) and (w,c) not in SKIP: f.append((m.start(),k))
     ps=sorted(who.get((bi,j+1),{}).items(),key=lambda x:-x[1]); ps=[x for x in ps if x[0]!=JACOB or bi==0 or '야곱' in T][:6]
-    out["c"][c].append([*(ch[c][j] if c in ch else ["",""]),[[i,'야곱' if i==JACOB else P[i][0]] for i,_ in ps],[k for _,k in sorted(sorted(f,key=lambda x:cnt[x[1]])[:5])]])
+    out["c"][c].append([*(ch[c][j] if c in ch else ["",""]),[[i,'야곱' if i==JACOB else P[i][0]] for i,_ in ps],[k for _,k in sorted(sorted(f,key=lambda x:cnt[x[1]])[:5])],ask[c][j]])
 json.dump(out,open(R+'guide.json','w'),ensure_ascii=False,separators=(',',':'))
