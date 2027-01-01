@@ -1019,6 +1019,11 @@ body.adm.reader>header{display:none}
 /* 모임 기도제목, 주간 소식 */
 #pry{padding:0 0 30px;margin:0 0 26px;border-bottom:1px solid var(--line)}.pryH{display:flex;align-items:center;justify-content:space-between;gap:12px}.pryH h3{font:600 clamp(23px,3vw,28px)/1.4 var(--serif);letter-spacing:-.02em}#pryF{margin:16px 0 8px}#pryF textarea{font-size:17px;line-height:1.7;field-sizing:content;min-height:110px}#pry ul{list-style:none;margin:10px 0 0;padding:0}#pry li{padding:20px 0 14px;border-top:1px solid var(--line)}#pry .x{font-size:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}#pry .by{margin:6px 0 0;font-size:16px;color:var(--soft)}#pry .act{display:flex;flex-wrap:wrap;gap:0 20px}#pry .act button{min-height:46px;width:auto;border:0;background:none;padding:0;color:var(--gt);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}#pryD summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .nwF textarea{font-size:17px;line-height:1.7;min-height:300px}
+/* 말씀 카드: 배경 고르기, 절 더하기, 모양, 한마디 */
+.vcT{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#dlgB .vcT button{display:grid;justify-items:center;gap:5px;min-height:0;padding:6px 0 5px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--soft);font-size:14px;line-height:1.3}
+.vcT i{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}#dlgB .vcT button[aria-pressed=true]{border-bottom-color:var(--gold);color:var(--ink);font-weight:700}#dlgB .vcT button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+#dlgB .vcI{max-height:40vh}.vcO{display:grid;gap:10px}.vcV{display:flex;align-items:center;gap:8px}.vcV p{flex:1;white-space:nowrap;margin:0;text-align:center;font-size:16px}.vcV button{flex:none;white-space:nowrap}
+.vcS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#dlgB .vcS button{padding-inline:4px;white-space:nowrap}#dlgB .vcS button[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on);font-weight:700}.vcO input{width:100%}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
 <link rel="stylesheet" href="figure.css?v=3">
@@ -1519,8 +1524,8 @@ body.adm.reader>header{display:none}
     <div class="row" id="gdK" role="group" aria-label="설명 고르기"><button type="button" data-at="gd-word">말씀</button><button type="button" data-at="gd-log">읽기 기록</button><button type="button" data-at="gd-with">함께</button><button type="button" data-at="gd-song">설교·찬양</button><button type="button" data-at="gd-know">알아보기</button><button type="button" data-at="gd-talk">커뮤니티</button><button type="button" data-at="gd-mine">내 메뉴</button></div>
     <div class="gdG" id="gd-word">
       <h3 class="gdH">말씀</h3><p class="sub">날마다 읽고, 찾아 읽고, 들은 말씀을 적는 곳입니다.</p>
-      <article><div><h4>오늘의 말씀</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="read" data-lock="1">오늘의 말씀 열기</button></div><div><p>그날 읽을 성경 본문이 펼쳐지는 곳입니다. 매일 여기서 시작하면 됩니다.</p><ul><li>본문 위의 '본문 길잡이'에서 줄거리를 먼저 볼 수 있습니다. 그 아래 줄을 누르면 책 소개와 나오는 인물, 어려운 낱말이 펼쳐지고, 제목을 누르면 접힙니다.</li><li>다 읽은 뒤 '읽음 체크'를 누르면 그날이 기록됩니다.</li><li>'말씀 듣기'를 누르면 본문을 소리로 읽어 줍니다. 속도와 목소리도 고를 수 있고, 목소리 맨 위에 자연스러운 남자 낭독 둘, 여자 낭독 둘이 있습니다.</li><li>한 줄 묵상과 오늘의 감사를 적을 수 있습니다. 적지 않아도 괜찮습니다.</li><li>절을 누르면 마음에 담거나, 보내기 좋은 그림 카드로 만들 수 있습니다.</li><li>며칠 쉬었다 오면 오늘 말씀부터 이어 읽을지, 밀린 말씀을 남은 날에 나눠 읽을지 고를 수 있습니다.</li></ul></div></article>
-      <article><div><h4>성경</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="bible">성경 열기</button></div><div><p>개역한글 성경 66권을 책, 장, 절 순서로 찾아 읽는 곳입니다.</p><ul><li>책 이름의 초성만 눌러도 찾습니다. 요한복음은 ㅇㅎㅂㅇ입니다.</li><li>절을 누르면 복사할 수 있습니다. 마음에 담기와 설교노트에 넣기는 로그인해야 합니다.</li><li>여기서 읽은 장은 읽음 체크에 들어가지 않습니다. 체크는 '오늘의 말씀'에서 합니다.</li></ul></div></article>
+      <article><div><h4>오늘의 말씀</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="read" data-lock="1">오늘의 말씀 열기</button></div><div><p>그날 읽을 성경 본문이 펼쳐지는 곳입니다. 매일 여기서 시작하면 됩니다.</p><ul><li>본문 위의 '본문 길잡이'에서 줄거리를 먼저 볼 수 있습니다. 그 아래 줄을 누르면 책 소개와 나오는 인물, 어려운 낱말이 펼쳐지고, 제목을 누르면 접힙니다.</li><li>다 읽은 뒤 '읽음 체크'를 누르면 그날이 기록됩니다.</li><li>'말씀 듣기'를 누르면 본문을 소리로 읽어 줍니다. 속도와 목소리도 고를 수 있고, 목소리 맨 위에 자연스러운 남자 낭독 둘, 여자 낭독 둘이 있습니다.</li><li>한 줄 묵상과 오늘의 감사를 적을 수 있습니다. 적지 않아도 괜찮습니다.</li><li>절을 누르고 '말씀 카드 만들기'를 고르면 그림 카드가 됩니다. 배경을 고르고 한마디를 적어 카카오톡으로 보낼 수 있습니다.</li><li>며칠 쉬었다 오면 오늘 말씀부터 이어 읽을지, 밀린 말씀을 남은 날에 나눠 읽을지 고를 수 있습니다.</li></ul></div></article>
+      <article><div><h4>성경</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="bible">성경 열기</button></div><div><p>개역한글 성경 66권을 책, 장, 절 순서로 찾아 읽는 곳입니다.</p><ul><li>책 이름의 초성만 눌러도 찾습니다. 요한복음은 ㅇㅎㅂㅇ입니다.</li><li>절을 누르면 복사하거나 말씀 카드로 만들어 카카오톡에 보낼 수 있습니다. 마음에 담기와 설교노트에 넣기는 로그인해야 합니다.</li><li>여기서 읽은 장은 읽음 체크에 들어가지 않습니다. 체크는 '오늘의 말씀'에서 합니다.</li></ul></div></article>
       <article><div><h4>설교노트</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="sermon" data-lock="1">설교노트 열기</button></div><div><p>예배에서 들은 말씀을 적어 두는 공책입니다. 다른 회원에게는 보이지 않습니다.</p><ul><li>'새 노트 쓰기'를 누르고 날짜, 예배, 설교 제목, 내용을 적습니다. 처음에는 본보기가 되는 예시 노트가 보입니다.</li><li>책과 장, 절을 고르면 성경 본문이 노트에 바로 들어갑니다.</li><li>쌓인 노트는 제목, 성경, 설교자로 다시 찾을 수 있습니다.</li></ul></div></article>
     </div>
     <div class="gdG" id="gd-log">
@@ -4334,7 +4339,7 @@ function openVerse(li, i) {
   const box = el("div", "va"), btn = (t, f) => { const b = el("button", "", t); b.type = "button"; b.onclick = f; box.append(b); return b; }, msg = el("p");
   btn("여기부터 듣기", () => { box.remove(); talk(i); });
   if (mine) { const b = btn(mine[li.v.id] ? "담은 구절 빼기" : "마음에 담기", async () => { b.disabled = true; const on = !mine[li.v.id]; msg.textContent = await saveVerse(li.v, on) || (on ? "마이페이지에 담았습니다." : ""); b.disabled = false; b.textContent = mine[li.v.id] ? "담은 구절 빼기" : "마음에 담기"; }); }
-  btn("카드 만들기", () => verseCard(li.v)); box.append(msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
+  btn("말씀 카드 만들기", () => verseCard(li.v)); box.append(msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
 }
 async function saveVerse(v, on) {
   if (on && Object.keys(mine).length >= 296) return "구절은 296개까지 담을 수 있습니다. 담은 구절을 정리해 주세요.";
@@ -4519,21 +4524,28 @@ $("dlg").onclick = e => { if (e.target === $("dlg") && !leaving) $("dlg").close(
 $("dlg").onclose = () => { dlgNo++; $("dlgB").replaceChildren(); if (dlgUrl) URL.revokeObjectURL(dlgUrl); dlgUrl = ""; };
 /* paint(붓) 은 그림을 그리는 함수, top 은 그림 위에 놓을 고르기 단추 */
 function cardDlg(title, file, w, h, paint, words, alt, ...top) {
-  const img = el("img"), row = el("div", "row"), send = el("button", "main", "공유하기"), save = el("button", "", "이미지 저장"), msg = el("p", "fine", "카카오톡으로 보내려면 '공유하기'를 누르세요. 단추가 안 되면 그림을 길게 눌러 저장할 수 있습니다.");
-  let blob = null, turn = 0; img.alt = alt; img.width = w; img.height = h; img.style.height = "auto"; send.type = save.type = "button"; send.disabled = save.disabled = true; row.append(send, save);
+  let size = null; if (Array.isArray(w)) { size = h; [w, h] = w; }
+  const img = el("img"), row = el("div", "row"), send = el("button", "main", "카톡 등으로 보내기"), save = el("button", "", "이미지 저장"), msg = el("p", "fine", "보내기를 누른 뒤 카카오톡과 받을 사람을 고르세요. 단추가 안 되면 그림을 길게 눌러 저장할 수 있습니다.");
+  let blob = null, turn = 0; img.alt = alt; img.width = w; img.height = h; img.style.width = img.style.height = "auto"; send.type = save.type = "button"; send.disabled = save.disabled = true; row.append(send, save); msg.setAttribute("role", "status");
+  /* 컴퓨터: 그림을 복사해 카카오톡 PC 대화창에 바로 붙여 넣기 */
+  const copy = matchMedia("(hover:hover) and (pointer:fine)").matches && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? btnOf("그림 복사", async () => { try { await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]); msg.textContent = "복사했습니다. 카카오톡 대화창에서 Ctrl+V(맥은 ⌘V)를 누르면 붙습니다."; } catch { msg.textContent = "복사하지 못했습니다. '이미지 저장'을 눌러 주세요."; } }) : null;
+  if (copy) { copy.disabled = true; save.before(copy); }
+  const ready = on => [send, save, copy].forEach(b => { if (b) b.disabled = !on; });
   openDlg(title, ...top, img, row, msg); const no = dlgNo;
   const pic = () => new File([blob], file + ".png", {type: "image/png"});
   send.hidden = !(navigator.canShare && navigator.share);
-  if (send.hidden) msg.textContent = "'이미지 저장'을 누르세요. 단추가 안 되면 그림을 길게 눌러 저장할 수 있습니다.";
+  if (send.hidden) { msg.textContent = copy ? "'그림 복사'를 누르고 카카오톡 대화창에 붙여 넣으세요." : APP ? `${APP} 안에서 연 화면이라 보내기 단추가 없습니다. 그림을 길게 눌러 저장하거나, 크롬이나 사파리에서 열어 주세요.` : "'이미지 저장'을 누르세요. 단추가 안 되면 그림을 길게 눌러 저장할 수 있습니다."; (copy || save).className = "main"; }
   send.onclick = async () => { try { if (navigator.canShare({files: [pic()]})) await navigator.share({files: [pic()]}); else throw 0; } catch (e) { if (!e || e.name !== "AbortError") msg.textContent = "이 화면에서는 바로 공유할 수 없습니다. '이미지 저장'을 누르거나 그림을 길게 눌러 저장해 주세요."; } };
   save.onclick = () => { const a = el("a"); a.href = dlgUrl; a.download = file + ".png"; document.body.append(a); a.click(); a.remove(); msg.textContent = "저장했습니다. 사진이나 내려받은 파일에서 확인해 주세요."; };
   const draw = async () => {
-    const my = ++turn, text = words(); send.disabled = save.disabled = true;
+    const my = ++turn, text = words(); ready(false);
     try { await Promise.race([Promise.all([`400 60px "Gowun Batang"`, `700 60px "Gowun Batang"`, `500 30px "Noto Sans KR"`].map(f => document.fonts.load(f, text + "0123456789장절편권년월일님")).concat(document.fonts.load('400 40px "Marcellus"', "EVERYDAY BIBLE"))), new Promise(ok => setTimeout(ok, my > 1 ? 1200 : 4000))]); } catch {}
-    const c = el("canvas"); c.width = w; c.height = h; paint(c.getContext("2d"), w, h);
+    if (my !== turn || no !== dlgNo) return;
+    const [cw, ch] = size ? size() : [w, h], c = el("canvas"); c.width = img.width = cw; c.height = img.height = ch; paint(c.getContext("2d"), cw, ch);
     const got = await new Promise(ok => c.toBlob(ok, "image/png")); if (my !== turn || no !== dlgNo || !got) return;
-    blob = got; if (dlgUrl) URL.revokeObjectURL(dlgUrl); dlgUrl = img.src = URL.createObjectURL(blob); send.disabled = save.disabled = false;
+    blob = got; if (dlgUrl) URL.revokeObjectURL(dlgUrl); dlgUrl = img.src = URL.createObjectURL(blob); ready(true);
   };
+  draw.face = (t, f) => { img.alt = t; file = f; };
   draw(); return draw;
 }
 const SERIF = '"Gowun Batang","Noto Serif CJK KR",serif', SANS = '"Noto Sans KR",sans-serif', MARC = '"Marcellus",serif';
@@ -4547,17 +4559,79 @@ function leather(g, w, h, a, b, gold) {
   g.strokeStyle = gold; g.lineWidth = 3; g.strokeRect(44, 44, w - 88, h - 88); g.lineWidth = 1; g.strokeRect(56, 56, w - 112, h - 112);
 }
 function brandLine(g, w, y, color, soft, sub) { g.textAlign = "center"; g.fillStyle = color; g.font = `400 34px ${MARC}`; if ("letterSpacing" in g) g.letterSpacing = "5px"; g.fillText("EVERYDAY BIBLE", w / 2, y); if ("letterSpacing" in g) g.letterSpacing = "0px"; g.fillStyle = soft; g.font = `400 25px ${SANS}`; g.fillText(sub, w / 2, y + 44); }
-let tone = "green";
+/* 말씀 카드: 그림은 모두 여기서 직접 그림(사진 파일 없음). H 는 땅이 시작되는 높이 */
+const CARD_BG = [["green", "가죽", "radial-gradient(circle at 50% 35%,#2a5c47,#0c1c15)"], ["paper", "종이", "linear-gradient(#fdfbf4,#e9e0c8)"], ["dawn", "새벽", "linear-gradient(#232a4a,#8a5468 55%,#eab184 68%,#33253b 70%)"], ["night", "별밤", "linear-gradient(#070d1f,#2b4470 72%,#060b18 74%)"], ["field", "초장", "linear-gradient(#f8f3e1 50%,#a9c08c 52%,#3a6247 78%)"], ["olive", "올리브", "radial-gradient(circle at 25% 25%,#7d9160 0 28%,#fbf8ef 30%)"]];
+const CARD_SIZE = [["tall", "세로", 1080, 1350], ["sq", "정사각", 1080, 1080], ["wall", "배경화면", 1080, 1920]];
+function dice(s) { return () => (s = s * 16807 % 2147483647) / 2147483647; }
+function hill(g, w, h, y, amp, turn, color) { g.fillStyle = color; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 12) g.lineTo(x, y + Math.sin(x / w * 4.2 + turn) * amp + Math.sin(x / w * 9 + turn * 2) * amp * .3); g.lineTo(w, h); g.fill(); }
+function sky(g, w, h, ...c) { const r = g.createLinearGradient(0, 0, 0, h); c.forEach(([a, x]) => r.addColorStop(a, x)); g.fillStyle = r; g.fillRect(0, 0, w, h); }
+function glow(g, x, y, z, a, b) { const r = g.createRadialGradient(x, y, 0, x, y, z); r.addColorStop(0, a); r.addColorStop(1, b); g.fillStyle = r; g.fillRect(x - z, y - z, z * 2, z * 2); }
+function sheep(g, x, y, z, way) {
+  g.save(); g.translate(x, y); g.scale(z * way, z); g.strokeStyle = "#4a4438"; g.lineWidth = 4; g.beginPath(); [-16, -7, 9, 18].forEach(a => { g.moveTo(a, 10); g.lineTo(a, 30); }); g.stroke();
+  g.fillStyle = "#fffdf5"; [[-18, 0, 14], [-6, -9, 15], [9, -8, 15], [20, 2, 13], [6, 6, 16], [-9, 7, 14]].forEach(([a, b, c]) => { g.beginPath(); g.arc(a, b, c, 0, 7); g.fill(); });
+  g.fillStyle = "#4a4438"; g.beginPath(); g.ellipse(36, -6, 11, 8, .5, 0, 7); g.fill(); g.beginPath(); g.ellipse(27, -12, 6, 3, -.5, 0, 7); g.fill(); g.restore();
+}
+/* 올리브 가지: 휜 줄기를 따라 잎을 번갈아 닮 */
+function branch(g, a, b, c, n, seed) {
+  const r = dice(seed), at = t => [0, 1].map(i => (1 - t) ** 2 * a[i] + 2 * t * (1 - t) * b[i] + t * t * c[i]);
+  g.strokeStyle = "#6b6a48"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...c); g.stroke();
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, [x, y] = at(t), [u, v] = at(Math.max(0, t - .02)), dir = Math.atan2(y - v, x - u), side = i === n ? 0 : i % 2 ? 1 : -1, long = (i === n ? 74 : 66 + r() * 22) * (1 - t * .15);
+    if (i % 4 === 2) { g.fillStyle = "#55603a"; g.beginPath(); g.ellipse(x - Math.sin(dir) * side * -22, y + Math.cos(dir) * side * -22, 11, 14, dir, 0, 7); g.fill(); }
+    g.save(); g.translate(x, y); g.rotate(dir + side * (.6 + r() * .3)); g.fillStyle = ["#7d9160", "#94a578", "#687c50"][i % 3]; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(long * .45, -17, long, 0); g.quadraticCurveTo(long * .45, 17, 0, 0); g.fill(); g.strokeStyle = "#ffffff55"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(6, 0); g.lineTo(long * .85, 0); g.stroke(); g.restore();
+  }
+}
+const SCENES = {
+  green(g, w, h) { leather(g, w, h, "#1f4636", "#0c1c15", "#d9b873"); ribbon(g); },
+  paper(g, w, h) { leather(g, w, h, "#fdfbf4", "#efe9d8", "#a9823c"); ribbon(g); },
+  dawn(g, w, h, H) {
+    sky(g, w, H + 60, [0, "#1b2340"], [.45, "#4a3d62"], [.8, "#935a6b"], [1, "#d99a78"]); g.fillStyle = "#33253b"; g.fillRect(0, H + 60, w, h); glow(g, w * .7, H + 10, 300, "#ffdca6cc", "#ffdca600"); g.fillStyle = "#ffe9c4"; g.beginPath(); g.arc(w * .7, H + 8, 46, 0, 7); g.fill();
+    hill(g, w, h, H + 24, 22, .4, "#6d4659"); hill(g, w, h, H + 52, 20, 2.2, "#463049"); hill(g, w, h, H + 76, 14, 4.4, "#2a2038");
+  },
+  night(g, w, h, H) {
+    sky(g, w, h, [0, "#060b1b"], [.55, "#15264a"], [H / h, "#33507f"], [1, "#33507f"]); const r = dice(11);
+    for (let i = 0; i < 190; i++) { const y = r() ** 1.5 * H; g.fillStyle = `rgba(255,248,225,${(.2 + r() * .55).toFixed(2)})`; g.beginPath(); g.arc(r() * w, y, .8 + r() * 1.7, 0, 7); g.fill(); }
+    const x = w * .8, y = h > 1500 ? 260 : 108; glow(g, x, y, 130, "#fff1c470", "#fff1c400"); g.fillStyle = "#fff6da"; g.beginPath(); [[62, 0], [7, 7], [0, 84], [-7, 7], [-62, 0], [-7, -7], [0, -62], [7, -7]].forEach(([a, b], i) => i ? g.lineTo(x + a, y + b) : g.moveTo(x + a, y + b)); g.fill();
+    hill(g, w, h, H + 34, 18, .6, "#14223f");
+    [[90, 50, 42], [150, 66, 60], [226, 46, 38], [282, 58, 74], [350, 52, 44], [800, 48, 40], [856, 62, 62], [930, 52, 44]].forEach(([a, b, c], i) => { const z = H + 66; g.fillStyle = "#0b1429"; g.fillRect(a, z - c, b, c + 30); if (i % 3 === 0) { g.beginPath(); g.arc(a + b / 2, z - c, b / 2 - 4, Math.PI, 0); g.fill(); } g.fillStyle = "#f2c76e"; g.fillRect(a + b * .36, z - c + 16, 10, 14); });
+    hill(g, w, h, H + 72, 8, 2.6, "#080f20");
+  },
+  field(g, w, h, H) {
+    sky(g, w, H + 40, [0, "#fbf6e6"], [1, "#e9eed8"]); g.fillStyle = "#3a6247"; g.fillRect(0, H + 40, w, h); const sy = h > 1500 ? 300 : 120; glow(g, w * .84, sy, 190, "#f7d98aaa", "#f7d98a00"); g.fillStyle = "#f6dc98"; g.beginPath(); g.arc(w * .84, sy, 46, 0, 7); g.fill();
+    hill(g, w, h, H - 4, 22, .8, "#c5d4a9"); hill(g, w, h, H + 26, 20, 3, "#9db882"); sheep(g, 200, H + 24, 1, 1); sheep(g, 292, H + 36, .8, -1); sheep(g, 826, H + 14, .85, -1); hill(g, w, h, H + 70, 12, 5, "#3a6247");
+  },
+  olive(g, w, h) {
+    const r = g.createRadialGradient(w / 2, h * .42, 80, w / 2, h / 2, h * .8); r.addColorStop(0, "#fffdf7"); r.addColorStop(1, "#f1ead8"); g.fillStyle = r; g.fillRect(0, 0, w, h);
+    const d = h > 1500 ? 90 : 0; branch(g, [-20, 30 + d], [210, 20 + d], [430, 92 + d], 11, 5); branch(g, [-20, 60 + d], [60, 130 + d], [66, 330 + d], 7, 9); branch(g, [w + 20, h - 24], [w - 90, h - 20], [w - 196, h - 52], 6, 3); branch(g, [w + 20, h - 60], [w - 60, h - 130], [w - 64, h - 330], 7, 21);
+  }
+};
+function ribbon(g) { g.fillStyle = "#a51d29"; g.beginPath(); g.moveTo(870, 0); g.lineTo(906, 0); g.lineTo(906, 150); g.lineTo(888, 130); g.lineTo(870, 150); g.fill(); }
+/* 글자 색: [말씀, 장절, 한마디, 이름, 아래 작은 글] */
+const CARD_INK = {green: ["#f3f1ea", "#d9b873", "#f3f1ea", "#d9b873", "#b9bcb1"], paper: ["#1d241f", "#8a6420", "#1d241f", "#a9823c", "#6d6a5c"], dawn: ["#fff8ec", "#ffdca6", "#fff8ec", "#f0c793", "#d8c8cc"], night: ["#f8f5e9", "#f2cf85", "#f8f5e9", "#e2c17c", "#b8c2d8"], field: ["#1f3326", "#f7e7b4", "#ffffff", "#f0dda0", "#d5e2cf"], olive: ["#2a3022", "#59683c", "#2a3022", "#7c6a35", "#6d6a5c"]};
+function paintVerse(g, w, h, look, text, ref, say) {
+  const [ink, c2, c3, c4, c5] = CARD_INK[look], by = h > 1500 ? 1690 : h > 1100 ? 1220 : 946, top = h > 1500 ? 400 : h > 1100 ? 190 : 165;
+  g.font = `500 36px ${SANS}`; let note = say ? wrapText(g, say, 780) : []; note = [].concat(...note.map(x => { const o = []; for (const c of x) { if (!o.length || g.measureText(o[o.length - 1] + c).width > 800) o.push(""); o[o.length - 1] += c; } return o; })).slice(0, 2);
+  const ry = by - 108 - (note.length ? 20 + note.length * 50 : 0), dark = look === "dawn" || look === "night", H = ry - (dark || look === "field" ? 136 : 106);
+  g.save(); SCENES[look](g, w, h, H); g.restore();
+  const room = H - 24 - top, {z, l} = fit(g, text, 800, room, 76, 30, 1.58, "700"), y0 = top + room / 2 - (l.length - 1) * z * 1.58 / 2;
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = ink; if (dark) { g.shadowColor = "#0009"; g.shadowBlur = 14; } l.forEach((x, i) => g.fillText(x, w / 2, y0 + i * z * 1.58)); g.shadowBlur = 0; g.shadowColor = "transparent";
+  g.textBaseline = "alphabetic"; g.fillStyle = c2; if (look !== "field" && !dark) g.fillRect(w / 2 - 36, ry - 68, 72, 2); g.font = `700 42px ${SERIF}`; g.fillText(ref, w / 2, ry);
+  g.fillStyle = c3; g.font = `500 36px ${SANS}`; note.forEach((x, i) => g.fillText(x, w / 2, ry + 68 + i * 50)); brandLine(g, w, by, c4, c5, "개역한글 · 대한성서공회 · everydaybible.net");
+}
+let [cardLook, cardSize] = (get("eb-card") || "").split(","); if (!Object.hasOwn(SCENES, cardLook)) cardLook = "green"; if (!CARD_SIZE.some(x => x[0] === cardSize)) cardSize = "tall";
 function verseCard(v) {
   hush(true);
-  const seg = el("div", "row"), bs = [["green", "초록 가죽"], ["paper", "밝은 종이"]].map(([k, t]) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", tone === k); b.onclick = () => { tone = k; bs.forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }; seg.append(b); return b; }); seg.className = "row themes";
-  const draw = cardDlg("구절 카드", v.r.replace(/\s+/g, "_"), 1080, 1350, (g, w, h) => {
-    const p = tone === "paper", gold = p ? "#a9823c" : "#d9b873", ink = p ? "#1d241f" : "#f3f1ea", soft = p ? "#6d6a5c" : "#b9bcb1";
-    leather(g, w, h, p ? "#fdfbf4" : "#1f4636", p ? "#efe9d8" : "#0c1c15", gold);
-    g.fillStyle = "#a51d29"; g.beginPath(); g.moveTo(870, 0); g.lineTo(906, 0); g.lineTo(906, 190); g.lineTo(888, 168); g.lineTo(870, 190); g.fill();
-    const {z, l} = fit(g, v.t, 800, 740, 72, 30, 1.62), y0 = 600 - (l.length - 1) * z * 1.62 / 2; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = ink; l.forEach((x, i) => g.fillText(x, w / 2, y0 + i * z * 1.62));
-    g.textBaseline = "alphabetic"; g.fillStyle = gold; g.fillRect(w / 2 - 36, 1040, 72, 2); g.font = `700 40px ${SERIF}`; g.fillText(v.r, w / 2, 1108); brandLine(g, w, 1220, gold, soft, "개역한글 · everydaybible.net");
-  }, () => v.t + v.r, `${v.r}, ${v.t}`, seg);
+  const [code, c, n] = String(v.id || "").split("_"), head = v.r.replace(/\s*[\d~]+절$/, ""), MAX = 220; let ch = null, at = -1, more = 0, say = "", wait = 0;
+  const text = () => at < 0 || !more ? v.t : ch.slice(at, at + more + 1).map(x => x[1]).join(" "), ref = () => at < 0 || !more ? v.r : `${head} ${n.split("~")[0]}~${ch[at + more][0].split("~").pop()}절`;
+  const again = () => { set("eb-card", [cardLook, cardSize].join(",")); draw.face(`${ref()}, ${text()}`, ref().replace(/\s+/g, "_")); draw(); };
+  const group = (l, cls, name, on, go) => { const box = el("div", cls), bs = l.map(([k, t, css]) => { const b = btnOf("", () => { go(k); bs.forEach(x => x.setAttribute("aria-pressed", x === b)); again(); }); if (css) { const i = el("i"); i.style.background = css; b.append(i); } b.append(t); b.setAttribute("aria-pressed", k === on); box.append(b); return b; }); box.setAttribute("role", "group"); box.setAttribute("aria-label", name); return box; };
+  const less = btnOf("절 빼기", () => { more--; step(); again(); }), plus = btnOf("절 더하기", () => { more++; step(); again(); }), info = el("p"), line = el("div", "vcV"); info.setAttribute("role", "status"); line.append(less, info, plus);
+  const step = () => { info.textContent = `${ref().slice(head.length).trim()}`; less.disabled = !more; plus.disabled = at < 0 || !ch[at + more + 1] || text().length + ch[at + more + 1][1].length > MAX; };
+  const inp = el("input"); inp.maxLength = 40; inp.placeholder = "한마디 적기 (예: 오늘도 평안하세요)"; inp.setAttribute("aria-label", "카드에 넣을 한마디, 적지 않아도 됩니다"); inp.oninput = () => { say = inp.value.replace(/\s+/g, " ").trim(); clearTimeout(wait); wait = setTimeout(() => { if (no === dlgNo) again(); }, 300); };
+  const draw = cardDlg("말씀 카드", v.r.replace(/\s+/g, "_"), CARD_SIZE.find(x => x[0] === cardSize).slice(2), () => CARD_SIZE.find(x => x[0] === cardSize).slice(2), (g, w, h) => paintVerse(g, w, h, cardLook, text(), ref(), say),
+    () => text() + ref() + say + "개역한글대한성서공회", `${v.r}, ${v.t}`, group(CARD_BG, "vcT", "배경", cardLook, k => { cardLook = k; }));
+  const no = dlgNo, opt = el("div", "vcO"), img = $("dlgB").querySelector("img"); img.className = "vcI"; opt.append(line, group(CARD_SIZE, "vcS", "모양", cardSize, k => { cardSize = k; }), inp); img.after(opt); step();
+  if (CODES.includes(code)) loadBook(code).then(b => { if (no !== dlgNo) return; ch = b[c - 1]; at = ch ? ch.findIndex(x => x[0] === n) : -1; step(); }, () => {});
 }
 /* 한 달 감사 카드: 카드에 담을 감사를 골라 그림 한 장으로 */
 $("tCard").onclick = () => {
@@ -5044,7 +5118,7 @@ function findTab() {
     const kt = () => had() ? "담은 구절 빼기" : "마음에 담기", keep = !mine ? null : btnOf(kt(), async b => { b.disabled = true; const bad = await saveVerse(x, !had()); b.disabled = false; b.textContent = bad || kt(); });
     return [[btnOf("성경에서 이어 읽기", () => { findY = scrollY; page = ""; const [, , a, b] = verseRef(v).split("."); history.pushState(null, "", `#bible-${CODES[v.k]}-${v.c}-${a}${b === a ? "" : "-" + b}`); setTab("bible"); }), ...(keep ? [keep] : [])],
       [btnOf("복사", async b => { try { await navigator.clipboard.writeText(`${v.t} (${r}, 개역한글)`); b.textContent = "복사했습니다"; } catch { b.textContent = "복사하지 못했습니다"; } setTimeout(() => { b.textContent = "복사"; }, 2000); }),
-        btnOf("설교노트에 넣기", () => toNote([verseRef(v)])), btnOf("카드 만들기", () => verseCard(x)), btnOf(`${unitOf(v.k)} 전체 보기`, () => chapDlg(v.k, v.c, parseInt(v.n), ws))]];
+        btnOf("설교노트에 넣기", () => toNote([verseRef(v)])), btnOf("말씀 카드 만들기", () => verseCard(x)), btnOf(`${unitOf(v.k)} 전체 보기`, () => chapDlg(v.k, v.c, parseInt(v.n), ws))]];
   }, true, $("findT"));
 }
 /* 성경: #bible 은 66권, #bible-JHN 은 장 고르기, #bible-JHN-3-v 는 절 고르기, #bible-JHN-3-16-18 은 3장을 열고 16~18절을 표시.
@@ -5117,7 +5191,7 @@ async function bibRead(k, c, v, w) {
   const at = books[k].at + c - 1, to = (n, t) => { const j = books.findIndex(b => n >= b.at && n < b.at + b.n); if (j < 0) return; const d = n - books[j].at + 1; go.append(bibTurn(t, `${books[j].name} ${d}${unitOf(j)}`, n > at, () => bibGo(j, d))); }; to(at - 1, "이전"); to(at + 1, "다음");
   side.append(pick, el("h4", "", `${books[k].name} ${books[k].n}${u}`), nums); book.append(box); wrap.append(bibSteps(k, c, "", 3), side, book);
   const step = t => wrap.firstChild.replaceWith(bibSteps(k, c, t, 3));
-  box.append(head, body, end0, go, el("p", "src", KSRC + ". " + (isReader() ? "절을 누르면 복사하거나 담을 수 있습니다. 여기서 읽은 장은 '오늘의 말씀' 읽음 체크에 들어가지 않습니다." : "절을 누르면 복사할 수 있습니다. 로그인하고 참여하면 날마다 읽을 말씀을 받고, 읽은 날을 체크할 수 있습니다."))); $("bibB").replaceChildren(wrap);
+  box.append(head, body, end0, go, el("p", "src", KSRC + ". " + (isReader() ? "절을 누르면 복사하거나 담고, 말씀 카드로 만들어 카카오톡에 보낼 수 있습니다. 여기서 읽은 장은 '오늘의 말씀' 읽음 체크에 들어가지 않습니다." : "절을 누르면 복사하거나 말씀 카드로 만들어 카카오톡에 보낼 수 있습니다. 로그인하고 참여하면 날마다 읽을 말씀을 받고, 읽은 날을 체크할 수 있습니다."))); $("bibB").replaceChildren(wrap);
   const cur = nums.querySelector("[aria-current]"); nums.scrollTop = cur.offsetTop - nums.clientHeight / 2;
   let ch; try { ch = (await loadBook(CODES[k]))[c - 1]; } catch {} if (no !== bibNo) return;
   if (!ch) return body.replaceChildren(el("p", "sub", "본문을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."), btnOf("다시 불러오기", () => bibHash()));
@@ -5138,7 +5212,7 @@ function bibVerse(li, ref) {
   box.append(btnOf("복사", async () => { try { await navigator.clipboard.writeText(`${li.v.t} (${li.v.r}, 개역한글)`); msg.textContent = "복사했습니다."; } catch { msg.textContent = "복사하지 못했습니다. 글을 길게 눌러 직접 복사해 주세요."; } }));
   if (!isReader()) box.append(btnOf("마음에 담기", joinFirst));
   else if (mine) box.append(btnOf(kt(), async b => { b.disabled = true; const on = !mine[li.v.id]; msg.textContent = await saveVerse(li.v, on) || (on ? "마이페이지에 담았습니다." : ""); b.disabled = false; b.textContent = kt(); }));
-  box.append(btnOf("설교노트에 넣기", () => { if (!isReader()) return joinFirst(); snPut = ref; page = ""; history.pushState(null, "", "#sermon-new"); setTab("sermon"); }), btnOf("카드 만들기", () => verseCard(li.v)), msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
+  box.append(btnOf("설교노트에 넣기", () => { if (!isReader()) return joinFirst(); snPut = ref; page = ""; history.pushState(null, "", "#sermon-new"); setTab("sermon"); }), btnOf("말씀 카드 만들기", () => verseCard(li.v)), msg); li.append(box); box.scrollIntoView({block: "nearest", behavior: "smooth"});
 }
 /* 초성(ㅇㅎㅂㅇ)이나 이름 일부로 맞는 책을 바로 보여 줌. 뒤에 장과 절을 붙여도 됨(ㅇㅎㅂㅇ 3:16).
    초성 단추는 눌러서 적는 자판이고, 더 누르면 맞는 책이 없는 초성은 꺼 둠 */
@@ -5813,7 +5887,7 @@ async function drawRead() {
     box.append(el("p", "", "개역개정은 대한성서공회에 저작권이 있어 이 홈페이지에 본문을 실을 수 없습니다. 버튼을 누르면 대한성서공회 공식 성경읽기에서 이 장이 바로 열립니다. 읽고 돌아와 체크해 주세요."), a);
     $("rBody").replaceChildren(box); $("rSrc").textContent = "성경전서 개역개정판의 저작권은 재단법인 대한성서공회에 있습니다."; return;
   }
-  $("rSrc").textContent = KSRC;
+  $("rSrc").textContent = KSRC + ". 절을 누르면 마음에 담거나, 말씀 카드로 만들어 카카오톡에 보낼 수 있습니다.";
   const key = sel + rAt;
   if ($("rBody").dataset.key !== key || !$("rBody").querySelector(".vs")) {
     lines = []; $("rBody").dataset.key = key; $("rBody").replaceChildren(el("p", "sub", "본문을 불러오는 중입니다."));
@@ -6056,7 +6130,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011440"; let verAt = 0;
+const BUILD = "202701011455"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
