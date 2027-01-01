@@ -1071,6 +1071,14 @@ body.adm.reader>header{display:none}
 [data-tab=recite]:has(#rcO button) #goTop,[data-v=recite]:has(#rcO button) #goTop{display:none}#rcB{justify-content:center;max-width:560px;margin:22px auto 0}#rcB button{min-height:50px;font-size:17px}
 .rcA{max-width:760px;margin:60px auto 0}.rcA>h3{margin:0;padding-bottom:12px;border-bottom:2px solid var(--gd);font:600 27px/1.4 var(--serif)}.rcA .sub{margin-top:14px}.rcA summary{min-height:50px;padding:12px 0;font-size:18px;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.rcA .row{margin-top:14px}
 #rcL{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#rcL button{display:grid;grid-template-columns:5.6em 1fr auto;gap:2px 12px;align-items:baseline;width:100%;min-height:54px;padding:12px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font-size:17px;font-weight:400}#rcL span{color:var(--soft);font-size:16px}#rcL b{font:600 18px/1.5 var(--serif)}#rcL b small{display:block;font:400 16px/1.5 var(--sans);color:var(--soft)}#rcL em{font-style:normal;font-size:16px;font-weight:700;color:var(--gt)}#rcL .now{background:color-mix(in srgb,var(--gd) 13%,transparent)}
+/* 친구에게 알리기: 첫 화면(.tellH), 머리 부분(#tellTop), 모든 메뉴 맨 아래(#tell)에서 같은 창을 엶 */
+.tellB svg{width:1.3em;height:1.3em;flex:none}.tellB:not(.asis){display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+html[data-theme] .whose #tellTop{border-color:#d9b873;background:#d9b873;color:#15170f;font-family:var(--sans)}html[data-theme] .whose #tellTop:hover{background:#f0dba8}.adm #tellTop,.adm #tell{display:none}
+#intro .hero .go .tellH{min-height:54px;padding:0 20px;border:1px solid #d9b873;border-radius:4px;background:#0006;color:#f4e3b8;font-size:17px;font-weight:700}#intro .hero .go .tellH:hover{background:#d9b87333}
+#tell{margin-top:64px;padding:34px 0;background:#12281f;border-block:1px solid #b9974f;color:#fff}.intro #tell{margin-top:0}#tell .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}#tell h2{margin:0;font:600 clamp(24px,3vw,30px)/1.4 var(--serif);color:#f4e3b8}#tell p{margin:6px 0 0;font-size:17px;line-height:1.6;color:#e4e8e2;word-break:keep-all}
+html[data-theme] #tell button{min-height:58px;padding:0 30px;border:0;border-radius:4px;background:#d9b873;color:#15170f;font-size:19px;font-weight:700}html[data-theme] #tell button:hover{background:#f0dba8}
+.tlK{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tlK button{min-height:46px;padding:0 4px;font-size:16px;letter-spacing:-.02em}html[data-theme] .tlK button[aria-pressed=true]{border-color:#b9974f;background:#12281f;color:#f4e3b8;font-weight:700}#tlT{display:block;width:100%;font-size:17px;line-height:1.65}#dlgB .tlR{display:grid;gap:10px}#dlgB .tlR button{min-height:54px;font-size:18px}
+@media(max-width:799px){#tell{margin-top:48px;padding:30px 0}#tell button{width:100%}}@media print{#tell{display:none}}
 @media(max-width:400px){#rcLv button{font-size:16px}#rcL button{grid-template-columns:4.6em 1fr auto;gap:2px 8px}}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
@@ -1098,7 +1106,7 @@ body.adm.reader>header{display:none}
     <div class="wrap copy">
       <h1 class="lead">하루 서너 장,<br>335일이면 성경 한 권</h1>
       <p class="about">매일 읽을 말씀이 정해져 있어 펼치기만 하면 됩니다. 읽은 날을 체크하며 가족, 교회와 함께 끝까지 갑니다.</p>
-      <div class="go"><button class="gold startB" disabled>회원가입 및 로그인</button><button class="plain tourB">기록 둘러보기</button></div>
+      <div class="go"><button class="gold startB" disabled>회원가입 및 로그인</button><button class="plain tourB">기록 둘러보기</button><button type="button" class="tellB tellH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-9 8.300 9.800 9.800 0 0 1-3.700-.8L3.500 20.500l1.400-4.100A7.900 7.900 0 0 1 3 11.500a8.400 8.400 0 0 1 9-8.300 8.400 8.400 0 0 1 9 8.300z"/><path d="M8.500 11.500h7M12 8v7"/></svg>친구에게 알리기</button></div>
       <p class="inNote">가입하거나 로그인하면 그 계정의 이름(별명)과 이메일이 운영자의 회원 목록에 저장됩니다. 만 14세 이상만 이용할 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
     </div>
     <ul class="wrap facts4">
@@ -1188,7 +1196,7 @@ body.adm.reader>header{display:none}
 
 <header><div class="wrap">
   <h1><span class="yr">2027</span> 매일 성경읽기</h1>
-  <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><a href="#guide" id="navG2" hidden>이용 안내</a><button id="toMine" hidden>내 기록 보기</button></p>
+  <p class="whose"><span id="whose"></span><button id="toIntro" hidden>소개 화면</button><a href="#guide" id="navG2" hidden>이용 안내</a><button type="button" class="tellB" id="tellTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-9 8.300 9.800 9.800 0 0 1-3.700-.8L3.500 20.500l1.400-4.100A7.900 7.900 0 0 1 3 11.500a8.400 8.400 0 0 1 9-8.300 8.400 8.400 0 0 1 9 8.300z"/><path d="M8.500 11.500h7M12 8v7"/></svg>친구에게 알리기</button><button id="toMine" hidden>내 기록 보기</button></p>
   <p class="verse">주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시편 119:105)</p>
   <div class="score">
     <div class="pct"><span id="pct">0.0</span><small>%</small></div>
@@ -1695,6 +1703,7 @@ body.adm.reader>header{display:none}
         <div><dt>화면이 눈부실 때</dt><dd>'내 설정'의 '화면 모드'에서 '다크'를 고르면 어두운 화면으로 바뀝니다. PC에서는 화면 맨 위의 달 모양 단추로도 바꿀 수 있습니다.</dd></div>
         <div><dt>내 기록은 누가 보나요</dt><dd>참여자끼리는 닉네임, 기록 제목, 읽는 순서, 모임 이름, 읽은 날, 진도만 봅니다. 이메일, 섬기는 교회, 묵상은 나와 운영자만 봅니다. 감사, 마음에 담은 구절, 설교노트는 나만 봅니다.</dd></div>
         <div><dt>해가 바뀔 때</dt><dd>1월 1일이 되면 새해 읽기로 저절로 바뀝니다. 12월 2일부터는 다음 해 계획을 미리 세울 수 있습니다.</dd></div>
+        <div data-k="공유 소개 전도 추천 카톡 주소 복사"><dt>친구에게 알리고 싶을 때</dt><dd>화면 위쪽이나 맨 아래의 '친구에게 알리기'를 누르면 소개 글과 주소가 준비되어 있습니다. 카카오톡으로 바로 보내거나, 복사해서 대화창에 붙여 넣으세요. <button type="button" class="asis tellB">친구에게 알리기 열기</button></dd></div>
         <div><dt>맨 위로 가고 싶을 때</dt><dd>화면을 위로 조금 올리면 오른쪽 아래에 나오는 'TOP' 단추를 누릅니다.</dd></div>
         <div><dt>새 버전 안내가 나올 때</dt><dd>'새로고침'을 누르면 새 기능이 바로 보입니다. 기록은 그대로 있습니다.</dd></div>
       </dl>
@@ -1940,6 +1949,8 @@ body.adm.reader>header{display:none}
   <div class="dHead"><h3 id="dlgH"></h3><button type="button" id="dlgX">닫기</button></div>
   <div id="dlgB"></div>
 </dialog>
+
+<aside id="tell" aria-labelledby="tellH"><div class="wrap"><div><h2 id="tellH">좋은 것은 함께 나눠요</h2><p>소개 글과 주소를 카카오톡으로 바로 보낼 수 있습니다.</p></div><button type="button" class="tellB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-9 8.300 9.800 9.800 0 0 1-3.700-.8L3.500 20.500l1.400-4.100A7.900 7.900 0 0 1 3 11.500a8.400 8.400 0 0 1 9-8.300 8.400 8.400 0 0 1 9 8.300z"/><path d="M8.500 11.500h7M12 8v7"/></svg>친구에게 알리기</button></div></aside>
 
 <footer>
   <div class="wrap fNote"><p class="krvN">EVERYDAY BIBLE은 저작권에 문제가 없는 <b>개역한글판 성경</b>을 사용하고 있습니다. <a href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank" rel="noopener">저작권 안내</a></p><span id="fPeriod"></span> <a href="#guide">이용 안내</a> <a href="/bible/">성경 장별 줄거리</a> <a href="/hymn/">찬송가 645장 목록</a> <a href="/person/">성경인물 사전</a> <a href="#idea" class="ideaGo">기능 제안</a></div>
@@ -4681,6 +4692,30 @@ function openDlg(title, ...nodes) { dlgNo++; $("dlg").classList.remove("auth"); 
 $("dlgX").onclick = () => $("dlg").close();
 $("dlg").onclick = e => { if (e.target === $("dlg") && !leaving) $("dlg").close(); };
 $("dlg").onclose = () => { dlgNo++; $("dlgB").replaceChildren(); if (dlgUrl) URL.revokeObjectURL(dlgUrl); dlgUrl = ""; };
+/* 친구에게 알리기: 모임 초대 주소(LINK)가 아니라 늘 홈페이지 첫 주소(HERE)를 보냄. 소개 글은 TELL 에서 고침 */
+const TELL = [
+  ["친구에게", "하루 서너 장씩 335일이면 성경 한 권을 다 읽을 수 있어요.\n\nEVERYDAY BIBLE은 매일 읽을 말씀을 정해 주는 무료 성경읽기 홈페이지예요. 눈으로 읽어도 되고 소리로 들어도 돼요. 설교와 찬송가, CCM도 있어요.\n\n우리 같이 읽어요!"],
+  ["교회·구역에", "함께 성경을 읽을 수 있는 홈페이지를 소개합니다.\n\nEVERYDAY BIBLE에서는 하루 서너 장씩 335일 동안 성경 66권을 읽습니다. 가족이나 구역끼리 모임을 만들면 서로 읽은 날을 보며 응원할 수 있습니다. 이용료는 없습니다.\n\n함께 말씀을 읽으면 좋겠습니다."],
+  ["짧게", "매일 읽을 말씀이 정해져 있는 무료 성경읽기 홈페이지, EVERYDAY BIBLE이에요. 같이 읽어요!"]
+];
+function openTell() {
+  const t = el("textarea"), l = el("label", "", "보낼 소개 글 (고쳐 쓸 수 있습니다)"), msg = el("p", "msg"), kinds = el("div", "tlK"), row = el("div", "tlR"), pc = matchMedia("(hover:hover) and (pointer:fine)").matches, share = !!navigator.share && !pc;
+  const tip = share ? "'카카오톡으로 보내기'를 누르면 나오는 목록에서 카카오톡과 받을 사람을 고르세요." : "복사한 뒤 카카오톡 대화창에 붙여 넣으면 됩니다.";
+  t.id = "tlT"; t.rows = pc ? 10 : 12; l.append(t); msg.setAttribute("role", "status"); kinds.setAttribute("role", "group"); kinds.setAttribute("aria-label", "소개 글 고르기");
+  const pick = i => { t.value = TELL[i][1] + "\n" + HERE; msg.textContent = tip; [...kinds.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i)); };
+  TELL.forEach((x, i) => kinds.append(btnOf(x[0], () => pick(i)))); pick(0);
+  const done = pc ? " 카카오톡 대화창에서 Ctrl+V(맥은 ⌘V)를 누르세요." : " 카카오톡 대화창을 길게 눌러 붙여 넣으세요.";
+  /* 카카오톡 안의 화면처럼 clipboard 가 막힌 곳은 예전 방식(execCommand)으로 한 번 더 해 봄 */
+  const copy = (x, ok) => async () => {
+    let good = false; try { await navigator.clipboard.writeText(x()); good = true; } catch {}
+    if (!good) { const c = el("textarea"); c.value = x(); c.readOnly = true; c.style.cssText = "position:fixed;opacity:0"; $("dlgB").append(c); c.select(); try { good = document.execCommand("copy"); } catch {} c.remove(); }
+    msg.textContent = good ? ok + done : "복사하지 못했습니다. 위의 글을 길게 눌러 복사해 주세요.";
+  };
+  if (share) row.append(btnOf("카카오톡으로 보내기", async () => { try { await navigator.share({text: t.value}); } catch (e) { if (!e || e.name !== "AbortError") msg.textContent = "이 화면에서는 바로 보낼 수 없습니다. '소개 글과 주소 복사'를 눌러 주세요."; } }, "main"));
+  row.append(btnOf("소개 글과 주소 복사", copy(() => t.value, "소개 글과 주소를 복사했습니다."), share ? "" : "main"), btnOf("홈페이지 주소만 복사", copy(() => HERE, "주소를 복사했습니다.")));
+  openDlg("친구에게 알리기", kinds, l, row, msg);
+}
+document.querySelectorAll(".tellB").forEach(b => b.onclick = openTell);
 /* paint(붓) 은 그림을 그리는 함수, top 은 그림 위에 놓을 고르기 단추 */
 function cardDlg(title, file, w, h, paint, words, alt, ...top) {
   let size = null; if (Array.isArray(w)) { size = h; [w, h] = w; }
