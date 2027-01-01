@@ -982,6 +982,8 @@ main>section>h2+.sub{margin-top:12px}
 :is(#church,#heresy) :is(.chY,.chW.box,.chN,.chO){padding-inline:0}.chT.mx tbody th,.chT.mx thead th:first-child,#church .chT tbody th{background:var(--bg)}
 /* 게시판 */
 .bdL{border-top:2px solid var(--gd)}.bdL li{border-bottom:1px solid var(--line)}.bdL li+li{border-top:0}.bdL button{padding:22px 2px}.bdL button:hover{background:none}.bdL button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.bdL b{font:600 21px/1.5 var(--serif);letter-spacing:-.02em}.bdL span{font-size:16px}
+.bdT{margin-top:30px}.bdA{min-height:48px;padding:0 24px;font-weight:700}.bdA[aria-pressed=true]{background:var(--on);color:var(--onT);border-color:var(--on)}.bdT .aH{margin:28px 0 0}.bdR{list-style:none;margin:10px 0 0;padding:0}.bdR li{padding:16px 0;border-bottom:1px solid var(--line)}.bdR .sub{margin:0;font-size:16px;text-align:left}.bdR .x{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:17px;margin:4px 0 8px}.bdR button{min-height:40px;padding:0 14px;font-size:15px}.bdT form{margin-top:20px}.bdT textarea{line-height:1.7;font-size:17px;field-sizing:content;min-height:96px}
+.bdP{border:0;margin:0;padding:0;display:grid;gap:4px}.bdP legend{font-weight:700;margin-bottom:6px}.bdP label{min-height:44px;align-items:center}.bdQ{margin-top:12px;padding-left:14px;border-left:3px solid var(--gold)}
 :is(#notice,#free) .bdV{padding:8px 0 0}:is(#notice,#free) .bdV h2{padding-bottom:0;border:0}:is(#notice,#free) .bdV .x{border-top:2px solid var(--gd);padding-top:24px;font-size:18px}
 /* 이용 안내 */
 #guide .gdTop{padding:0;margin-top:52px}#guide .pl+.gdTop{margin-top:14px}#guide .gdTop h3{padding-bottom:12px;border-bottom:2px solid var(--gd)}#guide .gdTop>p{max-width:none;margin-top:18px}.gdS li::before,[data-theme=dark] .gdS li::before{background:none;border:1px solid var(--gd);color:var(--num)}
@@ -1556,7 +1558,7 @@ body.adm.reader>header{display:none}
     <div class="gdG" id="gd-talk">
       <h3 class="gdH">커뮤니티</h3><p class="sub">소식을 듣고 회원끼리 이야기를 나누는 곳입니다.</p>
       <article><div><h4>공지사항</h4><p class="gdBs"><span class="gdB">로그인 없이</span></p><button type="button" data-to="notice">공지사항 열기</button></div><div><p>운영자가 전하는 소식과 안내를 읽습니다.</p><ul><li>글은 운영자만 쓸 수 있습니다.</li><li>제목을 누르면 전체 내용이 나옵니다.</li></ul></div></article>
-      <article><div><h4>자유게시판</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="free" data-lock="1">자유게시판 열기</button></div><div><p>회원 누구나 글을 쓰고 서로 읽습니다.</p><ul><li>'글쓰기'를 누르고 제목과 내용을 적습니다.</li><li>내가 쓴 글은 언제든 고치거나 지울 수 있습니다.</li><li>글과 닉네임은 로그인한 회원에게만 보입니다.</li></ul></div></article>
+      <article><div><h4>자유게시판</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="free" data-lock="1">자유게시판 열기</button></div><div><p>회원 누구나 글을 쓰고 서로 읽습니다.</p><ul><li>'글쓰기'를 누르고 제목과 내용을 적습니다.</li><li>글 아래에서 '아멘'을 누르고 댓글을 쓸 수 있습니다(1월 8일부터).</li><li>내가 쓴 글은 언제든 고치거나 지울 수 있습니다.</li><li>불편한 글이나 댓글은 '신고'를 누르면 운영자만 봅니다.</li><li>글과 닉네임은 로그인한 회원에게만 보입니다.</li></ul></div></article>
     </div>
     <div class="gdG" id="gd-mine">
       <h3 class="gdH">내 메뉴</h3><p class="sub">로그인하면 화면 맨 위에 나오는 단추와, 화면 맨 아래에 있는 메뉴입니다.</p>
@@ -1723,7 +1725,10 @@ body.adm.reader>header{display:none}
     <ul class="ideas" id="gaL"></ul>
     </div>
     <div id="ap-idea" hidden>
-    <h3 class="aH">목사님 설교 신청</h3>
+    <h3 class="aH">자유게시판 신고</h3>
+    <p class="sub" id="repT" role="status"></p>
+    <ul class="ideas" id="repL"></ul>
+    <h3 class="aH" style="margin-top:32px">목사님 설교 신청</h3>
     <p class="sub" id="askT" role="status"></p>
     <ul class="ideas" id="askL"></ul>
     <h3 class="aH" id="idaH" style="margin-top:32px">기능 제안</h3>
@@ -1789,9 +1794,9 @@ body.adm.reader>header{display:none}
           <label class="check"><input type="checkbox" id="pub"><span>다른 참여자에게 내 묵상도 보여 주기 (선택)<br><span class="fine">선택하면 참여한 회원이 내 묵상까지 볼 수 있습니다. 로그인하지 않은 방문자에게는 보이지 않습니다.</span></span></label>
           <div class="fine" id="agreeBox">
             <ul>
-              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트, 자유게시판에 쓴 글(쓴 경우), 섬기는 교회(2027년 1월 1일부터, 적은 경우), 접속 중인지와 보고 있는 메뉴 이름</li>
+              <li>저장하는 정보: 로그인한 계정의 이름(별명)·이메일(제공한 경우)·식별 번호, 구글 계정이면 프로필 사진 주소, 이메일로 가입하면 암호화된 비밀번호, 닉네임, 기록 제목, 읽는 순서, 모임 이름, 가입일, 읽은 날짜, 묵상, 감사 내용, 저장한 구절, 이전에 성경을 읽은 횟수, 누른 아멘, 밀린 말씀을 나눈 날, 나만의 읽기 계획, 설교노트, 자유게시판에 쓴 글과 댓글, 누른 아멘, 신고(쓴 경우), 섬기는 교회(2027년 1월 1일부터, 적은 경우), 접속 중인지와 보고 있는 메뉴 이름</li>
               <li>이용 목적: 성경읽기 기록과 진도 표시, 참여자끼리 격려, 회원 관리</li>
-              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지, 자유게시판에 쓴 글.</b> 이메일, 섬기는 교회, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
+              <li><b>참여자끼리 보이는 정보: 닉네임, 기록 제목, 읽는 순서, 모임 이름, 매일 읽었는지, 진도, 누구에게 아멘을 눌렀는지, 자유게시판에 쓴 글과 댓글, 글에 누른 아멘.</b> 이메일, 섬기는 교회, 묵상, 감사 내용, 저장한 구절, 설교노트는 보이지 않습니다.</li>
               <li>운영자는 관리를 위해 이름, 이메일, 섬기는 교회, 읽기 기록과 지금 접속 중인지를 보고, 읽기 기록을 초기화할 수 있습니다. 감사 내용, 저장한 구절, 설교노트는 본인만 볼 수 있습니다.</li>
               <li>보관 기간: 내 기록을 삭제할 때까지. '내 설정'의 '회원 탈퇴'로 언제든 모두 지울 수 있습니다.</li>
               <li>2027년 1월 28일부터 운영자는 다른 참여자에게 피해를 주는 회원을 탈퇴시킬 수 있습니다. 이때 기록은 모두 삭제되고, 다시 가입하지 못하도록 닉네임, 이메일, 식별 번호, 탈퇴한 날만 보관합니다.</li>
@@ -2761,7 +2766,7 @@ async function leaveDlg() {
   const no = btnOf("취소", () => $("dlg").close()), yes = btnOf(joined ? "탈퇴하기" : "지우기", go, "danger"); yes.disabled = true; row.append(no, yes);
   msg.setAttribute("role", "status"); why.hidden = pl.hidden = true; pw.type = "password"; pw.autocomplete = "current-password"; pw.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!yes.disabled) go(); } }; pl.append(pw); pl.style.margin = "12px 0";
   nodes.push(el("p", "big", joined ? "정말 탈퇴할까요?" : "내 로그인 정보를 지울까요?"));
-  nodes.push(el("p", "", joined ? `읽은 기록 ${Math.max(0, +member.days || 0)}일, 묵상, 감사 내용, 담은 구절, 설교노트, 즐겨찾기, 누른 아멘, 자유게시판에 쓴 글, 보낸 제안과 로그인 정보가 모두 지워집니다. 되돌릴 수 없습니다.` : "운영자의 회원 목록에 있는 내 이름과 이메일, 로그인 정보가 지워집니다."));
+  nodes.push(el("p", "", joined ? `읽은 기록 ${Math.max(0, +member.days || 0)}일, 묵상, 감사 내용, 담은 구절, 설교노트, 즐겨찾기, 누른 아멘, 자유게시판에 쓴 글과 댓글, 보낸 제안과 신고, 로그인 정보가 모두 지워집니다. 되돌릴 수 없습니다.` : "운영자의 회원 목록에 있는 내 이름과 이메일, 로그인 정보가 지워집니다."));
   const grp = el("p"); grp.hidden = true; nodes.push(grp);
   if (joined && canEdit() && loaded && +member.days > 0) nodes.push(btnOf("먼저 내 기록 내려받기", () => $("csv").click()));
   nodes.push(el("p", "fine", `${joined ? "나중에 다시 가입할 수 있지만 처음부터 새로 시작합니다. " : ""}사고에 대비한 백업에는 최대 15일 남았다가 저절로 지워집니다.${via ? ` ${via}에 남은 연결은 ${via} 계정 설정에서 끊을 수 있습니다.` : ""}`), why, pl, row, msg);
@@ -2817,6 +2822,8 @@ async function eraseMine(my) {
     await all("amens", "from"); await all("groups", "owner");
     const on = (await fb.f.getDocs(fb.f.collection(fb.db, "amendays"))).docs.filter(d => d.data()[uid] !== undefined);
     for (let i = 0; i < on.length; i += 200) { const b = fb.f.writeBatch(fb.db); on.slice(i, i + 200).forEach(d => b.set(d.ref, cell, {merge: true})); await b.commit(); }
+    /* 다른 사람의 글에 쓴 댓글과 누른 아멘 */
+    for (const d of (await fb.f.getDocs(fb.f.collection(fb.db, "posts"))).docs) { const x = d.data(), o = {}; ["amen", "re"].forEach(k => { if (x[k] && x[k][uid] !== undefined) o[k] = cell; }); if (Object.keys(o).length) await fb.f.setDoc(d.ref, o, {merge: true}).catch(async e => { if ((await fb.f.getDoc(d.ref)).exists()) throw e; }); }
   }
   const b = fb.f.writeBatch(fb.db), at = (y, ...p) => fb.f.doc(fb.db, ...inY(y, p));
   ["accounts", "mine", "online"].forEach(c => b.delete(fb.root(c, uid)));
@@ -3555,11 +3562,11 @@ async function loadIdeas() {
 }
 function ideaRow(x) {
   const li = el("li"), row = el("div", "row"); li.append(el("b", "", x.title), el("em", "", IDEA[x.state] || IDEA[0]));
-  const a = (accounts || {})[x.uid] || {}; li.append(el("p", "fine", [admin && x.name, admin && a.email, x.at].filter(Boolean).join(" · ")), el("p", "x", x.text)); if (x.reply && page !== "adm") li.append(el("p", "x re", `운영자 답글: ${x.reply}`));
+  const a = (accounts || {})[x.uid] || {}; li.append(el("p", "fine", [admin && x.name, admin && a.email, x.at].filter(Boolean).join(" · ")), el("p", "x", repOf(x) ? x.text.split("\n").filter(t => !/^댓글 번호: /.test(t)).join("\n") : x.text)); if (x.reply && page !== "adm") li.append(el("p", "x re", `운영자 답글: ${x.reply}`));
   const del = btnOf("삭제", async b => { if (!confirm("이 제안을 삭제할까요?")) return; b.disabled = true; try { await fb.f.deleteDoc(fb.doc("ideas", x.id)); } catch (e) { b.disabled = false; return alert(why(e)); } ideas = ideas.filter(y => y !== x); drawIdea(); drawIdeaAdm(); });
   if (page === "adm") {
     const s = el("select"), l = el("label", "", "답글 (제안한 회원에게 보임)"), t = el("textarea"), msg = el("p", "msg"); s.setAttribute("aria-label", `${x.title} 상태`); IDEA.forEach((n, i) => { const o = el("option", "", n); o.value = i; s.append(o); }); s.value = x.state; t.rows = 2; t.maxLength = 500; t.value = x.reply || ""; l.append(t); l.style.marginTop = "12px";
-    row.append(s, btnOf("저장", async b => { b.disabled = true; const d = {state: +s.value, reply: t.value.trim()}; try { await fb.f.updateDoc(fb.doc("ideas", x.id), d); Object.assign(x, d); li.querySelector("em").textContent = IDEA[x.state]; msg.className = "msg"; msg.textContent = "저장했습니다."; ideaHead(); } catch (e) { msg.className = "msg bad"; msg.textContent = why(e); } b.disabled = false; }, "main"), del); li.append(...askRow(x, li), l, row, msg);
+    row.append(s, btnOf("저장", async b => { b.disabled = true; const d = {state: +s.value, reply: t.value.trim()}; try { await fb.f.updateDoc(fb.doc("ideas", x.id), d); Object.assign(x, d); li.querySelector("em").textContent = IDEA[x.state]; msg.className = "msg"; msg.textContent = "저장했습니다."; ideaHead(); } catch (e) { msg.className = "msg bad"; msg.textContent = why(e); } b.disabled = false; }, "main"), del); li.append(...askRow(x, li), ...repRow(x), l, row, msg);
   } else { row.append(del); li.append(row); }
   return li;
 }
@@ -3572,7 +3579,7 @@ const ideaHead = () => {
   drawDash(); const say = (id, l, n) => $(id).textContent = !ideas ? `${n}을 불러오는 중입니다.` : l.length ? `받은 ${n} ${l.length}건, 아직 확인하지 않은 ${n} ${l.filter(x => !x.state).length}건입니다.` : `아직 받은 ${n}이 없습니다.`;
   say("askT", (ideas || []).filter(askOf), "신청"); say("idaT", (ideas || []).filter(x => !askOf(x)), "제안");
 };
-function drawIdeaAdm() { if (page !== "adm") return; ideaHead(); const [asks, rest] = [true, false].map(k => (ideas || []).filter(x => !!askOf(x) === k)); $("askL").replaceChildren(...asks.map(ideaRow)); $("idaL").replaceChildren(...rest.map(ideaRow)); }
+function drawIdeaAdm() { if (page !== "adm") return; ideaHead(); const reps = (ideas || []).filter(repOf), [asks, rest] = [true, false].map(k => (ideas || []).filter(x => !repOf(x) && !!askOf(x) === k)); $("repT").textContent = !ideas ? "신고를 불러오는 중입니다." : reps.length ? `신고 ${reps.length}건, 확인하지 않은 신고 ${reps.filter(x => !x.state).length}건` : "들어온 신고가 없습니다."; $("repL").replaceChildren(...reps.map(ideaRow)); $("askL").replaceChildren(...asks.map(ideaRow)); $("idaL").replaceChildren(...rest.map(ideaRow)); }
 $("idForm").onsubmit = async e => {
   e.preventDefault(); const title = $("idT").value.trim(), text = $("idX").value.trim(); if (title.length < 2) return idsay("제목을 두 글자 이상 적어 주세요.", true); if (text.length < 5) return idsay("내용을 다섯 글자 이상 적어 주세요.", true);
   if ((ideas || []).filter(x => x.at.startsWith(kst())).length >= 5) return idsay("제안은 하루에 5건까지 보낼 수 있습니다. 내일 다시 보내 주세요.", true);
@@ -3665,7 +3672,7 @@ function drawDash() {
   const c2 = dCard("모임별 현황", btnOf("모임 관리", () => goATab("grp")), ...(!groups ? [el("p", "dE", "모임을 불러오지 못했습니다. 새로고침해 주세요.")] : gRows.length ? [gHead, ...gRows] : [el("p", "dE", "아직 모임과 회원이 없습니다.")])); c2.classList.add("w");
   const c3 = dCard("3일 이상 쉰 회원", idle.length ? btnOf(`${idle.length}명 모두 보기`, () => goMem("", true)) : null, dList(idle.slice(0, 5).map(x => [cut20(x.p), [`${x.h.idle}일째 쉼`, grpOf(x.p)].filter(Boolean).join(" · "), cheerButton(x)]), soon ? "읽기가 시작되면 쉬고 있는 회원이 여기에 나옵니다." : "쉬고 있는 회원이 없습니다."));
   const when = x => x.p.joined || x.a.joined || "", c4 = dCard("최근 가입한 회원", btnOf("회원 모두 보기", () => goMem("")), dList(all.filter(when).sort((a, b) => when(b).localeCompare(when(a))).slice(0, 5).map(x => [cut20(x.p), [`${short(when(x))} 가입`, grpOf(x.p) || "모임 없음"].join(" · ")]), "아직 가입한 회원이 없습니다."));
-  const fresh = (ideas || []).filter(x => !x.state), c5 = dCard("확인하지 않은 제안과 신청", btnOf("모두 보기", () => goATab("idea")), dList(fresh.slice(0, 3).map(x => [x.title, [x.name, x.at].filter(Boolean).join(" · ")]), ideas ? "새로 들어온 제안과 신청이 없습니다." : "제안과 신청을 불러오는 중입니다."));
+  const fresh = (ideas || []).filter(x => !x.state), c5 = dCard("확인하지 않은 제안, 신청, 신고", btnOf("모두 보기", () => goATab("idea")), dList(fresh.slice(0, 3).map(x => [x.title, [x.name, x.at].filter(Boolean).join(" · ")]), ideas ? "새로 들어온 제안과 신청이 없습니다." : "제안과 신청을 불러오는 중입니다."));
   const c6 = dCard("지금 보이는 공지", btnOf(notice ? "공지 바꾸기" : "공지 올리기", () => goATab("site")), dList(notice ? [[notice.text, notice.at ? `${notice.at} 올림` : ""]] : [], "올린 공지가 없습니다."));
   $("aDash").replaceChildren(c1, c2, ...[[c3, c5], [c4, c6]].map(x => { const k = el("div", "dK"); k.append(...x); return k; }));
 }
@@ -5744,13 +5751,18 @@ $("coFind").oninput = () => { colN = 10; if (cols) drawCols(); };
 $("coM").onclick = () => { colN += 10; drawCols(); };
 /* 커뮤니티 게시판. 공지사항(notices)은 누구나 읽고 운영자만 씀. 자유게시판(posts)은 참여한 회원과 운영자가 읽고 씀.
    글 하나가 문서 하나: uid, name, own(운영자 글), title, text, at, edited. 누가 쓰고 고치는지는 보안규칙이 막음. 주소는 #free, #free-new, #free-번호, #free-번호-edit
+   자유게시판 글 문서에는 amen {회원 번호: true} 와 re {회원 번호: {댓글 번호: {name, own, text, at}}} 도 있음. 회원마다 자기 칸만 바꿀 수 있어 탈퇴할 때 한 칸만 지우면 됨.
+   신고는 기능 제안(ideas)에 정해진 모양의 글로 저장해 메일 알림, 처리 상태, 답글, 탈퇴 때 지우기를 함께 씀
    FREE_FROM: 자유게시판을 여는 날. 개인정보처리방침의 시행일과 같아야 함. 운영자는 그 전에도 쓸 수 있음 */
+/* TALK_FROM: 댓글, 아멘, 신고를 여는 날 */
+const TALK_FROM = "2027-01-08", talkOn = () => kst() >= TALK_FROM;
 const FREE_FROM = "2026-12-30", BD_N = 20, BD = {notice: {col: "notices"}, free: {col: "posts"}}, bdLeft = {};
 let bdNo = 0;
 function bdReset() { bdNo++; Object.keys(bdLeft).forEach(k => delete bdLeft[k]); Object.entries(BD).forEach(([k, b]) => { Object.assign(b, {list: null, last: null, more: false, at: 0, y: 0}); $("bd-" + k).replaceChildren(); }); const k = isReader() ? document.body.dataset.tab : visPage(); if (BD[k]) bdHash(k); }
 const bdCol = k => fb.f.collection(fb.db, BD[k].col), bdRef = (k, id) => fb.f.doc(fb.db, BD[k].col, id);
 const bdMs = t => t ? (t.toMillis ? t.toMillis() : +t) : 0, bdDay = (t, time) => { const x = new Date(bdMs(t) + 9 * 36e5).toISOString(); return x.slice(0, 10).replace(/-/g, ".") + (time ? " " + x.slice(11, 16) : ""); };
-const bdOf = d => { const x = d.data(); return {id: d.id, uid: String(x.uid || ""), name: String(x.name || ""), own: x.own === true, title: String(x.title || ""), text: String(x.text || ""), at: x.at, edited: x.edited || null}; };
+const bdOf = d => { const x = d.data(); return {id: d.id, uid: String(x.uid || ""), name: String(x.name || ""), own: x.own === true, title: String(x.title || ""), text: String(x.text || ""), at: x.at, edited: x.edited || null, amen: Object.keys(x.amen || {}), re: bdRe(x.re)}; };
+const bdRe = m => Object.entries(m || {}).flatMap(([uid, l]) => Object.entries(l || {}).map(([id, c]) => ({id, uid, name: String(c.name || ""), own: c.own === true, text: String(c.text || ""), at: c.at}))).sort((a, b) => bdMs(a.at) - bdMs(b.at));
 const bdCan = k => k === "notice" ? admin : isReader() && (admin || kst() >= FREE_FROM && !member.hidden);
 const bdGo = (k, h, swap) => { history[swap ? "replaceState" : "pushState"](null, "", "#" + k + h); bdHash(k); scrollTo(0, 0); };
 const bdWho = (k, x) => k === "notice" ? "운영자" : x.name;
@@ -5783,7 +5795,7 @@ function bdList(k) {
   if (bdCan(k)) { const r = el("div", "row"); r.append(btnOf("글쓰기", () => bdGo(k, "-new"), "main")); out.push(r); }
   if (k === "free" && admin && kst() < FREE_FROM) out.push(el("p", "fine", `회원에게는 ${korDate(FREE_FROM)}에 열립니다. 그 전에는 운영자만 보고 쓸 수 있습니다.`));
   if (k === "free" && member && member.hidden) out.push(el("p", "", "지금은 글을 쓸 수 없습니다. 운영자에게 문의해 주세요."));
-  ul.append(...b.list.map(x => { const li = el("li"), a = btnOf("", () => bdGo(k, "-" + x.id)), s = el("span", "", `${bdWho(k, x)} · ${bdDay(x.at)}`); if (k === "free" && x.own) s.append(el("em", "bdO", "운영자")); a.append(el("b", "", x.title), s); li.append(a); return li; }));
+  ul.append(...b.list.map(x => { const li = el("li"), a = btnOf("", () => bdGo(k, "-" + x.id)), s = el("span", "", `${bdWho(k, x)} · ${bdDay(x.at)}${k === "free" ? (x.re.length ? ` · 댓글 ${x.re.length}` : "") + (x.amen.length ? ` · 아멘 ${x.amen.length}` : "") : ""}`); if (k === "free" && x.own) s.append(el("em", "bdO", "운영자")); a.append(el("b", "", x.title), s); li.append(a); return li; }));
   out.push(b.list.length ? ul : el("p", "", k === "notice" ? "아직 올린 공지가 없습니다." : "아직 글이 없습니다. '글쓰기'를 눌러 첫 글을 남겨 보세요."));
   if (b.more) out.push(btnOf("더 보기", async t => { const my = me; t.disabled = true; try { const put = await bdLoad(k, true); if (me !== my || !t.isConnected) return; put(); bdList(k); } catch { t.disabled = false; t.textContent = "불러오지 못했습니다. 다시 누르기"; } }, "more"));
   box.replaceChildren(...out);
@@ -5799,7 +5811,78 @@ function bdView(k, x) {
     try { await fb.f.deleteDoc(bdRef(k, x.id)); } catch { d.disabled = false; msg.className = "msg bad"; msg.textContent = "삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."; return; }
     if (BD[k].list) BD[k].list = BD[k].list.filter(y => y.id !== x.id); bdGo(k, "", true);
   }));
-  if (row.firstChild) c.append(row); c.append(msg); box.dataset.at = "view"; box.replaceChildren(top, c, ...(k === "free" && !admin && !(me && x.uid === me.uid) ? [el("p", "fine", "불편한 글이 있으면 화면 맨 아래 '기능 제안'으로 알려 주세요. 운영자가 확인하고 지울 수 있습니다.")] : []));
+  if (k === "free" && talkOn() && !admin && !(me && x.uid === me.uid)) row.append(btnOf("신고", () => bdReport(x, null)));
+  if (row.firstChild) c.append(row); c.append(msg); box.dataset.at = "view"; box.replaceChildren(top, c, ...(k === "free" && talkOn() ? [bdTalk(x)] : k === "free" ? [el("p", "fine", `댓글과 아멘, 신고는 ${korDate(TALK_FROM)}에 엽니다.`)] : []));
+}
+/* 글 아래의 아멘과 댓글. 글을 열 때 한 번 더 읽어 새 댓글을 보여 주고, 쓰는 중인 댓글은 그대로 둠 */
+function bdTalk(x) {
+  const my = me, uid = my.uid, box = el("div", "bdT"), am = btnOf("", () => press()), h = el("h3", "aH"), ul = el("ul", "bdR"), note = el("p", "msg"), can = bdCan("free"), key = "re" + x.id, save = (o) => fb.f.setDoc(bdRef("free", x.id), o, {merge: true});
+  am.classList.add("bdA"); note.setAttribute("role", "status"); const tell = (t, bad) => { note.className = "msg" + (bad ? " bad" : ""); note.textContent = t; };
+  const draw = () => {
+    const on = x.amen.includes(uid); am.textContent = `아멘${x.amen.length ? " " + x.amen.length : ""}`; am.setAttribute("aria-pressed", on); am.setAttribute("aria-label", `아멘 ${x.amen.length}명${on ? ", 내가 눌렀음" : ""}`);
+    h.textContent = x.re.length ? `댓글 ${x.re.length}개` : "댓글";
+    ul.replaceChildren(...x.re.map(c => {
+      const li = el("li"), by = el("p", "sub", `${c.name} · ${bdDay(c.at, true)}`); if (c.own) by.append(el("em", "bdO", "운영자")); li.append(by, el("p", "x", c.text));
+      if (admin || c.uid === uid) li.append(btnOf("삭제", async b => {
+        if (!confirm("이 댓글을 삭제할까요? 되돌릴 수 없습니다.")) return; b.disabled = true;
+        try { await save({re: {[c.uid]: {[c.id]: fb.f.deleteField()}}}); } catch { b.disabled = false; return tell("삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", true); }
+        x.re = x.re.filter(y => y.id !== c.id); tell("댓글을 지웠습니다."); draw();
+      })); else li.append(btnOf("신고", () => bdReport(x, c)));
+      return li;
+    }));
+  };
+  const press = async () => {
+    const on = x.amen.includes(uid); am.disabled = true; tell("");
+    try { await save({amen: {[uid]: on ? fb.f.deleteField() : true}}); x.amen = on ? x.amen.filter(u => u !== uid) : [...x.amen, uid]; } catch (e) { tell(why(e), true); }
+    am.disabled = false; draw();
+  };
+  am.disabled = !can && !x.amen.includes(uid); draw(); box.append(am, h, ul);
+  if (can) {
+    const f = el("form", "panel"), l = el("label", "", "댓글 쓰기"), a = el("textarea"), go = el("button", "main", "댓글 올리기"), row = el("div", "row"); let id = newId(); a.rows = 3; a.maxLength = 500; a.value = (bdLeft[key] || {}).text || ""; a.oninput = () => { if (a.value) bdLeft[key] = {text: a.value}; else delete bdLeft[key]; };
+    l.append(a); row.append(go); f.append(l, el("p", "fine", "댓글과 내 닉네임은 로그인한 회원 모두에게 보입니다."), row);
+    f.onsubmit = async e => {
+      e.preventDefault(); const text = a.value.trim(); if (!text) { a.focus(); return tell("댓글 내용을 적어 주세요.", true); }
+      if (x.re.filter(c => c.uid === uid).length >= 50) return tell("글 하나에 댓글은 50개까지 쓸 수 있습니다.", true);
+      go.disabled = true; tell("올리는 중입니다."); const c = {name: admin ? owner.name : member.name, own: admin, text};
+      try { await save({re: {[uid]: {[id]: {...c, at: fb.f.serverTimestamp()}}}}); } catch (z) { go.disabled = false; return tell(z.code === "permission-denied" ? "댓글을 올리지 못했습니다. 글이 지워졌는지 확인해 주세요." : why(z), true); }
+      if (me !== my) return; x.re = [...x.re, {id, uid, ...c, at: new Date()}]; id = newId(); a.value = ""; delete bdLeft[key]; go.disabled = false; tell("댓글을 올렸습니다."); draw();
+    }; box.append(f);
+  }
+  box.append(note);
+  fb.f.getDoc(bdRef("free", x.id)).then(d => { if (me !== my || !box.isConnected || !d.exists() || am.disabled && can) return; const y = bdOf(d); x.amen = y.amen; x.re = y.re; draw(); }, () => {});
+  return box;
+}
+/* 신고 */
+const REP = ["욕설이나 비방", "광고나 도배", "개인정보가 적혀 있음", "이단이나 사이비 권유", "그 밖의 문제"];
+const repOf = x => { const t = /^(글|댓글) 신고: /.exec(String(x.title)), g = t && /#free-(\w{12})\b/.exec(x.text), c = t && /^댓글 번호: ([\w:-]{1,128})\/(\w{12})$/m.exec(x.text); return g && (t[1] === "글" || c) ? {id: g[1], c: t[1] === "댓글" ? {uid: c[1], id: c[2]} : null} : null; };
+function bdReport(x, c) {
+  const what = c ? "댓글" : "글", my = me, f = el("form", "panel"), set1 = el("fieldset", "bdP"), l = el("label", "", "덧붙일 말 (선택)"), a = el("textarea"), go = el("button", "main", "신고하기"), row = el("div", "row"), msg = el("p", "msg"); msg.setAttribute("role", "status"); a.rows = 3; a.maxLength = 300; l.append(a);
+  const say = (t, bad) => { msg.className = "msg" + (bad ? " bad" : ""); msg.textContent = t; };
+  set1.append(el("legend", "", "어떤 문제가 있나요?"), ...REP.map(t => { const o = el("label", "check"), i = Object.assign(el("input"), {type: "radio", name: "rep", value: t}); o.append(i, el("span", "", t)); return o; }));
+  row.append(go, btnOf("취소", () => $("dlg").close())); f.append(set1, l, el("p", "fine", `신고한 사람은 운영자만 압니다. ${what}을 쓴 회원에게는 알리지 않습니다.`), row, msg);
+  f.onsubmit = async e => {
+    e.preventDefault(); const t = (set1.querySelector("input:checked") || {}).value; if (!t) return say("어떤 문제인지 골라 주세요.", true);
+    go.disabled = true; say("보내는 중입니다."); if (!ideas) await loadIdeas(); if (me !== my) return;
+    if ((ideas || []).some(y => { const z = repOf(y); return z && z.id === x.id && (c ? z.c && z.c.id === c.id : !z.c); })) { go.disabled = false; return say("이미 신고하셨습니다. 화면 맨 아래 '기능 제안'에서 처리 상태를 볼 수 있습니다.", true); }
+    const id = newId(), d = {uid: my.uid, name: member.name, title: `${what} 신고: ${t}`, text: `까닭: ${t}\n글 주소: https://everydaybible.net/#free-${x.id}${c ? `\n댓글 번호: ${c.uid}/${c.id}` : ""}${a.value.trim() ? `\n덧붙인 말: ${a.value.trim()}` : ""}`, at: stamp(), state: 0, reply: ""};
+    try { await fb.f.setDoc(fb.doc("ideas", id), d); } catch (z) { go.disabled = false; return say(why(z), true); }
+    (ideas = ideas || []).unshift({id, ...d}); mailIdea(id); openDlg("신고했습니다", el("p", "", "알려 주셔서 고맙습니다. 운영자가 확인하겠습니다. 처리 상태는 화면 맨 아래 '기능 제안'에서 볼 수 있습니다."));
+  };
+  openDlg(`${what} 신고`, f);
+}
+/* 관리자: 신고된 글이나 댓글을 그 자리에서 확인하고 지우기 */
+function repRow(x) {
+  const r = repOf(x); if (!r) return []; const box = el("div", "bdQ"), what = r.c ? "댓글" : "글", m = el("p", "msg"); m.setAttribute("role", "status");
+  const done = async t => { const d = {state: 2, reply: x.reply || t}; await fb.f.updateDoc(fb.doc("ideas", x.id), d); Object.assign(x, d); drawIdeaAdm(); };
+  box.append(btnOf(`신고된 ${what} 보기`, async b => {
+    b.disabled = true; let p; try { const d = await fb.f.getDoc(bdRef("free", r.id)); p = d.exists() && bdOf(d); } catch { b.disabled = false; m.className = "msg bad"; m.textContent = "불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; return box.append(m); }
+    const c = p && r.c ? p.re.find(y => y.id === r.c.id && y.uid === r.c.uid) : p; if (!c) { m.className = "msg"; m.textContent = `이미 지워진 ${what}입니다.`; return box.replaceChildren(m); }
+    const row = el("div", "row"); row.append(btnOf("게시판에서 열기", () => { page = ""; history.pushState(null, "", "#free-" + r.id); setTab("free"); drawPanel(); scrollTo(0, 0); }), btnOf(`이 ${what} 지우기`, async q => {
+      if (!confirm(`${c.name}님의 ${what}을 지울까요? 되돌릴 수 없습니다.`)) return; q.disabled = true;
+      try { await (r.c ? fb.f.setDoc(bdRef("free", r.id), {re: {[c.uid]: {[c.id]: fb.f.deleteField()}}}, {merge: true}) : fb.f.deleteDoc(bdRef("free", r.id))); BD.free.list = null; await done(`확인하고 ${what}을 지웠습니다. 알려 주셔서 고맙습니다.`); } catch (e) { q.disabled = false; m.className = "msg bad"; m.textContent = why(e); }
+    }, "danger"));
+    box.replaceChildren(el("p", "fine", `${c.name} · ${bdDay(c.at, true)}`), ...(r.c ? [] : [el("b", "", p.title)]), el("p", "x", c.text), row, m);
+  })); return [box];
 }
 /* 쓰던 글은 화면을 옮겨도 이 창을 닫기 전까지 남겨 둠 */
 function bdForm(k, x) {
@@ -5815,7 +5898,7 @@ function bdForm(k, x) {
     go.disabled = true; say("저장하는 중입니다."); const now = fb.f.serverTimestamp(), d = {uid: my.uid, name: admin ? owner.name : member.name, own: admin, title, text};
     try { await (x ? fb.f.updateDoc(bdRef(k, id), {name: d.name, title, text, edited: now}) : fb.f.setDoc(bdRef(k, id), {...d, at: now})); }
     catch (z) { if (me === my) { go.disabled = false; say(why(z) + " 쓴 내용은 그대로 있습니다.", true); } return; }
-    if (me !== my) return; delete bdLeft[key]; const b = BD[k], y = {id, ...d, at: x ? x.at : new Date(), edited: x ? new Date() : null};
+    if (me !== my) return; delete bdLeft[key]; const b = BD[k], y = {amen: [], re: [], ...x, id, ...d, at: x ? x.at : new Date(), edited: x ? new Date() : null};
     if (b.list) b.list = x ? b.list.map(z => z.id === id ? y : z) : [y, ...b.list]; b.y = 0; if (!f.isConnected) return;
     history.replaceState(null, "", `#${k}-${id}`); bdNo++; bdView(k, y); scrollTo(0, 0);
   };
@@ -6130,7 +6213,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011455"; let verAt = 0;
+const BUILD = "202701011510"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
