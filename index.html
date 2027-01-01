@@ -1016,6 +1016,9 @@ body.adm.reader>header{display:none}
 .reader:not(.adm):not(.intro):not([data-tab=read]):not([data-tab=status]):not([data-tab=books]):not([data-tab=cal]) header :is(.bar,.pace){display:none}.reader:not(.adm):not(.intro):not([data-tab=read]):not([data-tab=status]):not([data-tab=books]):not([data-tab=cal]) header{padding-block:6px}
 /* 설교노트 예시: 첫 노트를 쓰기 전에만 보임 */
 .snEg .fine{margin:16px 0 0}.snEg{margin-top:26px;padding:22px 20px;border:1px dashed var(--num);border-radius:6px;background:var(--card)}.snEg .tag{display:inline-block;padding:3px 12px;border-radius:20px;background:var(--pick);color:var(--chipT);font-size:15px;font-weight:700}.snEg h3{margin:10px 0 2px;font:600 24px/1.4 var(--serif)}.snEg h4{margin:20px 0 6px;font-size:17px;font-weight:700;color:var(--num)}.snEg .x{margin:0;white-space:pre-wrap;font-size:17px;line-height:1.85;word-break:keep-all}.snEg .row{margin-top:20px}.snEg .snR .h button{display:none}
+/* 모임 기도제목, 주간 소식 */
+#pry{padding:0 0 30px;margin:0 0 26px;border-bottom:1px solid var(--line)}.pryH{display:flex;align-items:center;justify-content:space-between;gap:12px}.pryH h3{font:600 clamp(23px,3vw,28px)/1.4 var(--serif);letter-spacing:-.02em}#pryF{margin:16px 0 8px}#pryF textarea{font-size:17px;line-height:1.7;field-sizing:content;min-height:110px}#pry ul{list-style:none;margin:10px 0 0;padding:0}#pry li{padding:20px 0 14px;border-top:1px solid var(--line)}#pry .x{font-size:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}#pry .by{margin:6px 0 0;font-size:16px;color:var(--soft)}#pry .act{display:flex;flex-wrap:wrap;gap:0 20px}#pry .act button{min-height:46px;width:auto;border:0;background:none;padding:0;color:var(--gt);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}#pryD summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.nwF textarea{font-size:17px;line-height:1.7;min-height:300px}
 </style>
 <link rel="stylesheet" href="radio.css?v=2">
 <link rel="stylesheet" href="figure.css?v=3">
@@ -1292,6 +1295,7 @@ body.adm.reader>header{display:none}
   <section id="people">
     <div class="pl"><h2>참여자와 모임</h2></div>
     <div id="grp" hidden><div><h3 id="grpH"></h3><p id="grpT"></p></div><div class="row" id="grpB"></div></div>
+    <div id="pry" hidden><div class="pryH"><h3>함께 기도해요</h3><button type="button" id="pryNew">기도제목 쓰기</button></div><p class="sub" id="pryT" role="status"></p><form id="pryF" class="panel" hidden><label>기도제목<textarea id="pryX" rows="4" maxlength="500" placeholder="예: 새로 시작한 일을 지혜롭게 해내도록"></textarea></label><p class="fine">같은 모임 회원이 내 닉네임과 함께 봅니다. 다른 사람의 이름이나 병명처럼 남에게 알리면 안 되는 내용은 적지 마세요.</p><div class="row"><button class="main" id="pryGo">올리기</button><button type="button" id="pryNo">취소</button></div><p class="msg" id="pryM" role="status"></p></form><ul id="pryL"></ul><details id="pryD" hidden><summary></summary><ul></ul></details></div>
     <div class="seg tvs" id="grpS" role="group" aria-label="모아 보기" hidden><button type="button" data-g="1">우리 모임</button><button type="button" data-g="">전체</button></div>
     <p class="sub" id="peopleText" role="status">참여자를 불러오는 중입니다.</p>
     <ul class="people" id="plist"></ul>
@@ -1527,7 +1531,7 @@ body.adm.reader>header{display:none}
     </div>
     <div class="gdG" id="gd-with">
       <h3 class="gdH">함께</h3><p class="sub">가족, 구역, 친구와 서로 격려하며 읽는 곳입니다.</p>
-      <article><div><h4>참여자와 모임</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="people" data-lock="1">참여자와 모임 열기</button></div><div><p>함께 읽는 분들의 진도와 오늘 읽었는지를 봅니다. 로그인하기 전에는 예시 화면이 나옵니다.</p><ul><li>'모임 만들기'를 누르고 초대 링크를 보내면, 수락한 사람끼리 모아 볼 수 있습니다.</li><li>'아멘으로 응원'을 눌러 서로 격려합니다.</li><li>이메일과 감사, 설교노트는 다른 참여자에게 보이지 않습니다. 묵상은 내가 허락할 때만 보입니다.</li></ul></div></article>
+      <article><div><h4>참여자와 모임</h4><p class="gdBs"><span class="gdB lk">로그인 필요</span></p><button type="button" data-to="people" data-lock="1">참여자와 모임 열기</button></div><div><p>함께 읽는 분들의 진도와 오늘 읽었는지를 봅니다. 로그인하기 전에는 예시 화면이 나옵니다.</p><ul><li>'모임 만들기'를 누르고 초대 링크를 보내면, 수락한 사람끼리 모아 볼 수 있습니다.</li><li>'아멘으로 응원'을 눌러 서로 격려합니다.</li><li>'주간 소식 만들기'를 누르면 모임의 한 주 읽기 현황이 카톡방에 붙일 글로 나옵니다.</li><li>이메일과 감사, 설교노트는 다른 참여자에게 보이지 않습니다. 묵상은 내가 허락할 때만 보입니다.</li></ul></div></article>
     </div>
     <div class="gdG" id="gd-song">
       <h3 class="gdH">설교·찬양</h3><p class="sub">설교를 듣고 찬송을 부르는 곳입니다. 설교와 찬양 영상은 유튜브에서 재생됩니다.</p>
@@ -2670,7 +2674,7 @@ async function onUser(user) {
   if (!user || ((get(PEOPLE) || "").includes('"u":"') && !(get(PEOPLE) || "").includes(`"u":"${user.uid}"`))) forget();
   people = null;
   if (member) loadOwner().catch(() => {});
-  mine = amens = thanks = favs = groups = ideas = myHym = myCcm = notes = noteN = postN = rounds = past = null; bdReset(); hyOnly = ccOnly = false; drawHym(); drawCc(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
+  mine = amens = thanks = favs = groups = ideas = myHym = myCcm = notes = noteN = postN = rounds = past = null; bdReset(); prReset(); hyOnly = ccOnly = false; drawHym(); drawCc(); favKey = ""; $("thx").value = thxWas = ""; myN = {}; drawSaved(); if (isReader()) loadExtra();
   await show({type: member ? "me" : "owner"}); if (me === user) useGPlan();
   autoSerm(); if (admin && ready || document.body.dataset.tab === "tv" || visPage() === "tv") freshSerm(); if (invite && isReader()) openMy(); else if (location.hash === "#idea" && user) openIdea();
   if (!isReader()) { forget(); drawSample(); } else if (document.body.dataset.tab === "people" || kept(PEOPLE, 6e5)) loadPeople();
@@ -2803,7 +2807,7 @@ async function eraseMine(my) {
   const was = !!member || (await fb.f.getDoc(fb.root("members", uid))).exists();
   setDrafts({});
   /* alarms: 잠시 열었던 휴대폰 알림을 켠 사람의 기기 주소. 그 보안규칙을 거두면 읽을 수 없으므로 그때는 건너뜀 */
-  await Promise.all([all("notes", "uid"), all("ideas", "uid"), all("posts", "uid"), all("alarms", "uid").catch(e => { if (e.code !== "permission-denied") throw e; })]);
+  await Promise.all([all("notes", "uid"), all("ideas", "uid"), all("posts", "uid"), ...(PR_FROM ? [all("prayers", "uid")] : []), all("alarms", "uid").catch(e => { if (e.code !== "permission-denied") throw e; })]);
   if (was) {
     await all("amens", "from"); await all("groups", "owner");
     const on = (await fb.f.getDocs(fb.f.collection(fb.db, "amendays"))).docs.filter(d => d.data()[uid] !== undefined);
@@ -3351,7 +3355,7 @@ async function saveGroup(g) {
   if (g && !admin && outOf(g).includes(me.uid)) return "모임을 만든 분이 내보낸 모임이라 들어갈 수 없습니다. 다시 들어가려면 만든 분에게 부탁해 주세요.";
   try { if (admin) await fb.f.setDoc(fb.doc("site", "records"), {items: {group: g || fb.f.deleteField()}}, {merge: true}); else await saveMine({group: g}); }
   catch (e) { return why(e); }
-  if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); useGPlan(true); return "";
+  if (admin) owner.group = g; else { member.group = g; putCard(true); } if (g) set("eb-grp", "mine"); touchPeople(); drawMy(); useGPlan(true); sweepPry(true).catch(() => {}); return "";
 }
 /* 운영자가 회원을 모임으로 옮김. gid 가 비어 있으면 모임에서 뺌. 모임은 모든 해에 똑같이 적용 */
 async function moveTo(list, gid) {
@@ -3418,14 +3422,15 @@ function sendInv(gid) {
   if (navigator.share) row.append(btnOf("카카오톡 등으로 보내기", () => navigator.share({text: t.value}).catch(() => {})));
   openDlg(`'${g.name}' 초대하기`, l, row, msg, el("p", "fine", "이 링크를 받은 사람은 누구나 수락할 수 있으니, 초대할 분에게만 보내 주세요."));
 }
-async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
+async function quitG(b) { if (!confirm(`'${groups[myGid()].name}' 모임에서 나갈까요? 읽은 기록은 그대로 남습니다.${PR_FROM ? " 이 모임에 쓴 내 기도제목은 지워집니다." : ""}${gPlan(myGid()) ? " 계획표는 전에 쓰던 내 계획으로 돌아갑니다." : ""}`)) return; b.disabled = true; const bad = await saveGroup(""); if (bad) { b.disabled = false; alert(bad); } }
 /* 모임 설정: 모임 문서의 plan 저장을 허용하는 보안규칙을 2026-12-28에 게시함 */
 const G_SET = true, ownBtns = gid => [btnOf("초대하기", () => sendInv(gid), "main"), ...(G_SET ? [btnOf("모임 설정", () => manageG(gid))] : []), btnOf("이름 바꾸기", () => renameG(gid)), btnOf("모임 삭제", b => dropG(gid, b))];
 function drawGroup(real, gid, inG, all) {
-  $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return; const today = kst(), g = gid && groups[gid];
+  $("grp").hidden = !real; $("grpS").hidden = !gid; if (!real) return drawPry(""); const today = kst(), g = gid && groups[gid];
   $("grpH").textContent = g ? `모임 '${g.name}'` : "구역, 가족, 친구끼리 모임 만들기";
   $("grpT").textContent = !g ? "모임을 만들고 초대 링크를 보내면, 수락한 사람끼리 모아 볼 수 있습니다." : `${gMaker(g)}이 만든 모임입니다. ${inG.length}명이 함께합니다. ${byDate[today] ? `오늘 ${inG.filter(x => x.h.now).length}명이 읽었습니다. ` : ""}모두 합해 ${num(inG.reduce((n, x) => n + pctOf(x.p).n, 0))}장을 읽었습니다.`;
-  $("grpB").replaceChildren(...(!g ? [btnOf("모임 만들기", makeGroup, "main")] : g.owner === me.uid ? [btnOf("초대하기", () => sendInv(gid), "main"), G_SET ? btnOf("모임 설정", () => { myK = "grp"; openMy(); manageG(gid); }) : btnOf("모임 관리", () => { myK = "grp"; openMy(); })] : [btnOf("모임에서 나가기", quitG)]));
+  $("grpB").replaceChildren(...(!g ? [btnOf("모임 만들기", makeGroup, "main")] : g.owner === me.uid ? [btnOf("초대하기", () => sendInv(gid), "main"), G_SET ? btnOf("모임 설정", () => { myK = "grp"; openMy(); manageG(gid); }) : btnOf("모임 관리", () => { myK = "grp"; openMy(); }), btnOf("주간 소식 만들기", () => weekNews(gid))] : [btnOf("주간 소식 만들기", () => weekNews(gid)), btnOf("모임에서 나가기", quitG)]));
+  drawPry(gid);
   document.querySelectorAll("#grpS button").forEach(b => { b.setAttribute("aria-pressed", (get("eb-grp") !== "all") === !!b.dataset.g); b.textContent = b.dataset.g ? `우리 모임 ${inG.length}` : `전체 ${all.length}`; });
 }
 document.querySelectorAll("#grpS button").forEach(b => b.onclick = () => { set("eb-grp", b.dataset.g ? "mine" : "all"); drawPeople(); });
@@ -3434,7 +3439,7 @@ function gRow(gid, tags, acts) {
   const g = groups[gid], li = el("li"), men = gMen(gid), row = el("div", "row"); li.append(el("b", "", g.name)); tags.forEach(t => li.append(el("em", "", t)));
   li.append(el("p", "fine", `만든 사람 ${gMaker(g)} · ${g.at} · ${men.length}명`)); if (men.length) li.append(el("p", "fine", men.slice(0, 40).join(", ") + (men.length > 40 ? " 외" : "")));
   const gp = gPlan(gid); if (gp) { li.append(el("p", "fine", `모임 계획표: ${gWords(gp)}`)); if (admin && gid === myGid() && soloOf(gid)) li.append(el("p", "fine", "운영자는 이 모임에 있으면서 내 계획으로 읽습니다. 내 계획은 '나만의 계획'에서 바꿀 수 있습니다.")); else if (gid === myGid() && loaded && canEdit() && !onGPlan(gp)) acts = [...acts, btnOf("모임 계획표로 읽기", async b => { b.disabled = true; await useGPlan(true); drawMy(); })]; else if (page === "my" && canAsk(gid)) acts = [...acts, btnOf("이미 읽은 성경 다시 고르기", () => askRead(gid, true))]; }
-  row.append(...acts); li.append(row); return li;
+  row.append(...acts, btnOf("주간 소식 만들기", () => weekNews(gid))); li.append(row); return li;
 }
 function drawMyGrp() {
   const own = myOwn().map(([k]) => k), now = myGid(), mineG = own.includes(now); $("myOwnG").hidden = !own.length || !people;
@@ -3457,6 +3462,82 @@ function drawInv() {
   row.append(btnOf("수락", async b => { b.disabled = true; const gid = invite, bad = await saveGroup(gid); if (bad) { b.disabled = false; return alert(bad); } endInv(); mmsg(`'${g.name}' 모임에 들어갔습니다. '함께' 메뉴에서 모임 사람들을 볼 수 있습니다.`); }, "main"), btnOf("거절", () => { endInv(); mmsg("초대를 거절했습니다."); }));
   x.replaceChildren(el("h3", "", `${gMaker(g)}의 모임 '${g.name}'에 초대받았습니다.`), el("p", "", now ? `수락하면 지금 있는 '${groups[now].name}' 모임에서 나와 이 모임으로 옮깁니다.` : "수락하면 이 모임 사람들과 읽은 현황을 모아 볼 수 있습니다."), ...(gPlan(invite) ? [el("p", "", `이 모임에는 함께 읽는 계획표가 있어, 수락하면 내 계획 대신 모임 계획표가 보입니다. ${gWords(gPlan(invite))}. 이미 체크한 기록은 그대로 남고, 내가 세운 계획은 보관했다가 모임에서 나가면 되돌립니다.`)] : []), row);
 }
+/* 주간 소식: 모임의 한 주 읽기 현황을 카톡방에 붙일 글로 만듦. 일요일에서 토요일까지를 한 주로 셈. 읽지 못한 사람의 이름과 기도제목은 넣지 않음 */
+const addDay = (s, n) => toS(toT(s) + n * DAY), weekOf = d => addDay(d, -new Date(toT(d)).getUTCDay());
+function newsText(gid, sun, names) {
+  const today = kst(), sat = addDay(sun, 6), wk = ALL.filter(d => d.date >= sun && d.date <= sat), past = wk.filter(d => d.date <= today), now = sat >= today, gp = gPlan(gid);
+  const men = [...(gidOf({owner: true}) === gid ? [{owner: true, ...(ownerStat || {}), name: owner.name}] : []), ...people.filter(p => gidOf(p) === gid)].map(p => {
+    const log = habit(p).log, n = past.filter(d => log[d.i] === "1").length;
+    /* 쉬는 날과, 아직 끝나지 않은 오늘은 빠진 날로 세지 않음 */
+    return {name: cut20(p), n, full: n > 0 && past.every(d => log[d.i] === "1" || log[d.i] === "2" || d.date === today)};
+  });
+  const raw = gp ? gSpan(gStep(gp)).raw : [], read = l => l.flatMap(d => (raw[d.i] || []).map(c => c % total)), next = ALL.filter(d => d.date > sat && d.date <= addDay(sat, 7)), on = men.filter(x => x.n), full = men.filter(x => x.full).sort((a, b) => a.name.localeCompare(b.name, "ko")), w = now ? "이번 주" : "지난주", out = [`[${groups[gid].name}] 주간 소식`, `${korDate(wk[0].date)} ~ ${korDate(wk[wk.length - 1].date)}`, ""];
+  if (read(wk).length) out.push(`${w} 말씀: ${range(read(wk))}`);
+  if (on.length) out.push(`${men.length}명 가운데 ${on.length}명이 읽었고, 읽은 날을 모두 더하면 ${num(on.reduce((n, x) => n + x.n, 0))}일입니다.`); else out.push(now ? "아직 이번 주에 읽은 기록이 없습니다. 오늘 말씀부터 함께 시작해요." : "지난주에는 읽은 기록이 없었습니다. 이번 주에 다시 함께 시작해요.");
+  if (full.length) out.push("", names ? `하루도 빠짐없이 읽은 분: ${full.slice(0, 30).map(x => x.name + "님").join(", ")}${full.length > 30 ? ` 외 ${full.length - 30}명` : ""}` : `하루도 빠짐없이 읽은 분이 ${full.length}명입니다.`);
+  if (read(next).length) out.push("", `${now ? "다음 주" : "이번 주"} 말씀: ${range(read(next))}`);
+  out.push("", "며칠 쉬었어도 괜찮습니다. 오늘 말씀부터 함께 읽어요.", HERE); return out.join("\n");
+}
+async function weekNews(gid) {
+  const my = me; openDlg("주간 소식 만들기", el("p", "", "모임의 읽기 현황을 모으는 중입니다.")); const n = dlgNo; await loadPeople(true); if (me !== my || dlgNo !== n || !$("dlg").open) return;
+  if (!people || !groups || !groups[gid]) return openDlg("주간 소식 만들기", el("p", "", "읽기 현황을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."));
+  const today = kst(), last = today > YEAR_END ? YEAR_END : today, first = weekOf(START), weeks = []; for (let s = weekOf(last); s >= first && weeks.length < 6; s = addDay(s, -7)) weeks.push(s);
+  if (!weeks.length) return openDlg("주간 소식 만들기", el("p", "", `${korDate(START)}에 읽기를 시작하면 만들 수 있습니다.`));
+  const f = el("div", "panel nwF"), l = el("label", "", "어느 주"), s = el("select"), c = el("label", "check"), k = el("input"), tl = el("label", "", "보낼 글 (고쳐 써도 됩니다)"), t = el("textarea"), row = el("div", "row"), msg = el("p", "msg"); msg.setAttribute("role", "status"); k.type = "checkbox"; k.checked = true; t.rows = 12;
+  weeks.forEach((w, i) => { const a = w < START ? START : w, b = addDay(w, 6), o = el("option", "", `${i === 0 && weekOf(today) === w ? "이번 주, " : i === 1 && weekOf(today) === weeks[0] ? "지난주, " : ""}${short(a)} ~ ${short(b > YEAR_END ? YEAR_END : b)}`); o.value = w; s.append(o); });
+  /* 주가 막 시작된 일~화요일에는 끝난 지난주를 먼저 보여 줌 */
+  if (weeks.length > 1 && weekOf(today) === weeks[0] && new Date(toT(today)).getUTCDay() < 3) s.value = weeks[1];
+  const draw = () => { t.value = newsText(gid, s.value, k.checked); msg.textContent = ""; }; s.onchange = k.onchange = draw; draw();
+  c.append(k, el("span", "", "빠짐없이 읽은 분의 닉네임 넣기")); l.append(s); tl.append(t);
+  row.append(btnOf("글 복사", async () => { try { await navigator.clipboard.writeText(t.value); msg.textContent = "복사했습니다. 카톡방에 붙여 넣으세요."; } catch { t.focus(); t.select(); msg.textContent = "글을 모두 골랐습니다. 길게 눌러 복사해 주세요."; } }, "main"));
+  if (navigator.share) row.append(btnOf("카카오톡 등으로 보내기", () => navigator.share({text: t.value}).catch(() => {})));
+  f.append(l, c, tl, row, msg, el("p", "fine", "주나 닉네임 표시를 바꾸면 글을 새로 만듭니다. 읽지 못한 분의 이름은 넣지 않습니다.")); openDlg("주간 소식 만들기", f);
+}
+/* 모임 기도제목(prayers). 같은 모임 회원만 읽고, 쓴 사람만 고치며, 쓴 사람과 모임을 만든 사람과 운영자가 지움(보안규칙이 막음).
+   PR_FROM: 여는 날. 개인정보처리방침의 시행일과 같아야 함. 비어 있으면 화면에 나오지 않음 */
+const PR_FROM = "", PR_MAX = 10, prRef = id => fb.f.doc(fb.db, "prayers", id);
+let pr = null, prGid = "", prAt = 0, prBusy = false, prEdit = null, prBad = false, prSwept = "";
+const prRaw = () => String((admin ? owner.group : (member || {}).group) || ""), prOpen = () => !!PR_FROM && kst() >= PR_FROM, prSay = (t, bad) => { $("pryM").textContent = t; $("pryM").className = "msg" + (bad ? " bad" : ""); };
+function prForm(x) { prEdit = x; $("pryF").hidden = !x; $("pryNew").hidden = !!x; prSay(""); if (x) { $("pryX").value = x.text || ""; $("pryGo").textContent = x.id ? "고친 내용 저장" : "올리기"; $("pryX").focus(); } }
+function prReset() { pr = null; prGid = ""; prAt = 0; prSwept = ""; prBad = false; prForm(null); $("pry").hidden = true; $("pryL").replaceChildren(); $("pryD").hidden = true; }
+function drawPry(gid) {
+  if (gid !== prGid) { prReset(); prGid = gid; } $("pry").hidden = !gid || !PR_FROM; if (!gid || !PR_FROM) return;
+  const can = prOpen() && !(member && member.hidden); $("pryNew").hidden = !can || !!prEdit;
+  if (!prOpen()) { $("pryT").textContent = `${korDate(PR_FROM)}부터 이 모임 사람들끼리 기도제목을 나눌 수 있습니다.`; return; }
+  if ((!pr || Date.now() - prAt > 6e4) && !prBusy && !prBad) loadPry(gid);
+  if (!pr) { $("pryT").textContent = prBad ? "기도제목을 불러오지 못했습니다. 새로고침해 주세요." : "기도제목을 불러오는 중입니다."; return; }
+  /* 모임에서 나간 사람의 글은, 본인이 다음에 들어와 지워질 때까지 보이지 않게 함 */
+  const at = uid => (people || []).find(p => p.uid === uid), list = pr.filter(x => { const p = at(x.uid); return !p || gidOf(p) === gid; }), wait = list.filter(x => !x.done), done = list.filter(x => x.done);
+  const row = x => { const li = el("li"), act = el("div", "act"), p = at(x.uid), my = x.uid === me.uid; li.append(el("p", "x", x.text), el("p", "by", `${p ? cut20(p) : x.name} · ${bdDay(x.at)}`));
+    const run = (t, f) => btnOf(t, async b => { b.disabled = true; try { await f(); } catch (e) { b.disabled = false; return alert(why(e)); } if (prGid === gid) drawPry(gid); });
+    if (my && can) act.append(btnOf("수정", () => prForm(x)), run(x.done ? "다시 기도하기" : "응답받았어요", async () => { await fb.f.updateDoc(prRef(x.id), {done: !x.done}); x.done = !x.done; }));
+    if (my || admin || groups[gid].owner === me.uid) act.append(btnOf("삭제", async b => { if (!confirm(my ? "이 기도제목을 지울까요?" : `${p ? cut20(p) : x.name}님의 기도제목을 지울까요? 되돌릴 수 없습니다.`)) return; b.disabled = true; try { await fb.f.deleteDoc(prRef(x.id)); } catch (e) { b.disabled = false; return alert(why(e)); } if (prEdit && prEdit.id === x.id) prForm(null); if (pr) pr = pr.filter(y => y.id !== x.id); if (prGid === gid) drawPry(gid); }));
+    if (act.firstChild) li.append(act); return li; };
+  $("pryT").textContent = wait.length ? `모임 사람들의 기도제목 ${wait.length}개입니다. 이 모임 회원만 볼 수 있습니다.` : "지금 나눈 기도제목이 없습니다. 쓴 글은 이 모임 회원만 볼 수 있습니다.";
+  $("pryL").replaceChildren(...wait.map(row)); $("pryD").hidden = !done.length; $("pryD").firstChild.textContent = `응답받은 기도 ${done.length}개`; $("pryD").lastChild.replaceChildren(...done.map(row));
+}
+async function loadPry(gid) {
+  const my = me, f = fb.f, here = () => me === my && prGid === gid; prBusy = true;
+  try { const x = await f.getDocs(f.query(f.collection(fb.db, "prayers"), f.where("gid", "==", gid), f.limit(500))); if (here()) { pr = x.docs.map(d => ({...d.data(), id: d.id})).sort((a, b) => bdMs(b.at) - bdMs(a.at)); prAt = Date.now(); } }
+  catch { if (here()) prBad = true; } finally { prBusy = false; }
+  if (me === my && prGid) drawPry(prGid); sweepPry().catch(() => {});
+}
+/* 모임에서 나왔거나 옮겨졌거나 모임이 없어졌으면, 그 모임에 남은 내 기도제목을 지움. 내 모임은 서버에서 새로 확인 */
+async function sweepPry(now) {
+  if (!PR_FROM || !isReader() || (!now && prSwept === me.uid)) return; const my = me, f = fb.f; prSwept = me.uid;
+  const x = (await f.getDocs(mineOf("prayers", "uid", my.uid))).docs; if (!x.length || me !== my) return;
+  const d = await f.getDoc(admin ? fb.doc("site", "records") : fb.root("members", my.uid)); if (!d.exists() || me !== my) return;
+  const gid = String((admin ? (d.data().items || {}).group : d.data().group) || ""), live = !!gid && (await f.getDoc(fb.doc("groups", gid))).exists(), old = x.filter(y => !live || y.data().gid !== gid); if (!old.length || me !== my) return;
+  const b = f.writeBatch(fb.db); old.forEach(y => b.delete(y.ref)); await b.commit();
+}
+$("pryNew").onclick = () => { if (pr && pr.filter(x => x.uid === me.uid).length >= PR_MAX) return alert(`기도제목은 한 사람이 ${PR_MAX}개까지 올릴 수 있습니다. 지난 기도제목을 지우고 올려 주세요.`); prForm({}); };
+$("pryNo").onclick = () => { if ($("pryX").value.trim() !== ((prEdit || {}).text || "") && !confirm("쓰던 내용을 지우고 그만둘까요?")) return; prForm(null); };
+$("pryF").onsubmit = async e => {
+  e.preventDefault(); const text = $("pryX").value.trim(), x = prEdit, my = me, gid = prGid; if (!x || !gid) return; if (!text) { $("pryX").focus(); return prSay("기도제목을 적어 주세요.", true); }
+  const id = x.id || newId(), d = {uid: my.uid, gid, name: admin ? owner.name : member.name, text, done: false}; $("pryGo").disabled = true; prSay("저장하는 중입니다.");
+  try { await (x.id ? fb.f.updateDoc(prRef(id), {text}) : fb.f.setDoc(prRef(id), {...d, at: fb.f.serverTimestamp()})); } catch (z) { if (me === my) prSay(why(z) + " 쓴 내용은 그대로 있습니다.", true); return; } finally { $("pryGo").disabled = false; }
+  if (me !== my || prGid !== gid) return; if (x.id) { const y = (pr || []).find(z => z.id === id); if (y) y.text = text; } else pr = [{id, ...d, at: new Date()}, ...(pr || [])]; prForm(null); drawPry(gid);
+};
 /* 기능 제안 */
 const IDEA = ["받음", "검토 중", "반영함", "보류"]; let ideas = null;
 const idsay = (t, bad) => { $("idMsg").textContent = t; $("idMsg").className = "msg" + (bad ? " bad" : ""); };
@@ -5975,7 +6056,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011430"; let verAt = 0;
+const BUILD = "202701011440"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
