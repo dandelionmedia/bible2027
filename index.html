@@ -4701,7 +4701,7 @@ const TELL = [
 function openTell() {
   const t = el("textarea"), l = el("label", "", "보낼 소개 글 (고쳐 쓸 수 있습니다)"), msg = el("p", "msg"), kinds = el("div", "tlK"), row = el("div", "tlR"), pc = matchMedia("(hover:hover) and (pointer:fine)").matches, share = !!navigator.share && !pc;
   const tip = share ? "'카카오톡으로 보내기'를 누르면 나오는 목록에서 카카오톡과 받을 사람을 고르세요." : "복사한 뒤 카카오톡 대화창에 붙여 넣으면 됩니다.";
-  t.id = "tlT"; t.rows = pc ? 10 : 12; l.append(t); msg.setAttribute("role", "status"); kinds.setAttribute("role", "group"); kinds.setAttribute("aria-label", "소개 글 고르기");
+  t.id = "tlT"; t.rows = pc ? 10 : 11; l.append(t); msg.setAttribute("role", "status"); kinds.setAttribute("role", "group"); kinds.setAttribute("aria-label", "소개 글 고르기");
   const pick = i => { t.value = TELL[i][1] + "\n" + HERE; msg.textContent = tip; [...kinds.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i)); };
   TELL.forEach((x, i) => kinds.append(btnOf(x[0], () => pick(i)))); pick(0);
   const done = pc ? " 카카오톡 대화창에서 Ctrl+V(맥은 ⌘V)를 누르세요." : " 카카오톡 대화창을 길게 눌러 붙여 넣으세요.";
@@ -4709,7 +4709,7 @@ function openTell() {
   const copy = (x, ok) => async () => {
     let good = false; try { await navigator.clipboard.writeText(x()); good = true; } catch {}
     if (!good) { const c = el("textarea"); c.value = x(); c.readOnly = true; c.style.cssText = "position:fixed;opacity:0"; $("dlgB").append(c); c.select(); try { good = document.execCommand("copy"); } catch {} c.remove(); }
-    msg.textContent = good ? ok + done : "복사하지 못했습니다. 위의 글을 길게 눌러 복사해 주세요.";
+    msg.textContent = good ? ok + done : "복사하지 못했습니다. 위의 글을 길게 눌러 복사해 주세요."; msg.scrollIntoView({block: "nearest"});
   };
   if (share) row.append(btnOf("카카오톡으로 보내기", async () => { try { await navigator.share({text: t.value}); } catch (e) { if (!e || e.name !== "AbortError") msg.textContent = "이 화면에서는 바로 보낼 수 없습니다. '소개 글과 주소 복사'를 눌러 주세요."; } }, "main"));
   row.append(btnOf("소개 글과 주소 복사", copy(() => t.value, "소개 글과 주소를 복사했습니다."), share ? "" : "main"), btnOf("홈페이지 주소만 복사", copy(() => HERE, "주소를 복사했습니다.")));
@@ -6648,7 +6648,7 @@ $("alI").onclick = () => {
 };
 if (/^\d\d:\d\d$/.test(get("eb-alarm") || "")) $("alT").value = get("eb-alarm");
 /* 새 버전 알림: version.txt 의 번호가 이 화면의 번호와 다르면 알려 줌 */
-const BUILD = "202701011830"; let verAt = 0;
+const BUILD = "202701011840"; let verAt = 0;
 $("lastUp").textContent = `마지막 업데이트 ${BUILD.slice(0, 4)}.${BUILD.slice(4, 6)}.${BUILD.slice(6, 8)}`;
 /* updates.json: 한 줄 = [BUILD 번호, 회원에게 보이는 변화 한 문장]. 이 화면보다 나중에 나온 것만 최신순으로 3개까지 보여 줌. 받지 못하면 목록 없이 알림만 뜸 */
 async function drawUpd(v) {
