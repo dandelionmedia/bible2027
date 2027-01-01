@@ -3506,7 +3506,7 @@ const prRaw = () => String((admin ? owner.group : (member || {}).group) || ""), 
 function prForm(x) { prEdit = x; $("pryF").hidden = !x; $("pryNew").hidden = !!x; prSay(""); if (x) { $("pryX").value = x.text || ""; $("pryGo").textContent = x.id ? "고친 내용 저장" : "올리기"; $("pryX").focus(); } }
 function prReset() { pr = null; prGid = ""; prAt = 0; prSwept = ""; prBad = false; prForm(null); $("pry").hidden = true; $("pryL").replaceChildren(); $("pryD").hidden = true; }
 function drawPry(gid) {
-  if (gid !== prGid) { prReset(); prGid = gid; } $("pry").hidden = !gid || !PR_FROM; if (!gid || !PR_FROM) return;
+  if (gid !== prGid) { prReset(); prGid = gid; } $("pry").hidden = !gid || !PR_FROM; if (!gid && prOpen()) sweepPry().catch(() => {}); if (!gid || !PR_FROM) return;
   const can = prOpen() && !(member && member.hidden); $("pryNew").hidden = !can || !!prEdit;
   if (!prOpen()) { $("pryT").textContent = `${korDate(PR_FROM)}부터 이 모임 사람들끼리 기도제목을 나눌 수 있습니다.`; return; }
   if ((!pr || Date.now() - prAt > 6e4) && !prBusy && !prBad) loadPry(gid);
